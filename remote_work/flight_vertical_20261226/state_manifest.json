@@ -1,0 +1,69 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Independent continuation of an active physical pitch session, presynaptic access and sensory bounds.",
+  "parent": [
+    "pitch-chemistry-20261226/pitch-chemistry.zip",
+    "pitch-response-20261226/pitch-response.zip"
+  ],
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "leg-wiring": [
+      "wiring.json"
+    ],
+    "leg-tone": [
+      "tone.json"
+    ],
+    "hook_drive": [
+      "hook.json"
+    ],
+    "active-pitch-session": [
+      "comparison.json",
+      "trial/checkpoint.npz",
+      "trial/end.npz",
+      "trial/prefix.npz",
+      "trial/trace.npz",
+      "trial/session.json",
+      "restored/session.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "leg-wiring",
+      "run": 52003825912,
+      "job": 160790066717,
+      "id": 17933461917,
+      "digest": "sha256:17bb634df718ab0d374184b3bdc7d1b9355fd2ed6914945881b643eaccbdcca9",
+      "commit": "e5e8c884f28b9e2f746ede3d02e6a6f00d64d06c"
+    },
+    {
+      "name": "leg-tone",
+      "run": 52003825912,
+      "job": 160790066880,
+      "id": 17934255372,
+      "digest": "sha256:9a898a45a78b97abaf5da2a415cc8d2063eddf86390a3a3f867b9a04b3a0db42",
+      "commit": "e5e8c884f28b9e2f746ede3d02e6a6f00d64d06c"
+    },
+    {
+      "name": "hook_drive",
+      "run": 52004125302,
+      "job": 160791029388,
+      "id": 17933544492,
+      "digest": "sha256:37a5776523d949a514bb73c3c7c78dce71909f4621178c03f5241670e9498d8d",
+      "commit": "70ca76d760c409682ad82acb1c8affdca3081aa4"
+    },
+    {
+      "name": "active-pitch-session",
+      "run": 52004581887,
+      "job": 160792468103,
+      "id": 17934570668,
+      "digest": "sha256:37acaf138ed406305e57cedf7374188f6fa6851f82dc335a1aee2d2edb663e65",
+      "commit": "b46757f577a67a7b7aa14f28eb021568c654c50b"
+    }
+  ]
+}
