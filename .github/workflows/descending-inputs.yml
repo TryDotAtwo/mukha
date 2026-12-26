@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input, active_vs, motor_torque, passive_gap, fixed_pair, landing_trace, active_vpn, live_thermal, mechanical_review, pitch_response, pitch_clamp, motor_readout, pitch_figure]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input, active_vs, motor_torque, passive_gap, fixed_pair, landing_trace, active_vpn, live_thermal, mechanical_review, pitch_response, pitch_clamp, motor_readout, pitch_figure, leg_bound]
         default: anatomy
   push:
     paths:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        background: ${{ fromJSON((inputs.experiment || 'pitch_figure') == 'pitch_clamp' && '["sham-unclear_inhibitory","warm-unclear_inhibitory"]' || (inputs.experiment || 'pitch_figure') == 'mechanical_review' && '["warm-unclear_inhibitory"]' || contains(fromJSON('["live_thermal","pitch_response"]'), inputs.experiment || 'pitch_figure') && '["sham-unclear_excitatory","sham-unclear_inhibitory","warm-unclear_excitatory","warm-unclear_inhibitory"]' || contains(fromJSON('["active_eye","active_vs","active_vpn"]'), inputs.experiment || 'pitch_figure') && '["sham","warm"]' || '["single"]') }}
+        background: ${{ fromJSON((inputs.experiment || 'leg_bound') == 'pitch_clamp' && '["sham-unclear_inhibitory","warm-unclear_inhibitory"]' || (inputs.experiment || 'leg_bound') == 'mechanical_review' && '["warm-unclear_inhibitory"]' || contains(fromJSON('["live_thermal","pitch_response"]'), inputs.experiment || 'leg_bound') && '["sham-unclear_excitatory","sham-unclear_inhibitory","warm-unclear_excitatory","warm-unclear_inhibitory"]' || contains(fromJSON('["active_eye","active_vs","active_vpn"]'), inputs.experiment || 'leg_bound') && '["sham","warm"]' || '["single"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -36,7 +36,7 @@ jobs:
         id: measurement
         env:
           BACKGROUND: ${{ matrix.background }}
-          EXPERIMENT: ${{ inputs.experiment || 'pitch_figure' }}
+          EXPERIMENT: ${{ inputs.experiment || 'leg_bound' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -82,6 +82,8 @@ jobs:
                              module=pitch_readout ;;
               pitch_figure) python -m pip install --quiet numba==0.61.2 matplotlib==3.10.7
                             module=pitch_figure ;;
+              leg_bound) python -m pip install --quiet numba==0.61.2
+                         module=leg_feedback_bound ;;
               stick) module=thermal_stick ;;
               thermal_clock) python -m pip install --quiet numba==0.61.2
                              module=thermal_event_clock ;;
