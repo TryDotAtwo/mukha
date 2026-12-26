@@ -75,3 +75,29 @@ presynaptic body. Require both reconstructed voltages to predict the
 observed threshold decision without fitting. Inspect type and transmitter
 evidence at those sources before assigning physical significance to
 the large difference in total activity.
+
+## First threshold affected by transmitter assumptions
+
+[Saved-event analysis](https://github.com/TryDotAtwo/mukha/actions/runs/51993228225)
+· [Source](../../simplified_flight/first_chemistry_event.py)
+· [Events, branches and first decisions](https://github.com/TryDotAtwo/mukha/releases/tag/thermal-point-20261226)
+
+| Arm | Tick | Source → target | Prepare, + (mV) | Prepare, − (mV) |
+|---|---:|---|---:|---:|
+| Sham | 852 | 10456 → 10169 | −44.433716 | −48.812527 |
+| Both | 776 | 10456 → 10169 | −44.433716 | −48.812527 |
+| Right | 776 | 10456 → 10169 | −44.433716 | −48.812527 |
+| Left | 829 | 10096 → 18165 | −44.814767 | −45.010309 |
+| Left | 829 | 10096 → 520787 | −44.897428 | −45.880571 |
+
+The common prefixes have 11, 15, 11 and 15 spikes, respectively.
+Each target straddles the −45 mV threshold. The only differing current
+at each such decision comes from one lLN2F_a cell. The source table
+gives 10456 an individual GABA prediction and 10096 an unclear one.
+Both have unclear consensus and no ground-truth label in that table.
+The warm branches share 96 active bodies. Their 1,880 and 104 events
+include 1,787 and 86 intrinsic central-brain events. Assigning the full
+late difference to one early synapse requires additional interventions.
+An independent transmitter observation or a sensitivity analysis across
+the whole uncertain class is required. Neither choice can be selected
+from the number of spikes on the desired motor.

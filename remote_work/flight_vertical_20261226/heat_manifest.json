@@ -1,0 +1,50 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Refractory closure, signed thermal pulses and first-event attribution. Generated network outputs. No learned behavior.",
+  "parent": "joint-access-20261226/joint-access.zip",
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "refire": [
+      "refire.json",
+      "refire.npz"
+    ],
+    "pulse": [
+      "pulse.json",
+      "pulse.npz"
+    ],
+    "first": [
+      "first.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "refire",
+      "run": 51992976707,
+      "job": 160755274131,
+      "id": 17929317726,
+      "digest": "sha256:521cba876258bf067c0409c312c1bb2fa2456f0af19edb66fb3c9bdc72a2384d",
+      "commit": "2d797243093e722aae94ad544c11511f106a493f"
+    },
+    {
+      "name": "pulse",
+      "run": 51992777962,
+      "job": 160754636703,
+      "id": 17929895591,
+      "digest": "sha256:ac11501e6a39e8d9d6911f38b3752ff37e1f5e8663daba6b129199080fc18548",
+      "commit": "a2d99f2f8e14632e96676377e559e8958b21227a"
+    },
+    {
+      "name": "first",
+      "run": 51993228225,
+      "job": 160756080409,
+      "id": 17929920526,
+      "digest": "sha256:9cfb12a38fca2ed0590665c3cbf9c1341e04fe9eb8d6a50d0c4518fc5e9dd96b",
+      "commit": "7927ac521aadb3a25f904286db1e922468987461"
+    }
+  ]
+}

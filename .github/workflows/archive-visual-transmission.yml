@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat]
         default: transmission
   push:
     branches: [main]
@@ -15,6 +15,7 @@ on:
       - 'remote_work/flight_vertical_20261226/sensory_manifest.json'
       - 'remote_work/flight_vertical_20261226/inner_manifest.json'
       - 'remote_work/flight_vertical_20261226/access_manifest.json'
+      - 'remote_work/flight_vertical_20261226/heat_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -50,7 +51,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/access_manifest.json'; then
             DATASET=access
           fi
-          if [[ "$DATASET" == access ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/heat_manifest.json'; then
+            DATASET=heat
+          fi
+          if [[ "$DATASET" == heat ]]; then
+            echo 'ZIP_NAME=thermal-point.zip' >> "$GITHUB_ENV"
+            echo 'TAG=thermal-point-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=heat_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Thermal signals and the first sign ambiguity' >> "$GITHUB_ENV"
+            echo 'NOTES=Recovered finite-age exclusions for the artificial point model, all events of a separate signed heat-response test and the first altered thresholds. [Model comparison](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/PULSE.md) · [Sources and scope](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/heat_manifest.json).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == access ]]; then
             echo 'ZIP_NAME=joint-access.zip' >> "$GITHUB_ENV"
             echo 'TAG=joint-access-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"

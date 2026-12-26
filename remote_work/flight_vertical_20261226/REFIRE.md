@@ -69,3 +69,47 @@ and adds one unit for the infinite envelope. Finite-age searches stop at
 that horizon with a conservative lower bound if necessary. These are
 bounds on the mathematical point equations, not equivalence of floating
 implementations.
+
+## Observed extent of the exclusion
+
+[Compiled analysis](https://github.com/TryDotAtwo/mukha/actions/runs/51992976707) ·
+[Motor roster and cases](../../simplified_flight/refire_access.py)
+
+| Arbitrary sources plus any indicated optical input | Forced | All eligible | Unforced eligible right motor candidates |
+|---|---:|---:|---|
+| VP2 | 7 | 22,562 | 804257, 810098, 815678, 1050091581 |
+| Add view and knee | 10 | 22,578 | 804257, 810098, 815678, 1050091581 |
+| Add every accessory flexor | 19 | 22,586 | 804257, 810098, 815678 |
+| Also allow all four sensory types | 28 | 22,600 | 804257, 810098, 815678 |
+
+The initial [scalar attempt](https://github.com/TryDotAtwo/mukha/actions/runs/51991429249)
+timed out in the second case after logging the first result. Batching
+the integer sums preserved the first case's 88 rounds, count, motor set,
+two PPL cells and limiting row 808635 at 6.99985833 mV. The completed
+run saves every final interval and voltage ceiling. All four closures
+admit both PPL101 cells. The first shrinks the earlier upper set of
+114,197. None of the four establishes a positive relay. A supremum
+assigned to every input of every cell independently cannot show that
+a physical history realizes those maxima together. Under the actual
+tonic input the [much stronger exclusion](JOINT_CUT.md) applies.
+
+### Biological meaning of the extra outputs
+
+The pilot reads both extensors, four of five main flexors and none of
+nine accessory flexors under the declared annotation rule. The extra
+main flexor 1050189039 stays below 1.692 mV above rest even in the
+largest case. The accessory candidate 1050091581 is admitted without
+exogenous motor activity. Its recruitment and muscle effect are unknown.
+
+[Azevedo et al., Fig. 3–4](https://pmc.ncbi.nlm.nih.gov/articles/PMC7347388/)
+measured a slow unit firing near 30 Hz at rest, with fast and intermediate
+units silent. Decreasing slow-unit firing reduced baseline force. Later
+[anatomy, Fig. A13](https://faculty.washington.edu/tuthill/docs/azevedo24_appendix.pdf#page=34)
+places the R35C09 example in the accessory group. Its specific male
+body ID and untrained force response in the cockpit are unknown.
+Assigning 30 Hz to all flexors or treating repeated muscle spikes as
+one interchangeable activation would import an unsupported motor model.
+[Soma side and the 815678 predicted crosswalk](../../docs/MOTOR_MAPPING_EVIDENCE.md)
+also carry distinct uncertainties. The source extensor label is supported
+by curated group 11706 despite a disagreement for predicted ID 22126.
+No readout or muscle coefficient has been changed.
