@@ -104,3 +104,15 @@ reversed fraction and amplitudes as well. At VS 10112 require positive
 mean for down and negative mean for up relative to the adapted rest to
 declare correctly opposed signs. Separately check whether signs persist
 throughout the entire cycle. No interpretation as training or behavior.
+
+The first high-contrast trial exceeded the original subthreshold scope.
+Keep the stimulus and all conductance parameters. The isolated continuation
+now records the first prepared voltage above −45 mV and all threshold events
+at LPi and VS. Apply the same −52 mV reset after graded delivery and
+22-tick refractoriness as the point profile. An ineligible target misses
+its kick while upstream release and receptors continue to advance.
+These events receive no returning point input. Once a spike occurs, the
+reduced assay omits any effect of its ordinary outputs. Report VS voltage
+after reset separately from counts so a larger drive cannot be inferred
+from the mean alone. The ordinary subthreshold replay still refuses
+excursions outside its domain. No whole-CNS spike claim follows.

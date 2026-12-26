@@ -134,7 +134,7 @@ def route_parameters(name,meta):
     return REST_MV,ACH_REVERSAL_MV,ACH_MAX_RATE_PER_CONTACT_MS
 
 
-def replay(meta,paths,pre,held=()):
+def replay(meta,paths,pre,held=(),*,isolated_events=None):
     # Every active row is assigned once. A separate tonic load control
     # keeps exactly the same target conductances and holds only the new
     # motion input at rest. The original focal T5c remains active.
@@ -166,14 +166,33 @@ def replay(meta,paths,pre,held=()):
         routes.append((owner,data,dst,tonic))
     history=np.empty((limit,len(targets)))
     v=np.full(len(targets),REST_MV)
+    # Optional isolated output assay, from the point profile in
+    # male_cns_artificial_profile_20261122.load_boundary. All outgoing
+    # ordinary edges leave this assay. No returning point inputs.
+    if isolated_events is not None:
+        ready=np.zeros(len(v),dtype=np.int64)
+        threshold=-45.
+        refractory=22
     for t in range(limit):
         h=REST_MV+DECAY*(v-REST_MV)
+        if isolated_events is not None:
+            allowed=t>=ready
+            h[~allowed]=v[~allowed]
+            fired=allowed & (h>threshold)
+            if fired.any():
+                isolated_events.extend((t,int(targets[j]),float(h[j])) for j in np.flatnonzero(fired))
         v=h.copy()
         for owner,data,dst,tonic in reversed(routes):
             u=h[data] if data.ndim==1 else data[t]
-            v[dst]+=owner.advance(t,u,h[dst])-tonic
+            kick=owner.advance(t,u,h[dst])-tonic
+            if isolated_events is not None:
+                kick[~allowed[dst]]=0.
+            v[dst]+=kick
+        if isolated_events is not None and fired.any():
+            v[fired]=REST_MV
+            ready[fired]=t+refractory
         history[t]=v
-    if not np.isfinite(history).all() or history.max()>-45.:
+    if not np.isfinite(history).all() or (isolated_events is None and history.max()>-45.):
         raise ValueError('unhandled activity in a proposed feedback source')
     return history[:,0].copy(),history[:,1].copy(),float(history.max())
 

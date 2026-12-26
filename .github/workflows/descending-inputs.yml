@@ -33,7 +33,7 @@ jobs:
           github-token: ${{ github.token }}
           name: retina
           path: recorded
-      - name: Measure descending inputs or vertical transmission
+      - name: Measure descending inputs or isolated vertical transmission with event timing
         id: measurement
         env:
           EXPERIMENT: ${{ inputs.experiment || 'direction' }}

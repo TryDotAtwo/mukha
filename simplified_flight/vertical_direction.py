@@ -4,7 +4,6 @@ Identical sets of RGB frames traverse both eyes in opposite orders. One
 period before measurement, then one complete period for scoring. No motor,
 reinforcement, learned decoder, gain selection or whole-CNS calculation.
 """
-import argparse
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -65,13 +64,15 @@ def responses(anat,vision,paths,endpoints,opt,meta,drive):
     pre=prepare_on(h,t4)
     z=path_trace(drive,hold,r,compact_path(paths),t5,emit=True)
     pre.update({b:z[:,j] for j,b in enumerate(t5)})
-    v,lpi,_=replay(meta,{**on,**off},pre)
+    events=[]
+    v,lpi,_=replay(meta,{**on,**off},pre,isolated_events=events)
+    events=np.array(events,dtype=float).reshape(-1,3)
     ids=t4+t5
     peak=np.array([np.max(pre[b][cycle:]) for b in ids])
     mean=np.array([np.mean(pre[b][cycle:]) for b in ids])
     trough=np.array([np.min(pre[b][cycle:]) for b in ids])
     rest=np.array([ARCHIVED.rest if b==meta['pairs_replaced']['T4d_VS'][0][0] else REST_MV for b in ids])
-    return ids,dict(peak=np.maximum(peak-rest,0),mean=mean-rest,trough=trough-rest,
+    return ids,dict(events=events,peak=np.maximum(peak-rest,0),mean=mean-rest,trough=trough-rest,
                     vs=v[cycle:]-REST_MV,lpi=lpi[cycle:]-REST_MV)
 
 
