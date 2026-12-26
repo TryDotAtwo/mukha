@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access]
         default: anatomy
   push:
     paths:
@@ -27,16 +27,16 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install numpy==2.1.3 pyarrow==19.0.1
       - uses: actions/download-artifact@v4
-        if: github.event_name == 'push' || inputs.experiment == 'gaze'
+        if: inputs.experiment == 'gaze'
         with:
           run-id: 51981083812
           github-token: ${{ github.token }}
           name: rays
           path: recorded
-      - name: Measure inputs after loading the coordinate lists from JSON
+      - name: Measure selected pathway or certify thermal access
         id: measurement
         env:
-          EXPERIMENT: ${{ inputs.experiment || 'gaze' }}
+          EXPERIMENT: ${{ inputs.experiment || 'thermal_access' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -51,6 +51,7 @@ jobs:
               python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
             fi
             case "$EXPERIMENT" in
+              thermal_access) module=thermal_access ;;
               gaze) module=registered_gaze ;;
               capacity) module=tm_capacity ;;
               rays) module=column_ray_transfer ;;
