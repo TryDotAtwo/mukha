@@ -1,6 +1,6 @@
 # MaleCNS visual transmission experiments
 
-[Measured results](RESULT.md) · [Generated dataset](https://huggingface.co/datasets/TryDotAtwo/mukha-flight-dual-20261226/tree/2f75000bb2293d3896626f5918affa4c0583d50d) · [Manifest](https://huggingface.co/datasets/TryDotAtwo/mukha-flight-dual-20261226/blob/2f75000bb2293d3896626f5918affa4c0583d50d/manifest.json)
+[Full graph](RESULT.md) · [Single-scene and relay results](TRANSMISSION.md) · [Generated event arrays](https://github.com/TryDotAtwo/mukha/releases/tag/visual-transmission-20261226) · [Generated dataset](https://huggingface.co/datasets/TryDotAtwo/mukha-flight-dual-20261226/tree/2f75000bb2293d3896626f5918affa4c0583d50d) · [Manifest](https://huggingface.co/datasets/TryDotAtwo/mukha-flight-dual-20261226/blob/2f75000bb2293d3896626f5918affa4c0583d50d/manifest.json)
 
 ## Scope and layout
 

@@ -15,6 +15,8 @@ the biological and causal checks.
 
 The [2026-12-26 report](remote_work/flight_dual_20261226/RESULT.md) traces two prescribed binocular movements through the [resident simulator](simplified_flight/). The point-event control passed. Neither motion drove a point spike in the 880 ms comparison window. Acquisition, recall and independent flight remain open. [Generated observations and controls on Hugging Face](https://huggingface.co/datasets/TryDotAtwo/mukha-flight-dual-20261226/tree/2f75000bb2293d3896626f5918affa4c0583d50d)
 
+[Conditional transmission](remote_work/flight_dual_20261226/TRANSMISSION.md) tested the recorded VS signal without giving the receiver a stationary comparison scene. In an isolated descending cell, interspike intervals distinguish the two pitch directions at every tested phase. Negative pitch still reproduces the stationary train. The [event arrays and timing controls](https://github.com/TryDotAtwo/mukha/releases/tag/visual-transmission-20261226) cover prescribed input with induction disabled.
+
 ## Implemented
 
 - Provenance-locked MaleCNS import, complete candidate-population incoming CSR,
