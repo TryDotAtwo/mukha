@@ -106,9 +106,9 @@ def run(args):
     if args.cut is not None:
         if not c.tick<args.cut<args.end:raise ValueError('cut must be inside segment')
         log['prefix']=segment(sim,arm,args.cut,out/'prefix.npz')
-        save(out/'checkpoint.npz',context,sim.checkpoint())
+        save(out/'checkpoint.npz',context,sim.checkpoint(),mapper=sim.pilot.projector.mapper)
     log['segment']=segment(sim,arm,args.end,out/'trace.npz')
-    save(out/'end.npz',context,sim.checkpoint())
+    save(out/'end.npz',context,sim.checkpoint(),mapper=sim.pilot.projector.mapper)
     (out/'session.json').write_text(json.dumps(log,indent=2,allow_nan=False)+'\n')
 
 

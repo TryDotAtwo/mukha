@@ -43,10 +43,25 @@ class AdaptedFlightVision:
             "baseline_tick": baseline_eyes.tick,
             "contrast_gain": gain,
         }
+        self._identity = self._digest(self._baseline)
+
+    def _digest(self, reference):
         digest = hashlib.sha256(json.dumps(self._metadata, sort_keys=True).encode("utf-8"))
         digest.update(self._indices)
-        digest.update(self._baseline)
-        self._identity = digest.hexdigest()
+        digest.update(reference)
+        return digest.hexdigest()
+
+    def reference(self):
+        return self._baseline
+
+    def restore_reference(self, baseline, identity):
+        """Only reuse the exact exposure bound to this route and calibration."""
+        if baseline.dtype != self._baseline.dtype or baseline.shape != self._baseline.shape:
+            raise ValueError("incompatible frozen exposure")
+        candidate = np.frombuffer(baseline.tobytes(), dtype="<f8")
+        if not np.isfinite(candidate).all() or self._digest(candidate) != identity:
+            raise ValueError("different frozen exposure")
+        self._baseline, self._identity = candidate, identity
 
     @property
     def identity(self):

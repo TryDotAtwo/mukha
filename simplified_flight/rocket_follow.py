@@ -42,7 +42,28 @@ class NoFutureMotorEvents:
         return self.real._commands(self.silence)[0]
 
 
-def run():
+def recover_exposure(mapper,identity,files):
+    """Legacy parents contain an exact digest but no optical reference."""
+    for source in files:
+        with np.load(source,allow_pickle=False) as z:
+            if z['identity'].item()!=identity:continue
+            if z['vision'].item()!=mapper._vision.identity or not np.array_equal(z['indices'],mapper._indices):
+                raise ValueError('different retinal projection')
+            difference={}
+            for k,sampler in enumerate(mapper._vision._samplers):
+                for field in ('rows','columns','weights'):
+                    key=f'{k}_{field}'
+                    delta=z[key]-getattr(sampler,field)
+                    difference[key]=(int(np.count_nonzero(delta)),float(np.max(abs(delta))))
+            delta=z['baseline']-mapper.reference()
+            difference['baseline']=(int(np.count_nonzero(delta)),float(np.max(abs(delta))))
+            mapper.restore_reference(z['baseline'],identity)
+            print('EXPOSURE',str(source),mapper.identity,difference,flush=True)
+            return
+    if mapper.identity!=identity: raise ValueError('original adaptation not recovered')
+
+
+def run(*,withdraw=False):
     prefix=Path('parent/live')
     p=json.loads((prefix/'session.json').read_text())
     if p['vehicle_fields']!=list(CRAFT) or p['segment']['start']!=0:
@@ -50,6 +71,9 @@ def run():
     condition=p['context']['condition']
     sim,context,_=setup(Path('resources'),condition,0.,reuse=False,occluded=False,ground=True)
     earlier=p['context']
+    mapping=sim.pilot.projector.mapper
+    recover_exposure(mapping,earlier['vision'],sorted(Path('candidates').rglob('projection.npz')))
+    context['vision']=mapping.identity
     different={key:(earlier.get(key),context.get(key)) for key in earlier.keys()|context.keys()
                if earlier.get(key)!=context.get(key)}
     print('CONTEXT_DIFF',different,'vision',context['vision'],'circuit',context['circuit'],flush=True)
@@ -80,8 +104,11 @@ def run():
     sim.pilot=real
     sim.restore(cp)
     if sim.plant.state()!=initial: raise ArithmeticError('coast contaminated the start')
+    if withdraw:
+        sim.pilot.thermal=None
+        context.update(receptors='no external VP2 current',withdrawal_tick=cp.body.tick)
     tail=segment(sim,condition.split('-',1)[0],end,out/'trace.npz',on_step=live.record)
-    save(out/'end.npz',context,sim.checkpoint())
+    save(out/'end.npz',context,sim.checkpoint(),mapper=mapping)
     info=dict(context=context,vehicle_fields=CRAFT,segment=tail,
               prefix_tick=cp.body.tick,passive=release,live=asdict(live.result()),
               end_by='passive first contact' if passive.state.impact is not None else 'cue',
@@ -92,4 +119,8 @@ def run():
     (out/'session.json').write_text(json.dumps(info,indent=2,allow_nan=False)+'\n')
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser()
+    p.add_argument('--withdraw',action='store_true')
+    run(withdraw=p.parse_args().withdraw)

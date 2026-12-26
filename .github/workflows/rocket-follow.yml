@@ -1,4 +1,4 @@
-name: Continue the outstanding physical session with field-specific errors
+name: Restore the original optical exposure and withdraw only antennal drive
 on:
   workflow_dispatch:
     inputs:
@@ -17,7 +17,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chemistry: ${{ fromJSON(inputs.chemistry || '["per_cell"]') }}
+        chemistry: ${{ fromJSON(inputs.chemistry || '["no_current","per_cell","unclear_excitatory","unclear_inhibitory"]') }}
+        action: [withdraw]
+        include:
+          - chemistry: per_cell
+            action: follow
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -34,10 +38,16 @@ jobs:
           run-id: 52006953571
           name: ground-${{ matrix.chemistry }}
           path: parent
-      - run: python -u -m simplified_flight.rocket_follow
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52008154011
+          pattern: 'phase-*'
+          path: candidates
+      - run: python -u -m simplified_flight.rocket_follow ${{ matrix.action == 'withdraw' && '--withdraw' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: follow-${{ matrix.chemistry }}
+          name: ${{ matrix.action }}-${{ matrix.chemistry }}
           path: vertical/
           if-no-files-found: warn

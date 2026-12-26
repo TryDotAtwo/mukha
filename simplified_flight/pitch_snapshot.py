@@ -39,23 +39,33 @@ def payload(context,state):
     return arrays
 
 
-def save(path,context,state):
+def save(path,context,state,*,mapper=None):
     path=Path(path)
     part=path.with_suffix(path.suffix+'.part')
     with part.open('wb') as dest:
-        np.savez_compressed(dest,**payload(context,state))
+        data=payload(context,state)
+        if mapper is not None:
+            if mapper.identity!=context['vision']: raise ValueError('different visual state at save')
+            data['adaptation']=mapper.reference()
+        np.savez_compressed(dest,**data)
     part.replace(path)
 
 
-def read(path,context):
+def read(path,context,*,mapper=None):
     def invalid(word): raise ValueError('nonfinite number '+word)
     with np.load(path,allow_pickle=False) as z:
         if len(set(z.files))!=len(z.files): raise ValueError('duplicate snapshot field')
         data=z['metadata']
         if data.ndim!=1 or data.dtype!=np.uint8: raise ValueError('snapshot header')
         version,saved,encoded=json.loads(data.tobytes(),parse_constant=invalid)
-        if version!=FORMAT or saved!=context: raise ValueError('different pitch session configuration')
         left=set(z.files)-{'metadata'}
+        restore_exposure='adaptation' in left and mapper is not None
+        expected=context
+        if restore_exposure:
+            if context['vision']!=mapper.identity: raise ValueError('disconnected vision context')
+            expected=dict(context,vision=saved['vision'])
+            left.remove('adaptation')
+        if version!=FORMAT or saved!=expected: raise ValueError('different pitch session configuration')
         def decode(x):
             if x is None or type(x) in (str,bool,int): return x
             if type(x) is float and np.isfinite(x): return x
@@ -79,6 +89,9 @@ def read(path,context):
             return TYPES[kind](**{k:decode(v) for k,v in value.items()})
         state=decode(encoded)
         if left or not isinstance(state,FlightSnapshot): raise ValueError('unattached state')
+        if restore_exposure:
+            mapper.restore_reference(z["adaptation"],saved["vision"])
+            context["vision"]=mapper.identity
         return state
 
 

@@ -67,7 +67,7 @@ def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=Fals
 
 
 def restore(sim,context,path):
-    state=read(path,context)
+    state=read(path,context,mapper=sim.pilot.projector.mapper)
     t=state.pilot.circuit.tick
     if (t!=state.body.tick or t!=state.pilot.tick or state.neural_start_tick!=0
             or state.eyes.tick!=max(0,(t-1)//sim.eye_ticks*sim.eye_ticks)):
@@ -131,14 +131,14 @@ def run(args):
         if not c.tick<args.cut<args.end: raise ValueError('cut outside session')
         info['prefix']=segment(sim,arm,args.cut,monitor,out/'prefix.npz')
         cp=sim.checkpoint()
-        save(out/'checkpoint.npz',context,cp)
+        save(out/'checkpoint.npz',context,cp,mapper=sim.pilot.projector.mapper)
         q=cp.pilot.circuit
         info['cut']=dict(tick=q.tick,eye_tick=cp.eyes.tick,pending=sum(map(len,q.pending)),
                          operators=len(q.graded),varying_histories=sum(
                            int(np.any(g.history!=g.history[0])) for g in q.graded))
         print('SPLIT',info['cut'],flush=True)
     info['segment']=segment(sim,arm,args.end,monitor,out/'trace.npz')
-    save(out/'end.npz',context,sim.checkpoint())
+    save(out/'end.npz',context,sim.checkpoint(),mapper=sim.pilot.projector.mapper)
     (out/'session.json').write_text(json.dumps(info,indent=2,allow_nan=False)+'\n')
 
 
