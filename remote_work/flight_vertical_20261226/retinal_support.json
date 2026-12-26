@@ -1,0 +1,118 @@
+{
+  "artifact": {
+    "name": "anchors",
+    "run": 51984593645,
+    "job": 160728651142,
+    "id": 17926515793,
+    "digest": "sha256:cad0dced3ee15f9b514619050dc596c5b9453afab3a0d38843039f0d12825162",
+    "commit": "92e9a01dd83b2838871adb7c4df1c56c1b6b6f14"
+  },
+  "data": {
+    "L": {
+      "atlas": {
+        "columns": 850,
+        "selected_columns": 272,
+        "selected_cells": 1022,
+        "any_direct_columns": 285,
+        "any_direct_cells": 1072,
+        "extra_columns": 13,
+        "direct_contacts": 71904,
+        "columns_per_lamina": {
+          "L2": 282,
+          "L1": 281
+        },
+        "cells_per_status": {
+          "both_agree": 1022,
+          "l2_only": 20,
+          "multiple_or_mixed": 16,
+          "l1_only": 14
+        }
+      },
+      "both": {
+        "columns": 123,
+        "selected_columns": 0,
+        "selected_cells": 0,
+        "any_direct_columns": 0,
+        "any_direct_cells": 0,
+        "extra_columns": 0,
+        "direct_contacts": 0,
+        "columns_per_lamina": {},
+        "cells_per_status": {}
+      },
+      "either": {
+        "columns": 163,
+        "selected_columns": 0,
+        "selected_cells": 0,
+        "any_direct_columns": 0,
+        "any_direct_cells": 0,
+        "extra_columns": 0,
+        "direct_contacts": 0,
+        "columns_per_lamina": {},
+        "cells_per_status": {}
+      }
+    },
+    "R": {
+      "atlas": {
+        "columns": 846,
+        "selected_columns": 455,
+        "selected_cells": 1990,
+        "any_direct_columns": 488,
+        "any_direct_cells": 2134,
+        "extra_columns": 33,
+        "direct_contacts": 141297,
+        "columns_per_lamina": {
+          "L1": 469,
+          "L2": 474,
+          "L3": 446
+        },
+        "cells_per_status": {
+          "both_agree": 1991,
+          "l2_only": 51,
+          "multiple_or_mixed": 20,
+          "l1_only": 53,
+          "none": 19
+        }
+      },
+      "both": {
+        "columns": 81,
+        "selected_columns": 27,
+        "selected_cells": 95,
+        "any_direct_columns": 36,
+        "any_direct_cells": 120,
+        "extra_columns": 9,
+        "direct_contacts": 7971,
+        "columns_per_lamina": {
+          "L2": 34,
+          "L3": 28,
+          "L1": 28
+        },
+        "cells_per_status": {
+          "l2_only": 23,
+          "both_agree": 95,
+          "l1_only": 1,
+          "none": 1
+        }
+      },
+      "either": {
+        "columns": 127,
+        "selected_columns": 33,
+        "selected_cells": 123,
+        "any_direct_columns": 44,
+        "any_direct_cells": 150,
+        "extra_columns": 11,
+        "direct_contacts": 9970,
+        "columns_per_lamina": {
+          "L2": 42,
+          "L3": 33,
+          "L1": 34
+        },
+        "cells_per_status": {
+          "l2_only": 25,
+          "both_agree": 123,
+          "l1_only": 1,
+          "none": 1
+        }
+      }
+    }
+  }
+}

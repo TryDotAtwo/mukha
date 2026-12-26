@@ -1,0 +1,66 @@
+{
+  "purpose": "Isolated eye, Tm and heat pathway diagnostics. Artificial point and regional graded models. No learning, motor trial or takeoff.",
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "archives": {
+    "vertical": "vertical-vision-20261226/vertical-vision.zip",
+    "ct1": "ct1-vertical-20261226/ct1-vertical.zip"
+  },
+  "sources": {
+    "anatomy": "https://male-cns.janelia.org/",
+    "tm": "https://gitlab.com/rbehnialab/flexible-filtering/-/tree/ecc7703e506d7491d01532e9e339f2246648447f/data/KohnPortes2021",
+    "vs": "https://doi.org/10.12751/g-node.7v3pe6",
+    "eyemap": "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "mechanics": "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef"
+  },
+  "eye_map_notice": "Eyemap Archive, Arthur Zhao / Reiser Lab. Column rays mapped into the camera and compared by body pose. Adapted maps and figure are CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "artifacts": [
+    {
+      "name": "rays",
+      "run": 51981083812,
+      "job": 160717454327,
+      "id": 17924933424,
+      "digest": "sha256:5426b9f723247a43e8bfc9db69f2b195844bda389b58032063e340c3fdc83a2f",
+      "commit": "c50f3e2559bcbe5c7b5a5ded6f7b94b37f722e96"
+    },
+    {
+      "name": "capacity",
+      "run": 51981671690,
+      "job": 160719344709,
+      "id": 17924778091,
+      "digest": "sha256:e71986ac0e000902baac85622d9b7f8a950b35db4fedf98e5a38e2a7724ac6b3",
+      "commit": "dba89a7fa67df2bf0e01d913215a5faa8906bedd"
+    },
+    {
+      "name": "gaze",
+      "run": 51984093945,
+      "job": 160727054873,
+      "id": 17926101864,
+      "digest": "sha256:64f0944e5aec42a7e6e4eec3d1a7ddd30bd39f3bdbc053e4eeae8280675f64a3",
+      "commit": "5579b0f8e83253500e3cc0a291c3e4d690064d0f"
+    },
+    {
+      "name": "anchors",
+      "run": 51984593645,
+      "job": 160728651142,
+      "id": 17926515793,
+      "digest": "sha256:cad0dced3ee15f9b514619050dc596c5b9453afab3a0d38843039f0d12825162",
+      "commit": "92e9a01dd83b2838871adb7c4df1c56c1b6b6f14"
+    },
+    {
+      "name": "tonic",
+      "run": 51985210362,
+      "job": 160730592880,
+      "id": 17925424132,
+      "digest": "sha256:62300578ea7a07c50a6a0e41ea8d022cc7d7041d7932a03026c99a3716c3482a",
+      "commit": "57e1a4f705c211e7760a3bc656216c657af22f98"
+    },
+    {
+      "name": "thermal_access",
+      "run": 51984178543,
+      "job": 160727323208,
+      "id": 17926580939,
+      "digest": "sha256:889902c544eb4c7de9449b38fbef9cb3ed773b03a72c056df8b77755d81a7e11",
+      "commit": "046327419bdcf7e5cc320c69597d2b9c895e3c42"
+    }
+  ]
+}

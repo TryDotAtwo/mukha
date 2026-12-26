@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1]
+        options: [transmission, vertical, ct1, sensory]
         default: transmission
   push:
     branches: [main]
@@ -12,6 +12,7 @@ on:
       - 'remote_work/flight_dual_20261226/transmission.json'
       - 'remote_work/flight_vertical_20261226/observations.json'
       - 'remote_work/flight_vertical_20261226/ct1_manifest.json'
+      - 'remote_work/flight_vertical_20261226/sensory_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -38,7 +39,16 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/ct1_manifest.json'; then
             DATASET=ct1
           fi
-          if [[ "$DATASET" == ct1 ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/sensory_manifest.json'; then
+            DATASET=sensory
+          fi
+          if [[ "$DATASET" == sensory ]]; then
+            echo 'ZIP_NAME=sensory-access.zip' >> "$GITHUB_ENV"
+            echo 'TAG=sensory-access-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Binocular field and thermal access' >> "$GITHUB_ENV"
+            echo 'NOTES=Generated data from six diagnostic experiments. Projected eye maps and derived plots adapted from the Eyemap Archive by Arthur Zhao / Reiser Lab, CC BY-SA 4.0. [Attribution and license](https://github.com/TryDotAtwo/mukha/blob/main/THIRD_PARTY.md) · [Results](https://github.com/TryDotAtwo/mukha/tree/main/remote_work/flight_vertical_20261226).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == ct1 ]]; then
             echo 'ZIP_NAME=ct1-vertical.zip' >> "$GITHUB_ENV"
             echo 'TAG=ct1-vertical-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_ct1.py' >> "$GITHUB_ENV"
@@ -66,13 +76,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
+          set -- "$ZIP_NAME"
+          if test -f gaze.png; then set -- "$@" gaze.png; fi
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" "$ZIP_NAME" --target "$GITHUB_SHA" --latest=false \
+            gh release create "$TAG" "$@" --target "$GITHUB_SHA" --latest=false \
               --title "$TITLE" --notes "$NOTES"
           fi
           curl --silent --show-error --location --fail --retry 4 --retry-all-errors \
             "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ZIP_NAME" -o public-copy.zip
           cmp public-copy.zip "$ZIP_NAME"
+          if test -f gaze.png; then
+            curl --silent --show-error --location --fail --retry 4 --retry-all-errors \
+              "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/gaze.png" -o public-gaze.png
+            cmp public-gaze.png gaze.png
+            echo "Plot matched"
+          fi
           echo "Public GitHub readback matched"
       - name: Mirror to the public dataset if a Hub writer is configured
         env:
