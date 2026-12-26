@@ -93,3 +93,41 @@ and count again. No alignment from the outcome. Also reconstruct the
 two PPL101 and every activated tibial cell from their original inputs
 including reset, spike rejection and queue timing. Report conditional
 incoming contributions at first spike or subthreshold maximum.
+
+## Counts at equal source age
+
+[Code](../../simplified_flight/thermal_event_clock.py) · [run](https://github.com/TryDotAtwo/mukha/actions/runs/51995123915) · [archive](https://github.com/TryDotAtwo/mukha/releases/tag/thermal-clock-20261226)
+
+The right VP2 onset advances from 789 to 713 under heat, the first
+left VP2 onset from 934 to 755. Truncating to the shorter observed
+duration after each landmark gives the following counts. Each pair
+uses heat minus sham, in spikes.
+
+| Unclear | Landmark | Length (ms) | 11900 | 11327 | 815678 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| + | External switch | 108.1 | +5 | +5 | +1 |
+| + | First right | 99.2 | +3 | +3 | +1 |
+| + | First left | 84.7 | 0 | 0 | +1 |
+| − | External switch | 108.1 | +1 | +1 | −1 |
+| − | First right | 99.2 | 0 | 0 | −1 |
+| − | First left | 84.7 | −1 | −1 | −1 |
+
+A larger spike count in the available time cannot establish increased
+teacher drive at matched age. The full network is not a simple translation
+either. The right-aligned spike sets first disagree 42 ticks later in
+the left antenna. That already changes the input composition.
+
+First spikes on 11900 and 11327 in both sign scenarios receive leading
+positive contributions from KCγ-m, with opposing instantaneous APL
+contributions under this point model. The strongest two positive motor
+contributions at first spike or subthreshold peak in all four cases are
+800073 (IN12A001) and 10065 (DNb05). Under plus, warm 815678 crosses
+at tick 1239 by about 0.00639 mV. Under minus, sham crosses at 1585
+by 0.05954 mV. Reconstructing each target separately from recorded
+presynaptic events reproduces every target spike. These conditional
+contributions do not establish a causal synapse or learning site.
+
+The next test sends these recorded motor events, including the silent
+cases, through the unmodified twitch decoder and physical stick. Use
+one passive spring reference independent of attitude. The observation
+ends at the last complete mechanical step in the recorded interval.

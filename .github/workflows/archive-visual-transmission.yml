@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock]
         default: transmission
   push:
     branches: [main]
@@ -16,6 +16,7 @@ on:
       - 'remote_work/flight_vertical_20261226/inner_manifest.json'
       - 'remote_work/flight_vertical_20261226/access_manifest.json'
       - 'remote_work/flight_vertical_20261226/heat_manifest.json'
+      - 'remote_work/flight_vertical_20261226/clock_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -54,7 +55,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/heat_manifest.json'; then
             DATASET=heat
           fi
-          if [[ "$DATASET" == heat ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/clock_manifest.json'; then
+            DATASET=clock
+          fi
+          if [[ "$DATASET" == clock ]]; then
+            echo 'ZIP_NAME=thermal-clock.zip' >> "$GITHUB_ENV"
+            echo 'TAG=thermal-clock-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=clock_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Thermal recruitment and response timing' >> "$GITHUB_ENV"
+            echo 'NOTES=Derived type calls, generated events, timing and input reconstructions. No training. [Results](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/TRANSFER.md) · [Sources](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/clock_manifest.json).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == heat ]]; then
             echo 'ZIP_NAME=thermal-point.zip' >> "$GITHUB_ENV"
             echo 'TAG=thermal-point-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
