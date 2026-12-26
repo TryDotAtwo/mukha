@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active]
         default: transmission
   push:
     branches: [main]
@@ -17,6 +17,7 @@ on:
       - 'remote_work/flight_vertical_20261226/access_manifest.json'
       - 'remote_work/flight_vertical_20261226/heat_manifest.json'
       - 'remote_work/flight_vertical_20261226/clock_manifest.json'
+      - 'remote_work/flight_vertical_20261226/active_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -58,7 +59,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/clock_manifest.json'; then
             DATASET=clock
           fi
-          if [[ "$DATASET" == clock ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/active_manifest.json'; then
+            DATASET=active
+          fi
+          if [[ "$DATASET" == active ]]; then
+            echo 'ZIP_NAME=active-transfer.zip' >> "$GITHUB_ENV"
+            echo 'TAG=active-transfer-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=active_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Vision against a firing background and passive control contact' >> "$GITHUB_ENV"
+            echo 'NOTES=Optical perturbations, conditional point drives and physical response. The replay is open loop. Eyemap derivatives CC BY-SA 4.0. [Results](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/ACTIVE.md) · [Sources](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/active_manifest.json).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == clock ]]; then
             echo 'ZIP_NAME=thermal-clock.zip' >> "$GITHUB_ENV"
             echo 'TAG=thermal-clock-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"

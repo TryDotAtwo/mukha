@@ -1,0 +1,90 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Regional voltages with all exterior point spikes retained, motor to stick responses, dependence of fast-current PPL101 on KC inputs. No learned behavior.",
+  "parent": [
+    "thermal-clock-20261226/thermal-clock.zip",
+    "sensory-access-20261226/sensory-access.zip"
+  ],
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "stick": [
+      "stick.json",
+      "stick.npz"
+    ],
+    "active_eye-sham": [
+      "sham.json",
+      "sham.npz"
+    ],
+    "active_eye-warm": [
+      "warm.json",
+      "warm.npz"
+    ],
+    "kc_input": [
+      "kc_input.json"
+    ],
+    "active_vs-sham": [
+      "sham.json",
+      "sham.npz"
+    ],
+    "active_vs-warm": [
+      "warm.json",
+      "warm.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "stick",
+      "run": 51995570330,
+      "job": 160763515893,
+      "id": 17929864581,
+      "digest": "sha256:93af0411ba178b4e201515a91fce9eb0b782cbbafebe81f74adafd99ab3e6ace",
+      "commit": "5d4078c7de4ac47dd2fa28da1c70eb12c071118e"
+    },
+    {
+      "name": "active_eye-sham",
+      "run": 51995832765,
+      "job": 160764348586,
+      "id": 17930543550,
+      "digest": "sha256:b8177740f07b59e8612bd80fdfcd3dc833dadacaf7a368f3b53140b165e833d6",
+      "commit": "1606f70728c5611bb4ff7e13f06fb3d119d9643f"
+    },
+    {
+      "name": "active_eye-warm",
+      "run": 51995832765,
+      "job": 160764348998,
+      "id": 17929908085,
+      "digest": "sha256:d92b6e08ca3b495320b03fd17ea5e61e09f2da4755b00cf591e37c22d76c6cce",
+      "commit": "1606f70728c5611bb4ff7e13f06fb3d119d9643f"
+    },
+    {
+      "name": "kc_input",
+      "run": 51996268839,
+      "job": 160765730803,
+      "id": 17930576927,
+      "digest": "sha256:5aa6ee1a8da4a2e5ea888645a757860103864918680388b4d48cf30a916dc39e",
+      "commit": "6bc9098eb578d881d8fc6750b101faf8c0e1d2db"
+    },
+    {
+      "name": "active_vs-sham",
+      "run": 51996392922,
+      "job": 160766124657,
+      "id": 17930288901,
+      "digest": "sha256:70019e1cc9b494be738aef6e06fac73934596e900636069bf16149e2e624f94c",
+      "commit": "f30a6fc4bb839d1f8e2e55d828a578c722968414"
+    },
+    {
+      "name": "active_vs-warm",
+      "run": 51996392922,
+      "job": 160766124925,
+      "id": 17930772214,
+      "digest": "sha256:93da4d179e82e07f0cead5036e86184c50974af70caaafc3eac9c2e911f4f222",
+      "commit": "f30a6fc4bb839d1f8e2e55d828a578c722968414"
+    }
+  ]
+}

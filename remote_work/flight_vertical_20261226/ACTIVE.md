@@ -71,3 +71,42 @@ DNp22 points. This test omits ON, explicit CT1 and electrical coupling.
 It can distinguish graded transmission across the last two stages from
 loss of that transmission. A voltage contrast on a VS does not by itself
 give the fly a motor signal.
+
+## Direct KC inputs in this point model
+
+[Source](../../simplified_flight/thermal_kc_input.py) · [run](https://github.com/TryDotAtwo/mukha/actions/runs/51996268839)
+
+All intact PPL events were reproduced. Each entry counts spikes on
+11900 / 11327 through the original absolute end.
+
+| Signs | Drive | Intact | Without KCγ | Without other KC | Without all KC |
+| --- | --- | --- | --- | --- | --- |
+| + | Sham | 17 / 17 | 7 / 9 | 16 / 16 | 0 / 0 |
+| + | Heat | 22 / 22 | 10 / 11 | 21 / 21 | 0 / 0 |
+| − | Sham | 7 / 8 | 0 / 0 | 4 / 5 | 0 / 0 |
+| − | Heat | 8 / 9 | 0 / 0 | 5 / 7 | 0 / 0 |
+
+Both trajectories depend on direct KC input. The γ-only removal has
+different effects between hypotheses. This gives no transfer coefficient
+for PPL spikes to extracellular dopamine.
+
+## Graded transmission through VS
+
+[Source](../../simplified_flight/active_vs_transfer.py) · [two workers](https://github.com/TryDotAtwo/mukha/actions/runs/51996392922)
+· [all recorded arrays including the stick and KC interventions](https://github.com/TryDotAtwo/mukha/releases/tag/active-transfer-20261226)
+
+4,763 T5d → VS, 6,172 T5c → LPi34 and 476 LPi34 → VS pairs enter
+the extension. Monitor 119 LPi34, 18 VS and both DNp22. Three VS
+change with the visual stimulus. Across four thermal histories their
+maximum positive prepare-voltage changes relative to the corresponding
+neutral trace reach 0.00868 mV for positive tilt and 0.05529 mV for
+negative tilt. Neither DNp22 has any change in prepare voltage. In
+all 12 trials the spike sets remain unchanged. At the nearest approach
+DNp22 is still 0.960 mV below the threshold. A transfer result cannot
+be inferred merely by comparing these two maxima at different times.
+
+[Suver et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5125229/)
+motivate testing electrical transfer between VS and descending neurons.
+The chemical reconstruction cannot specify its conductance. Use the
+saved histories to bound passive mixing before considering any new
+tonic excitation or changed activity model.
