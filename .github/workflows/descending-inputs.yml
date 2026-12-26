@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs]
         default: anatomy
   push:
     paths:
@@ -28,18 +28,10 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install numpy==2.1.3 pyarrow==19.0.1
-      - name: Stage the immutable signed pulse for attribution
-        if: (inputs.experiment || 'first') == 'first'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17929895591/zip" > pulse.zip
-          echo 'ac11501e6a39e8d9d6911f38b3752ff37e1f5e8663daba6b129199080fc18548  pulse.zip' | sha256sum -c -
-          unzip -j pulse.zip '*pulse.npz' '*pulse.json' -d recorded
       - name: Measure a visual pathway or analyze recorded operant torque
         id: measurement
         env:
-          EXPERIMENT: ${{ inputs.experiment || 'first' }}
+          EXPERIMENT: ${{ inputs.experiment || 'homologs' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -60,6 +52,7 @@ jobs:
               python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
             fi
             case "$EXPERIMENT" in
+              homologs) module=thermal_type_evidence ;;
               first) module=first_chemistry_event ;;
               pulse) module=signed_heat_pulse ;;
               refire) python -m pip install --quiet numba==0.61.2
