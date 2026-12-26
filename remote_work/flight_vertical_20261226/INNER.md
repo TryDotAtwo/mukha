@@ -101,3 +101,30 @@ read before either writes. The absolute second-stage ceiling for any
 common positive rate follows from concavity of h and a denominator ≥ h(M).
 It is D [1 − N/(2M)] with stage one fixed. This says nothing about
 arbitrary additional inputs or other receptor laws.
+
+## Signals along the two physical edge sets
+
+[Run 51988214865](https://github.com/TryDotAtwo/mukha/actions/runs/51988214865) · [Code](../../simplified_flight/inner_chain.py) · [Numbers](inner_chain_observations.json) · [Movie and trace archive](https://github.com/TryDotAtwo/mukha/releases/tag/inner-vision-20261226)
+
+| Population | Cells | Peak rise mV | Maximum under any input mV | Two directions separated | Also ordered against neutral | Model spikes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| R8y | 481 | 7.0424 | — | 10 | 1 | 36 in four cells |
+| Mi15 | 674 | 1.3012 | 2.2828 | 11 | 1 | 0 |
+| MeTu3c | 165 | 0.7961 | 3.6925 | 7 | 0 | 0 |
+
+The two stages used 858 pairs (10,706 contacts) and 3,806 pairs
+(34,063 contacts). Counts pool the graph, with one effective observation
+per body across 18 movies. The voltage experiment used one assigned RGB
+average and input history. Its ordering need not hold for different
+spectral sensitivities. The R8y events arise from the artificial point
+threshold. They do not establish spiking by biological photoreceptors.
+
+Even full release cannot bridge a 7 mV gap at the two relays in this
+isolated positive-conductance model. The weaker test allowing arbitrary
+second-stage gain still excludes 51 of 165 targets. The other 114 are
+unresolved by that test, with a maximum ceiling of 11.52 mV. This is no
+evidence of spiking and gives no justification for raising that gain.
+Input from other receptors, receptor identity, graded transfer through the
+remaining stages, actual light and voltage sensitivity, and feedback
+remain outside this result. The next whole-graph question is whether a
+different edge carrying the R8y events can bypass these silent stages.

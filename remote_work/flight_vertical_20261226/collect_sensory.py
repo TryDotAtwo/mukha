@@ -19,8 +19,10 @@ ROOT=Path(__file__).resolve().parent
 
 
 def main():
-    content={'sensory_manifest.json':(ROOT/'sensory_manifest.json').read_bytes()}
-    meta=json.loads(content['sensory_manifest.json'])
+    manifest=os.environ.get('MANIFEST','sensory_manifest.json')
+    content={manifest:(ROOT/manifest).read_bytes()}
+    meta=json.loads(content[manifest])
+    selected=meta.get('members',FILES)
     for a in meta['artifacts']:
         name=a['name']
         ref='repos/{}/actions/artifacts/{}/zip'.format(os.environ['GITHUB_REPOSITORY'],a['id'])
@@ -28,15 +30,16 @@ def main():
         if 'sha256:'+sha256(blob).hexdigest()!=a['digest']:
             raise ValueError('unexpected artifact '+name)
         with ZipFile(io.BytesIO(blob)) as z:
-            for member in FILES[name]:
+            for member in selected[name]:
                 matches=[k for k in z.namelist() if k in (member,'vertical/'+member)]
                 if len(matches)!=1:
                     raise ValueError((name,member,z.namelist()))
                 content[name+'/'+member]=z.read(matches[0])
-    if len(content)!=1+sum(map(len,FILES.values())):
+    if len(content)!=1+sum(map(len,selected.values())):
         raise ValueError('missing observation')
-    Path('gaze.png').write_bytes(content['gaze/gaze.png'])
-    target=Path('sensory-access.zip')
+    if 'gaze/gaze.png' in content:
+        Path('gaze.png').write_bytes(content['gaze/gaze.png'])
+    target=Path(os.environ.get('ZIP_NAME','sensory-access.zip'))
     with ZipFile(target,'w') as z:
         for name,blob in sorted(content.items()):
             z.writestr(ZipInfo(name),blob,compress_type=ZIP_DEFLATED)

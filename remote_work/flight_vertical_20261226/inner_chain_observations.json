@@ -1,0 +1,55 @@
+{
+  "artifact": {
+    "name": "mi_chain",
+    "run": 51988214865,
+    "job": 160740133509,
+    "id": 17928141100,
+    "digest": "sha256:7199cfbef492ed3fcd7924e68c80e6a6f853c9ebac21edb4fca4a9655f4be1d6",
+    "commit": "91b26162b1a380c31fc01f2077def7455009c0e2"
+  },
+  "rows": {
+    "R8y": {
+      "cells": 481,
+      "spikes": 36,
+      "ever_spiked": 4,
+      "max_rise_mv": 7.042416099083631,
+      "min_delta_mv": -9.695402436245686,
+      "separated": 10,
+      "ordered": 1,
+      "earliest_change": 0,
+      "max_endpoint_difference_mv": 8.747833269824646
+    },
+    "Mi15": {
+      "cells": 674,
+      "spikes": 0,
+      "ever_spiked": 0,
+      "max_rise_mv": 1.3011967383114964,
+      "min_delta_mv": -0.9511699284950552,
+      "separated": 11,
+      "ordered": 1,
+      "earliest_change": 18,
+      "max_endpoint_difference_mv": 1.850761149569152,
+      "active_pairs": 858,
+      "contacts": 10706,
+      "upper_all_release_mv": 2.282796012943962,
+      "unexcluded_by_bound": 0
+    },
+    "MeTu3c": {
+      "cells": 165,
+      "spikes": 0,
+      "ever_spiked": 0,
+      "max_rise_mv": 0.7960495132172483,
+      "min_delta_mv": -0.5727414852573887,
+      "separated": 7,
+      "ordered": 0,
+      "earliest_change": 43,
+      "max_endpoint_difference_mv": 1.0575815122993646,
+      "active_pairs": 3806,
+      "contacts": 34063,
+      "upper_all_release_mv": 3.6924634992988823,
+      "unexcluded_by_bound": 0,
+      "any_common_second_gain_cap_mv": 11.518356725851632,
+      "any_common_second_gain_unexcluded": 114
+    }
+  }
+}

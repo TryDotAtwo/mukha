@@ -1,0 +1,38 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "R7 and R8 optical support and conditional R8y, Mi15 and MeTu3c responses. No active flight or training.",
+  "parent": "sensory-access-20261226/sensory-access.zip",
+  "sources": [
+    "https://github.com/flyconnectome/2025malecns/tree/67767d2233657983993ff6c2be48e836a935863c/supplemental_data",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "inner": [
+      "inner.json",
+      "inner.npz"
+    ],
+    "mi_chain": [
+      "mi_chain.json",
+      "mi_chain.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "inner",
+      "run": 51987347981,
+      "job": 160737362704,
+      "id": 17927211995,
+      "digest": "sha256:3f65eb562f03dfbc44a03b1d4a4fb0a2607dc5f2384c6c7ce4fdcbf1b6c9ad77",
+      "commit": "2d91aab2d79ba9ac3a09d059afb48e9e0cefc05d"
+    },
+    {
+      "name": "mi_chain",
+      "run": 51988214865,
+      "job": 160740133509,
+      "id": 17928141100,
+      "digest": "sha256:7199cfbef492ed3fcd7924e68c80e6a6f853c9ebac21edb4fca4a9655f4be1d6",
+      "commit": "91b26162b1a380c31fc01f2077def7455009c0e2"
+    }
+  ]
+}

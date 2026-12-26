@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory]
+        options: [transmission, vertical, ct1, sensory, inner]
         default: transmission
   push:
     branches: [main]
@@ -13,6 +13,7 @@ on:
       - 'remote_work/flight_vertical_20261226/observations.json'
       - 'remote_work/flight_vertical_20261226/ct1_manifest.json'
       - 'remote_work/flight_vertical_20261226/sensory_manifest.json'
+      - 'remote_work/flight_vertical_20261226/inner_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -42,7 +43,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/sensory_manifest.json'; then
             DATASET=sensory
           fi
-          if [[ "$DATASET" == sensory ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/inner_manifest.json'; then
+            DATASET=inner
+          fi
+          if [[ "$DATASET" == inner ]]; then
+            echo 'ZIP_NAME=inner-vision.zip' >> "$GITHUB_ENV"
+            echo 'TAG=inner-vision-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=inner_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Inner photoreceptors and graded relays' >> "$GITHUB_ENV"
+            echo 'NOTES=Simulated incident light and isolated R8y → Mi15 → MeTu3c replay, 18 conditions. Adapted projections of the Eyemap Archive by Arthur Zhao / Reiser Lab, CC BY-SA 4.0. [Sources](https://github.com/TryDotAtwo/mukha/blob/main/THIRD_PARTY.md) · [Analysis](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/INNER.md).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == sensory ]]; then
             echo 'ZIP_NAME=sensory-access.zip' >> "$GITHUB_ENV"
             echo 'TAG=sensory-access-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
