@@ -93,6 +93,11 @@ def run(args):
     out.mkdir(exist_ok=True,parents=True)
     sim,context,_=setup(args.inputs,args.condition,0.,reuse=args.reuse,occluded=args.occluded,
                         ground=True,disconnect_left=args.disconnect_left)
+    if args.no_antenna_drive:
+        if args.condition.split('-',1)[0]!='sham':
+            raise ValueError('no temperature stimulus when terminal drive is disconnected')
+        sim.pilot.thermal=None
+        context['receptors']='no external VP2 current'
     if args.restore: restore(sim,context,args.restore)
     arm=args.condition.split('-',1)[0]
     c=sim.pilot.circuit
@@ -142,6 +147,7 @@ if __name__=='__main__':
         p.add_argument('--condition',required=True)
         p.add_argument('--occluded',action='store_true')
         p.add_argument('--disconnect-left',action='store_true')
+        p.add_argument('--no-antenna-drive',action='store_true')
         p.add_argument('--cut',type=int)
         p.add_argument('--restore',type=Path)
         p.add_argument('--end',type=int,required=True)
