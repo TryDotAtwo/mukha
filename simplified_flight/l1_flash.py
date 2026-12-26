@@ -31,7 +31,10 @@ def optical(vision):
     mapper=AdaptedFlightVision(vision,frame(0.),baseline_scope='dark, binocular full field')
     idx,high=mapper.project(frame(1.))
     j,low=mapper.project(frame(0.))
-    if not np.array_equal(idx,j) or low.any() or np.any(high<=0):
+    known=vision.registered_mask()
+    print('BINOCULAR',len(high),int(known.sum()),int(np.count_nonzero(high)),flush=True)
+    if (not np.array_equal(idx,j) or low.any() or not known.any() or not np.isfinite(high).all()
+            or np.any(high[known]<=0) or np.any(high[~known]!=0)):
         raise ValueError('unresolved flash or dark background')
     return idx,high,mapper
 
@@ -71,7 +74,7 @@ def measure(a,graph,vision,gain):
     if not len(v) or not np.isfinite(v).all():raise ValueError('no finite quiet prefix')
     summary=dict(graph=GRAPH_ID,source='https://pmc.ncbi.nlm.nih.gov/articles/PMC4243710/',
         nodes=len(a.ids),pairs=len(a.weights),graded=graph.owned,
-        circuit=point.identity,eye=mapper.identity,illumination='relative only, dark to white',
+        circuit=point.identity,eye=mapper.identity,lit=int((high>0).sum()),illumination='relative only, dark to white',
         dt_ms=DT_MS,flash=flash,planned_ticks=steps,silent_ticks=end,first_event=first,
         induction=0,voltage_reference_mv=REST,groups={},biological_validation=False)
     arrays=dict(tick=np.arange(end),retina=np.asarray(vision.body_ids),drive_on=high,

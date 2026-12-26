@@ -202,6 +202,10 @@ class FlightVision:
             raise ValueError(f"{side} eye must be a finite float32 linear RGB panorama in [0, 1]")
         return rgb
 
+    def registered_mask(self):
+        """Optically supported rows in project() order. Other rows stay dark."""
+        return self._known.copy()
+
     def project(self, eyes):
         """Read only the two eye arrays. Return reusable indices and one FP64 drive row's values."""
         left = self._rgb(eyes.left_rgb, "left")

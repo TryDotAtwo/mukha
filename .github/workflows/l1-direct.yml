@@ -1,4 +1,4 @@
-name: Test the direct L1 response against full-field voltage polarity
+name: Test the direct L1 response against registered full-field voltage polarity
 on:
   workflow_dispatch:
   push:
