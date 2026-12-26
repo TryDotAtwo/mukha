@@ -213,7 +213,8 @@ def run(root,output):
     atlas=project_all(read_map(),vision.image_shape)
     optics,pose=camera(opt)
     old=json.loads((ROOT/'remote_work/flight_vertical_20261226/ray_transfer.json').read_text())
-    actual=vision.metadata()['registration']
+    # Unknown columns are tuples in memory and arrays on the wire.
+    actual=json.loads(json.dumps(vision.metadata()['registration'],allow_nan=False))
     if vision.registration_configuration(actual)!=vision.registration_configuration(old['registration']):
         raise ValueError('changed source or selection')
     previous=vision.metadata()

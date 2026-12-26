@@ -33,7 +33,7 @@ jobs:
           github-token: ${{ github.token }}
           name: rays
           path: recorded
-      - name: Measure descending inputs or isolated vertical transmission with event timing
+      - name: Measure inputs after loading the coordinate lists from JSON
         id: measurement
         env:
           EXPERIMENT: ${{ inputs.experiment || 'gaze' }}
