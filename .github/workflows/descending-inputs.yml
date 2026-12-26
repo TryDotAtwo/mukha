@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input, active_vs, motor_torque, passive_gap, fixed_pair, landing_trace, active_vpn, live_thermal, mechanical_review, pitch_response, pitch_clamp, motor_readout, pitch_figure, leg_bound]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input, active_vs, motor_torque, passive_gap, fixed_pair, landing_trace, active_vpn, live_thermal, mechanical_review, pitch_response, pitch_clamp, motor_readout, pitch_figure, leg_bound, pitch_signs]
         default: anatomy
   push:
     paths:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        background: ${{ fromJSON((inputs.experiment || 'leg_bound') == 'pitch_clamp' && '["sham-unclear_inhibitory","warm-unclear_inhibitory"]' || (inputs.experiment || 'leg_bound') == 'mechanical_review' && '["warm-unclear_inhibitory"]' || contains(fromJSON('["live_thermal","pitch_response"]'), inputs.experiment || 'leg_bound') && '["sham-unclear_excitatory","sham-unclear_inhibitory","warm-unclear_excitatory","warm-unclear_inhibitory"]' || contains(fromJSON('["active_eye","active_vs","active_vpn"]'), inputs.experiment || 'leg_bound') && '["sham","warm"]' || '["single"]') }}
+        background: ${{ fromJSON((inputs.experiment || 'pitch_signs') == 'pitch_signs' && '["sham-no_current","warm-no_current","sham-per_cell","warm-per_cell"]' || (inputs.experiment || 'pitch_signs') == 'pitch_clamp' && '["sham-unclear_inhibitory","warm-unclear_inhibitory"]' || (inputs.experiment || 'pitch_signs') == 'mechanical_review' && '["warm-unclear_inhibitory"]' || contains(fromJSON('["live_thermal","pitch_response"]'), inputs.experiment || 'pitch_signs') && '["sham-unclear_excitatory","sham-unclear_inhibitory","warm-unclear_excitatory","warm-unclear_inhibitory"]' || contains(fromJSON('["active_eye","active_vs","active_vpn"]'), inputs.experiment || 'pitch_signs') && '["sham","warm"]' || '["single"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -36,7 +36,7 @@ jobs:
         id: measurement
         env:
           BACKGROUND: ${{ matrix.background }}
-          EXPERIMENT: ${{ inputs.experiment || 'leg_bound' }}
+          EXPERIMENT: ${{ inputs.experiment || 'pitch_signs' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -55,7 +55,7 @@ jobs:
             echo "name=vertical" >> "$GITHUB_OUTPUT"
             python -u -m simplified_flight.vertical_input_replay
           elif [[ "$EXPERIMENT" != "anatomy" ]]; then
-            if [[ "$EXPERIMENT" == gaze || "$EXPERIMENT" == anchors || "$EXPERIMENT" == inner || "$EXPERIMENT" == mi_chain || "$EXPERIMENT" == joint_cut || "$EXPERIMENT" == stick || "$EXPERIMENT" == live_thermal || "$EXPERIMENT" == mechanical_review || "$EXPERIMENT" == pitch_response || "$EXPERIMENT" == pitch_clamp ]]; then
+            if [[ "$EXPERIMENT" == gaze || "$EXPERIMENT" == anchors || "$EXPERIMENT" == inner || "$EXPERIMENT" == mi_chain || "$EXPERIMENT" == joint_cut || "$EXPERIMENT" == stick || "$EXPERIMENT" == live_thermal || "$EXPERIMENT" == mechanical_review || "$EXPERIMENT" == pitch_response || "$EXPERIMENT" == pitch_clamp || "$EXPERIMENT" == pitch_signs ]]; then
               python -m pip install --quiet mujoco==3.14.0 matplotlib==3.10.7 scipy==1.15.3 Pillow==11.3.0
             else
               python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
@@ -76,7 +76,7 @@ jobs:
                             module=live_thermal_bench ;;
               pitch_clamp) python -m pip install --quiet numba==0.61.2
                            module=pitch_clamp ;;
-              pitch_response) python -m pip install --quiet numba==0.61.2
+              pitch_response|pitch_signs) python -m pip install --quiet numba==0.61.2
                               module=pitch_response ;;
               motor_readout) python -m pip install --quiet numba==0.61.2
                              module=pitch_readout ;;
@@ -116,7 +116,7 @@ jobs:
               retina) module=retinal_vertical ;;
               *) exit 2 ;;
             esac
-            if [[ "$EXPERIMENT" == active_eye || "$EXPERIMENT" == active_vs || "$EXPERIMENT" == active_vpn || "$EXPERIMENT" == live_thermal || "$EXPERIMENT" == mechanical_review || "$EXPERIMENT" == pitch_response || "$EXPERIMENT" == pitch_clamp ]]; then
+            if [[ "$EXPERIMENT" == active_eye || "$EXPERIMENT" == active_vs || "$EXPERIMENT" == active_vpn || "$EXPERIMENT" == live_thermal || "$EXPERIMENT" == mechanical_review || "$EXPERIMENT" == pitch_response || "$EXPERIMENT" == pitch_clamp || "$EXPERIMENT" == pitch_signs ]]; then
               echo "name=$EXPERIMENT-$BACKGROUND" >> "$GITHUB_OUTPUT"
             else
               echo "name=$EXPERIMENT" >> "$GITHUB_OUTPUT"

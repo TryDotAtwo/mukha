@@ -34,6 +34,7 @@ LOOP=('https://github.com/TryDotAtwo/mukha/releases/download/live-pitch-20261226
 RESPONSE=('https://github.com/TryDotAtwo/mukha/releases/download/pitch-response-20261226/pitch-response.zip',
           '7ab78b96723d349fa91ea5fe8a1614cb4e353b174f987472ac132fcfc482045f')
 SOURCES={
+    'pitch_signs': (CLOCK,LABELS),
     'pitch_clamp': (CLOCK,LABELS),
     'pitch_response': (CLOCK,LABELS),
     'mechanical_review': (CLOCK, EVENTS+LABELS),

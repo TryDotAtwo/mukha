@@ -73,12 +73,41 @@ def motors(rows):
     return z[np.isin(z[:,1],MOTOR_BODIES)]
 
 
+def assign(a,root,spec,labels,lock,variant):
+    """Preserve the previous consensus, including its stated uncertainties."""
+    if variant in spec['variants']:
+        return profile(spec,labels,variant),None
+    if variant not in ('no_current','per_cell'):
+        raise ValueError(variant)
+    from .first_chemistry_event import observed
+    from .thermal_type_evidence import transmitter,CHEMICALS
+    details=observed(a,root,lock)
+    choices=Counter()
+    signed=dict(spec['shared_assumptions'],unclear=0)
+    base=list(labels)
+    for i,nt in enumerate(labels):
+        if nt!='unclear': continue
+        r=details(int(a.ids[i]))
+        marker=transmitter(r['ground_truth'])
+        cell=transmitter(r['individual'])
+        if variant=='per_cell':
+            if marker in CHEMICALS:
+                base[i]=marker
+            elif marker in ('missing','unclear') and cell in CHEMICALS:
+                base[i]=cell
+        choices[base[i]]+=1
+    gain=np.array([signed[x]*spec['weight_mv_per_contact'] for x in base],float)
+    print('SIGN_POLICY',variant,dict(choices),flush=True)
+    return gain,dict(policy=variant,counts=dict(choices),source=lock,
+                     unclassified_fast_sign=0,confidence_threshold=None)
+
+
 def run(root,folder,out,condition):
     arm,variant=condition.split('-',1)
     if arm not in ('sham','warm'): raise ValueError(arm)
     a,_,paths,_=published(root)
     spec,original,labels,lock=conditional(folder,a,root)
-    unit=profile(spec,labels,variant)
+    unit,policy=assign(a,root,spec,labels,lock,variant)
     vision=FlightVision.from_files(root/'status.csv',root/'body_ids.npy',ray_profile='mcns')
     xml=source_body(root)
     neutral=EmbodiedFlight(PitchBench(0.),body(xml,0),_SilentPilot(),(5.,3.))
@@ -94,25 +123,34 @@ def run(root,folder,out,condition):
     angles=sorted(SPRING_REFERENCES_RAD)
     out.mkdir(exist_ok=True)
     trials={}
+    from .refire_access import motor_roster
+    leg=set().union(*motor_roster(a,'R').values())
     arrays={'monitor':np.array(monitor),'retina':vision.body_ids}
     meta=dict(graph=GRAPH_ID,condition=condition,induction=False,dt_s=DT_S,ticks=n,
               split=split,graded_pairs=top.owned,profile=spec,episodes={},first_sites={},
               monitor_types=[a.kind[b] for b in monitor])
+    if policy is not None:
+        meta['unclear_policy']=policy
+        arrays['effective_point_mv_per_contact']=unit
     for k,angle in [('blind',angles[0])]+[(str(x),x) for x in angles]:
         rows,cost=build(a,vision,top,unit,neutral.eyes,xml,angle,arm,steps,monitor,occluded=k=='blind')
         if bool(np.any(rows['drive']))==(k=='blind'): raise ValueError('missing or leaked input')
         trials[k]=rows
         meta['episodes'][k]=dict(spikes=len(rows['events']),motor=motors(rows).tolist(),seconds=cost)
+        emitted=Counter(int(b) for t,b in rows['events'] if b in leg)
+        meta['episodes'][k]['leg_emissions']=dict(emitted)
+        print('RIGHT_LEG',condition,k,dict(emitted),flush=True)
         for field,x in rows.items():
             arrays[k+'_'+field]=x
     # Read controls only after simulation, never as live input.
-    manifest=json.loads((Path(__file__).resolve().parents[1]/
-        'remote_work/flight_vertical_20261226/loop_manifest.json').read_text())
-    key,=[k for k in manifest['members'] if k.endswith('-'+condition)]
-    fetch(LOOP,(key+'/live.npz',key+'/live.json'),folder)
-    old=json.loads((folder/'live.json').read_text())
-    if old['graph']!=GRAPH_ID or old['condition']!=condition or old['vehicle_steps']!=base_steps:
-        raise ValueError('different parent')
+    if policy is None:
+        manifest=json.loads((Path(__file__).resolve().parents[1]/
+            'remote_work/flight_vertical_20261226/loop_manifest.json').read_text())
+        key,=[k for k in manifest['members'] if k.endswith('-'+condition)]
+        fetch(LOOP,(key+'/live.npz',key+'/live.json'),folder)
+        old=json.loads((folder/'live.json').read_text())
+        if old['graph']!=GRAPH_ID or old['condition']!=condition or old['vehicle_steps']!=base_steps:
+            raise ValueError('different parent')
     blind=trials['blind']
     bm=motors(blind)
     print('OCCLUDED',condition,len(blind['events']),len(bm),bm[:5].tolist(),flush=True)
@@ -120,14 +158,15 @@ def run(root,folder,out,condition):
         k=str(angle)
         rows=trials[k]
         report=meta['episodes'][k]
-        with np.load(folder/'live.npz') as z:
-            old_events=z[k+'_events']
         live=rows['events']
-        prefix_events=live[live[:,0]<split]
-        report['prefix_identical']=np.array_equal(old_events,prefix_events)
-        if not report['prefix_identical']:
-            report['prefix_change']=compare(a,prefix_events,old_events,unit,meta['first_sites'])
-            print('PREFIX_CHANGED',k,report['prefix_change'],flush=True)
+        if policy is None:
+            with np.load(folder/'live.npz') as z:
+                old_events=z[k+'_events']
+            prefix_events=live[live[:,0]<split]
+            report['prefix_identical']=np.array_equal(old_events,prefix_events)
+            if not report['prefix_identical']:
+                report['prefix_change']=compare(a,prefix_events,old_events,unit,meta['first_sites'])
+                print('PREFIX_CHANGED',k,report['prefix_change'],flush=True)
         report['vs_blind']=compare(a,live,blind['events'],unit,meta['first_sites'])
         print('NEURAL_EFFECT',condition,angle,report['vs_blind'],flush=True)
         if angle==angles[0]:
