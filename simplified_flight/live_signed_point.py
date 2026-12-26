@@ -56,7 +56,7 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
 
 class Topology:
     """Bind once. Every replaced pair has one graded owner."""
-    def __init__(self,a,paths,vision,labels):
+    def __init__(self,a,paths,vision,labels,*,apl_map=None):
         vs,lpi,dn,extension,rates,vpn=extended(a,paths,labels)
         ids,_,_,operators,_,excluded=layouts(a,paths,vision.body_ids,extend=extension)
         rows=np.array([a.lookup[b] for b in ids],np.intp)
@@ -78,6 +78,16 @@ class Topology:
             self.operators.append((source,target,n,config))
         if owned!=int(excluded.sum()):
             raise ValueError('graded count')
+        self.apl=None
+        if apl_map is not None:
+            from .apl_cable import bind
+            self.apl=bind(a,apl_map)
+            boundary,physical=self.apl
+            if (np.isin(rows,list(physical)).any() or
+                not np.array_equal(point[boundary.edge_id],boundary.edge_count)):
+                raise ValueError('APL contact owner conflict')
+            point[boundary.edge_id]=0
+            owned+=len(boundary.edge_id)
         self.owned=owned
         self.rows=rows
         self.vs,self.lpi,self.dn,self.vpn=vs,lpi,dn,vpn
@@ -97,6 +107,11 @@ class PointState:
     ready: np.ndarray
     pending: tuple
     graded: tuple
+
+
+@dataclass(frozen=True)
+class SpatialPointState(PointState):
+    apl: tuple
 
 
 class LivePoint:
@@ -132,6 +147,13 @@ class LivePoint:
                 'point-refractory-all-v2',tuple(o.config_sha256 for o,_ in self.owners))
         signature=sha256(repr(config).encode('utf8'))
         signature.update(self.units.astype('<f8',copy=False))
+        self.feedback=None
+        if topology.apl is not None:
+            from .apl_feedback import LocalFeedback,CONFIG
+            self.feedback=LocalFeedback(topology.apl,self.units)
+            if np.isin(self.monitor,self.feedback.indices).any():
+                raise ValueError('a distributed APL requires an explicit spatial observer')
+            signature.update(repr(CONFIG).encode('utf8'))
         self.identity=signature.hexdigest()
 
     def checkpoint(self):
@@ -139,12 +161,15 @@ class LivePoint:
             raise ValueError('invalid state or externally substituted transmissions')
         if any(o.tick!=self.tick for o,_ in self.owners):
             raise ValueError('unsynchronized graded operators')
-        return PointState(self.identity,self.tick,self.v.copy(),self.g.copy(),self.ready.copy(),
+        point=(self.identity,self.tick,self.v.copy(),self.g.copy(),self.ready.copy(),
                           tuple(row[:n].copy() for row,n in zip(self.queued,self.count,strict=True)),
                           tuple(o.checkpoint() for o,_ in self.owners))
+        if self.feedback is None:return PointState(*point)
+        return SpatialPointState(*point,self.feedback.checkpoint(self.tick))
 
     def restore(self,state):
-        if (not isinstance(state,PointState) or self.transmission is not None or
+        schema=SpatialPointState if self.feedback is not None else PointState
+        if (type(state) is not schema or self.transmission is not None or
             state.identity!=self.identity or type(state.tick) is not int or state.tick<0 or
             len(state.graded)!=len(self.owners) or len(state.pending)!=DELAY):
             raise ValueError('incorrect point context')
@@ -170,6 +195,12 @@ class LivePoint:
             clone.restore(item)
             if clone.tick!=state.tick: raise ValueError('graded time mismatch')
             owners.append((clone,tonic))
+        if self.feedback is not None:
+            ii=self.feedback.indices
+            if (np.any(state.v[ii]!=REST) or np.any(state.g[ii]) or np.any(state.ready[ii])
+                    or any(np.isin(ids,ii).any() for ids in state.pending)):
+                raise ValueError('inactive point columns contain APL state')
+            self.feedback.restore(state.tick,state.apl)
         self.v[:]=state.v
         self.g[:]=state.g
         self.ready[:]=state.ready
@@ -192,11 +223,18 @@ class LivePoint:
                 or drive.shape[1]!=len(self.v) or obs.ndim!=1 or obs.dtype.kind not in 'iu'
                 or np.any(obs<0) or np.any(obs>=len(self.v))):
             raise ValueError('wrong clock, mode, drive or observer')
+        if self.feedback is not None:
+            ii=self.feedback.indices
+            if np.any(drive[:,ii]) or np.isin(obs,ii).any():
+                raise ValueError('direct point drive and point readout forbidden for APL')
         self.valid=False
         r=top.routes
         events=np.zeros((len(drive),len(obs)),np.uint8)
         for k,stim in enumerate(drive):
             t=self.tick
+            if self.feedback is not None:
+                s=t%DELAY
+                self.feedback.advance(t,self.queued[s,:self.count[s]],self.inbox)
             _prepare(t,top.outgoing,r.indptr,r.indices,r.data,self.units,self.queued,self.count,
                      self.activity,self.v,self.g,self.ready,self.inbox,stim)
             # All emitters see the same voltage before deliveries. A point

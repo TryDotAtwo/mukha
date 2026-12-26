@@ -95,7 +95,7 @@ def run(args):
     sim,context,_=setup(args.inputs,args.condition,0.,reuse=args.reuse,occluded=args.occluded,
                         ground=True,disconnect_left=args.disconnect_left,
                         throttle_damping=args.throttle_damping,display_start=args.display_start,
-                        throttle_axis=args.throttle_axis)
+                        throttle_axis=args.throttle_axis,apl_map=args.apl_map)
     if args.no_antenna_drive:
         if args.condition.split('-',1)[0]!='sham':
             raise ValueError('no temperature stimulus when terminal drive is disconnected')
@@ -154,6 +154,7 @@ if __name__=='__main__':
         p.add_argument('--throttle-damping',choices=('stock','critical'),default='stock')
         p.add_argument('--throttle-axis',choices=('longitudinal','tangent','acceleration','level','grip'),default='longitudinal')
         p.add_argument('--display-start',type=float,help='Light up indexed altimeter at this time in s')
+        p.add_argument('--apl-map',type=Path,help='Use verified APL projection for fast local inhibition only')
         p.add_argument('--cut',type=int)
         p.add_argument('--restore',type=Path)
         p.add_argument('--end',type=int,required=True)

@@ -23,7 +23,7 @@ from .vertical_archives import fetch,CLOCK,LABELS
 
 
 def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=False,
-          throttle_damping='stock',display_start=None,throttle_axis='longitudinal'):
+          throttle_damping='stock',display_start=None,throttle_axis='longitudinal',apl_map=None):
     if (ground and tilt!=0.) or (disconnect_left and not ground):
         raise ValueError('incompatible foreleg and launch setup')
     root.mkdir(exist_ok=True,parents=True)
@@ -45,7 +45,7 @@ def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=Fals
     def cabin(angle):return body(xml,angle,throttle_damping=throttle_damping,throttle_axis=throttle_axis)
     reference=EmbodiedFlight(PitchBench(0.),cabin(0),_SilentPilot(),(5.,3.),**display).eyes
     mapper=Project(vision,reference,occluded=occluded)
-    top=Topology(a,paths,vision,original)
+    top=Topology(a,paths,vision,original,apl_map=apl_map)
     monitors=sorted(set(top.vpn)|set(MOTOR_BODIES)|set(PPL))
     circuit=LivePoint(top,unit,[a.lookup[b] for b in monitors])
     bridge=AristaTonicProbe(a.ids,allocation='per_arista')
@@ -71,6 +71,9 @@ def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=Fals
                        twitch='per emitted motor spike',initial='ground',plant_model=plant.snapshot()['model'])
     if throttle_damping!='stock':context['throttle_damping']=throttle_damping
     if throttle_axis!='longitudinal':context['throttle_axis']=throttle_axis
+    if circuit.feedback is not None:
+        from .apl_feedback import CONFIG
+        context.update(apl=list(CONFIG),apl_direct_500ms_supported=False)
     context.update(display)
     return sim,context,monitors
 
@@ -130,7 +133,7 @@ def segment(sim,arm,stop,monitor,path):
 def run(args):
     out=args.output
     out.mkdir(exist_ok=True,parents=True)
-    sim,context,monitor=setup(args.inputs,args.condition,args.tilt,reuse=args.reuse,occluded=args.occluded)
+    sim,context,monitor=setup(args.inputs,args.condition,args.tilt,reuse=args.reuse,occluded=args.occluded,apl_map=args.apl_map)
     if args.restore:
         restore(sim,context,args.restore)
     arm=args.condition.split('-',1)[0]
@@ -159,6 +162,7 @@ if __name__=='__main__':
     p.add_argument('--reuse',action='store_true',help='open inputs staged by the first invocation')
     p.add_argument('--occluded',action='store_true')
     p.add_argument('--restore',type=Path)
+    p.add_argument('--apl-map',type=Path,help='Use verified APL projection for fast local inhibition only')
     p.add_argument('--cut',type=int)
     p.add_argument('--end',required=True,type=int)
     p.add_argument('--output',required=True,type=Path)
