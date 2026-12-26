@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input, active_vs]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input, active_vs, motor_torque]
         default: anatomy
   push:
     paths:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        background: ${{ fromJSON(contains(fromJSON('["active_eye","active_vs"]'), inputs.experiment || 'active_vs') && '["sham","warm"]' || '["single"]') }}
+        background: ${{ fromJSON(contains(fromJSON('["active_eye","active_vs"]'), inputs.experiment || 'motor_torque') && '["sham","warm"]' || '["single"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -36,14 +36,18 @@ jobs:
         id: measurement
         env:
           BACKGROUND: ${{ matrix.background }}
-          EXPERIMENT: ${{ inputs.experiment || 'active_vs' }}
+          EXPERIMENT: ${{ inputs.experiment || 'motor_torque' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
           elif [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -Ex 'simplified_flight/(point_frontier|signed_heat_pulse)\.py'; then
             EXPERIMENT=pulse
           fi
-          if [[ "$EXPERIMENT" == torque ]]; then
+          if [[ "$EXPERIMENT" == motor_torque ]]; then
+            python -m pip install --quiet defusedxml==0.7.1 PyYAML==6.0.2
+            echo "name=motor_torque" >> "$GITHUB_OUTPUT"
+            python -u -m simplified_flight.motor_torque_intervention
+          elif [[ "$EXPERIMENT" == torque ]]; then
             python -m pip install --quiet defusedxml==0.7.1 PyYAML==6.0.2
             echo "name=torque" >> "$GITHUB_OUTPUT"
             python -u -m simplified_flight.torque_retention
