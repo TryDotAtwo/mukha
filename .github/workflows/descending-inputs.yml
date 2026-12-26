@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye]
         default: anatomy
   push:
     paths:
@@ -17,6 +17,10 @@ permissions:
   actions: read
 jobs:
   anatomy:
+    strategy:
+      fail-fast: false
+      matrix:
+        background: ${{ fromJSON((inputs.experiment || 'active_eye') == 'active_eye' && '["sham","warm"]' || '["single"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -31,7 +35,8 @@ jobs:
       - name: Measure a visual pathway or analyze recorded operant torque
         id: measurement
         env:
-          EXPERIMENT: ${{ inputs.experiment || 'stick' }}
+          BACKGROUND: ${{ matrix.background }}
+          EXPERIMENT: ${{ inputs.experiment || 'active_eye' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -52,6 +57,8 @@ jobs:
               python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
             fi
             case "$EXPERIMENT" in
+              active_eye) python -m pip install --quiet numba==0.61.2
+                          module=active_visual_transfer ;;
               stick) module=thermal_stick ;;
               thermal_clock) python -m pip install --quiet numba==0.61.2
                              module=thermal_event_clock ;;
@@ -84,7 +91,11 @@ jobs:
               retina) module=retinal_vertical ;;
               *) exit 2 ;;
             esac
-            echo "name=$EXPERIMENT" >> "$GITHUB_OUTPUT"
+            if [[ "$EXPERIMENT" == active_eye ]]; then
+              echo "name=$EXPERIMENT-$BACKGROUND" >> "$GITHUB_OUTPUT"
+            else
+              echo "name=$EXPERIMENT" >> "$GITHUB_OUTPUT"
+            fi
             python -m simplified_flight.vertical_archives "$EXPERIMENT"
             python -u -m "simplified_flight.$module"
           else
