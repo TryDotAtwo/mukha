@@ -30,7 +30,7 @@ MANIFEST=ROOT/'reports/flymimic_public_restore.json'
 XML='best_combined_cvt3.xml'
 
 
-def restore_body(root):
+def source_body(root):
     """Only the public source XML and its named STL files are inputs."""
     data=json.loads(MANIFEST.read_text(encoding='utf8'))
     files={}
@@ -57,7 +57,11 @@ def restore_body(root):
     if files:
         raise ValueError(('missing public model files',list(files)[:2]))
     # Cockpit checks the XML and each referenced mesh against the hashes.
-    return _cockpit(root/'flymimic/assets/models'/XML,MANIFEST,True,True)
+    return root/'flymimic/assets/models'/XML
+
+
+def restore_body(root):
+    return _cockpit(source_body(root),MANIFEST,True,True)
 
 
 def project_all(rays,image_shape):

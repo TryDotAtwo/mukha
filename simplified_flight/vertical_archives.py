@@ -20,7 +20,13 @@ ACCESS=('https://github.com/TryDotAtwo/mukha/releases/download/joint-access-2026
         'b60fdc9782ef5751f11c1dacd9009dcbd182a4571feeb32a117943bebb7c0564')
 HEAT=('https://github.com/TryDotAtwo/mukha/releases/download/thermal-point-20261226/thermal-point.zip',
       'b90c7c9896cc40648890d2896bd3fd4102eebb0803274c74844588b1c4249cc2')
+CLOCK=('https://github.com/TryDotAtwo/mukha/releases/download/thermal-clock-20261226/thermal-clock.zip',
+       '9f18b2949bf24c0e07cec4137abf053a67451845f7fd617c543afe4681d59455')
+EVENTS=('withdrawal/withdrawal.npz','withdrawal/withdrawal.json')
+LABELS=('homologs/homologs.json',)
 SOURCES={
+    'stick': (CLOCK, EVENTS),
+    'thermal_clock': (CLOCK, EVENTS+LABELS),
     'withdrawal': (HEAT, ('pulse/pulse.npz','pulse/pulse.json')),
     'first': (HEAT, ('pulse/pulse.npz','pulse/pulse.json')),
     'homologs': (HEAT, ('first/first.json',)),
@@ -42,6 +48,13 @@ def stage(experiment,folder):
     if experiment not in SOURCES:
         return
     (url,digest),members=SOURCES[experiment]
+    if experiment=='withdrawal':
+        fetch(CLOCK,LABELS,folder)
+    fetch((url,digest),members,folder)
+
+
+def fetch(source,members,folder):
+    url,digest=source
     with urlopen(url,timeout=90) as f:
         raw=f.read()
     if sha256(raw).hexdigest()!=digest:
@@ -50,7 +63,7 @@ def stage(experiment,folder):
     with ZipFile(BytesIO(raw)) as z:
         for item in members:
             (folder/Path(item).name).write_bytes(z.read(item))
-    print('INPUTS',experiment,url,members,flush=True)
+    print('INPUTS',url,members,flush=True)
 
 
 if __name__=='__main__':
