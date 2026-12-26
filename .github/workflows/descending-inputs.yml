@@ -35,7 +35,7 @@ jobs:
           fi
           if [[ "$EXPERIMENT" == "retina" ]]; then
             echo "name=retina" >> "$GITHUB_OUTPUT"
-            python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3
+            python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
             python -u -m simplified_flight.retinal_vertical
           elif [[ "$EXPERIMENT" == "vertical" ]]; then
             echo "name=vertical" >> "$GITHUB_OUTPUT"
