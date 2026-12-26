@@ -58,3 +58,14 @@ identities of the three existing branches, including their individual
 kick convention. Apply the same signed-phase and unknown-phase criteria
 as above. These are open-loop data and a hypothesis about unmeasured
 synapses. The test does not supply an ON response, train or drive motors.
+
+## Identifying the archived special T4d membrane
+
+The original joint parameter file is not present in the public bundle.
+Recover the two rates g_max/C and glutamate reversal from positive pitch,
+the recorded equilibrium, the known leak and cholinergic reversal. Use the
+actual source voltages, causal transmitter delay, and pre-update currents.
+Require full rank, positive rates, nonzero voltage excursions and a forward
+error at most 2e-10 mV on both calibration and negative pitch without refitting.
+If this holds, use the result for a retinal replay on a separate yaw recording.
+It constrains the effective simulated membrane, not the fly's absolute g and C.

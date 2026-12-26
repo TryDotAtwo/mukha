@@ -80,12 +80,16 @@ def reference(paths,endpoints):
         full=json.loads(get('yaw_boundary/result.json'))
         pop=json.loads(get('population/result.json'))
         off={k:paths[k] for k in ('retina_to_l3','lamina_to_tm','tm_to_t5')}
-        check=sha256((json.dumps({**off,**endpoints},separators=(',',':'))+'\n').encode()).hexdigest()
+        # vs_native_off_population wrote text with the native line ending.
+        body=json.dumps({**off,**endpoints},separators=(',',':')).encode()
+        encodings={sha256(body+eol).hexdigest():repr(eol) for eol in (b'\r\n',b'\n')}
+        check=parent['off_paths_sha256']
+        print('PATHS',check,encodings.get(check),flush=True)
         if (any(x['graph_sha256']!=GRAPH_ID for x in (opt,parent,full,pop))
                 or full['parent_traces_sha256']!=parent['traces_sha256']
                 or any(full['spike_counts']) or tuple(opt['arms'])!=ARMS
-                or opt['dt_ms']!=DT_MS or check!=parent['off_paths_sha256']):
-            raise ValueError(('graph, trace, silent boundary or OFF path mismatch',check,parent['off_paths_sha256']))
+                or opt['dt_ms']!=DT_MS or check not in encodings):
+            raise ValueError(('graph, trace, silent boundary or OFF path mismatch',check,encodings,full['spike_counts'],opt['arms']))
         def archive(path):
             return np.load(io.BytesIO(get(path)),allow_pickle=False)
         return opt,pop,archive('optics/frames.npz'),archive('yaw/traces.npz'),archive('yaw_boundary/cells.npz')
