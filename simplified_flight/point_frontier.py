@@ -26,9 +26,13 @@ def chemistry(a,root):
         raise ValueError('chemistry graph')
     with ZipFile(root/'graph.zip') as z:
         paths=[p for p in z.namelist() if p.endswith('malecns_v1_candidates/neurotransmitters.feather')]
-        if len(paths)==1:
+        manifest=(paths[0].rsplit('/',1)[0]+'/manifest.json') if len(paths)==1 else None
+        if manifest in z.namelist():
             blob=z.read(paths[0])
-            sha=audit['output_sha256']
+            meta=z.read(manifest)
+            if sha256(meta).hexdigest()!=spec['graph_manifest_sha256']:
+                raise ValueError('different CSR manifest')
+            sha=json.loads(meta)['files']['neurotransmitters.feather']['sha256']
             location=paths[0]
         else:
             auth=json.loads(Path('reports/malecns_source_lock.json').read_text())
