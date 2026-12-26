@@ -1,0 +1,57 @@
+name: MaleCNS archived motor tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pitch-observations.yml'
+permissions:
+  contents: read
+jobs:
+  observation:
+    strategy:
+      fail-fast: false
+      matrix:
+        analysis: [wiring, tone]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet numpy==2.1.3 pyarrow==19.0.1 mujoco==3.14.0 scipy==1.15.3 Pillow==11.3.0 numba==0.61.2
+      - run: python -u -m simplified_flight.leg_sources ${{ matrix.analysis }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leg-${{ matrix.analysis }}
+          path: vertical/
+          if-no-files-found: error
+  map-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet numpy==2.1.3
+      - name: Recover both pinned tables after upstream 503
+        run: |
+          python - <<'PY'
+          from unittest.mock import patch
+          from urllib.error import HTTPError
+          from urllib.request import urlopen
+          from simplified_flight import column_rays
+          def transient(url, **kwargs):
+              if url.startswith('https://raw.githubusercontent.com/'):
+                  raise HTTPError(url,503,'temporary',{},None)
+              return urlopen(url,**kwargs)
+          with patch.object(column_rays,'urlopen',transient):
+              rays=column_rays.read_map()
+          if {k[0] for k in rays}!=set(column_rays.BLOBS): raise ValueError('one eye missing')
+          print('RECOVERED_RAYS',len(rays))
+          PY

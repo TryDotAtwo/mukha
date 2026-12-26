@@ -3,10 +3,13 @@
 Maps are third-party data, not bundled. See THIRD_PARTY.md for attribution.
 Only exact (hemisphere, hex1, hex2) matches may drive a receptor.
 """
+import base64
 import csv
+import json
 import hashlib
 from io import StringIO
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 import numpy as np
@@ -26,8 +29,20 @@ def read_map(folder=None):
     for side,(name,size,expected) in BLOBS.items():
         if folder is None:
             url=f'https://raw.githubusercontent.com/{CATALOG}/{REVISION}/{DATA}/{name}'
-            with urlopen(url,timeout=50) as response:
-                raw=response.read(size+1)
+            try:
+                with urlopen(url,timeout=50) as response:
+                    raw=response.read(size+1)
+            except HTTPError as error:
+                if not 500<=error.code<600:
+                    raise
+                # A temporary failure of raw.githubusercontent.com must not
+                # force a second simulation. Fetch the very same Git object.
+                address=f'https://api.github.com/repos/{CATALOG}/git/blobs/{expected}'
+                with urlopen(address,timeout=50) as response:
+                    answer=json.load(response)
+                if answer['encoding']!='base64':
+                    raise ValueError('unexpected Git blob encoding')
+                raw=base64.b64decode(answer['content'])
         else:
             raw=(Path(folder)/name).read_bytes()
         blob=b'blob '+str(size).encode('ascii')+b'\x00'+raw
