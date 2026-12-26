@@ -1,0 +1,379 @@
+{
+  "artifact": {
+    "name": "tm_sign",
+    "run": 51976786624,
+    "job": 160703881915,
+    "id": 17922794921,
+    "digest": "sha256:ceeb9d0ea7a75953f1bd7eb0edcc2b3f7c415fe3f9e96a50c34cfdb14053f63e",
+    "commit": "86f1012bfa4ecb3b0266ad490ea11a094fe8155c"
+  },
+  "source": "https://gitlab.com/rbehnialab/flexible-filtering/-/tree/ecc7703e506d7491d01532e9e339f2246648447f/data/KohnPortes2021",
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "units": "mean somatic deviations from first stored sample vs graph Tm, mV",
+  "late_ms": [
+    200,
+    280
+  ],
+  "observations": [
+    {
+      "ms": 20,
+      "k": "Tm1",
+      "simulated": {
+        "rows": 441,
+        "peak_mv": 0.7946161027653063,
+        "peak_time_ms": 63.800000000000004,
+        "late_mv": 0.0031079071076979617,
+        "late_range_mv": [
+          0.0000072197368971771425,
+          0.00596272391492402
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 5,
+        "peak_mv": 12.392187499999999,
+        "peak_time_ms": 37.800000000000004,
+        "late_mv": -0.3468789062499999,
+        "late_range_mv": [
+          -2.3645507812499997,
+          1.71470703125
+        ],
+        "below_onset": 3,
+        "min_mean_mv": -4.7484375
+      },
+      "reported_n": 5,
+      "mean_late_sign_outside_model": true
+    },
+    {
+      "ms": 20,
+      "k": "Tm2",
+      "simulated": {
+        "rows": 460,
+        "peak_mv": 0.794291331676357,
+        "peak_time_ms": 63.800000000000004,
+        "late_mv": 0.0030643426199305906,
+        "late_range_mv": [
+          4.460921210558411e-7,
+          0.006200604092894793
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 5,
+        "peak_mv": 14.027604166666668,
+        "peak_time_ms": 42,
+        "late_mv": 4.939679687499998,
+        "late_range_mv": [
+          -0.7113281249999998,
+          11.279609375
+        ],
+        "below_onset": 1,
+        "min_mean_mv": -0.6656249999999987
+      },
+      "reported_n": 5,
+      "mean_late_sign_outside_model": false
+    },
+    {
+      "ms": 20,
+      "k": "Tm4",
+      "simulated": {
+        "rows": 546,
+        "peak_mv": 0.5999535498124342,
+        "peak_time_ms": 64,
+        "late_mv": 0.002424239587692032,
+        "late_range_mv": [
+          0.000006110591392172182,
+          0.005852617197913812
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 7,
+        "peak_mv": 10.080773571400707,
+        "peak_time_ms": 42.400000000000006,
+        "late_mv": 2.7994018352533865,
+        "late_range_mv": [
+          -2.6753770842570876,
+          7.980084020969802
+        ],
+        "below_onset": 2,
+        "min_mean_mv": -1.2145075238476568
+      },
+      "reported_n": 6,
+      "mean_late_sign_outside_model": false
+    },
+    {
+      "ms": 20,
+      "k": "Tm9",
+      "simulated": {
+        "rows": 442,
+        "peak_mv": 0.04043242659528648,
+        "peak_time_ms": 66.4,
+        "late_mv": 0.0002621446345800586,
+        "late_range_mv": [
+          4.460921210558411e-7,
+          0.001040040974892964
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 6,
+        "peak_mv": 4.61668057414395,
+        "peak_time_ms": 99.80000000000001,
+        "late_mv": 3.717593196698766,
+        "late_range_mv": [
+          2.988272951233926,
+          5.236940174165085
+        ],
+        "below_onset": 0,
+        "min_mean_mv": -0.0270220988237851
+      },
+      "reported_n": 5,
+      "mean_late_sign_outside_model": false
+    },
+    {
+      "ms": 40,
+      "k": "Tm1",
+      "simulated": {
+        "rows": 441,
+        "peak_mv": 1.3941374686117112,
+        "peak_time_ms": 76.60000000000001,
+        "late_mv": 0.010426737163214392,
+        "late_range_mv": [
+          0.00002280331410057457,
+          0.02049351059108508
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 5,
+        "peak_mv": 14.2625,
+        "peak_time_ms": 43.400000000000006,
+        "late_mv": -2.6207187500000004,
+        "late_range_mv": [
+          -5.308574218750001,
+          1.35185546875
+        ],
+        "below_onset": 3,
+        "min_mean_mv": -7.020312500000003
+      },
+      "reported_n": 5,
+      "mean_late_sign_outside_model": true
+    },
+    {
+      "ms": 40,
+      "k": "Tm2",
+      "simulated": {
+        "rows": 460,
+        "peak_mv": 1.392280470411669,
+        "peak_time_ms": 76.60000000000001,
+        "late_mv": 0.01029223820996595,
+        "late_range_mv": [
+          0.0000014020707982886905,
+          0.021351191378677914
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 5,
+        "peak_mv": 15.8109375,
+        "peak_time_ms": 47.6,
+        "late_mv": 1.8162539062499998,
+        "late_range_mv": [
+          -3.30576171875,
+          5.799375000000001
+        ],
+        "below_onset": 2,
+        "min_mean_mv": -3.462500000000001
+      },
+      "reported_n": 5,
+      "mean_late_sign_outside_model": false
+    },
+    {
+      "ms": 40,
+      "k": "Tm4",
+      "simulated": {
+        "rows": 546,
+        "peak_mv": 1.0549803529745487,
+        "peak_time_ms": 76.80000000000001,
+        "late_mv": 0.008109528243467225,
+        "late_range_mv": [
+          0.00001924615407830288,
+          0.020075335768746195
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 8,
+        "peak_mv": 13.17021112942481,
+        "peak_time_ms": 52.2,
+        "late_mv": 1.460075516114923,
+        "late_range_mv": [
+          -3.526276205785513,
+          5.373042440116876
+        ],
+        "below_onset": 2,
+        "min_mean_mv": -2.955103953897735
+      },
+      "reported_n": 7,
+      "mean_late_sign_outside_model": false
+    },
+    {
+      "ms": 40,
+      "k": "Tm9",
+      "simulated": {
+        "rows": 442,
+        "peak_mv": 0.07381036365495011,
+        "peak_time_ms": 78.80000000000001,
+        "late_mv": 0.0008399577399004496,
+        "late_range_mv": [
+          0.0000014020707982886905,
+          0.0033949717065232753
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 4,
+        "peak_mv": 6.447637473175661,
+        "peak_time_ms": 74.8,
+        "late_mv": 5.812008576652289,
+        "late_range_mv": [
+          3.617768999325873,
+          8.198832641466186
+        ],
+        "below_onset": 0,
+        "min_mean_mv": -0.01563345602580018
+      },
+      "reported_n": 4,
+      "mean_late_sign_outside_model": false
+    },
+    {
+      "ms": 160,
+      "k": "Tm1",
+      "simulated": {
+        "rows": 441,
+        "peak_mv": 2.0276491134073686,
+        "peak_time_ms": 99.80000000000001,
+        "late_mv": 0.9646042881630037,
+        "late_range_mv": [
+          0.0014698510630618954,
+          2.154682789593799
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 6,
+        "peak_mv": 14.865885416666666,
+        "peak_time_ms": 99.80000000000001,
+        "late_mv": 4.007744140625,
+        "late_range_mv": [
+          -0.4864453125,
+          7.1305859375
+        ],
+        "below_onset": 1,
+        "min_mean_mv": -5.055989583333333
+      },
+      "reported_n": 6,
+      "mean_late_sign_outside_model": false
+    },
+    {
+      "ms": 160,
+      "k": "Tm2",
+      "simulated": {
+        "rows": 460,
+        "peak_mv": 2.0226904467389404,
+        "peak_time_ms": 99.80000000000001,
+        "late_mv": 0.9593618815911804,
+        "late_range_mv": [
+          0.00008780018450721627,
+          2.2725150620270425
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 5,
+        "peak_mv": 16.8125,
+        "peak_time_ms": 45.400000000000006,
+        "late_mv": 5.537175781250001,
+        "late_range_mv": [
+          1.0605859375,
+          11.942864583333337
+        ],
+        "below_onset": 0,
+        "min_mean_mv": -2.3208333333333337
+      },
+      "reported_n": 5,
+      "mean_late_sign_outside_model": false
+    },
+    {
+      "ms": 160,
+      "k": "Tm4",
+      "simulated": {
+        "rows": 546,
+        "peak_mv": 1.5382901414314176,
+        "peak_time_ms": 99.80000000000001,
+        "late_mv": 0.7373917880117092,
+        "late_range_mv": [
+          0.001220559657151412,
+          2.089027267599854
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 7,
+        "peak_mv": 15.769495451562861,
+        "peak_time_ms": 95.4,
+        "late_mv": 6.771898580362023,
+        "late_range_mv": [
+          -2.565578355051374,
+          13.031032452543895
+        ],
+        "below_onset": 1,
+        "min_mean_mv": -2.319401436442323
+      },
+      "reported_n": 7,
+      "mean_late_sign_outside_model": false
+    },
+    {
+      "ms": 160,
+      "k": "Tm9",
+      "simulated": {
+        "rows": 442,
+        "peak_mv": 0.11415344895464441,
+        "peak_time_ms": 99.80000000000001,
+        "late_mv": 0.059184403600281335,
+        "late_range_mv": [
+          0.00008780018450721627,
+          0.264569613064575
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "somatic": {
+        "rows": 7,
+        "peak_mv": 7.5289833679981575,
+        "peak_time_ms": 99.80000000000001,
+        "late_mv": 8.182517412554478,
+        "late_range_mv": [
+          4.413969529340898,
+          13.617225764015357
+        ],
+        "below_onset": 0,
+        "min_mean_mv": 0
+      },
+      "reported_n": 6,
+      "mean_late_sign_outside_model": false
+    }
+  ]
+}
