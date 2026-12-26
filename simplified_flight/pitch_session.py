@@ -1,0 +1,144 @@
+"""A resumable, induction-off, full-anatomy physical pitch session."""
+import argparse
+import json
+import math
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+
+from .flight_reinforcement import AristaTonicProbe
+from .flight_vision import FlightVision
+from .live_signed_point import LivePoint,Topology
+from .live_thermal_bench import (Project,body,source_body,EmbodiedFlight,PitchBench,
+                                 _SilentPilot,ResidentPilot,MOTOR_BODIES)
+from .pitch_response import assign
+from .pitch_snapshot import read,save
+from .registered_gaze import XML
+from .resident_pilot import SPIKE_ACTIVATION,MUSCLE_DECAY
+from .retinal_vertical import GRAPH_ID,published,staged
+from .signed_heat_pulse import BASE,WARM,PARENT_S,DT_S,PPL
+from .thermal_withdrawal import conditional
+from .vertical_archives import fetch,CLOCK,LABELS
+
+
+def setup(root,condition,tilt,*,reuse,occluded):
+    root.mkdir(exist_ok=True,parents=True)
+    if reuse:
+        a,_,paths,_=staged(root)
+        xml=root/'flymimic/assets/models'/XML
+    else:
+        a,_,paths,_=published(root)
+        xml=source_body(root)
+    # Bind the original chemistry archive on load, independently of the snapshot.
+    fetch(CLOCK,LABELS,root)
+    spec,original,labels,lock=conditional(root,a,root)
+    arm,variant=condition.split('-',1)
+    if arm not in ('sham','warm'): raise ValueError('unknown temperature')
+    unit,_=assign(a,root,spec,labels,lock,variant)
+    vision=FlightVision.from_files(root/'status.csv',root/'body_ids.npy',ray_profile='mcns')
+    reference=EmbodiedFlight(PitchBench(0.),body(xml,0),_SilentPilot(),(5.,3.)).eyes
+    mapper=Project(vision,reference,occluded=occluded)
+    top=Topology(a,paths,vision,original)
+    monitors=sorted(set(top.vpn)|set(MOTOR_BODIES)|set(PPL))
+    circuit=LivePoint(top,unit,[a.lookup[b] for b in monitors])
+    bridge=AristaTonicProbe(a.ids,allocation='per_arista')
+    pilot=ResidentPilot(circuit,a.ids,mapper,thermal=bridge)
+    sim=EmbodiedFlight(PitchBench(math.radians(tilt)),body(xml,tilt),pilot,(5.,3.))
+    context=dict(graph=GRAPH_ID,condition=condition,tilt_deg=tilt,occluded=occluded,
+        circuit=circuit.identity,vision=mapper.mapper.identity,mode='induction-off',
+        preparation='passive neutral spring',receptors='per_arista',dt_s=DT_S,
+        heating=[PARENT_S,BASE,WARM],actuators=list(MOTOR_BODIES),
+        muscle=[MUSCLE_DECAY,SPIKE_ACTIVATION],plant=sim.plant.snapshot()['schema'],
+        vehicle_dt_s=sim.plant.dt,eye_ticks=sim.eye_ticks)
+    return sim,context,monitors
+
+
+def restore(sim,context,path):
+    state=read(path,context)
+    t=state.pilot.circuit.tick
+    if (t!=state.body.tick or t!=state.pilot.tick or state.neural_start_tick!=0
+            or state.eyes.tick!=max(0,(t-1)//sim.eye_ticks*sim.eye_ticks)):
+        raise ValueError('inconsistent saved session clocks')
+    # A saved held image can affect decisions before the next exposure.
+    sim.pilot.projector.mapper.project(state.eyes)
+    sim.restore(state)
+
+
+def segment(sim,arm,stop,monitor,path):
+    c=sim.pilot.circuit
+    start=c.tick
+    if not start<stop or (stop-start)%sim.neural_ticks:
+        raise ValueError('end tick must follow the start at a vehicle boundary')
+    first_event,first_v=len(c.journal),len(c.volts)
+    thermal_tick=round(PARENT_S/DT_S)
+    if thermal_tick%sim.neural_ticks: raise ValueError('heat onset inside a vehicle step')
+    positions=[]
+    vehicles=[]
+    views=[]
+    exposed=[]
+    def pose(s):
+        forces=[sum(f) for f in s.pitch_contact_normal_force_model_units]
+        positions.append((s.tick,*sim.pilot.activation,s.right_knee_opening_rad,*forces,
+                          s.stick_rad[1],s.controls.pitch))
+    def capture(plant,cabin,eyes):
+        exposed.append(eyes.tick)
+        views.append(np.stack((eyes.left_rgb,eyes.right_rgb)))
+    pose(sim.cockpit.observe())
+    began=perf_counter()
+    while c.tick<stop:
+        drive=WARM if arm=='warm' and c.tick>=thermal_tick else BASE
+        held=positions[-1][-1]
+        vehicle,last=sim.advance(induction=False,temperature_c=drive,observe_body_step=pose,capture=capture)
+        if vehicle.applied[1]!=held or last.tick!=c.tick:
+            raise ArithmeticError('unmeasured command or incorrect time')
+        vehicles.append((vehicle.tick,vehicle.applied[1],sim.plant.pitch_rad,sim.plant.velocity))
+    elapsed=perf_counter()-began
+    events=np.array(c.journal[first_event:],np.int64).reshape(-1,2)
+    voltage=np.array(c.volts[first_v:])
+    if not np.isfinite(voltage).all(): raise ArithmeticError('invalid readout')
+    motors=events[np.isin(events[:,1],MOTOR_BODIES)]
+    print('SEGMENT',start,stop,len(events),motors.tolist(),max(abs(v[1]) for v in vehicles),
+          'seconds',elapsed,flush=True)
+    np.savez_compressed(path,events=events,monitor=monitor,volts=voltage,body=np.array(positions),
+                        vehicle=np.array(vehicles),views=np.array(views),frames=np.array(exposed))
+    return dict(first=start,end=stop,spikes=len(events),motor=motors.tolist(),seconds=elapsed,
+                peak_applied=max(abs(v[1]) for v in vehicles),pitch_final_rad=sim.plant.pitch_rad)
+
+
+def run(args):
+    out=args.output
+    out.mkdir(exist_ok=True,parents=True)
+    sim,context,monitor=setup(args.inputs,args.condition,args.tilt,reuse=args.reuse,occluded=args.occluded)
+    if args.restore:
+        restore(sim,context,args.restore)
+    arm=args.condition.split('-',1)[0]
+    c=sim.pilot.circuit
+    info=dict(context=context,start_tick=c.tick)
+    if args.cut is not None:
+        if not c.tick<args.cut<args.end: raise ValueError('cut outside session')
+        info['prefix']=segment(sim,arm,args.cut,monitor,out/'prefix.npz')
+        cp=sim.checkpoint()
+        save(out/'checkpoint.npz',context,cp)
+        q=cp.pilot.circuit
+        info['cut']=dict(tick=q.tick,eye_tick=cp.eyes.tick,pending=sum(map(len,q.pending)),
+                         operators=len(q.graded),varying_histories=sum(
+                           int(np.any(g.history!=g.history[0])) for g in q.graded))
+        print('SPLIT',info['cut'],flush=True)
+    info['segment']=segment(sim,arm,args.end,monitor,out/'trace.npz')
+    save(out/'end.npz',context,sim.checkpoint())
+    (out/'session.json').write_text(json.dumps(info,indent=2,allow_nan=False)+'\n')
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--condition',required=True)
+    p.add_argument('--tilt',required=True,type=float)
+    p.add_argument('--inputs',required=True,type=Path)
+    p.add_argument('--reuse',action='store_true',help='open inputs staged by the first invocation')
+    p.add_argument('--occluded',action='store_true')
+    p.add_argument('--restore',type=Path)
+    p.add_argument('--cut',type=int)
+    p.add_argument('--end',required=True,type=int)
+    p.add_argument('--output',required=True,type=Path)
+    run(p.parse_args())

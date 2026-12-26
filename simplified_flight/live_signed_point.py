@@ -3,6 +3,9 @@
 All state here belongs to one episode. No event substitutions, learned
 weights, imposed interneuron drives, flight commands or access to telemetry.
 """
+from copy import deepcopy
+from dataclasses import dataclass
+from hashlib import sha256
 from types import SimpleNamespace
 
 import numpy as np
@@ -12,7 +15,7 @@ from .active_visual_transfer import layouts
 from .active_vs_transfer import extended
 from .lamina_ort import LaminaOrt
 from .point_frontier import Routes
-from .retinal_vertical import PARAMETERS
+from .retinal_vertical import GRAPH_ID, PARAMETERS
 from .thermal_access import NONREFRACTORY_ID, NONREFRACTORY_ROW
 from .thermal_escape_replay import A,B,C,REST,RESET,REFRACTORY,THRESHOLD,DT_MS,DELAY
 
@@ -88,13 +91,25 @@ class Topology:
         print('FULL_TOPOLOGY',len(a.ids),len(point),owned,graph.layout,flush=True)
 
 
+@dataclass(frozen=True)
+class PointState:
+    identity: str
+    tick: int
+    v: np.ndarray
+    g: np.ndarray
+    ready: np.ndarray
+    pending: tuple
+    graded: tuple
+
+
 class LivePoint:
     def __init__(self,topology,unit,monitor,*,transmission=None):
         self.transmission=transmission
         self.topology=topology
         self.tick=0
         self.valid=True
-        self.units=unit
+        self.units=np.array(unit,dtype=np.float64,copy=True,order="C")
+        self.units.flags.writeable=False
         self.monitor=np.asarray(monitor,np.intp)
         n=len(topology.ids)
         if unit.shape!=(n,) or not np.isfinite(unit).all():
@@ -114,6 +129,65 @@ class LivePoint:
             self.owners.append((owner,tonic))
         self.journal=[]
         self.volts=[]
+        # Published() has already checked the graph. Bind changing model
+        # parameters once, not the full adjacency on every window.
+        config=(GRAPH_ID,A,B,C,REST,RESET,THRESHOLD,REFRACTORY,DT_MS,DELAY,
+                NONREFRACTORY_ID,tuple(o.config_sha256 for o,_ in self.owners))
+        signature=sha256(repr(config).encode('utf8'))
+        signature.update(self.units.astype('<f8',copy=False))
+        self.identity=signature.hexdigest()
+
+    def checkpoint(self):
+        if self.transmission is not None or not self.valid:
+            raise ValueError('invalid state or externally substituted transmissions')
+        if any(o.tick!=self.tick for o,_ in self.owners):
+            raise ValueError('unsynchronized graded operators')
+        return PointState(self.identity,self.tick,self.v.copy(),self.g.copy(),self.ready.copy(),
+                          tuple(row[:n].copy() for row,n in zip(self.queued,self.count,strict=True)),
+                          tuple(o.checkpoint() for o,_ in self.owners))
+
+    def restore(self,state):
+        if (not isinstance(state,PointState) or self.transmission is not None or
+            state.identity!=self.identity or type(state.tick) is not int or state.tick<0 or
+            len(state.graded)!=len(self.owners) or len(state.pending)!=DELAY):
+            raise ValueError('incorrect point context')
+        for value,prototype in ((state.v,self.v),(state.g,self.g),(state.ready,self.ready)):
+            if (not isinstance(value,np.ndarray) or value.dtype!=prototype.dtype or
+                value.shape!=prototype.shape or not np.isfinite(value).all()):
+                raise ValueError('invalid neuron field')
+        if np.any(state.ready<0) or np.any(state.ready>=state.tick+REFRACTORY):
+            raise ValueError('refractory time outside state')
+        for s,ids in enumerate(state.pending):
+            if (not isinstance(ids,np.ndarray) or ids.dtype!=self.queued.dtype or ids.ndim!=1
+                    or len(ids)>len(self.v) or (len(ids)>0 and
+                        (ids[0]<0 or ids[-1]>=len(self.v) or s>=state.tick or np.any(ids[1:]<=ids[:-1])))):
+                raise ValueError('invalid delay frontier')
+            if len(ids):
+                # A normal cell cannot have fired again before arrival
+                # under this model. The unique nonrefractory row can.
+                emitted=state.tick-1-((state.tick-1-s)%DELAY)
+                normal=ids[ids!=NONREFRACTORY_ROW]
+                if DELAY<=REFRACTORY and np.any(state.ready[normal]!=emitted+REFRACTORY):
+                    raise ValueError('pending event does not match last spike time')
+        owners=[]
+        for item,(owner,tonic) in zip(state.graded,self.owners,strict=True):
+            clone=deepcopy(owner)
+            clone.restore(item)
+            if clone.tick!=state.tick: raise ValueError('graded time mismatch')
+            owners.append((clone,tonic))
+        self.v[:]=state.v
+        self.g[:]=state.g
+        self.ready[:]=state.ready
+        self.owners=owners
+        for s,ids in enumerate(state.pending):
+            self.queued[s,:len(ids)]=ids
+            self.count[s]=len(ids)
+        self.inbox.fill(0.)
+        self.activity.fill(False)
+        self.journal.clear()
+        self.volts.clear()
+        self.tick=state.tick
+        self.valid=True
 
     def advance(self,tick,drive,*,induction,observe_nodes):
         top=self.topology

@@ -1,0 +1,47 @@
+name: Restore a physical pitch session
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/pitch-session.yml']
+permissions:
+  contents: read
+jobs:
+  pitch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet numpy==2.1.3 pyarrow==19.0.1 mujoco==3.14.0 scipy==1.15.3 Pillow==11.3.0 numba==0.61.2
+      - name: Save an active state and continue on the original loop
+        run: python -u -m simplified_flight.pitch_session --inputs resources --condition warm-per_cell --tilt -12 --cut 1750 --end 3500 --output trial
+      - name: Resume in another interpreter
+        run: python -u -m simplified_flight.pitch_session --inputs resources --reuse --condition warm-per_cell --tilt -12 --restore trial/checkpoint.npz --end 3500 --output restored
+      - name: Compare the physical observation and every final field
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from simplified_flight.pitch_snapshot import compare
+          p=json.loads(Path('trial/session.json').read_text())
+          if not (p['cut']['pending'] and p['cut']['varying_histories'] and
+                  p['cut']['eye_tick']<p['cut']['tick'] and p['segment']['motor']
+                  and p['segment']['peak_applied']>0):
+              raise ArithmeticError('inactive coverage')
+          result={f:compare('trial/'+f,'restored/'+f) for f in ('trace.npz','end.npz')}
+          Path('comparison.json').write_text(json.dumps(result)+'\n')
+          print('RESTORED_BYTES',result)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: active-pitch-session
+          path: |
+            trial/
+            restored/session.json
+            comparison.json
+          if-no-files-found: warn

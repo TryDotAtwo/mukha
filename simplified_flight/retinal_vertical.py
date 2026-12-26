@@ -52,6 +52,11 @@ def published(root):
                 raise ValueError((suffix,[m for m in z.namelist() if 'r16_l' in m][:15]))
             with z.open(entries[0]) as src,(root/k).open('wb') as target:
                 shutil.copyfileobj(src,target)
+    return staged(root)
+
+
+def staged(root):
+    """Reopen an already staged graph with the same input checks as first use."""
     anat=Anatomy(root,root/'status.csv')
     vision=FlightVision.from_files(root/'status.csv',root/'body_ids.npy')
     paths,endpoints=off_paths(anat,root/'l2.csv')
