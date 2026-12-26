@@ -69,3 +69,19 @@ Require full rank, positive rates, nonzero voltage excursions and a forward
 error at most 2e-10 mV on both calibration and negative pitch without refitting.
 If this holds, use the result for a retinal replay on a separate yaw recording.
 It constrains the effective simulated membrane, not the fly's absolute g and C.
+
+## Motion through both pathways
+
+Negative pitch in the prior gaze produced exactly zero excursion in 99863.
+It cannot validate the identified membrane. Retain the failed excitation
+criterion in recover_joint. Freeze the estimates obtained on positive pitch.
+Test the actual GPU yaw series of the focal cell and all T4c/d input contrast
+peaks and first response ticks before evaluating pitch. If only the focal cell
+is still silent, mark its identified transfer unconfirmed and keep the
+combined result conditional on that assumption. Stop on numerical disagreement.
+
+Use the identical neutral-pose pitch and T5 series from the successful retinal
+test. All outputs are present once. Clamp the ON set, OFF set, direct set, or
+opponent set separately at resting release with tonic load unchanged. The
+primary outcome remains the sign and first-event criterion during movement
+across every receiver phase. The longer window is descriptive.
