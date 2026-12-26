@@ -1,0 +1,40 @@
+"""Load the previously published inputs on the consuming runner."""
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+import sys
+from urllib.request import urlopen
+from zipfile import ZipFile
+
+from .tm_phase import ORIGINAL, ARCHIVE_SHA
+
+
+CT1=('https://github.com/TryDotAtwo/mukha/releases/download/ct1-vertical-20261226/ct1-vertical.zip',
+     '1604e3141003800a2e34f4336f93ace58629c4e9819d93fecc2d73b31d49c8a4')
+MAPPING=('ct1_map/ct1.json','ct1_map/ct1.npz')
+SOURCES={
+    'both': ((ORIGINAL,ARCHIVE_SHA), ('retina/inputs.npz',)),
+    'tm_phase': (CT1, ('tm_sign/tm_native.npz',)),
+    'ct1_live': (CT1, MAPPING),
+    'vs_transfer': (CT1, MAPPING+('ct1_live/ct1_intervention.npz',)),
+    'rays': (CT1, MAPPING+('vs_transfer/vs_calibration.json','vs_transfer/vs_transfer.json')),
+}
+
+
+def stage(experiment,folder):
+    if experiment not in SOURCES:
+        return
+    (url,digest),members=SOURCES[experiment]
+    with urlopen(url,timeout=90) as f:
+        raw=f.read()
+    if sha256(raw).hexdigest()!=digest:
+        raise ValueError('wrong source release')
+    folder.mkdir(exist_ok=True)
+    with ZipFile(BytesIO(raw)) as z:
+        for item in members:
+            (folder/Path(item).name).write_bytes(z.read(item))
+    print('INPUTS',experiment,url,members,flush=True)
+
+
+if __name__=='__main__':
+    stage(sys.argv[1],Path('recorded'))

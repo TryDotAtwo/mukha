@@ -70,7 +70,7 @@ class Receiver:
         if info['graph']!=GRAPH_ID or info['ct1']!=CT1:
             raise ValueError('unmatched map')
         anat,legacy,self.paths,endpoints=published(root)
-        self.opt,self.meta,*_=reference(self.paths,endpoints)
+        self.opt,self.meta,self.frames,*_=reference(self.paths,endpoints)
         self.legacy=legacy
         self.author=FlightVision.from_files(root/'status.csv',root/'body_ids.npy',author_vertical=True)
         with np.load(path,allow_pickle=False) as data:
@@ -88,6 +88,7 @@ class Receiver:
         self.sources=np.array(sorted({y for x,y,n in self.extended['lamina_to_tm']}))
         on=on_paths(anat,self.meta)
         self.routes={**on,**t5_paths(anat,endpoints,self.meta)}
+        self.kinds=np.array([anat.kind[b] for b in self.ids])
         self.t4=sorted({x for rows in on.values() for x,y,e,n in rows})
         self.retina=legacy.body_ids
         self.hold=self.opt['hold_ticks']
@@ -111,7 +112,7 @@ class Receiver:
             events=[]
             v,focal,_=replay(self.meta,self.routes,pre,isolated_events=events)
             result[key]=dict(v=v,events=np.asarray(events,dtype=float).reshape(-1,3),
-                             first_ct1=first,focal=focal)
+                             first_ct1=first,focal=focal,t5_peak=peak)
         return result
 
 

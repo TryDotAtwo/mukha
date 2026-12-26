@@ -1,8 +1,8 @@
 """Hypothesis-only visual point drive for the MaleCNS simplified-flight pilot.
 
-Retain R1-R6 whose direct L1 and L2 paths agree in the pinned graph. A
-provisional mirrored affine hex-to-angle map registers those columns to the
-two eye-local panoramas. The RGB mean and its linear gain are engineering
+Retain R1-R6 whose direct L1 and L2 paths agree in the pinned graph. The
+default map is a provisional affine projection. The optional registered
+profile uses independent left and right MaleCNS column tables. The RGB mean and its linear gain are engineering
 assumptions. The point increment goes to the identified R1-R6 cells, and L2
 receives only inputs already present in the graph. This adapter supplies no
 calibrated phototransduction or measured optical axes.
@@ -104,12 +104,12 @@ class _EyeSampler:
 class FlightVision:
     @classmethod
     def from_files(cls, path_status_csv, body_ids_npy, *, image_shape=(96, 192, 3), drive_max_mv=DEFAULT_DV_MV,
-                   author_vertical=False):
+                   author_vertical=False, ray_profile=None, ray_folder=None):
         return cls(path_status_csv, body_ids_npy, image_shape=image_shape, drive_max_mv=drive_max_mv,
-                   author_vertical=author_vertical)
+                   author_vertical=author_vertical, ray_profile=ray_profile, ray_folder=ray_folder)
 
     def __init__(self, path_status_csv, body_ids_npy, *, image_shape=(96, 192, 3), drive_max_mv=DEFAULT_DV_MV,
-                 author_vertical=False):
+                 author_vertical=False, ray_profile=None, ray_folder=None):
         self.image_shape = tuple(image_shape)
         if (len(self.image_shape) != 3 or self.image_shape[-1] != 3 or
                 any(type(value) is not int or value < 2 for value in self.image_shape)):
@@ -129,9 +129,26 @@ class FlightVision:
         sides = np.array([row[2] for row in receptors])
         self._left = sides == "L"
         self._right = sides == "R"
-        self._samplers = tuple(_EyeSampler(_angles_deg(hexes[mask], sign, author_vertical=author_vertical),
-                                          self.image_shape)
-                               for mask, sign in ((self._left, 1.), (self._right, -1.)))
+        self.ray_profile = ray_profile
+        self._registration = None
+        self._known = np.ones(len(sides), dtype=bool)
+        if ray_profile not in (None, 'mcns', 'affine-supported'):
+            raise ValueError("unknown retinal ray profile")
+        if ray_profile is None and ray_folder is not None or ray_profile == 'mcns' and author_vertical:
+            raise ValueError("incompatible retinal calibration options")
+        if ray_profile is not None:
+            from .column_rays import registration
+            angles, self._known, self._registration = registration(receptors, ray_folder)
+        # An affine comparison on the same support must use the exact old
+        # angular bounds before masking. Re-scaling would change the control.
+        self._masks = (self._left & self._known, self._right & self._known)
+        if ray_profile == 'mcns':
+            self._samplers = tuple(_EyeSampler(angles[mask], self.image_shape) for mask in self._masks)
+        else:
+            self._samplers = tuple(
+                _EyeSampler(_angles_deg(hexes[mask], sign, author_vertical=author_vertical)[self._known[mask]],
+                            self.image_shape)
+                for mask, sign in ((self._left, 1.), (self._right, -1.)))
         self.identity = hashlib.sha256(json.dumps(self.metadata(), sort_keys=True).encode("utf-8")).hexdigest()
 
     def metadata(self):
@@ -150,6 +167,16 @@ class FlightVision:
         if self.author_vertical:
             result["geometry_assumption"] = ("per-side min/max normalization of (hex1-hex2/2, hex1+hex2); "
                                              "author MaleCNS V orientation, provisional horizontal and spans")
+        if self._registration is not None:
+            import copy
+            result['schema'] = 'mukha.simplified-flight.r16-column-ray.v1'
+            result['ray_profile'] = self.ray_profile
+            result['registration'] = copy.deepcopy(self._registration)
+            if self.ray_profile == 'mcns':
+                for key in ('azimuth_center_deg','azimuth_half_span_deg','elevation_half_span_deg',
+                            'right_azimuth_mirrors_left'):
+                    del result[key]
+                result['geometry_assumption'] = 'upstream column rays expressed in the two eye camera frames'
         return result
 
     def _rgb(self, image, side):
@@ -163,9 +190,9 @@ class FlightVision:
         """Read only the two eye arrays. Return reusable indices and one FP64 drive row's values."""
         left = self._rgb(eyes.left_rgb, "left")
         right = self._rgb(eyes.right_rgb, "right")
-        values = np.empty(len(self.indices), dtype=np.float64)
-        values[self._left] = self._samplers[0].sample(left)
-        values[self._right] = self._samplers[1].sample(right)
+        values = np.zeros(len(self.indices), dtype=np.float64)
+        values[self._masks[0]] = self._samplers[0].sample(left)
+        values[self._masks[1]] = self._samplers[1].sample(right)
         values = np.clip(values, 0., 1.) * self.drive_max_mv
         return self.indices, values
 
