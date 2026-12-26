@@ -33,3 +33,28 @@ This is a replay at measured upstream voltages. A successful perturbation
 would nominate a mechanism for a coupled experiment. Failure leaves either
 the missing upstream drive or the receiver unresolved. No gain or background
 is chosen from these outcomes. No flight or physiological acceptance follows.
+
+## Independent camera and the OFF pathway
+
+The old right-gaze recording has only one time series of each T5 type.
+Its missing 545 active T5 traces cannot be inferred from peaks. Use the
+other recorded mechanical eye pose to run a new pitch trial with the
+same angular schedule. No claim of reconstructing the old pose.
+
+Recover the stock projection and the exact OFF paths from public graph
+and eye data. On recorded yaw require matching projected input, 2e-10 mV
+maximum absolute error on each available T5 time series and every right
+T5c/d contrast peak against the full GPU run. A dormant pathway cannot
+pass. Stop on the first threshold crossing in the reduced scope.
+
+Keep the measured optics of the yaw run. Require that rendering with zero
+pitch reproduces the original neutral frame of both eyes. Apply the same
+pitch angles and rates through PitchBench and CockpitOptics. The intended
+observation is the isolated OFF contribution at VS and the same conditional
+DN. Give all right T5d → VS and T5c → LPi34 → VS contacts the existing
+focal rates, without change to gain or phase. Compare clamping just T5c
+or just T5d at resting release under matched tonic load. Preserve exact
+identities of the three existing branches, including their individual
+kick convention. Apply the same signed-phase and unknown-phase criteria
+as above. These are open-loop data and a hypothesis about unmeasured
+synapses. The test does not supply an ON response, train or drive motors.

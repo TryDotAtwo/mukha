@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical]
+        options: [anatomy, vertical, retina]
         default: anatomy
   push:
     paths:
@@ -28,12 +28,16 @@ jobs:
       - name: Measure descending inputs or vertical transmission
         id: measurement
         env:
-          EXPERIMENT: ${{ inputs.experiment || 'vertical' }}
+          EXPERIMENT: ${{ inputs.experiment || 'retina' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
           fi
-          if [[ "$EXPERIMENT" == "vertical" ]]; then
+          if [[ "$EXPERIMENT" == "retina" ]]; then
+            echo "name=retina" >> "$GITHUB_OUTPUT"
+            python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3
+            python -u -m simplified_flight.retinal_vertical
+          elif [[ "$EXPERIMENT" == "vertical" ]]; then
             echo "name=vertical" >> "$GITHUB_OUTPUT"
             python -u -m simplified_flight.vertical_input_replay
           else
