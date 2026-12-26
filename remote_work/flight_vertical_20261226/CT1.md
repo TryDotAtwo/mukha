@@ -62,3 +62,39 @@ the median signed index. Locality would support further testing if it
 improves both counts and medians over pooling and tonic-only control
 in both subtypes. A consistent sign without meeting the threshold is
 evidence about the mechanism, not acceptance. Do not fit to this test.
+
+## Result and transfer to downstream cells
+
+[The measured contrasts](ct1_intervention.json) miss the strict criterion.
+For T5d with the original eye the local result is 9 expected minus 4
+reversed, the pooled result 6 minus 1. Both are +5. All four median
+indices increase relative to both controls. A total of 1,026 of the 1,765
+source cells have eligible routes. Release uses a convex combination of
+inputs within each connected tree at each output, then a sum across
+contacts onto the target. This differs in spatial normalization from the
+old single-site exponential mean. No new weight or time constant will
+be chosen on this basis.
+
+The peak index misses subthreshold timing and pooling across cells.
+Test this alternative by transferring the prepared T5 signals directly into
+the existing T4/T5 → LPi34 and VS projections. Include cut, pooled and
+local at the original gain. Record the same T5 contrasts on the intersection
+of responders across all five arms, plus gained and lost responders.
+For the control grating use the **first** second after onset, as in the
+[source](https://doi.org/10.12751/g-node.7v3pe6) of Ammer et al., Extended
+Data Fig. 1. Report mean baseline-subtracted VS voltage in mV at 90° and
+270° on the author's clock, the two residuals, the mean absolute error,
+and the subwindows already specified in vs_evidence.py. Up must be
+negative and down positive for the directional sign to agree. One model
+cell and a reported 10-cell sample without source animal IDs support
+a descriptive comparison only. The protocol imposes frequency, speed
+and nominal contrast. The optical field, adaptation and phase do not
+identify a matched individual recording. No Figure 2 responses are read.
+
+For actual cabin pitch, use the archived retinal sequence and prepared
+T4 trajectories, verify the cut arm against the complete saved VS trace,
+and retain the same moving and full windows for the conditional DNp22.
+The stationary wave is available only to the scorer. Report the count of
+phases meeting both pre-existing signed criteria. Stop short of a motor or
+acquisition claim even if both responses improve. List the first threshold
+event beyond which missing ordinary feedback matters.

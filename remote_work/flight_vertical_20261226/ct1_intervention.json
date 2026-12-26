@@ -1,0 +1,270 @@
+{
+  "artifact": {
+    "name": "ct1_live",
+    "run": 51978702260,
+    "job": 160709938926,
+    "id": 17923841881,
+    "digest": "sha256:c669a2882c01ffabe3732f6290fc8ab50f2618caa27a04bb1adf6dc0c4fc43fe",
+    "commit": "cdd5ebfba24843205a8f29c7924c2682c034ba9b"
+  },
+  "results": {
+    "legacy": {
+      "cut": {
+        "T5c": {
+          "responding": 580,
+          "expected": 0,
+          "reversed": 0,
+          "median": 0.00010831144371599094,
+          "mean_peak_difference_uv": 0.32305565798742114
+        },
+        "T5d": {
+          "responding": 397,
+          "expected": 0,
+          "reversed": 0,
+          "median": 0.000033091240521222804,
+          "mean_peak_difference_uv": 0.26114611640708646
+        }
+      },
+      "tonic": {
+        "T5c": {
+          "responding": 579,
+          "expected": 0,
+          "reversed": 0,
+          "median": 0.00010916491477725674,
+          "mean_peak_difference_uv": 0.3080019130374118
+        },
+        "T5d": {
+          "responding": 397,
+          "expected": 0,
+          "reversed": 0,
+          "median": 0.00003218645106932406,
+          "mean_peak_difference_uv": 0.2496904113593142
+        }
+      },
+      "pooled": {
+        "T5c": {
+          "responding": 698,
+          "expected": 4,
+          "reversed": 7,
+          "median": 0.0005624845863096986,
+          "mean_peak_difference_uv": 0.2606250937227456
+        },
+        "T5d": {
+          "responding": 464,
+          "expected": 6,
+          "reversed": 1,
+          "median": -0.0004814769811189293,
+          "mean_peak_difference_uv": -0.09028133415895004
+        }
+      },
+      "local": {
+        "T5c": {
+          "responding": 643,
+          "expected": 20,
+          "reversed": 9,
+          "median": 0.0023564977570825697,
+          "mean_peak_difference_uv": 5.857866076139682
+        },
+        "T5d": {
+          "responding": 438,
+          "expected": 9,
+          "reversed": 4,
+          "median": 0.0025382740671364788,
+          "mean_peak_difference_uv": 6.444650114822598
+        }
+      },
+      "half": {
+        "T5c": {
+          "responding": 635,
+          "expected": 18,
+          "reversed": 5,
+          "median": 0.001231413171349154,
+          "mean_peak_difference_uv": 2.933492310347908
+        },
+        "T5d": {
+          "responding": 433,
+          "expected": 4,
+          "reversed": 0,
+          "median": 0.001183339031615382,
+          "mean_peak_difference_uv": 3.1591224042121566
+        }
+      }
+    },
+    "author_v": {
+      "cut": {
+        "T5c": {
+          "responding": 580,
+          "expected": 0,
+          "reversed": 0,
+          "median": 0.00014074935246205476,
+          "mean_peak_difference_uv": 0.4013489294270435
+        },
+        "T5d": {
+          "responding": 397,
+          "expected": 0,
+          "reversed": 0,
+          "median": 0.00009063005193124115,
+          "mean_peak_difference_uv": 0.3803166104925907
+        }
+      },
+      "tonic": {
+        "T5c": {
+          "responding": 579,
+          "expected": 0,
+          "reversed": 0,
+          "median": 0.0001400939173942394,
+          "mean_peak_difference_uv": 0.38261280883365045
+        },
+        "T5d": {
+          "responding": 397,
+          "expected": 0,
+          "reversed": 0,
+          "median": 0.00008972183013139645,
+          "mean_peak_difference_uv": 0.3634858105379802
+        }
+      },
+      "pooled": {
+        "T5c": {
+          "responding": 698,
+          "expected": 0,
+          "reversed": 3,
+          "median": 0.000024908053865810053,
+          "mean_peak_difference_uv": 0.3342923674852518
+        },
+        "T5d": {
+          "responding": 464,
+          "expected": 3,
+          "reversed": 4,
+          "median": 0.0002890666096843508,
+          "mean_peak_difference_uv": 0.392871896827474
+        }
+      },
+      "local": {
+        "T5c": {
+          "responding": 644,
+          "expected": 23,
+          "reversed": 3,
+          "median": 0.0032820933105202434,
+          "mean_peak_difference_uv": 8.466991333201722
+        },
+        "T5d": {
+          "responding": 438,
+          "expected": 10,
+          "reversed": 2,
+          "median": 0.003733524110885139,
+          "mean_peak_difference_uv": 7.997974563212996
+        }
+      },
+      "half": {
+        "T5c": {
+          "responding": 634,
+          "expected": 17,
+          "reversed": 4,
+          "median": 0.0016216707493938148,
+          "mean_peak_difference_uv": 4.158012679317057
+        },
+        "T5d": {
+          "responding": 433,
+          "expected": 6,
+          "reversed": 0,
+          "median": 0.0017731685399442806,
+          "mean_peak_difference_uv": 3.9178933437170333
+        }
+      }
+    }
+  },
+  "first_ticks": [
+    {
+      "mode": "pooled",
+      "eye": "legacy",
+      "direction": "up",
+      "tick": 75
+    },
+    {
+      "mode": "local",
+      "eye": "legacy",
+      "direction": "up",
+      "tick": 75
+    },
+    {
+      "mode": "half",
+      "eye": "legacy",
+      "direction": "up",
+      "tick": 75
+    },
+    {
+      "mode": "pooled",
+      "eye": "legacy",
+      "direction": "down",
+      "tick": 75
+    },
+    {
+      "mode": "local",
+      "eye": "legacy",
+      "direction": "down",
+      "tick": 75
+    },
+    {
+      "mode": "half",
+      "eye": "legacy",
+      "direction": "down",
+      "tick": 75
+    },
+    {
+      "mode": "pooled",
+      "eye": "author_v",
+      "direction": "up",
+      "tick": 75
+    },
+    {
+      "mode": "local",
+      "eye": "author_v",
+      "direction": "up",
+      "tick": 75
+    },
+    {
+      "mode": "half",
+      "eye": "author_v",
+      "direction": "up",
+      "tick": 75
+    },
+    {
+      "mode": "pooled",
+      "eye": "author_v",
+      "direction": "down",
+      "tick": 75
+    },
+    {
+      "mode": "local",
+      "eye": "author_v",
+      "direction": "down",
+      "tick": 75
+    },
+    {
+      "mode": "half",
+      "eye": "author_v",
+      "direction": "down",
+      "tick": 75
+    }
+  ],
+  "baseline_max_error_mv": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "modeled_tm_sources": 1026,
+  "total_tm_sources": 1765,
+  "scope": "isolated retinal-Tm-CT1-T5 assay",
+  "criterion": "Local net counts and median DSI must both strictly exceed pooled and tonic in each cell type and eye map.",
+  "pass": false,
+  "exceptions": [
+    [
+      "legacy",
+      "T5d",
+      "pooled",
+      5,
+      5
+    ]
+  ]
+}

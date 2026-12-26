@@ -93,7 +93,10 @@ def ct1_input(h,sources,parent_tm):
     return delayed,cols
 
 
-def trial(e,tonic,weights,x,scale):
+def trial(e,tonic,weights,x,scale,*,emit=None):
+    """Record the exact prepared T5 voltage only if the caller consumes it."""
+    if emit is not None and (emit.shape!=e.shape or emit.dtype!=e.dtype or np.shares_memory(emit,e)):
+        raise ValueError("independent prepared voltage buffer required")
     contact,offset=weights
     first=None
     if offset is not None:
@@ -101,7 +104,7 @@ def trial(e,tonic,weights,x,scale):
         active=np.flatnonzero(np.any(delta!=0.,axis=1))
         if len(active):
             first=int(active[0])
-        if first is None or first<DELAY:
+        if (first is None and (emit is None or np.any(x))) or (first is not None and first<DELAY):
             raise ValueError('no valid CT1 arrival')
     else:
         delta=0.
@@ -117,6 +120,8 @@ def trial(e,tonic,weights,x,scale):
         h=REST_MV+DECAY*(v-REST_MV)
         if h.max()>-45. or not np.isfinite(h).all():
             raise ValueError(('T5 left silent scope',t,h.argmax(),float(h.max())))
+        if emit is not None:
+            emit[t]=h
         if t>=len(e)//2:
             peak=np.maximum(peak,h-REST_MV)
         # Same simultaneous pre-state and reverse delivery order as
