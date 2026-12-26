@@ -269,11 +269,11 @@ def _throttle_frame(model, data, layout, gap):
     if layout == 'tangent':
         torque = (probe.qfrc_actuator - data.qfrc_actuator)[model.jnt_dofadr[knee]]
         axis = unit(np.sign(torque) * np.cross(data.xaxis[knee], center - data.xanchor[knee]))
-    elif layout in ('acceleration', 'level'):
+    elif layout in ('acceleration', 'level', 'grip'):
         jac = np.empty((3, model.nv))
         mj.mj_jac(model, data, jac, None, center, model.geom_bodyid[foot])
         axis = unit(jac @ (probe.qacc - data.qacc))
-        if layout == 'level' and np.any(model.opt.gravity):
+        if layout in ('level', 'grip') and np.any(model.opt.gravity):
             normal = unit(model.opt.gravity)
             # The closest unit direction to the free response among axes
             # with zero gravitational loading at the reference posture.
@@ -287,7 +287,17 @@ def _throttle_frame(model, data, layout, gap):
     local = vertices @ orientation
     position = (local.max(axis=0) + local.min(axis=0)) / 2
     position[0] = local[:, 0].max() + gap + 0.01
-    return orientation @ position, axis, y
+    sites = None
+    if layout == 'grip':
+        # Assemble the hinge on the actual support point. The pad has no
+        # initial preload, even when the source keyframe differs from qpos0.
+        tips = local[:, 0] == local[:, 0].max()
+        world = vertices[tips].mean(axis=0)
+        position[0] = local[:, 0].max() + 0.01
+        toe = model.geom_bodyid[foot]
+        anchor = data.xmat[toe].reshape(3, 3).T @ (world - data.xpos[toe])
+        sites = (model.body(toe).name, anchor, orientation.T @ world - position)
+    return orientation @ position, axis, y, sites
 
 
 def _install_cockpit(root, left_bounds, right_bounds, enabled, throttle_gap, stick_gap, probes,
@@ -325,7 +335,7 @@ def _install_cockpit(root, left_bounds, right_bounds, enabled, throttle_gap, sti
     throttle_pos = (left_high[0] + throttle_gap + 0.01, left_mid[1], left_mid[2])
     alignment = {}
     if throttle_frame is not None:
-        throttle_pos, axis, second = throttle_frame
+        throttle_pos, axis, second, sites = throttle_frame
         alignment['xyaxes'] = _numbers((*axis, *second))
     throttle = ET.SubElement(world, "body", name="throttle_slider", pos=_numbers(throttle_pos), **alignment)
     # For the unloaded translational joint the armature is zero.
@@ -336,6 +346,15 @@ def _install_cockpit(root, left_bounds, right_bounds, enabled, throttle_gap, sti
     ET.SubElement(throttle, "geom", name="throttle_pad", type="box", size="0.01 0.15 0.15",
                   mass=str(slider_mass), contype="0", conaffinity="0", rgba="0.2 0.6 0.8 1")
 
+    if throttle_frame is not None and sites is not None and enabled[0]:
+        name, foot_site, slider_site = sites
+        for parent, pos, label in ((world.find(f".//body[@name='{name}']"), foot_site, 'toe_grip'),
+                                   (throttle, slider_site, 'lever_grip')):
+            ET.SubElement(parent, 'site', name=label, pos=_numbers(pos), size='0.01', rgba='0 0 0 0')
+        # Adopt the existing joint limit's time constant and impedance.
+        ET.SubElement(root.find('equality'), 'connect', name='throttle_grip',
+                      site1='toe_grip', site2='lever_grip', solref='0.001 1', solimp='0.98 0.999 0.005')
+        enabled = (False, enabled[1])  # the grasp solely owns this interface
     _install_stick(world, right_bounds, stick_gap, right_knee, fork_offset_mm)
 
     contacts = root.find("contact")

@@ -1,4 +1,4 @@
-name: Measure the unloaded transverse response and true throttle travel
+name: Measure transmission and constraint violation under a freely rotating mechanical grasp
 on:
   workflow_dispatch:
   push:
@@ -29,10 +29,10 @@ jobs:
           run-id: 52009082059
           name: display-${{ matrix.chemistry }}
           path: parent
-      - run: python -u -m simplified_flight.foreleg_axis ${{ matrix.chemistry }} level
+      - run: python -u -m simplified_flight.foreleg_axis ${{ matrix.chemistry }} grip
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: level-${{ matrix.chemistry }}
+          name: grip-${{ matrix.chemistry }}
           path: vertical/
           if-no-files-found: warn
