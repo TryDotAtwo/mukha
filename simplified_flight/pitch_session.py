@@ -22,7 +22,8 @@ from .thermal_withdrawal import conditional
 from .vertical_archives import fetch,CLOCK,LABELS
 
 
-def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=False):
+def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=False,
+          throttle_damping='stock',display_start=None):
     if (ground and tilt!=0.) or (disconnect_left and not ground):
         raise ValueError('incompatible foreleg and launch setup')
     root.mkdir(exist_ok=True,parents=True)
@@ -39,7 +40,10 @@ def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=Fals
     if arm not in ('sham','warm'): raise ValueError('unknown temperature')
     unit,_=assign(a,root,spec,labels,lock,variant)
     vision=FlightVision.from_files(root/'status.csv',root/'body_ids.npy',ray_profile='mcns')
-    reference=EmbodiedFlight(PitchBench(0.),body(xml,0),_SilentPilot(),(5.,3.)).eyes
+    display={} if display_start is None else dict(front_altimeter=True,wide_altimeter=True,
+                indexed_altimeter=True,altimeter_start_s=display_start)
+    def cabin(angle):return body(xml,angle,throttle_damping=throttle_damping)
+    reference=EmbodiedFlight(PitchBench(0.),cabin(0),_SilentPilot(),(5.,3.),**display).eyes
     mapper=Project(vision,reference,occluded=occluded)
     top=Topology(a,paths,vision,original)
     monitors=sorted(set(top.vpn)|set(MOTOR_BODIES)|set(PPL))
@@ -53,7 +57,7 @@ def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=Fals
     else:
         pilot=ResidentPilot(circuit,a.ids,mapper,thermal=bridge)
         plant=PitchBench(math.radians(tilt))
-    sim=EmbodiedFlight(plant,body(xml,tilt),pilot,(5.,3.))
+    sim=EmbodiedFlight(plant,cabin(tilt),pilot,(5.,3.),**display)
     context=dict(graph=GRAPH_ID,condition=condition,tilt_deg=tilt,occluded=occluded,
         circuit=circuit.identity,vision=mapper.mapper.identity,mode='induction-off',
         preparation='passive neutral spring',receptors='per_arista',dt_s=DT_S,
@@ -63,6 +67,8 @@ def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=Fals
     if ground:
         context.update(actuators=[list(g) for g in pilot.groups],disconnect_left=disconnect_left,
                        twitch='per emitted motor spike',initial='ground',plant_model=plant.snapshot()['model'])
+    if throttle_damping!='stock':context['throttle_damping']=throttle_damping
+    context.update(display)
     return sim,context,monitors
 
 

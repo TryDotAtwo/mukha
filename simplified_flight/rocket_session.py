@@ -93,7 +93,8 @@ def run(args):
     out=args.output
     out.mkdir(exist_ok=True,parents=True)
     sim,context,_=setup(args.inputs,args.condition,0.,reuse=args.reuse,occluded=args.occluded,
-                        ground=True,disconnect_left=args.disconnect_left)
+                        ground=True,disconnect_left=args.disconnect_left,
+                        throttle_damping=args.throttle_damping,display_start=args.display_start)
     if args.no_antenna_drive:
         if args.condition.split('-',1)[0]!='sham':
             raise ValueError('no temperature stimulus when terminal drive is disconnected')
@@ -149,6 +150,8 @@ if __name__=='__main__':
         p.add_argument('--occluded',action='store_true')
         p.add_argument('--disconnect-left',action='store_true')
         p.add_argument('--no-antenna-drive',action='store_true')
+        p.add_argument('--throttle-damping',choices=('stock','critical'),default='stock')
+        p.add_argument('--display-start',type=float,help='Light up indexed altimeter at this time in s')
         p.add_argument('--cut',type=int)
         p.add_argument('--restore',type=Path)
         p.add_argument('--end',type=int,required=True)

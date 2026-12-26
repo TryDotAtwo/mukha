@@ -241,7 +241,7 @@ def _install_stick(world, bounds, gap, pitch_only, fork_offset_mm):
 
 def _install_cockpit(root, left_bounds, right_bounds, enabled, throttle_gap, stick_gap, probes,
                      right_knee, neck_reference_support, right_knee_passive_centering,
-                     right_knee_spring_reference_rad, fork_offset_mm, throttle_return_stiffness):
+                     right_knee_spring_reference_rad, fork_offset_mm, throttle_return_stiffness, throttle_damping):
     world = root.find("worldbody")
     head = world.find(".//body[@name='Head']")
     actuators = root.find("actuator")
@@ -273,10 +273,13 @@ def _install_cockpit(root, left_bounds, right_bounds, enabled, throttle_gap, sti
     left_mid = (left_low + left_high) / 2
     throttle_pos = (left_high[0] + throttle_gap + 0.01, left_mid[1], left_mid[2])
     throttle = ET.SubElement(world, "body", name="throttle_slider", pos=_numbers(throttle_pos))
+    # For the unloaded translational joint the armature is zero.
+    slider_mass = 0.001
+    damping = 0.002 if throttle_damping == "stock" else 2 * np.sqrt(slider_mass * throttle_return_stiffness)
     _passive_joint(throttle, _THROTTLE_JOINT, "1 0 0", "-0.05 0.3",
-                   str(throttle_return_stiffness), "0.002", kind="slide")
+                   str(throttle_return_stiffness), str(damping), kind="slide")
     ET.SubElement(throttle, "geom", name="throttle_pad", type="box", size="0.01 0.15 0.15",
-                  mass="0.001", contype="0", conaffinity="0", rgba="0.2 0.6 0.8 1")
+                  mass=str(slider_mass), contype="0", conaffinity="0", rgba="0.2 0.6 0.8 1")
 
     _install_stick(world, right_bounds, stick_gap, right_knee, fork_offset_mm)
 
@@ -318,6 +321,7 @@ class Cockpit:
         pitch_fork_offset_mm: float = 0.0,
         left_knee_return_offset_rad: float = 0.0,
         throttle_return_stiffness: float = 0.5,
+        throttle_damping: str = "stock",
     ):
         if dt_s != DT_S:
             raise ValueError(f"cockpit clock must be {DT_S} seconds per tick")
@@ -338,6 +342,8 @@ class Cockpit:
             raise ValueError("finite fork offset requires the two-face right-knee profile")
         if not np.isfinite(left_knee_return_offset_rad) or left_knee_return_offset_rad < 0.:
             raise ValueError("left knee return offset must be finite and nonnegative")
+        if throttle_damping not in ("stock", "critical"):
+            raise ValueError("unknown passive throttle damping")
         if not np.isfinite(throttle_return_stiffness) or throttle_return_stiffness <= 0.:
             raise ValueError("throttle return stiffness must be finite and positive")
         config = (relax_time_s, rest_gravity_mm_s2, throttle_gap_mm, stick_gap_mm)
@@ -381,7 +387,7 @@ class Cockpit:
         self._pairs = _install_cockpit(root, left, right, (throttle_contact, stick_contact), throttle_gap_mm,
                                       stick_gap_mm, right_foreleg_diagnostics, right_knee_actuation,
                                       neck_reference_support, right_knee_passive_centering, spring_reference,
-                                      pitch_fork_offset_mm, throttle_return_stiffness)
+                                      pitch_fork_offset_mm, throttle_return_stiffness, throttle_damping)
         xml = ET.tostring(root, encoding="unicode")
         digest = hashlib.sha256(b"flymimic-passive-cockpit-v1\0")
         digest.update(mj.__version__.encode("ascii") + b"\0")

@@ -42,8 +42,8 @@ class Project:
         return idx,r
 
 
-def body(xml,tilt):
-    return prepare_passive_pitch_start(xml,MANIFEST,tilt,spring_reference_rad=0.)
+def body(xml,tilt,*,throttle_damping='stock'):
+    return prepare_passive_pitch_start(xml,MANIFEST,tilt,spring_reference_rad=0.,throttle_damping=throttle_damping)
 
 
 def build(a,vision,topology,unit,reference,xml,angle,arm,steps,monitor,*,occluded=False,transmission=None):
