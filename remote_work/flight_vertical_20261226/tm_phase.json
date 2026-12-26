@@ -1,0 +1,170 @@
+{
+  "artifact": {
+    "name": "tm_phase",
+    "run": 51977603931,
+    "job": 160706448041,
+    "id": 17923317081,
+    "digest": "sha256:88d8b850e736760a936536754e9bbd1c07764639b2174f5f613fc2ae959674d0",
+    "commit": "43bfe7dd022f9b909e08e0b023405f65af101da1"
+  },
+  "input": {
+    "name": "tm_sign",
+    "run": 51976786624,
+    "job": 160703881915,
+    "id": 17922794921,
+    "digest": "sha256:ceeb9d0ea7a75953f1bd7eb0edcc2b3f7c415fe3f9e96a50c34cfdb14053f63e",
+    "commit": "86f1012bfa4ecb3b0266ad490ea11a094fe8155c"
+  },
+  "source_files": {
+    "Tm1": {
+      "bytes": 22803124,
+      "sha256": "991d9ad61ad78c4a73290457b087d4c471de8a2177b52efa68e931bb0427670e"
+    },
+    "Tm2": {
+      "bytes": 19202737,
+      "sha256": "b187dfc061ca10802adc561b12b30768e000461a4c178c53ca87d7aa6d4c1605"
+    },
+    "Tm4": {
+      "bytes": 29203812,
+      "sha256": "68b6564e99c0df73e1534a8410a70ecb4a4dcef0e1c43db9783738e63b322e9d"
+    },
+    "Tm9": {
+      "bytes": 20402866,
+      "sha256": "88b099d0b69dcc6952d6021f9b668307f537507c883ebaa8167a77d5314d4762"
+    }
+  },
+  "hypothesis": "A relative hold at the existing Tm release inputs improves both motion subtypes over unshifted and reversed order.",
+  "phase": {
+    "20": {
+      "apparent_ms": {
+        "Tm1": -50.527055054080925,
+        "Tm2": 50.3732777926276,
+        "Tm4": 37.699919356343095,
+        "Tm9": 108.35637284364802
+      },
+      "additional_ticks": {
+        "Tm1": 0,
+        "Tm2": 1009,
+        "Tm4": 882,
+        "Tm9": 1589
+      }
+    },
+    "40": {
+      "apparent_ms": {
+        "Tm1": -113.37541978119057,
+        "Tm2": -11.965564737422866,
+        "Tm4": -10.354675513280693,
+        "Tm9": 110.03539838074123
+      },
+      "additional_ticks": {
+        "Tm1": 0,
+        "Tm2": 1014,
+        "Tm4": 1030,
+        "Tm9": 2234
+      }
+    },
+    "160": {
+      "apparent_ms": {
+        "Tm1": -46.25123878848918,
+        "Tm2": -27.157589229890892,
+        "Tm4": -16.89287587927037,
+        "Tm9": 61.94035453802975
+      },
+      "additional_ticks": {
+        "Tm1": 0,
+        "Tm2": 191,
+        "Tm4": 294,
+        "Tm9": 1082
+      }
+    }
+  },
+  "directions": {
+    "20": {
+      "T5c": {
+        "responding": 580,
+        "expected": 0,
+        "reversed": 1,
+        "median": -5.895800063748061e-7,
+        "mean_peak_difference_uv": -0.5174266747580907
+      },
+      "T5d": {
+        "responding": 397,
+        "expected": 1,
+        "reversed": 1,
+        "median": 0.003825990130972516,
+        "mean_peak_difference_uv": 11.354637191359648
+      }
+    },
+    "40": {
+      "T5c": {
+        "responding": 580,
+        "expected": 1,
+        "reversed": 1,
+        "median": 4.5903304913867475e-7,
+        "mean_peak_difference_uv": 3.3500324275996163
+      },
+      "T5d": {
+        "responding": 397,
+        "expected": 1,
+        "reversed": 1,
+        "median": 0.007009027860327025,
+        "mean_peak_difference_uv": 18.31216043699441
+      }
+    },
+    "160": {
+      "T5c": {
+        "responding": 580,
+        "expected": 0,
+        "reversed": 0,
+        "median": 0.0010061738785951922,
+        "mean_peak_difference_uv": 5.371204476762666
+      },
+      "T5d": {
+        "responding": 397,
+        "expected": 1,
+        "reversed": 0,
+        "median": 0.0034662358027265413,
+        "mean_peak_difference_uv": 10.193802250685328
+      }
+    },
+    "unshifted": {
+      "T5c": {
+        "responding": 580,
+        "expected": 0,
+        "reversed": 0,
+        "median": 0.00010831144371599094,
+        "mean_peak_difference_uv": 0.32305565798742114
+      },
+      "T5d": {
+        "responding": 397,
+        "expected": 0,
+        "reversed": 0,
+        "median": 0.000033091240521222804,
+        "mean_peak_difference_uv": 0.26114611640708646
+      }
+    },
+    "opposite": {
+      "T5c": {
+        "responding": 580,
+        "expected": 1,
+        "reversed": 0,
+        "median": 0.00011368887603092155,
+        "mean_peak_difference_uv": 1.1151847735407212
+      },
+      "T5d": {
+        "responding": 397,
+        "expected": 1,
+        "reversed": 1,
+        "median": -0.003615785848809124,
+        "mean_peak_difference_uv": -10.809033515926732
+      }
+    }
+  },
+  "unshifted_max_abs_peak_error_mv": [
+    0,
+    0
+  ],
+  "result": "not_supported",
+  "biological_delays_identified": false,
+  "production_change": false
+}
