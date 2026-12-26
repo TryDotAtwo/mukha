@@ -1,0 +1,78 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Alternative chemical annotation policies and peripheral access under the original two hypotheses.",
+  "parent": [
+    "pitch-response-20261226/pitch-response.zip",
+    "thermal-clock-20261226/thermal-clock.zip"
+  ],
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "leg_bound": [
+      "leg.json"
+    ],
+    "pitch_signs-warm-no_current": [
+      "response.npz",
+      "response.json"
+    ],
+    "pitch_signs-sham-no_current": [
+      "response.npz",
+      "response.json"
+    ],
+    "pitch_signs-warm-per_cell": [
+      "response.npz",
+      "response.json"
+    ],
+    "pitch_signs-sham-per_cell": [
+      "response.npz",
+      "response.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "leg_bound",
+      "run": 52000615654,
+      "job": 160779765162,
+      "id": 17932965047,
+      "digest": "sha256:5ac550b004e6d8274d80755dcc19239bdf4c63f5da4fb9d0320bc335d8c70089",
+      "commit": "9a477ef39154485f1c379697041a6981d261332a"
+    },
+    {
+      "name": "pitch_signs-warm-no_current",
+      "run": 52000934524,
+      "job": 160780769907,
+      "id": 17932183682,
+      "digest": "sha256:4e76a162a9660c14e46e33a210467b133000e28cc646cb52b510e73578caa7a8",
+      "commit": "aba8ab86f395b315a09ee9cdeb4593680e53069a"
+    },
+    {
+      "name": "pitch_signs-sham-no_current",
+      "run": 52000934524,
+      "job": 160780770135,
+      "id": 17932102473,
+      "digest": "sha256:c867d0c8a46b3f9474ccc1b128a61f78a86734a540333753ae28ebfbb1ba2dfc",
+      "commit": "aba8ab86f395b315a09ee9cdeb4593680e53069a"
+    },
+    {
+      "name": "pitch_signs-warm-per_cell",
+      "run": 52000934524,
+      "job": 160780770178,
+      "id": 17932911102,
+      "digest": "sha256:a2266880e478fd514a9a1f46cb0e666e37777784196569d2913f884f45d4fba8",
+      "commit": "aba8ab86f395b315a09ee9cdeb4593680e53069a"
+    },
+    {
+      "name": "pitch_signs-sham-per_cell",
+      "run": 52000934524,
+      "job": 160781922323,
+      "id": 17932688757,
+      "digest": "sha256:7d1e0b659209fbc7937d1c2de6a2337513b3d30082bf0c155ffe6ef342ecad0e",
+      "commit": "aba8ab86f395b315a09ee9cdeb4593680e53069a"
+    }
+  ]
+}

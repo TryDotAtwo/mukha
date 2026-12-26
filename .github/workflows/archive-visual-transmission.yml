@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs]
         default: transmission
   push:
     branches: [main]
@@ -22,6 +22,7 @@ on:
       - 'remote_work/flight_vertical_20261226/loop_manifest.json'
       - 'remote_work/flight_vertical_20261226/response_manifest.json'
       - 'remote_work/flight_vertical_20261226/motor_manifest.json'
+      - 'remote_work/flight_vertical_20261226/signs_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -78,7 +79,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/motor_manifest.json'; then
             DATASET=motor
           fi
-          if [[ "$DATASET" == motor ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/signs_manifest.json'; then
+            DATASET=signs
+          fi
+          if [[ "$DATASET" == signs ]]; then
+            echo 'ZIP_NAME=pitch-chemistry.zip' >> "$GITHUB_ENV"
+            echo 'TAG=pitch-chemistry-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=signs_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · chemical uncertainty and leg afferent limits' >> "$GITHUB_ENV"
+            echo 'NOTES=Four matched intervention-free tests on the same geometry, plus upper envelopes of peripheral drive. No acquired behavior. [Results](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/SIGNS.md) · [Sources](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/signs_manifest.json).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == motor ]]; then
             echo 'ZIP_NAME=pitch-motor.zip' >> "$GITHUB_ENV"
             echo 'TAG=pitch-motor-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
