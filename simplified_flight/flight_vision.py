@@ -149,7 +149,23 @@ class FlightVision:
                 _EyeSampler(_angles_deg(hexes[mask], sign, author_vertical=author_vertical)[self._known[mask]],
                             self.image_shape)
                 for mask, sign in ((self._left, 1.), (self._right, -1.)))
-        self.identity = hashlib.sha256(json.dumps(self.metadata(), sort_keys=True).encode("utf-8")).hexdigest()
+        # Derived angle statistics can differ across libm implementations.
+        # Pin the source files, transformation and column selection instead.
+        config = self.metadata()
+        if self._registration is not None:
+            from .column_rays import BLOBS
+            config["registration"] = self.registration_configuration(config["registration"])
+            config["upstream_blobs"] = BLOBS
+        self.identity = hashlib.sha256(json.dumps(config, sort_keys=True).encode("utf-8")).hexdigest()
+
+    @staticmethod
+    def registration_configuration(registration):
+        import copy
+        descriptor = copy.deepcopy(registration)
+        for side in descriptor["coverage"].values():
+            side.pop("longitude_median_deg")
+            side.pop("elevation_extent_deg")
+        return descriptor
 
     def metadata(self):
         result = {"schema": _SCHEMA, "biological_acceptance": False,

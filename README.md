@@ -17,7 +17,9 @@ The [2026-12-26 report](remote_work/flight_dual_20261226/RESULT.md) traces two p
 
 [Conditional transmission](remote_work/flight_dual_20261226/TRANSMISSION.md) tested the recorded VS signal without giving the receiver a stationary comparison scene. In an isolated descending cell, interspike intervals distinguish the two pitch directions at every tested phase. Negative pitch still reproduces the stationary train. The [event arrays and timing controls](https://github.com/TryDotAtwo/mukha/releases/tag/visual-transmission-20261226) cover prescribed input with induction disabled.
 
-The [matched vertical motion tests](remote_work/flight_vertical_20261226/RESULT.md) compare the right T4 and T5 pathways at a fixed gaze. Both tilts produce distinct interval sequences in the conditional receiver, but neither optical projection yields the expected velocity preference at the preset engineering threshold. The [Tm flash comparison](remote_work/flight_vertical_20261226/TM_SIGN.md) identifies a missing negative response. [Generated arrays](https://github.com/TryDotAtwo/mukha/releases/tag/vertical-vision-20261226).
+The [matched vertical motion tests](remote_work/flight_vertical_20261226/RESULT.md) compare the right T4 and T5 pathways at a fixed gaze. Both tilts produce distinct interval sequences in the conditional receiver, but no T4/T5 exceeded the criterion in the original calculation without CT1. The [Tm flash comparison](remote_work/flight_vertical_20261226/TM_SIGN.md) identifies a missing negative response. [Generated arrays](https://github.com/TryDotAtwo/mukha/releases/tag/vertical-vision-20261226).
+
+The [CT1 intervention](remote_work/flight_vertical_20261226/CT1.md) and [bilateral eye coordinates](remote_work/flight_vertical_20261226/RAYS.md) produce above-threshold selectivity in a subset of T5. VS still responds with the wrong sign to upward motion. [Input bounds](remote_work/flight_vertical_20261226/TM_ENVELOPE.md) exclude a fix through upstream drive alone for the selected L2/L3 to Tm pathways. These are regional hypotheses. [CT1 and VS release](https://github.com/TryDotAtwo/mukha/releases/tag/ct1-vertical-20261226).
 
 ## Implemented
 

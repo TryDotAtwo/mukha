@@ -4,6 +4,7 @@ Use an all-column optical census as a counterfactual only. The motion
 experiment sees exactly the actual registered cells. Commanded neck
 torques are physical visibility controls, never a learned action.
 """
+from hashlib import sha256
 import json
 from pathlib import Path, PurePosixPath
 import tarfile
@@ -18,8 +19,9 @@ from .binocular_gaze_envelope import (DURATION_TICKS, FLOOR_MV, reached_gazes,
 from .binocular_reafference_check import WindowBlocked, fly_prefix
 from .column_rays import read_map, SOURCE
 from .flight_vision import FlightVision, _EyeSampler
-from .retinal_vertical import (ARMS, GRAPH_ID, camera, pitch_exposures, published,
+from .retinal_vertical import (ARMS, GRAPH_ID, TOLERANCE, camera, pitch_exposures, published,
                                reference)
+from .resident_ort_pilot import AdaptedFlightVision
 from .right_pitch_train_check import _cockpit
 
 
@@ -116,6 +118,32 @@ def atlas_metrics(anat,atlas,vision,scenes,covered,gain):
     return report,traces
 
 
+def compare_input(scenes,opt,vision):
+    """Validate the actual consumer, including projection order and full held input."""
+    path,=Path('recorded').rglob('mcns.npz')
+    projector=AdaptedFlightVision(vision,scenes[0][0],
+                baseline_scope=opt['projector']['baseline_scope'],
+                contrast_gain=opt['projector']['contrast_gain'])
+    errors={}
+    with np.load(path,allow_pickle=False) as parent:
+        if not np.array_equal(parent['retina'],vision.body_ids) or not np.array_equal(
+                parent['mapped'],vision._known):
+            raise ValueError('different input ordering or column mask')
+        for name,movie in zip(ARMS,scenes,strict=True):
+            drive=np.array([projector.project(f)[1] for f in movie])
+            target=parent[name+'_drive']
+            if (drive.dtype!=target.dtype or drive.shape!=target.shape):
+                raise ValueError(('different input layout',name))
+            delta=abs(drive-target)
+            i,j=np.unravel_index(delta.argmax(),delta.shape)
+            if not delta[i,j]<=TOLERANCE:
+                raise ValueError(('input disagreement',name,int(movie[i].tick),int(vision.body_ids[j]),
+                                  float(target[i,j]),float(drive[i,j])))
+            errors[name]=dict(shape=list(drive.shape),max_abs_error_mv=float(delta[i,j]))
+    print('PROJECTED_INPUT',json.dumps(errors),flush=True)
+    return errors
+
+
 def measure(opt,frames,pose,center,anat,atlas,vision,*,original):
     geometry={**opt,'camera_origin_mm':[p.position_mm for p in pose],
               'camera_rotation':[p.rotation for p in pose],'optical_center_mm':list(center)}
@@ -123,7 +151,8 @@ def measure(opt,frames,pose,center,anat,atlas,vision,*,original):
     # Replay the exact launch schedule and neutral control in this eye pose.
     scenes=pitch_exposures(geometry,frames,check_parent=original)
     covered=pitch_exposures(geometry,frames,check_parent=False,optics_override=blocked)
-    return atlas_metrics(anat,atlas,vision,scenes,covered,opt['projector']['contrast_gain'])
+    checks=compare_input(scenes,opt,vision) if original else None
+    return (*atlas_metrics(anat,atlas,vision,scenes,covered,opt['projector']['contrast_gain']),checks)
 
 
 def draw(poses,output):
@@ -184,20 +213,34 @@ def run(root,output):
     atlas=project_all(read_map(),vision.image_shape)
     optics,pose=camera(opt)
     old=json.loads((ROOT/'remote_work/flight_vertical_20261226/ray_transfer.json').read_text())
-    if old['vision_identity']!=vision.identity:
-        raise ValueError('changed eye model')
+    actual=vision.metadata()['registration']
+    if vision.registration_configuration(actual)!=vision.registration_configuration(old['registration']):
+        raise ValueError('changed source or selection')
+    previous=vision.metadata()
+    previous['registration']=old['registration']
+    if sha256(json.dumps(previous,sort_keys=True).encode()).hexdigest()!=old['vision_identity']:
+        raise ValueError('non-summary field of the original calibration changed')
+    changes={}
+    for side,spec in actual['coverage'].items():
+        for k,v in spec.items():
+            ref=old['registration']['coverage'][side][k]
+            if v!=ref:
+                changes[side+'_'+k]=[ref,v]
+    print('ANGLE_STATS',json.dumps(changes),flush=True)
     evidence={}
     report=dict(graph=GRAPH_ID,mujoco=mujoco.__version__,atlas=SOURCE,license='CC BY-SA 4.0',
                 order=['positive','negative','both arms'],window='above floor on at least one exposure',
                 floor_mv=FLOOR_MV,arm_order=ARMS,poses=evidence,learned_gaze=False)
     output.mkdir(exist_ok=True)
+    report.update(eye_identity=vision.identity,angle_summary_changes=changes)
     images={}
     def save(name,pose,center,state=None,motor=None):
-        info,scenes=measure(opt,frames,pose,center,anat,atlas,vision,original=name=='original')
+        info,scenes,checks=measure(opt,frames,pose,center,anat,atlas,vision,original=name=='original')
         entry=dict(eyes=info,neck_rad=list(state.neck_rad) if state is not None else opt['fixed_neck_rad'],
                    command=[motor.neck_yaw,motor.neck_pitch] if motor is not None else None,
                    origin=[p.position_mm for p in pose],rotation=[p.rotation for p in pose])
         if name=='original':
+            report['projection_comparison']=checks
             actual=np.stack([r['any_nonzero_r16'] for r in info.values()],axis=1)
             target=old['profiles']['mcns']['retina']
             if not np.array_equal(actual,[target['positive'],target['negative']]):
