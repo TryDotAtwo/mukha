@@ -56,8 +56,18 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
 
 class Topology:
     """Bind once. Every replaced pair has one graded owner."""
-    def __init__(self,a,paths,vision,labels,*,apl_map=None):
+    def __init__(self,a,paths,vision,labels,*,apl_map=None,on_path='point'):
         vs,lpi,dn,extension,rates,vpn=extended(a,paths,labels)
+        self.on_path=on_path
+        self.on_edges=()
+        if on_path=='direct':
+            from .l1_on import direct
+            transfer,rate=direct(a,labels)
+            self.on_edges=tuple(transfer[1])
+            extension=extension+[transfer]
+            rates[transfer[0]]=rate
+        elif on_path!='point':
+            raise ValueError('unknown L1 transmission')
         ids,_,_,operators,_,excluded=layouts(a,paths,vision.body_ids,extend=extension)
         rows=np.array([a.lookup[b] for b in ids],np.intp)
         self.operators=[]
