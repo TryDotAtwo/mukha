@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic]
         default: anatomy
   push:
     paths:
@@ -36,7 +36,7 @@ jobs:
       - name: Locate the retinal input boundary or measure a selected pathway
         id: measurement
         env:
-          EXPERIMENT: ${{ inputs.experiment || 'anchors' }}
+          EXPERIMENT: ${{ inputs.experiment || 'tonic' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -52,6 +52,7 @@ jobs:
             fi
             case "$EXPERIMENT" in
               anchors) module=retinal_anchors ;;
+              tonic) module=tonic_cut ;;
               thermal_access) module=thermal_access ;;
               gaze) module=registered_gaze ;;
               capacity) module=tm_capacity ;;
