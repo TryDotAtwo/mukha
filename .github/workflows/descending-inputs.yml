@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors]
         default: anatomy
   push:
     paths:
@@ -33,10 +33,10 @@ jobs:
           github-token: ${{ github.token }}
           name: rays
           path: recorded
-      - name: Measure selected pathway or certify thermal access
+      - name: Locate the retinal input boundary or measure a selected pathway
         id: measurement
         env:
-          EXPERIMENT: ${{ inputs.experiment || 'thermal_access' }}
+          EXPERIMENT: ${{ inputs.experiment || 'anchors' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -45,12 +45,13 @@ jobs:
             echo "name=vertical" >> "$GITHUB_OUTPUT"
             python -u -m simplified_flight.vertical_input_replay
           elif [[ "$EXPERIMENT" != "anatomy" ]]; then
-            if [[ "$EXPERIMENT" == gaze ]]; then
+            if [[ "$EXPERIMENT" == gaze || "$EXPERIMENT" == anchors ]]; then
               python -m pip install --quiet mujoco==3.14.0 matplotlib==3.10.7 scipy==1.15.3 Pillow==11.3.0
             else
               python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
             fi
             case "$EXPERIMENT" in
+              anchors) module=retinal_anchors ;;
               thermal_access) module=thermal_access ;;
               gaze) module=registered_gaze ;;
               capacity) module=tm_capacity ;;
