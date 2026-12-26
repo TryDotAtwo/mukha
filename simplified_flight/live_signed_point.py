@@ -89,7 +89,8 @@ class Topology:
 
 
 class LivePoint:
-    def __init__(self,topology,unit,monitor):
+    def __init__(self,topology,unit,monitor,*,transmission=None):
+        self.transmission=transmission
         self.topology=topology
         self.tick=0
         self.valid=True
@@ -150,6 +151,10 @@ class LivePoint:
                 self.ready[fired]=t+REFRACTORY
                 if self.ready[NONREFRACTORY_ROW]==t+REFRACTORY:
                     self.ready[NONREFRACTORY_ROW]=t
+            if self.transmission is not None:
+                # Intervention acts on delayed point transmission only.
+                # Resets, recorded emissions and graded owners see actual activity.
+                self.count[s]=self.transmission.replace(t,self.queued[s],int(self.count[s]))
             self.volts.append(self.v[self.monitor])
             self.tick+=1
         self.valid=True

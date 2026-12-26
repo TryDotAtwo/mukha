@@ -31,7 +31,10 @@ CONTROLS=('https://github.com/TryDotAtwo/mukha/releases/download/passive-and-tor
           'a0ae6db861c007e023245f0c8810c2d8fe0e3b69c0e905696fcef31929649be0')
 LOOP=('https://github.com/TryDotAtwo/mukha/releases/download/live-pitch-20261226/live-pitch.zip',
       'e3eb8c4700ec2e97682516af247ac75082fade54983498ab0f7965d58e5dc23f')
+RESPONSE=('https://github.com/TryDotAtwo/mukha/releases/download/pitch-response-20261226/pitch-response.zip',
+          '7ab78b96723d349fa91ea5fe8a1614cb4e353b174f987472ac132fcfc482045f')
 SOURCES={
+    'pitch_clamp': (CLOCK,LABELS),
     'pitch_response': (CLOCK,LABELS),
     'mechanical_review': (CLOCK, EVENTS+LABELS),
     'live_thermal': (CLOCK, EVENTS+LABELS),

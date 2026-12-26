@@ -46,10 +46,10 @@ def body(xml,tilt):
     return prepare_passive_pitch_start(xml,MANIFEST,tilt,spring_reference_rad=0.)
 
 
-def build(a,vision,topology,unit,reference,xml,angle,arm,steps,monitor,*,occluded=False):
+def build(a,vision,topology,unit,reference,xml,angle,arm,steps,monitor,*,occluded=False,transmission=None):
     # Only a rendered pair of eye images and the seven physical temperature
     # channels cross into this neural runtime. Contact force is recorded only.
-    circuit=LivePoint(topology,unit,[a.lookup[b] for b in monitor])
+    circuit=LivePoint(topology,unit,[a.lookup[b] for b in monitor],transmission=transmission)
     proj=Project(vision,reference,occluded=occluded)
     thermal=AristaTonicProbe(a.ids,allocation='per_arista')
     pilot=ResidentPilot(circuit,a.ids,proj,thermal=thermal)
