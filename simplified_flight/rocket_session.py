@@ -155,8 +155,8 @@ if __name__=='__main__':
         p.add_argument('--throttle-axis',choices=('longitudinal','tangent','acceleration','level','grip'),default='longitudinal')
         p.add_argument('--display-start',type=float,help='Light up indexed altimeter at this time in s')
         p.add_argument('--apl-map',type=Path,help='Use verified APL projection for fast local inhibition only')
-        p.add_argument('--on-path',choices=('point','direct'),default='point',
-                       help='L1 to Mi1/Tm3 transmission, direct is an uncalibrated GluCl hypothesis')
+        p.add_argument('--on-path',choices=('point','direct','relay'),default='point',
+                       help='L1 to Mi1/Tm3. Relay also uses nonspiking cholinergic outputs. Uncalibrated')
         p.add_argument('--cut',type=int)
         p.add_argument('--restore',type=Path)
         p.add_argument('--end',type=int,required=True)

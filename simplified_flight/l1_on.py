@@ -23,3 +23,26 @@ def direct(a,labels):
             raise ValueError(('no signed direct pairs for',kind))
         pairs.extend(selected)
     return ('L1_GluCl',pairs,GLUCL_REVERSAL_MV),GLUCL_MAX_RATE_PER_CONTACT_MS
+
+
+def relay_outputs(a,labels,point):
+    """All outputs, including recurrence. No selection by postsynaptic behavior."""
+    from .t5_vs_opponency import ACH_REVERSAL_MV,ACH_MAX_RATE_PER_CONTACT_MS
+    from .retinal_vertical import PARAMETERS
+    import numpy as np
+
+    graded=np.array([a.kind[int(b)] in TARGETS for b in a.ids],dtype=bool)
+    edges=np.flatnonzero(graded[a.src])
+    src=np.asarray(a.src[edges],dtype=np.intp)
+    dst=np.searchsorted(a.ptr,edges,side='right')-1
+    counts=point[edges].copy()
+    nt=Counter(labels[j] for j in np.unique(src))
+    print('ON_RELEASE',int(graded.sum()),len(edges),int(counts.sum()),len(np.unique(dst)),
+          dict(nt),flush=True)
+    if not len(edges) or set(nt)!={'acetylcholine'} or np.any(counts<=0):
+        raise ValueError('relay transmitter or ownership conflict')
+    config=dict(PARAMETERS,chloride_mv=ACH_REVERSAL_MV,
+                max_rate_per_contact_ms=ACH_MAX_RATE_PER_CONTACT_MS)
+    point[edges]=0
+    graded.flags.writeable=False
+    return graded,(src,dst,counts,config)

@@ -1,4 +1,4 @@
-name: Test the direct L1 response against registered full-field voltage polarity
+name: Test nonspiking Mi1 and Tm3 output on the original graph
 on:
   workflow_dispatch:
   push:
@@ -18,9 +18,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --quiet numpy==2.1.3 pyarrow==19.0.1 mujoco==3.14.0 scipy==1.15.3 Pillow==11.3.0 numba==0.61.2
-      - run: python -u -m simplified_flight.l1_flash
+      - run: python -u -m simplified_flight.l1_flash --on-path relay
       - uses: actions/upload-artifact@v4
         with:
-          name: l1-direct
+          name: l1-relay
           path: vertical/
           if-no-files-found: error

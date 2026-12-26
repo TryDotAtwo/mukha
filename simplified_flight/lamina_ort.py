@@ -137,19 +137,23 @@ class LaminaOrt:
 
     def advance(self, tick, pre_mv, post_mv):
         """Update using compact vectors ordered as source_indices, target_indices."""
+        post = _voltages(post_mv, len(self.target_indices), "Ort target voltage")
+        self.advance_channels(tick, pre_mv)
+        return self._voltage_step(post, self._conductance)
+
+    def advance_channels(self, tick, pre_mv):
+        """Advance the release and receptor state once, without applying a voltage."""
         tick = _tick(tick)
         if tick != self.tick:
             raise ValueError(f"Ort expected tick {self.tick}, received {tick}")
         next_tick = _tick(tick + 1)
         pre = _voltages(pre_mv, len(self.source_indices), "Ort source voltage")
-        post = _voltages(post_mv, len(self.target_indices), "Ort target voltage")
         self._release += self._release_step * (self._sigmoid(pre) - self._release)
         slots = len(self._history)
         self._history[tick % slots] = self._release
         arrival = self._route(self._history[(tick - self._delay) % slots])
         self._conductance += self._receptor_step * (arrival - self._conductance)
         self.tick = next_tick
-        return self._voltage_step(post, self._conductance)
 
     def checkpoint(self):
         return OrtCheckpoint(self.config_sha256, self.tick, self._release.copy(),

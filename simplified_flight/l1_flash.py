@@ -18,7 +18,7 @@ from .plant import RocketPlant
 from .point_frontier import chemistry
 from .resident_ort_pilot import AdaptedFlightVision
 from .retinal_vertical import GRAPH_ID,published
-from .thermal_escape_replay import DT_MS,REST,A,THRESHOLD
+from .thermal_escape_replay import DT_MS,REST,A,THRESHOLD,DELAY
 
 FLASH_MS=200     # first full-field flash in Fig. 2A (light from dark)
 INTERVALS=2      # equal duration stimulus and recovery for this diagnostic
@@ -42,6 +42,9 @@ def optical(vision):
 def measure(a,graph,vision,gain):
     idx,high,mapper=optical(vision)
     sub={'R1-6':list(map(int,vision.body_ids))}
+    relay=graph.on_path=='relay'
+    if relay:
+        sub['T4']=sorted(b for b,k in a.kind.items() if k in ('T4a','T4b','T4c','T4d'))
     sub.update({k:sorted(b for b,kind in a.kind.items() if kind==k) for k in ('L1','L2',*TARGETS)})
     all_ids=list(dict.fromkeys(b for v in sub.values() for b in v))
     lookup={b:i for i,b in enumerate(all_ids)}
@@ -54,11 +57,43 @@ def measure(a,graph,vision,gain):
     empty=np.empty(0,np.intp)
     drive=np.zeros((chunk,len(a.ids)))
     first=None
+    transmission=None
+    # A retinal voltage is sampled at tick 0. Each postsynaptic change
+    # can be sampled by the next emitter only on the following tick.
+    earliest=3*DELAY+2
+    if relay:
+        route=point.owners[-1][0]
+        resting=route.baseline_conductance_rate_per_ms
     while point.tick<steps:
         tick=point.tick
         end=min(steps,tick+chunk,flash if tick<flash else steps)
+        if relay:
+            if tick<earliest:
+                end=min(end,earliest)
+            elif tick==earliest:
+                end=tick+1
+                if not np.array_equal(route.conductance_rate_per_ms,resting):
+                    raise ArithmeticError('relay delivery ahead of the third delay')
+                src,dst,counts,config=graph.operators[-1]
+                state=route.checkpoint()
+                release=state.history[(tick-DELAY)%len(state.history)]
+                # Independent sum on the original edges at the first active tick.
+                whole=np.bincount(dst,counts*config['max_rate_per_contact_ms']*
+                    release[np.searchsorted(route.source_indices,src)],minlength=len(a.ids))
+                expected=resting-np.expm1(-DT_MS/config['receptor_tau_ms'])*(
+                    whole[route.target_indices]-resting)
         drive[:,idx]=high if tick<flash else 0.
         point.advance(tick,drive[:end-tick],induction=0,observe_nodes=empty)
+        if relay and tick==earliest:
+            actual=route.conductance_rate_per_ms
+            np.testing.assert_allclose(actual,expected,rtol=1e-10,atol=1e-8)
+            m=actual!=resting
+            if not m.any():raise ArithmeticError('missing delayed relay release')
+            transmission=dict(arrival_tick=tick,targets=int(m.sum()),pairs=len(src),
+                contacts=int(counts.sum()),t4_arrivals=int(np.isin(
+                a.ids[route.target_indices[m]],sub['T4']).sum()),peak_delta=float(abs(actual-resting).max()),
+                max_error=float(abs(actual-expected).max()))
+            print('ON_ARRIVAL',transmission,flush=True)
         if point.journal:
             t,b=point.journal[0]
             first=dict(tick=t,body=b,kind=a.kind[b],same_tick=sum(i==t for i,_ in point.journal))
@@ -72,7 +107,10 @@ def measure(a,graph,vision,gain):
     events,history=point.evidence()
     v=history[:end]-REST
     if not len(v) or not np.isfinite(v).all():raise ValueError('no finite quiet prefix')
-    summary=dict(graph=GRAPH_ID,source='https://pmc.ncbi.nlm.nih.gov/articles/PMC4243710/',
+    if relay and (np.any(point.ready[graph.continuous]) or
+        any(graph.continuous[a.lookup[int(b)]] for _,b in events)):
+        raise ArithmeticError('nonspiking relay emitted a point event')
+    summary=dict(graph=GRAPH_ID,on_path=graph.on_path,release=transmission,source='https://pmc.ncbi.nlm.nih.gov/articles/PMC4243710/',
         nodes=len(a.ids),pairs=len(a.weights),graded=graph.owned,
         circuit=point.identity,eye=mapper.identity,lit=int((high>0).sum()),illumination='relative only, dark to white',
         dt_ms=DT_MS,flash=flash,planned_ticks=steps,silent_ticks=end,first_event=first,
@@ -93,8 +131,11 @@ def measure(a,graph,vision,gain):
                   recovery_mean_max=float(leave.max()) if len(leave) else None)
         if kind in TARGETS:
             other=set()
-            for src,dst,n,config in graph.operators[:-1]:
+            for src,dst,n,config in graph.operators[:-(2 if relay else 1)]:
                 other.update(set(map(int,a.ids[dst]))&set(ids))
+            if relay:
+                item['crossing_without_reset']=int(((REST+A*data)>THRESHOLD).any(0).sum())
+                item['recurrent_targets']=len(set(map(int,a.ids[graph.operators[-1][1]]))&set(ids))
             item.update(direct_targets=len(set(ids)&destinations),other_graded_inputs=len(other),
                         light_positive=int((data[:flash]>0).any(0).sum()),
                         recovery_negative=int((data[flash:]<0).any(0).sum()) if len(leave) else None)
@@ -107,6 +148,9 @@ def measure(a,graph,vision,gain):
         arrays[kind+'_last_mv']=data[-1]
     if first:
         verdict='point_threshold_interrupted'
+    elif relay:
+        verdict='relay_offset_negative' if all(summary['groups'][k]['recovery_mean_min']<0
+                  for k in TARGETS) else 'relay_missing_opposite_phase'
     elif any(s['other_graded_inputs'] for k,s in summary['groups'].items() if k in TARGETS):
         verdict='multiple_graded_routes'
     else:
@@ -117,7 +161,7 @@ def measure(a,graph,vision,gain):
     return summary,arrays
 
 
-def run():
+def run(on_path='direct'):
     root,out=Path('resources'),Path('vertical')
     root.mkdir(exist_ok=True)
     out.mkdir(exist_ok=True)
@@ -125,11 +169,15 @@ def run():
     spec,labels,lock=chemistry(a,root)
     unit,_=assign(a,root,spec,labels,lock,'no_current')
     vision=FlightVision.from_files(root/'status.csv',root/'body_ids.npy',ray_profile='mcns')
-    graph=Topology(a,paths,vision,labels,on_path='direct')
+    graph=Topology(a,paths,vision,labels,on_path=on_path)
     summary,arrays=measure(a,graph,vision,unit)
     summary.update(chemistry=lock,unknown_point_current=0)
     (out/'on_flash.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     np.savez_compressed(out/'on_flash.npz',**arrays)
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser()
+    p.add_argument('--on-path',choices=('direct','relay'),default='direct')
+    run(**vars(p.parse_args()))

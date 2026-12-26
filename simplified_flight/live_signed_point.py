@@ -20,7 +20,7 @@ from .thermal_escape_replay import A,B,C,REST,RESET,REFRACTORY,THRESHOLD,DT_MS,D
 
 
 @njit
-def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,stimulus):
+def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,stimulus,continuous):
     s=t%DELAY
     if count[s]:
         if outgoing:
@@ -46,7 +46,7 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
             raise ValueError('nonfinite physical drive')
         if t>=ready[j]:
             v[j]=REST+A*(v[j]-REST)+C*g[j]
-            if v[j]>THRESHOLD:
+            if v[j]>THRESHOLD and not continuous[j]:
                 queued[s,count[s]]=j
                 count[s]+=1
             g[j]=B*g[j]+inbox[j]
@@ -60,7 +60,7 @@ class Topology:
         vs,lpi,dn,extension,rates,vpn=extended(a,paths,labels)
         self.on_path=on_path
         self.on_edges=()
-        if on_path=='direct':
+        if on_path in ('direct','relay'):
             from .l1_on import direct
             transfer,rate=direct(a,labels)
             self.on_edges=tuple(transfer[1])
@@ -88,12 +88,20 @@ class Topology:
             self.operators.append((source,target,n,config))
         if owned!=int(excluded.sum()):
             raise ValueError('graded count')
+        self.continuous=np.zeros(len(a.ids),bool)
+        if on_path=='relay':
+            from .l1_on import relay_outputs
+            self.continuous,operator=relay_outputs(a,labels,point)
+            self.operators.append(operator)
+            owned+=len(operator[0])
+        self.continuous.flags.writeable=False
         self.apl=None
         if apl_map is not None:
             from .apl_cable import bind
             self.apl=bind(a,apl_map)
             boundary,physical=self.apl
-            if (np.isin(rows,list(physical)).any() or
+            if (any(np.isin(np.asarray(key),list(physical)).any()
+                    for op in self.operators for key in op[:2]) or
                 not np.array_equal(point[boundary.edge_id],boundary.edge_count)):
                 raise ValueError('APL contact owner conflict')
             point[boundary.edge_id]=0
@@ -157,6 +165,14 @@ class LivePoint:
                 'point-refractory-all-v2',tuple(o.config_sha256 for o,_ in self.owners))
         signature=sha256(repr(config).encode('utf8'))
         signature.update(self.units.astype('<f8',copy=False))
+        self.joint=None
+        if topology.on_path=='relay':
+            from .joint_graded import JointGraded
+            self.joint=JointGraded(self.owners,topology.operators)
+            signature.update(b'nonspiking-joint-tonic-v1')
+            signature.update(topology.continuous)
+            if self.transmission is not None:
+                raise ValueError('external point replacement cannot attest nonspiking outputs')
         self.feedback=None
         if topology.apl is not None:
             from .apl_feedback import LocalFeedback,CONFIG
@@ -199,6 +215,9 @@ class LivePoint:
                 emitted=state.tick-1-((state.tick-1-s)%DELAY)
                 if DELAY<=REFRACTORY and np.any(state.ready[ids]!=emitted+REFRACTORY):
                     raise ValueError('pending event does not match last spike time')
+        mask=self.topology.continuous
+        if np.any(state.ready[mask]) or any(mask[q].any() for q in state.pending):
+            raise ValueError('nonspiking cells cannot be refractory or queued')
         owners=[]
         for item,(owner,tonic) in zip(state.graded,self.owners,strict=True):
             clone=deepcopy(owner)
@@ -246,16 +265,19 @@ class LivePoint:
                 s=t%DELAY
                 self.feedback.advance(t,self.queued[s,:self.count[s]],self.inbox)
             _prepare(t,top.outgoing,r.indptr,r.indices,r.data,self.units,self.queued,self.count,
-                     self.activity,self.v,self.g,self.ready,self.inbox,stim)
+                     self.activity,self.v,self.g,self.ready,self.inbox,stim,top.continuous)
             # All emitters see the same voltage before deliveries. A point
             # threshold was tested before adding either drive or graded kick.
-            kicks=[]
-            for owner,tonic in self.owners:
-                dst=owner.target_indices
-                step=owner.advance(t,self.v[owner.source_indices],self.v[dst])-tonic
-                kicks.append((dst,step*(self.ready[dst]<=t)))
-            for dst,step in reversed(kicks):
-                self.v[dst]+=step
+            if self.joint is not None:
+                self.joint.deliver(t,self.owners,self.v,self.ready)
+            else:
+                kicks=[]
+                for owner,tonic in self.owners:
+                    dst=owner.target_indices
+                    step=owner.advance(t,self.v[owner.source_indices],self.v[dst])-tonic
+                    kicks.append((dst,step*(self.ready[dst]<=t)))
+                for dst,step in reversed(kicks):
+                    self.v[dst]+=step
             s=t%DELAY
             fired=self.queued[s,:self.count[s]]
             if len(fired):
