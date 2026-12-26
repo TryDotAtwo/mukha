@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input, active_vs]
         default: anatomy
   push:
     paths:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        background: ${{ fromJSON((inputs.experiment || 'kc_input') == 'active_eye' && '["sham","warm"]' || '["single"]') }}
+        background: ${{ fromJSON(contains(fromJSON('["active_eye","active_vs"]'), inputs.experiment || 'active_vs') && '["sham","warm"]' || '["single"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -36,7 +36,7 @@ jobs:
         id: measurement
         env:
           BACKGROUND: ${{ matrix.background }}
-          EXPERIMENT: ${{ inputs.experiment || 'kc_input' }}
+          EXPERIMENT: ${{ inputs.experiment || 'active_vs' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -59,6 +59,8 @@ jobs:
             case "$EXPERIMENT" in
               kc_input) python -m pip install --quiet numba==0.61.2
                         module=thermal_kc_input ;;
+              active_vs) python -m pip install --quiet numba==0.61.2
+                         module=active_vs_transfer ;;
               active_eye) python -m pip install --quiet numba==0.61.2
                           module=active_visual_transfer ;;
               stick) module=thermal_stick ;;
@@ -93,7 +95,7 @@ jobs:
               retina) module=retinal_vertical ;;
               *) exit 2 ;;
             esac
-            if [[ "$EXPERIMENT" == active_eye ]]; then
+            if [[ "$EXPERIMENT" == active_eye || "$EXPERIMENT" == active_vs ]]; then
               echo "name=$EXPERIMENT-$BACKGROUND" >> "$GITHUB_OUTPUT"
             else
               echo "name=$EXPERIMENT" >> "$GITHUB_OUTPUT"

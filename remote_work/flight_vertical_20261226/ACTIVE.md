@@ -58,3 +58,16 @@ both targets before using the recorded intact inputs to predict an
 intervention. With induction off and no fast feedback, this is exact
 for this point model. It does not predict what a fly would do after
 a cell ablation or measure local dopamine.
+
+## Next visual boundary
+
+Use the same two continuing event histories and three scenes. Replace
+all T5d → VS, T5c → LPi34 → VS pairs incident on an annotated VS with
+the inherited graded operators and no artificial baseline. Use exact
+annotations on both sides without outcome-based selection. The earlier
+registry still determines which retinal and medulla paths get light.
+Track the resulting voltage changes, the first changed spike and all
+DNp22 points. This test omits ON, explicit CT1 and electrical coupling.
+It can distinguish graded transmission across the last two stages from
+loss of that transmission. A voltage contrast on a VS does not by itself
+give the fly a motor signal.

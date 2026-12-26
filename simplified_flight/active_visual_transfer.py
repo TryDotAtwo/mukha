@@ -22,9 +22,9 @@ from .thermal_access import NONREFRACTORY_ID
 from .flight_reinforcement import VP2
 
 
-def layouts(a,paths,retina):
-    rows=compact_path(paths)
-    ids=sorted(set(map(int,retina))|{i for _,edges,_ in rows for x,y,n in edges for i in (x,y)})
+def layouts(a,paths,retina,*,extend=(),monitor=()):
+    rows=compact_path(paths)+list(extend)
+    ids=sorted(set(monitor)|set(map(int,retina))|{i for _,edges,_ in rows for x,y,n in edges for i in (x,y)})
     pos={b:i for i,b in enumerate(ids)}
     if any(b in pos for _,b,_ in VP2):
         raise ValueError('outside drive enters the recomputation set')
@@ -79,13 +79,14 @@ def deliveries(a,local,gain,record,stop,ids,pos):
     return ref,incoming,removed_events
 
 
-def trial(ids,optic,operators,ref,arrivals,drive,hold,begin):
+def trial(ids,optic,operators,ref,arrivals,drive,hold,begin,*,rates=None,history=None):
     state=[]
     columns={'receptors':optic}
     for role,src,dst,weights,rev in operators:
+        scale=(rates or {}).get(role,PARAMETERS['max_rate_per_contact_ms'])
         owner=LaminaOrt(src,dst,weights,dt_ms=DT_MS,delay_ticks=DELAY,
                         baseline_pre_mv=REST,release_midpoint_mv=REST,
-                        **{**PARAMETERS,'chloride_mv':rev})
+                        **{**PARAMETERS,'chloride_mv':rev,'max_rate_per_contact_ms':scale})
         columns[role]=owner.target_indices
         state.append((owner,owner.baseline_delta_mv(np.full(len(owner.target_indices),REST))))
     v=np.full(len(ids),REST)
@@ -98,6 +99,9 @@ def trial(ids,optic,operators,ref,arrivals,drive,hold,begin):
     for t,arrival in enumerate(arrivals):
         allowed=t>=ready
         h=REST+A*(v-REST)+C*g
+        if history is not None:
+            watch,record=history
+            record[t]=h[watch]
         fired=allowed&(h>THRESHOLD)
         if not np.isfinite(h).all():
             raise ArithmeticError('nonfinite state')

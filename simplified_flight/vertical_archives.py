@@ -25,6 +25,7 @@ CLOCK=('https://github.com/TryDotAtwo/mukha/releases/download/thermal-clock-2026
 EVENTS=('withdrawal/withdrawal.npz','withdrawal/withdrawal.json')
 LABELS=('homologs/homologs.json',)
 SOURCES={
+    'active_vs': (CLOCK, EVENTS+LABELS),
     'kc_input': (CLOCK, EVENTS+LABELS),
     'active_eye': (CLOCK, EVENTS+LABELS),
     'stick': (CLOCK, EVENTS),
@@ -50,7 +51,7 @@ def stage(experiment,folder):
     if experiment not in SOURCES:
         return
     (url,digest),members=SOURCES[experiment]
-    if experiment=='active_eye':
+    if experiment in ('active_eye','active_vs'):
         fetch(SENSORY,('rays/mcns.npz','rays/rays.json'),folder)
     if experiment=='withdrawal':
         fetch(CLOCK,LABELS,folder)
