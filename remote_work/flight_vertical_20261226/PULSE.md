@@ -35,3 +35,43 @@ downstream activity by 20 ms leaves slower responses unresolved.
 
 [Simulation](../../simplified_flight/signed_heat_pulse.py) ·
 [Spike delivery and state](../../simplified_flight/point_frontier.py)
+
+## Observed activity
+
+[Run 51992777962](https://github.com/TryDotAtwo/mukha/actions/runs/51992777962)
+used 167,216 objects, 25,587,572 pairs and the archived consensus
+transmitter field. The previous package check had compared a source file
+to a derived annotation table. Both the correct manifest and the packaged
+transmitter file are now checked by the loader. The branches begin at
+absolute tick 700. The following counts include the afferents.
+
+| Heated aristae | Total spikes + / − | Active cells beyond VP2 + / − | First 10736 tick + / − | First 11504 tick + / − |
+|---|---:|---:|---:|---:|
+| Neither | 147 / 18 | 124 / 15 | — / — | — / — |
+| Both | 1880 / 104 | 1416 / 89 | 780 / 780 | 870 / 874 |
+| Left | 431 / 84 | 338 / 73 | 780 / 780 | 873 / 875 |
+| Right | 1626 / 34 | 1235 / 31 | 876 / — | — / — |
+
+Columns pair excitatory and inhibitory assignments to unclear sources,
+respectively. Under bilateral heat the first three right afferents fire
+at tick 713, all four left at 755. The left volley predicts the observed
+first 10736 spike at tick 780 in an isolated scalar calculation.
+Under right-only heating, 10736 spikes earlier than its isolated left
+input predicts in the positive assignment (876 versus 896). The isolated
+explanation cannot account for all arms. The left candidate 11504 fires
+only with left heat in this short observation. No recorded spike in the
+two γ1 PPL cells or any of the sixteen measured motor candidates under
+either assignment. At a fixed delay of 18 ticks, a signal starting at
+11504 can only have passed one further chemical edge by tick 899.
+Longer effects remain unsettled. Both branches show a sharp dependence
+of distributed activity on unknown transmitter assumptions.
+
+### Next discriminant
+
+Use the common event prefix up to the first disagreeing spike. Rebuild
+that target's prepare voltage from the recorded event times, impulse
+kernel, reset and refractory boundary. Separate contribution by uncertain
+presynaptic body. Require both reconstructed voltages to predict the
+observed threshold decision without fitting. Inspect type and transmitter
+evidence at those sources before assigning physical significance to
+the large difference in total activity.
