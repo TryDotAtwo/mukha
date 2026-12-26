@@ -85,3 +85,22 @@ test. All outputs are present once. Clamp the ON set, OFF set, direct set, or
 opponent set separately at resting release with tonic load unchanged. The
 primary outcome remains the sign and first-event criterion during movement
 across every receiver phase. The longer window is descriptive.
+
+## Direction in place of final scene
+
+Adapt the existing projector to uniform gray. Use the existing vertical
+30° grating moving at 30°/s on the native exposure clock. Up and down
+contain identical RGB frames and exactly the same projected samples in
+reverse cyclic order, with common phase at onset. Omit one complete
+cycle, score the next complete cycle. Original optics and author-V are
+separate hypotheses. No authority for the provisional angular scale.
+
+According to [Ammer et al.](https://www.nature.com/articles/s41593-023-01443-z)
+c prefers upward and d downward. Compare PD and ND peak depolarization
+at the actual release input of every right T4c/d and T5c/d ending on the
+specified VS/LPi paths. Use the existing t5_ct1_local engineering criteria,
+amplitude >= 0.0001 mV, (PD-ND)/(PD+ND) >= 0.05, and report the symmetric
+reversed fraction and amplitudes as well. At VS 10112 require positive
+mean for down and negative mean for up relative to the adapted rest to
+declare correctly opposed signs. Separately check whether signs persist
+throughout the entire cycle. No interpretation as training or behavior.
