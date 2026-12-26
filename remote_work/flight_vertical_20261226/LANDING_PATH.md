@@ -50,3 +50,38 @@ the projection cells. These are uncalibrated receptor hypotheses. The
 different event. Measure voltage contrasts and spike transmission
 separately. Do not choose the route or conductance by a successful
 mechanical output.
+
+## Result at projection cells
+
+[Workers](https://github.com/TryDotAtwo/mukha/actions/runs/51997818487)
+· [source](../../simplified_flight/active_vs_transfer.py)
+
+All 1,785 candidate Tm, 4,341 candidate T5 and 1,172 LPi34 transfers
+have compatible source labels. Both movies change 36 LLPC2, 55 LLPC3
+and 14 LPLC4 membrane traces against the neutral scene. No first
+changed spike occurred in the 12 comparisons. The two terminal voltage
+histories and visual series remain conditional on the named kinetic
+model, the physical exposures and the extracellular heat hypothesis.
+
+## Physical short-loop protocol
+
+Four independent remote workers cover the existing two sign scenarios
+crossed with heat and sham. Both historic ±12° starts use identical
+zero spring reference. Freeze one physically rendered image pair at the
+upright pose before tilting. Use [the physical loop](../../simplified_flight/embodied.py)
+with a 20 ms eye sample, actual FlyMimic contact, 0.1 ms neural update
+and 5 ms pitch step. The only neural drives are the registered R1–6
+contrast and the thermal afferents. The latter change to 30 °C after
+70 ms for heat, or remain at 25 °C for sham. The heat is imposed at an
+absolute time. There is no training, no free-flight throttle, no
+neck assistance and no compensating current on a central neuron.
+
+Simulate all point equations and graded owners from rest with fresh
+events and no replay input. Stop at the last whole step of the mechanical
+control (175 ms). Compare to recorded ocular-clamp events, unmodified
+non-graded traces before any different spike, and the contact response
+for the same start. The previous neutral comparison confirms unchanged
+events for every controlled history. If an event differs, report it
+before claiming attribution. A signal that never affects a spike cannot
+drive the current twitch decoder. Visual detection and contact, without
+acquisition and unreinforced retention, cannot pass the flight lesson.
