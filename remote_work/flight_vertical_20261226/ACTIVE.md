@@ -33,3 +33,28 @@ that point. If all events agree, no point-only external observer can have
 detected the film over this interval. A voltage change can still matter
 with additional graded outputs. There is no animal calibration of receptor
 gains or the thermal background here. No policy command or learned state.
+
+## First result at T5
+
+[Two workers](https://github.com/TryDotAtwo/mukha/actions/runs/51995832765)
+recomputed 8,220 bodies and 30,425 replacements in each condition.
+There are 6,985–19,861 nonzero incoming point slots per thermal history.
+Across 12 comparisons the set of changed spikes is empty. The maximum
+absolute T5 endpoint change relative to the corresponding neutral
+movie ranges from 0.1713 to 0.1726 mV for positive tilt and 0.4541 to
+0.4820 mV for negative tilt. For this particular hybrid model ending
+graded transfer at T5, all external point events, including motors and
+both PPL101, are therefore identical to their respective thermal histories.
+This result does not cover any further graded synapse.
+
+## Independent thermal control
+
+On both continued backgrounds test whether direct Kenyon-cell inputs
+drive the apparent teaching signal. Remove the outputs to PPL101 of KCg
+types, remaining KC types, or both. Keep all other sources, reset and
+ordering. Compare also to intact target histories. The historical
+profile sets fast output of dopamine cells to zero. Verify this for
+both targets before using the recorded intact inputs to predict an
+intervention. With induction off and no fast feedback, this is exact
+for this point model. It does not predict what a fly would do after
+a cell ablation or measure local dopamine.

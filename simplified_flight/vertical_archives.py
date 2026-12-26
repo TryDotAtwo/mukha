@@ -25,6 +25,7 @@ CLOCK=('https://github.com/TryDotAtwo/mukha/releases/download/thermal-clock-2026
 EVENTS=('withdrawal/withdrawal.npz','withdrawal/withdrawal.json')
 LABELS=('homologs/homologs.json',)
 SOURCES={
+    'kc_input': (CLOCK, EVENTS+LABELS),
     'active_eye': (CLOCK, EVENTS+LABELS),
     'stick': (CLOCK, EVENTS),
     'thermal_clock': (CLOCK, EVENTS+LABELS),
