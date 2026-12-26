@@ -33,7 +33,7 @@ jobs:
           github-token: ${{ github.token }}
           name: inner
           path: recorded
-      - name: Measure registered input or relay response
+      - name: Measure the selected pathway using its own dependencies
         id: measurement
         env:
           EXPERIMENT: ${{ inputs.experiment || 'mi_chain' }}

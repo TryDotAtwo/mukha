@@ -7,7 +7,6 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from .column_rays import SOURCE
-from .inner_fields import InnerFields
 from .r8_er2_structural import PRE_TYPES, SOURCE_BODIES, TARGET_TYPES
 from .retinal_vertical import ARMS, GRAPH_ID, pitch_exposures, published, reference
 
@@ -46,6 +45,7 @@ def count(mask,**flags):
 
 
 def run(root,output):
+    from .inner_fields import InnerFields
     a,base,paths,targets=published(root)
     opt,_,frames,*_=reference(paths,targets)
     source=InnerFields(a,base.image_shape)
