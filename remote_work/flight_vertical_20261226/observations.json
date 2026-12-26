@@ -1,0 +1,93 @@
+{
+  "scope": "Subthreshold replay of recorded trajectories and counterfactual graded inputs. Direction movie adds endogenous threshold/reset in an isolated output compartment, with ordinary feedback omitted.",
+  "hf": "https://huggingface.co/datasets/TryDotAtwo/mukha-flight-dual-20261226/tree/2f75000bb2293d3896626f5918affa4c0583d50d",
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "artifacts": [
+    {
+      "name": "vertical",
+      "run": 51972294384,
+      "job": 160689719117,
+      "id": 17920554829,
+      "digest": "sha256:f307514742533d48f851d23eaa3ff8cb7d196bd5f18f45f0c435e8a8e6af7464",
+      "commit": "07075843fa438bb5bc9cc13d53b17fe505be7777"
+    },
+    {
+      "name": "retina",
+      "run": 51974717960,
+      "job": 160697351437,
+      "id": 17922193674,
+      "digest": "sha256:30c02fe3e824c262e65ebf8c75271735db27f46f156632bfb828124d9927a5de",
+      "commit": "c1e664674610639f451bd915ccb38bc16a6c3531"
+    },
+    {
+      "name": "both",
+      "run": 51975159699,
+      "job": 160698749373,
+      "id": 17922731195,
+      "digest": "sha256:c1fb461bebcfe55aeef8ae72a6b1b8c996f1676c6a5d05aa89211ad766d7650c",
+      "commit": "1742ab8c9228133ceefaa3905098e3dc79cc3521"
+    },
+    {
+      "name": "direction",
+      "run": 51976014209,
+      "job": 160701422967,
+      "id": 17922717684,
+      "digest": "sha256:5a348b8642f088e1e038cd75bef02a30b5ef1b02ad3db668dee571ad46b1d74c",
+      "commit": "d90c148d93bc3195cc2e0c30e91dec5937a44f57"
+    }
+  ],
+  "vs": 10112,
+  "joint_body": 99863,
+  "joint_recovery": {
+    "job": 160697351877,
+    "independent_activity_confirmed": false,
+    "reason": "negative pitch and recorded yaw were silent",
+    "positive_max_abs_error_mv": 5.684341886080802e-14
+  },
+  "yaw_vs_recorded_gpu": {
+    "T5": 1162,
+    "T5_nonzero": 352,
+    "T5_max_peak_error_mv": 0,
+    "T4": 1162,
+    "T4_nonzero": 194,
+    "T4_max_peak_error_mv": 3.836930773104541e-12,
+    "first_change_tick_mismatches": 0
+  },
+  "pitch": {
+    "gaze": "mechanical yaw trial, no neck movement",
+    "tilt_deg": [
+      8,
+      -8
+    ],
+    "moving_ticks": [
+      1200,
+      4200
+    ],
+    "max_phases": 333,
+    "vs_mean_uv": [
+      -42.09585769542667,
+      -65.10666015221635
+    ],
+    "both_signed": 0
+  },
+  "direction": {
+    "movie": "two cycles, 30 deg/s, 30 deg wavelength",
+    "body_ids": 2324,
+    "responsive": {
+      "legacy": 1465,
+      "author_v": 1464
+    },
+    "preferred_peak_selective": {
+      "legacy": 0,
+      "author_v": 0
+    },
+    "thresholds": {
+      "min_peak_mv": 0.0001,
+      "min_index": 0.05
+    }
+  },
+  "motor_command": false,
+  "training": false,
+  "retention": false,
+  "closed_loop": false
+}
