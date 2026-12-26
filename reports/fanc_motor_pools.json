@@ -1,0 +1,18 @@
+{
+  "repository": "EllenLesser/Azevedo_Lesser_Phelps_Mark_2023",
+  "revision": "ff363505fd1236e63ee77966239e99280fe1ba12",
+  "layers": [
+    {
+      "path": "jsons/acc_ti_flexor.json",
+      "git_blob": "a77e2f0d006b240c93822fba8c4ecb4b6ba3213e"
+    },
+    {
+      "path": "jsons/ti_extensor.json",
+      "git_blob": "e0c6b4eb9d6766bb55f8892c3b89cca51de82302"
+    },
+    {
+      "path": "jsons/ti_flexor.json",
+      "git_blob": "43f1584d58a3d9b15bf45078c94373b57566d3f2"
+    }
+  ]
+}

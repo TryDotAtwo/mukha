@@ -1,0 +1,21 @@
+name: Published FeCO input to tibial flexor and extensor pools
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/fanc-knee.yml']
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -u -m simplified_flight.fanc_knee
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fanc-knee
+          path: vertical/
+          if-no-files-found: error
