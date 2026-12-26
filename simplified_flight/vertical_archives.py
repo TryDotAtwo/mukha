@@ -12,7 +12,11 @@ from .tm_phase import ORIGINAL, ARCHIVE_SHA
 CT1=('https://github.com/TryDotAtwo/mukha/releases/download/ct1-vertical-20261226/ct1-vertical.zip',
      '1604e3141003800a2e34f4336f93ace58629c4e9819d93fecc2d73b31d49c8a4')
 MAPPING=('ct1_map/ct1.json','ct1_map/ct1.npz')
+SENSORY=('https://github.com/TryDotAtwo/mukha/releases/download/sensory-access-20261226/sensory-access.zip',
+         'f8623a61ebc5679d1b1edcc3a4d22606a59c323b0c530e9991215b95ecf09cc4')
 SOURCES={
+    'gaze': (SENSORY, ('rays/mcns.npz',)),
+    'inner': (SENSORY, ('gaze/gaze.json',)),
     'both': ((ORIGINAL,ARCHIVE_SHA), ('retina/inputs.npz',)),
     'tm_phase': (CT1, ('tm_sign/tm_native.npz',)),
     'ct1_live': (CT1, MAPPING),
