@@ -22,7 +22,9 @@ from .thermal_withdrawal import conditional
 from .vertical_archives import fetch,CLOCK,LABELS
 
 
-def setup(root,condition,tilt,*,reuse,occluded):
+def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=False):
+    if (ground and tilt!=0.) or (disconnect_left and not ground):
+        raise ValueError('incompatible foreleg and launch setup')
     root.mkdir(exist_ok=True,parents=True)
     if reuse:
         a,_,paths,_=staged(root)
@@ -43,14 +45,24 @@ def setup(root,condition,tilt,*,reuse,occluded):
     monitors=sorted(set(top.vpn)|set(MOTOR_BODIES)|set(PPL))
     circuit=LivePoint(top,unit,[a.lookup[b] for b in monitors])
     bridge=AristaTonicProbe(a.ids,allocation='per_arista')
-    pilot=ResidentPilot(circuit,a.ids,mapper,thermal=bridge)
-    sim=EmbodiedFlight(PitchBench(math.radians(tilt)),body(xml,tilt),pilot,(5.,3.))
+    if ground:
+        from .plant import RocketPlant
+        from .bilateral_tibia import TibialPilot
+        pilot=TibialPilot(circuit,a.ids,mapper,thermal=bridge,disconnect_left=disconnect_left)
+        plant=RocketPlant()
+    else:
+        pilot=ResidentPilot(circuit,a.ids,mapper,thermal=bridge)
+        plant=PitchBench(math.radians(tilt))
+    sim=EmbodiedFlight(plant,body(xml,tilt),pilot,(5.,3.))
     context=dict(graph=GRAPH_ID,condition=condition,tilt_deg=tilt,occluded=occluded,
         circuit=circuit.identity,vision=mapper.mapper.identity,mode='induction-off',
         preparation='passive neutral spring',receptors='per_arista',dt_s=DT_S,
         heating=[PARENT_S,BASE,WARM],actuators=list(MOTOR_BODIES),
         muscle=[MUSCLE_DECAY,SPIKE_ACTIVATION],plant=sim.plant.snapshot()['schema'],
         vehicle_dt_s=sim.plant.dt,eye_ticks=sim.eye_ticks)
+    if ground:
+        context.update(actuators=[list(g) for g in pilot.groups],disconnect_left=disconnect_left,
+                       twitch='per emitted motor spike',initial='ground',plant_model=plant.snapshot()['model'])
     return sim,context,monitors
 
 

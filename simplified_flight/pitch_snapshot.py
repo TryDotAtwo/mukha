@@ -5,13 +5,14 @@ from pathlib import Path
 import numpy as np
 
 from .cockpit import CockpitSnapshot
+from .bilateral_tibia import BilateralState
 from .embodied import EyeFrame, FlightSnapshot
 from .lamina_ort import OrtCheckpoint
 from .live_signed_point import PointState
 from .resident_pilot import PilotSnapshot, RightKneeInput
 
 
-TYPES={t.__name__:t for t in (FlightSnapshot,EyeFrame,CockpitSnapshot,PilotSnapshot,
+TYPES={t.__name__:t for t in (FlightSnapshot,EyeFrame,CockpitSnapshot,BilateralState,PilotSnapshot,
                                 PointState,OrtCheckpoint,RightKneeInput)}
 FORMAT='pitch-loop-v1'
 
@@ -23,6 +24,7 @@ def payload(context,state):
         if type(x) in TYPES.values():
             return [type(x).__name__,{f.name:encode(getattr(x,f.name)) for f in fields(x)}]
         if isinstance(x,dict): return ['object',{k:encode(v) for k,v in x.items()}]
+        if isinstance(x,list): return ['list',[encode(y) for y in x]]
         if isinstance(x,tuple): return ['tuple',[encode(y) for y in x]]
         if isinstance(x,(np.ndarray,bytes)):
             name='v'+str(len(arrays))
@@ -69,6 +71,7 @@ def read(path,context):
                     if a.ndim!=1 or a.dtype!=np.uint8: raise ValueError('invalid byte array')
                     return a.tobytes()
                 return a
+            if kind=='list': return list(map(decode,value))
             if kind=='tuple': return tuple(map(decode,value))
             if kind=='object': return {k:decode(v) for k,v in value.items()}
             if kind not in TYPES or set(value)!={f.name for f in fields(TYPES[kind])}:

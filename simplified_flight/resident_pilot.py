@@ -154,6 +154,9 @@ class ResidentPilot:
                 spikes.shape != (ticks, len(self.observe)) or np.any(spikes > 1)):
             raise RuntimeError("resident flight readout has the wrong clock or spike shape")
         self.last_trace = result
+        return self._commands(spikes)
+
+    def _commands(self, spikes):
         split = len(EXTENSOR_BODIES)
         extensor, flexor = self.activation
         left = self.left_extensor_activation
