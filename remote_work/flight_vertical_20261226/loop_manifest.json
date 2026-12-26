@@ -1,0 +1,102 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Actual eye and physical contact loop in eight short runs. Fast signed hypothesis with graded inputs. No training or flight verdict.",
+  "parent": [
+    "thermal-clock-20261226/thermal-clock.zip",
+    "active-transfer-20261226/active-transfer.zip"
+  ],
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "landing_trace": [
+      "landing_trace.json"
+    ],
+    "active_vpn-sham": [
+      "sham.json",
+      "sham.npz"
+    ],
+    "active_vpn-warm": [
+      "warm.json",
+      "warm.npz"
+    ],
+    "live_thermal-sham-unclear_inhibitory": [
+      "live.json",
+      "live.npz"
+    ],
+    "live_thermal-warm-unclear_excitatory": [
+      "live.json",
+      "live.npz"
+    ],
+    "live_thermal-sham-unclear_excitatory": [
+      "live.json",
+      "live.npz"
+    ],
+    "mechanical_review-warm-unclear_inhibitory": [
+      "live.json",
+      "live.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "landing_trace",
+      "run": 51997501214,
+      "job": 160769676746,
+      "id": 17931156744,
+      "digest": "sha256:79fdbc4c16531c28bbc85952c9568c9d72d0a4df56799ef856574d9cc030183b",
+      "commit": "8d6d91f63db590c73f4866cf302ad42b431289a2"
+    },
+    {
+      "name": "active_vpn-sham",
+      "run": 51997818487,
+      "job": 160770698469,
+      "id": 17930957481,
+      "digest": "sha256:fe089ca60f54179830097112e626b0f9d6d9e5435eff9a0a4c8ba59b6cd48f88",
+      "commit": "521aaffbdacdebad134cf09ef1cd2dfad46112c2"
+    },
+    {
+      "name": "active_vpn-warm",
+      "run": 51997818487,
+      "job": 160770698886,
+      "id": 17930359137,
+      "digest": "sha256:6253cf3c498576dd210316202dc510880c482335c29ff1f7f3120226453437a3",
+      "commit": "521aaffbdacdebad134cf09ef1cd2dfad46112c2"
+    },
+    {
+      "name": "live_thermal-sham-unclear_inhibitory",
+      "run": 51998201320,
+      "job": 160771931948,
+      "id": 17930528908,
+      "digest": "sha256:989f9cd81434890d7dda5f579dbcaf3f30076f0cb080154b02759db8ed948977",
+      "commit": "cb7b6552e10a1a9b3b2fa16076955c95c5d01d5b"
+    },
+    {
+      "name": "live_thermal-warm-unclear_excitatory",
+      "run": 51998201320,
+      "job": 160771932011,
+      "id": 17930774859,
+      "digest": "sha256:a31bce084356660c63d823e953f071addb665025e7d5f78edd8408df240db7da",
+      "commit": "cb7b6552e10a1a9b3b2fa16076955c95c5d01d5b"
+    },
+    {
+      "name": "live_thermal-sham-unclear_excitatory",
+      "run": 51998201320,
+      "job": 160771932034,
+      "id": 17931936350,
+      "digest": "sha256:886e2f664816d61fd3c40be0c21b060513182dbf5d336b47a499fbab22205750",
+      "commit": "cb7b6552e10a1a9b3b2fa16076955c95c5d01d5b"
+    },
+    {
+      "name": "mechanical_review-warm-unclear_inhibitory",
+      "run": 51998751278,
+      "job": 160773735397,
+      "id": 17931847461,
+      "digest": "sha256:d182df85dbfb9d8f827e4effa40584366b6dcaef168bc492688c327472c574be",
+      "commit": "7572040532e7fd75fc432564912461a8fcf43c23"
+    }
+  ]
+}

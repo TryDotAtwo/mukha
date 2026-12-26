@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop]
         default: transmission
   push:
     branches: [main]
@@ -19,6 +19,7 @@ on:
       - 'remote_work/flight_vertical_20261226/clock_manifest.json'
       - 'remote_work/flight_vertical_20261226/active_manifest.json'
       - 'remote_work/flight_vertical_20261226/controls_manifest.json'
+      - 'remote_work/flight_vertical_20261226/loop_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -66,7 +67,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/controls_manifest.json'; then
             DATASET=controls
           fi
-          if [[ "$DATASET" == controls ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/loop_manifest.json'; then
+            DATASET=loop
+          fi
+          if [[ "$DATASET" == loop ]]; then
+            echo 'ZIP_NAME=live-pitch.zip' >> "$GITHUB_ENV"
+            echo 'TAG=live-pitch-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=loop_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · physical pitch loop and neural histories' >> "$GITHUB_ENV"
+            echo 'NOTES=Eight short pitch trials. Eye pairs, afferent drive, events, monitored voltages, joint, stick and pivot motion. Induction off. [Results](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/LIVE.md) · [Sources](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/loop_manifest.json).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == controls ]]; then
             echo 'ZIP_NAME=passive-and-torque.zip' >> "$GITHUB_ENV"
             echo 'TAG=passive-and-torque-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
