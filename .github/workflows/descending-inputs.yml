@@ -35,61 +35,7 @@ jobs:
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
-          elif [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -Eq '^simplified_flight/(point_frontier|signed_heat_pulse)\.py
-          if [[ "$EXPERIMENT" == torque ]]; then
-            python -m pip install --quiet defusedxml==0.7.1 PyYAML==6.0.2
-            echo "name=torque" >> "$GITHUB_OUTPUT"
-            python -u -m simplified_flight.torque_retention
-          elif [[ "$EXPERIMENT" == "vertical" ]]; then
-            echo "name=vertical" >> "$GITHUB_OUTPUT"
-            python -u -m simplified_flight.vertical_input_replay
-          elif [[ "$EXPERIMENT" != "anatomy" ]]; then
-            if [[ "$EXPERIMENT" == gaze || "$EXPERIMENT" == anchors || "$EXPERIMENT" == inner || "$EXPERIMENT" == mi_chain || "$EXPERIMENT" == joint_cut ]]; then
-              python -m pip install --quiet mujoco==3.14.0 matplotlib==3.10.7 scipy==1.15.3 Pillow==11.3.0
-            else
-              python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
-            fi
-            case "$EXPERIMENT" in
-              pulse) module=signed_heat_pulse ;;
-              refire) module=refire_access ;;
-              joint_cut) module=inner_access ;;
-              mi_chain) module=inner_chain ;;
-              inner) python -m pip install --quiet openpyxl==3.1.5
-                     module=inner_visibility ;;
-              anchors) module=retinal_anchors ;;
-              tonic) module=tonic_cut ;;
-              thermal_access) module=thermal_access ;;
-              gaze) module=registered_gaze ;;
-              capacity) module=tm_capacity ;;
-              rays) module=column_ray_transfer ;;
-              vs_transfer) module=ct1_vs_transfer ;;
-              ct1_live) module=ct1_vertical_assay ;;
-              tm_sign) module=tm_sign ;;
-              tm_phase) module=tm_phase ;;
-              ct1_map) python -m pip install --quiet numba==0.61.2
-                       module=ct1_vertical_map ;;
-              direction) module=vertical_direction ;;
-              both) module=joint_vertical ;;
-              recovery) module=recover_joint ;;
-              retina) module=retinal_vertical ;;
-              *) exit 2 ;;
-            esac
-            echo "name=$EXPERIMENT" >> "$GITHUB_OUTPUT"
-            python -m simplified_flight.vertical_archives "$EXPERIMENT"
-            python -u -m "simplified_flight.$module"
-          else
-            echo "name=descending-inputs" >> "$GITHUB_OUTPUT"
-            python -u -m simplified_flight.descending_visual_inputs
-          fi
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.measurement.outputs.name != ''
-        with:
-          name: ${{ steps.measurement.outputs.name }}
-          path: |
-            descending-inputs.json
-            vertical/
-          if-no-files-found: error
-; then
+          elif [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -Ex 'simplified_flight/(point_frontier|signed_heat_pulse)\.py'; then
             EXPERIMENT=pulse
           fi
           if [[ "$EXPERIMENT" == torque ]]; then
