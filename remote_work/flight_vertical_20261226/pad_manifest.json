@@ -1,0 +1,358 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Real visual cue, full-network discharge in zero drive and causal point control, tarsus and arm reach, archived response and local readout sensitivity.",
+  "parent": [
+    "thermal-clock-20261226/thermal-clock.zip",
+    "pitch-response-20261226/pitch-response.zip",
+    "pitch-chemistry-20261226/pitch-chemistry.zip",
+    "pitch-exchange-20261226/pitch-exchange.zip"
+  ],
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "display-unclear_inhibitory": [
+      "display.json",
+      "display.npz",
+      "wait.npz",
+      "dark.npz",
+      "pad.npz"
+    ],
+    "display-per_cell": [
+      "display.json",
+      "display.npz",
+      "wait.npz",
+      "dark.npz",
+      "pad.npz"
+    ],
+    "display-no_current": [
+      "display.json",
+      "display.npz",
+      "wait.npz",
+      "dark.npz",
+      "pad.npz"
+    ],
+    "display-unclear_excitatory": [
+      "display.json",
+      "display.npz",
+      "wait.npz",
+      "dark.npz",
+      "pad.npz"
+    ],
+    "coast-unclear_excitatory": [
+      "no_drive.npz",
+      "no_new_point.npz",
+      "coast.json"
+    ],
+    "coast-unclear_inhibitory": [
+      "no_drive.npz",
+      "no_new_point.npz",
+      "coast.json"
+    ],
+    "coast-no_current": [
+      "no_drive.npz",
+      "no_new_point.npz",
+      "coast.json"
+    ],
+    "coast-per_cell": [
+      "no_drive.npz",
+      "no_new_point.npz",
+      "coast.json"
+    ],
+    "pad-unclear_inhibitory": [
+      "geometry.npz",
+      "geometry.json"
+    ],
+    "pad-no_current": [
+      "geometry.npz",
+      "geometry.json"
+    ],
+    "pad-per_cell": [
+      "geometry.npz",
+      "geometry.json"
+    ],
+    "pad-unclear_excitatory": [
+      "geometry.npz",
+      "geometry.json"
+    ],
+    "axes-unclear_inhibitory": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "axes-unclear_excitatory": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "axes-no_current": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "axes-per_cell": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "level-no_current": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "level-unclear_inhibitory": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "level-unclear_excitatory": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "level-per_cell": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "grip-unclear_excitatory": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "grip-unclear_inhibitory": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "grip-per_cell": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "grip-no_current": [
+      "axes.npz",
+      "axes.json"
+    ],
+    "amines": [
+      "amines.json"
+    ],
+    "transfer": [
+      "transfer.json"
+    ],
+    "terminals": [
+      "terminals.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "display-unclear_inhibitory",
+      "run": 52009082059,
+      "job": 160806960012,
+      "id": 17935752366,
+      "digest": "sha256:d705688541e8713e7c2479dda7d0acc861d0f5c55719707e0c3f247d37cf161a",
+      "commit": "594fc640b04f87ab251a6919e73b1d7d863a0fad"
+    },
+    {
+      "name": "display-per_cell",
+      "run": 52009082059,
+      "job": 160806960246,
+      "id": 17935328928,
+      "digest": "sha256:348ba5f650ecede30da2f2ae84fcb55c2e6e3ac072237455e2c0546dce2b73d3",
+      "commit": "594fc640b04f87ab251a6919e73b1d7d863a0fad"
+    },
+    {
+      "name": "display-no_current",
+      "run": 52009082059,
+      "job": 160806960398,
+      "id": 17935473369,
+      "digest": "sha256:db0ec06b7f9f30fa9e45424bebd9828da86888bdb7dc8e49b59fcb796306d55a",
+      "commit": "594fc640b04f87ab251a6919e73b1d7d863a0fad"
+    },
+    {
+      "name": "display-unclear_excitatory",
+      "run": 52009082059,
+      "job": 160806960476,
+      "id": 17935624082,
+      "digest": "sha256:647f89c61ea0f0c01d991d09c1c22fdf64024f55c984bbd5c722c6be716d9c03",
+      "commit": "594fc640b04f87ab251a6919e73b1d7d863a0fad"
+    },
+    {
+      "name": "coast-unclear_excitatory",
+      "run": 52009538979,
+      "job": 160808420578,
+      "id": 17935757853,
+      "digest": "sha256:57340a436216974e550cc6052a5e7a1e926e4d03fc08a95f428212bf19419d4c",
+      "commit": "cd26432b5fbe495531a6a3f68fbefd98c7e7e62e"
+    },
+    {
+      "name": "coast-unclear_inhibitory",
+      "run": 52009538979,
+      "job": 160808420757,
+      "id": 17936281453,
+      "digest": "sha256:9c0e58dfd6e70c569addb46052c221c3fb7413b88078fef01d569ee9a0d3643c",
+      "commit": "cd26432b5fbe495531a6a3f68fbefd98c7e7e62e"
+    },
+    {
+      "name": "coast-no_current",
+      "run": 52009538979,
+      "job": 160808420841,
+      "id": 17936071671,
+      "digest": "sha256:11a8fd8c9e4a0d8582f456888eb20837bf977ee7503c6f1220468c049f801d6a",
+      "commit": "cd26432b5fbe495531a6a3f68fbefd98c7e7e62e"
+    },
+    {
+      "name": "coast-per_cell",
+      "run": 52009538979,
+      "job": 160808420896,
+      "id": 17936246070,
+      "digest": "sha256:7f0cb883604701904dab97ef3027eba5065f1ff74795094540033073eac3a53a",
+      "commit": "cd26432b5fbe495531a6a3f68fbefd98c7e7e62e"
+    },
+    {
+      "name": "pad-unclear_inhibitory",
+      "run": 52009722912,
+      "job": 160809006034,
+      "id": 17936192236,
+      "digest": "sha256:a3cc0295a1923f429a59881d7d23ccf583056821471385147ca1849e5ee2c0bf",
+      "commit": "a530000211ebbb10e6e31a8e21f4adbde47f04b4"
+    },
+    {
+      "name": "pad-no_current",
+      "run": 52009722912,
+      "job": 160809006381,
+      "id": 17936167252,
+      "digest": "sha256:4d075a3b6dadaf88b989a020788475fb1ad03707ba84310c7167fcfe8a520b88",
+      "commit": "a530000211ebbb10e6e31a8e21f4adbde47f04b4"
+    },
+    {
+      "name": "pad-per_cell",
+      "run": 52009722912,
+      "job": 160809006434,
+      "id": 17936167263,
+      "digest": "sha256:f7f9f83ef73173381323affe49f8733afdb869b0532a14a4d1646c49b02a3b43",
+      "commit": "a530000211ebbb10e6e31a8e21f4adbde47f04b4"
+    },
+    {
+      "name": "pad-unclear_excitatory",
+      "run": 52009722912,
+      "job": 160809006448,
+      "id": 17936106068,
+      "digest": "sha256:7490bd0bd6213511e8eb9379910b2c79391161727d5b84262bd128620ad48eaf",
+      "commit": "a530000211ebbb10e6e31a8e21f4adbde47f04b4"
+    },
+    {
+      "name": "axes-unclear_inhibitory",
+      "run": 52010259608,
+      "job": 160810734444,
+      "id": 17935957966,
+      "digest": "sha256:3554b76ea02a64d6db264901327e8e6301fe77484c30d3cdcebc17706d79135e",
+      "commit": "913044033fd40a988f2990b726404072273ff8e9"
+    },
+    {
+      "name": "axes-unclear_excitatory",
+      "run": 52010259608,
+      "job": 160810734908,
+      "id": 17936376127,
+      "digest": "sha256:907f10b69a665bf8213bc55da100a7067911345dfb3f54846180dc6839bfa5e7",
+      "commit": "913044033fd40a988f2990b726404072273ff8e9"
+    },
+    {
+      "name": "axes-no_current",
+      "run": 52010259608,
+      "job": 160810734963,
+      "id": 17936765938,
+      "digest": "sha256:5edf768e46bfb8ab084072bddd221d4953f8a7d2af9f336ddf91328807ffb5b9",
+      "commit": "913044033fd40a988f2990b726404072273ff8e9"
+    },
+    {
+      "name": "axes-per_cell",
+      "run": 52010259608,
+      "job": 160810735004,
+      "id": 17936026952,
+      "digest": "sha256:af6399d11fb119ce31fe9015d0157e55f7134a2eac53257d7758aa66e3fa503e",
+      "commit": "913044033fd40a988f2990b726404072273ff8e9"
+    },
+    {
+      "name": "level-no_current",
+      "run": 52010536856,
+      "job": 160811595925,
+      "id": 17936247337,
+      "digest": "sha256:fa7b024a2dddd3cf5d7e53247c467fb6f3328bec9d0130c82c1043bb6ac7e575",
+      "commit": "620214f186180cdeea52131942b75a617f8fa6f3"
+    },
+    {
+      "name": "level-unclear_inhibitory",
+      "run": 52010536856,
+      "job": 160811596146,
+      "id": 17936208741,
+      "digest": "sha256:57ccdc93100dbc062d88c11bfa23735d35870e1515e4c8cc96caf14fb3b5d279",
+      "commit": "620214f186180cdeea52131942b75a617f8fa6f3"
+    },
+    {
+      "name": "level-unclear_excitatory",
+      "run": 52010536856,
+      "job": 160811596193,
+      "id": 17935618447,
+      "digest": "sha256:d2a90640c98232e87a33857e57abeb215d967bb9172f6be9d8d56d96fe4453a8",
+      "commit": "620214f186180cdeea52131942b75a617f8fa6f3"
+    },
+    {
+      "name": "level-per_cell",
+      "run": 52010536856,
+      "job": 160811596377,
+      "id": 17936705726,
+      "digest": "sha256:c34067c6ce45e10ffe7038ea8a9bf16ef0474d7f00d81df1b6c64d4f1fb13ce8",
+      "commit": "620214f186180cdeea52131942b75a617f8fa6f3"
+    },
+    {
+      "name": "grip-unclear_excitatory",
+      "run": 52010893499,
+      "job": 160812755803,
+      "id": 17935838056,
+      "digest": "sha256:ad2490b225c4ef4aa5e31fdaa8a30972082f301a24297d4b42b90b7807f309f9",
+      "commit": "a8a4c978e4b177ce9f98788ed55355573dfd1716"
+    },
+    {
+      "name": "grip-unclear_inhibitory",
+      "run": 52010893499,
+      "job": 160812756105,
+      "id": 17935893958,
+      "digest": "sha256:e317ced4aa82779c3ab69e9aeadf9bebb38d9397d7ea120074eb81ab159299ca",
+      "commit": "a8a4c978e4b177ce9f98788ed55355573dfd1716"
+    },
+    {
+      "name": "grip-per_cell",
+      "run": 52010893499,
+      "job": 160812756181,
+      "id": 17936242894,
+      "digest": "sha256:0aca234ae147296ce38ee4fedd0694d8659dfda2fe9eb69221c6bbbd7ac58dd9",
+      "commit": "a8a4c978e4b177ce9f98788ed55355573dfd1716"
+    },
+    {
+      "name": "grip-no_current",
+      "run": 52010893499,
+      "job": 160812756219,
+      "id": 17936261892,
+      "digest": "sha256:5f6d654fd18036a8d3b32040843845b626c8e8a8be4802f488ba54f1b09a5a49",
+      "commit": "a8a4c978e4b177ce9f98788ed55355573dfd1716"
+    },
+    {
+      "name": "amines",
+      "run": 52010705237,
+      "job": 160812142467,
+      "id": 17936880871,
+      "digest": "sha256:c05938988a032547a2359b33bad9efc085e05cbbada7345519307cf222fc5e39",
+      "commit": "39835f6fa390cbd25ed3e4b3e0c5456b37514635"
+    },
+    {
+      "name": "transfer",
+      "run": 52010705237,
+      "job": 160812142849,
+      "id": 17936268748,
+      "digest": "sha256:e436f4acd23eb14afd9af22bd70728027bc0214528346b2412da7345c5c1be1b",
+      "commit": "39835f6fa390cbd25ed3e4b3e0c5456b37514635"
+    },
+    {
+      "name": "terminals",
+      "run": 52010055891,
+      "job": 160810078921,
+      "id": 17936375816,
+      "digest": "sha256:2ecefd536b0f75b3629fd1d33d78791a62c6e264d263d8972fc0b127244130b5",
+      "commit": "1fd67983cde9f85a41dfb9505feaaaa78c3f2ad8"
+    }
+  ]
+}

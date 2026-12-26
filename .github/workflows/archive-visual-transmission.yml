@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad]
         default: transmission
   push:
     branches: [main]
@@ -26,6 +26,7 @@ on:
       - 'remote_work/flight_vertical_20261226/state_manifest.json'
       - 'remote_work/flight_vertical_20261226/exchange_manifest.json'
       - 'remote_work/flight_vertical_20261226/launch_manifest.json'
+      - 'remote_work/flight_vertical_20261226/pad_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -94,7 +95,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/launch_manifest.json'; then
             DATASET=launch
           fi
-          if [[ "$DATASET" == launch ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/pad_manifest.json'; then
+            DATASET=pad
+          fi
+          if [[ "$DATASET" == pad ]]; then
+            echo 'ZIP_NAME=pad-controls.zip' >> "$GITHUB_ENV"
+            echo 'TAG=pad-controls-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=pad_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Signal, mechanism and learning controls on the ground' >> "$GITHUB_ENV"
+            echo 'NOTES=Four hypotheses at fixed exposure, mechanical counterfactuals and admissibility of local plasticity. No learning claim. [Results](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/DISPLAY.md) · [Sources](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/pad_manifest.json).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == launch ]]; then
             echo 'ZIP_NAME=rocket-launch.zip' >> "$GITHUB_ENV"
             echo 'TAG=rocket-launch-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
@@ -210,10 +221,16 @@ jobs:
             echo 'TITLE=MaleCNS visual transmission · conditional replay' >> "$GITHUB_ENV"
             echo 'NOTES=Four generated event datasets, phase alignment and anatomical summaries. Start with transmission.json and aligned.json. No feedback or training. [Code and conditions](https://github.com/TryDotAtwo/mukha/tree/main/remote_work/flight_dual_20261226).' >> "$GITHUB_ENV"
           fi
+      - name: Locate device, search, controller and calibration decisions in tracked sources
+        if: env.MANIFEST == 'pad_manifest.json'
+        run: python remote_work/flight_vertical_20261226/source_locations.py
       - name: Package the approved generated arrays
         env:
           GH_TOKEN: ${{ github.token }}
         run: python "$COLLECTOR"
+      - name: Join recorded afferents by source and target
+        if: env.MANIFEST == 'pad_manifest.json'
+        run: python remote_work/flight_vertical_20261226/terminal_overlap.py "$ZIP_NAME"
       - name: Read late discharge from the archived flight intervals
         if: env.MANIFEST == 'launch_manifest.json'
         run: |
