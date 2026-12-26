@@ -1,0 +1,128 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Input and actuator replay, refractory correction, contact-resolved APL projection, short full-graph inference and restart. No training or measured kinetics.",
+  "parent": [
+    "pitch-response-20261226/pitch-response.zip",
+    "pitch-chemistry-20261226/pitch-chemistry.zip",
+    "thermal-clock-20261226/thermal-clock.zip",
+    "pad-controls-20261226/pad-controls.zip"
+  ],
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . MaleCNS v1.0 from FlyEM, Janelia Research Campus, HHMI. APL contact projection derived from the published synapses and skeletons. See original data terms and citations at https://male-cns.janelia.org/ .",
+  "members": {
+    "swap": [
+      "swap.json"
+    ],
+    "timing": [
+      "timing.json"
+    ],
+    "lever-sham": [
+      "lever.json"
+    ],
+    "lever-warm": [
+      "lever.json"
+    ],
+    "point-recorded": [
+      "recorded.json"
+    ],
+    "point-live": [
+      "live.json",
+      "trace.npz"
+    ],
+    "apl-projection": [
+      "apl.json",
+      "apl.npz"
+    ],
+    "apl-response": [
+      "apl_response.npz",
+      "apl_response.json"
+    ],
+    "apl-live": [
+      "checkpoint.npz",
+      "end.npz",
+      "prefix.npz",
+      "trace.npz",
+      "session.json",
+      "comparison.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "swap",
+      "run": 52012704422,
+      "job": 160818566580,
+      "id": 17937241764,
+      "digest": "sha256:090760df582b2a44ea7e6a7b5696f8b36a6034a0929326e48371ebb19c504e1c",
+      "commit": "a4e1301ce4c7bc41c4dc7a107feb34bd07732d3c"
+    },
+    {
+      "name": "timing",
+      "run": 52012704422,
+      "job": 160818566849,
+      "id": 17937586219,
+      "digest": "sha256:5b1a23dcd3c6a5b8d55c9a7c7095565d5497e06ffea0052db2f2d622e53b0df6",
+      "commit": "a4e1301ce4c7bc41c4dc7a107feb34bd07732d3c"
+    },
+    {
+      "name": "lever-sham",
+      "run": 52012928726,
+      "job": 160819275945,
+      "id": 17937975087,
+      "digest": "sha256:54f07e8ff373d7008656e81343f08a1b429b7fed53627026d89cd39ea95e9274",
+      "commit": "74325d53e32314e1df5283d14f0e998c1a223c1d"
+    },
+    {
+      "name": "lever-warm",
+      "run": 52012928726,
+      "job": 160819276321,
+      "id": 17936779291,
+      "digest": "sha256:12323aa9f5280d69b3038915940982c1aad1565d93b16d2b1b395ce6b5ade94e",
+      "commit": "74325d53e32314e1df5283d14f0e998c1a223c1d"
+    },
+    {
+      "name": "point-recorded",
+      "run": 52013526184,
+      "job": 160821186667,
+      "id": 17936514110,
+      "digest": "sha256:af209caf2fdf963fd499b6491ced57779bc4f8c67583c895762e7bd2f4caac15",
+      "commit": "443face14f4fc3590a8787929973aaa84c7a67e1"
+    },
+    {
+      "name": "point-live",
+      "run": 52013526184,
+      "job": 160821187109,
+      "id": 17937478256,
+      "digest": "sha256:e23dbe147f4ac548f798a039ee0c3d33f386738f24e2efc057c3fee12674a928",
+      "commit": "443face14f4fc3590a8787929973aaa84c7a67e1"
+    },
+    {
+      "name": "apl-projection",
+      "run": 52014165714,
+      "job": 160823224184,
+      "id": 17937539141,
+      "digest": "sha256:1e9fb0ee5fb0caf36bbdbcaf95fdca924a295797674700239fd50c3f60111e92",
+      "commit": "fdcbf4d0c5ed41bc2b9645c0ae67f5498598deb7"
+    },
+    {
+      "name": "apl-response",
+      "run": 52014690096,
+      "job": 160824916384,
+      "id": 17937744030,
+      "digest": "sha256:f506b91ab26b4d75b1aa84130bac3d31d3f56c7d8844197e59188476c6532b36",
+      "commit": "a582a0b5d8ad00e2cf68080a0479327f75641ed2"
+    },
+    {
+      "name": "apl-live",
+      "run": 52015405743,
+      "job": 160827180581,
+      "id": 17938397566,
+      "digest": "sha256:77eb7afc7f9594f4533ab2d6f6aad1fae83f511f9f1465ce4ee24c5cd8b11373",
+      "commit": "5351a05c77d2e35855b8dd6b3298137b39f5f45b"
+    }
+  ]
+}

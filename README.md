@@ -11,6 +11,10 @@ Research implementation in progress. The accepted scope and gates are in
 [WORK_PLAN.md](WORK_PLAN.md). A successful landing cannot substitute for passing
 the biological and causal checks.
 
+## Physiological inference
+
+The full signed graph now supports [contact-resolved APL feedback](remote_work/flight_vertical_20261226/LOCAL_APL.md) with an active restart and independent numerical check. The chosen fast direct path cannot explain the late KC response. Absolute synaptic gains and the slow mechanism remain open. [Refractory correction](remote_work/flight_vertical_20261226/REFRACTORY.md) · [Generated data](https://github.com/TryDotAtwo/mukha/releases/tag/physiology-apl-20261226)
+
 ## Flight status
 
 [Model and decision audit](docs/FLIGHT_DECISION_AUDIT_20261226.md) · [Free rocket logs](https://github.com/TryDotAtwo/mukha/releases/tag/rocket-launch-20261226) · [Controls and synaptic histories](https://github.com/TryDotAtwo/mukha/releases/tag/pad-controls-20261226)

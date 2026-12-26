@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology]
         default: transmission
   push:
     branches: [main]
@@ -27,6 +27,7 @@ on:
       - 'remote_work/flight_vertical_20261226/exchange_manifest.json'
       - 'remote_work/flight_vertical_20261226/launch_manifest.json'
       - 'remote_work/flight_vertical_20261226/pad_manifest.json'
+      - 'remote_work/flight_vertical_20261226/physiology_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -98,7 +99,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/pad_manifest.json'; then
             DATASET=pad
           fi
-          if [[ "$DATASET" == pad ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/physiology_manifest.json'; then
+            DATASET=physiology
+          fi
+          if [[ "$DATASET" == physiology ]]; then
+            echo 'ZIP_NAME=physiology-apl.zip' >> "$GITHUB_ENV"
+            echo 'TAG=physiology-apl-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=physiology_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Local APL transmission and active restore' >> "$GITHUB_ENV"
+            echo 'NOTES=Spatial projections, active queues, short conditional inference, independent numerical comparison and limitations. [Results](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/LOCAL_APL.md) · [Sources](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/physiology_manifest.json).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == pad ]]; then
             echo 'ZIP_NAME=pad-controls.zip' >> "$GITHUB_ENV"
             echo 'TAG=pad-controls-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
