@@ -55,7 +55,15 @@ def run():
         dark={k:z[k+'_mean_mv'][flash:] for k in kinds}
         record=z['point_events']
         record=record[record[:,0]>=flash]
-        if not np.array_equal(z['drive_on'],high):raise ValueError('different light')
+        exposure=z['drive_on']
+        if (not np.array_equal(z['retina'],vision.body_ids) or exposure.dtype!=high.dtype
+            or not np.array_equal(high>0,exposure>0)):
+            raise ValueError('changed registered projection')
+        delta=float(abs(exposure-high).max())
+        print('OPTICAL_REPROJECTION_MV',delta,int(np.count_nonzero(high!=exposure)),flush=True)
+        np.testing.assert_allclose(exposure,high,atol=1e-8,rtol=1e-10)
+        # Reuse the exact illumination presented before the branch.
+        high=exposure
     bs=np.concatenate(list(cells.values()))
     rows=np.array([a.lookup[int(b)] for b in bs])
     c=LivePoint(graph,unit,rows)
@@ -63,7 +71,8 @@ def run():
                  induction=0,source='dark-white-registered')
     if (origin['offset_context']!=context or origin['chemistry']!=lock
         or len(np.unique(bs))!=len(bs)):raise ValueError('wrong branch')
-    c.restore(read(parent/'offset.npz',context,state_type=PointState))
+    saved=read(parent/'offset.npz',context,state_type=PointState)
+    c.restore(saved)
     if c.tick!=flash:raise ValueError('wrong saved tick')
     chunk=round(RocketPlant().dt*1000/DT_MS)
     drive=np.zeros((chunk,len(a.ids)))
@@ -71,13 +80,34 @@ def run():
     while c.tick<origin['planned_ticks']:
         c.advance(c.tick,drive[:origin['planned_ticks']-c.tick],induction=0,observe_nodes=np.empty(0,np.intp))
     events,trace=c.evidence()
+    # If the host math differs, both arms need the same backend. Only
+    # recompute the stored recovery segment, never the light prelude.
+    first_cols=np.cumsum([0]+[len(group) for group in cells.values()])
+    def average(history,i):
+        return (history[:,list(range(first_cols[i],first_cols[i+1]))]-REST).mean(1)
+    repeated=bool(delta or any(not np.array_equal(
+        average(trace[:2*DELAY+1],kinds.index(k)),dark[k][:2*DELAY+1]) for k in TARGETS))
+    if repeated:
+        twin=LivePoint(graph,unit,rows)
+        twin.restore(saved)
+        drive.fill(0.)
+        while twin.tick<origin['planned_ticks']:
+            twin.advance(twin.tick,drive[:origin['planned_ticks']-twin.tick],induction=0,
+                         observe_nodes=np.empty(0,np.intp))
+        other,original=twin.evidence()
+        new={k:average(original,i) for i,k in enumerate(kinds)}
+        drift={k:float(abs(new[k]-dark[k]).max()) for k in kinds}
+        print('SAME_HOST_DARK',np.array_equal(other,record),drift,flush=True)
+        record,dark=other,new
+    else:
+        drift=None
     diff=set(map(tuple,events.tolist()))^set(map(tuple,record.tolist()))
     first_diff=None if not diff else min(diff)
     report=dict(graph=GRAPH_ID,parent=origin['offset_context'],dt_ms=DT_MS,first_point_difference=first_diff,
-                off_spikes=len(record),held_spikes=len(events),difference=len(diff),groups={},physiology=False)
+                reprojected_difference_mv=delta,matched_host_replay=drift,off_spikes=len(record),held_spikes=len(events),difference=len(diff),groups={},physiology=False)
     print('HELD_POINT',first_diff,len(record),len(events),len(diff),flush=True)
     # Same order and reduction as in the saved branch.
-    data=dict(events=events)
+    data=dict(events=events,dark_events=record)
     start=0
     v=trace-REST
     for k,group in cells.items():
@@ -86,6 +116,7 @@ def run():
         stats=contrast(dark[k],observed)
         report['groups'][k]=stats
         data[k+'_mean_mv']=observed
+        data[k+'_dark_mv']=dark[k]
         data[k+'_off_minus_held_mv']=dark[k]-observed
         print('HELD_CURVE',k,stats,flush=True)
         if k in TARGETS:

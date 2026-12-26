@@ -1,4 +1,4 @@
-name: Compare recovery with light held at the same physical cut
+name: Compare recovery with light held at the same cut and recorded drive
 on:
   workflow_dispatch:
   push:
