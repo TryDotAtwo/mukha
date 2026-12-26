@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input, active_vs, motor_torque, passive_gap, fixed_pair, landing_trace, active_vpn, live_thermal, mechanical_review]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input, active_vs, motor_torque, passive_gap, fixed_pair, landing_trace, active_vpn, live_thermal, mechanical_review, pitch_response]
         default: anatomy
   push:
     paths:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        background: ${{ fromJSON((inputs.experiment || 'mechanical_review') == 'mechanical_review' && '["warm-unclear_inhibitory"]' || (inputs.experiment || 'mechanical_review') == 'live_thermal' && '["sham-unclear_excitatory","sham-unclear_inhibitory","warm-unclear_excitatory","warm-unclear_inhibitory"]' || contains(fromJSON('["active_eye","active_vs","active_vpn"]'), inputs.experiment || 'mechanical_review') && '["sham","warm"]' || '["single"]') }}
+        background: ${{ fromJSON((inputs.experiment || 'pitch_response') == 'mechanical_review' && '["warm-unclear_inhibitory"]' || contains(fromJSON('["live_thermal","pitch_response"]'), inputs.experiment || 'pitch_response') && '["sham-unclear_excitatory","sham-unclear_inhibitory","warm-unclear_excitatory","warm-unclear_inhibitory"]' || contains(fromJSON('["active_eye","active_vs","active_vpn"]'), inputs.experiment || 'pitch_response') && '["sham","warm"]' || '["single"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -36,7 +36,7 @@ jobs:
         id: measurement
         env:
           BACKGROUND: ${{ matrix.background }}
-          EXPERIMENT: ${{ inputs.experiment || 'mechanical_review' }}
+          EXPERIMENT: ${{ inputs.experiment || 'pitch_response' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -55,7 +55,7 @@ jobs:
             echo "name=vertical" >> "$GITHUB_OUTPUT"
             python -u -m simplified_flight.vertical_input_replay
           elif [[ "$EXPERIMENT" != "anatomy" ]]; then
-            if [[ "$EXPERIMENT" == gaze || "$EXPERIMENT" == anchors || "$EXPERIMENT" == inner || "$EXPERIMENT" == mi_chain || "$EXPERIMENT" == joint_cut || "$EXPERIMENT" == stick || "$EXPERIMENT" == live_thermal || "$EXPERIMENT" == mechanical_review ]]; then
+            if [[ "$EXPERIMENT" == gaze || "$EXPERIMENT" == anchors || "$EXPERIMENT" == inner || "$EXPERIMENT" == mi_chain || "$EXPERIMENT" == joint_cut || "$EXPERIMENT" == stick || "$EXPERIMENT" == live_thermal || "$EXPERIMENT" == mechanical_review || "$EXPERIMENT" == pitch_response ]]; then
               python -m pip install --quiet mujoco==3.14.0 matplotlib==3.10.7 scipy==1.15.3 Pillow==11.3.0
             else
               python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
@@ -74,6 +74,8 @@ jobs:
                           module=active_visual_transfer ;;
               live_thermal|mechanical_review) python -m pip install --quiet numba==0.61.2
                             module=live_thermal_bench ;;
+              pitch_response) python -m pip install --quiet numba==0.61.2
+                              module=pitch_response ;;
               stick) module=thermal_stick ;;
               thermal_clock) python -m pip install --quiet numba==0.61.2
                              module=thermal_event_clock ;;
@@ -106,7 +108,7 @@ jobs:
               retina) module=retinal_vertical ;;
               *) exit 2 ;;
             esac
-            if [[ "$EXPERIMENT" == active_eye || "$EXPERIMENT" == active_vs || "$EXPERIMENT" == active_vpn || "$EXPERIMENT" == live_thermal || "$EXPERIMENT" == mechanical_review ]]; then
+            if [[ "$EXPERIMENT" == active_eye || "$EXPERIMENT" == active_vs || "$EXPERIMENT" == active_vpn || "$EXPERIMENT" == live_thermal || "$EXPERIMENT" == mechanical_review || "$EXPERIMENT" == pitch_response ]]; then
               echo "name=$EXPERIMENT-$BACKGROUND" >> "$GITHUB_OUTPUT"
             else
               echo "name=$EXPERIMENT" >> "$GITHUB_OUTPUT"

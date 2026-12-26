@@ -29,12 +29,15 @@ from .thermal_withdrawal import conditional,profile
 
 
 class Project:
-    def __init__(self,vision,reference):
+    def __init__(self,vision,reference,*,occluded=False):
+        self.occluded=occluded
         self.mapper=AdaptedFlightVision(vision,reference,baseline_scope='shared upright physical rig')
         self.drives=[]
 
     def project(self,eyes):
         idx,r=self.mapper.project(eyes)
+        if self.occluded:
+            r=np.zeros_like(r)
         self.drives.append(r)
         return idx,r
 
@@ -43,11 +46,11 @@ def body(xml,tilt):
     return prepare_passive_pitch_start(xml,MANIFEST,tilt,spring_reference_rad=0.)
 
 
-def build(a,vision,topology,unit,reference,xml,angle,arm,steps,monitor):
+def build(a,vision,topology,unit,reference,xml,angle,arm,steps,monitor,*,occluded=False):
     # Only a rendered pair of eye images and the seven physical temperature
     # channels cross into this neural runtime. Contact force is recorded only.
     circuit=LivePoint(topology,unit,[a.lookup[b] for b in monitor])
-    proj=Project(vision,reference)
+    proj=Project(vision,reference,occluded=occluded)
     thermal=AristaTonicProbe(a.ids,allocation='per_arista')
     pilot=ResidentPilot(circuit,a.ids,proj,thermal=thermal)
     cabin=body(xml,angle)
