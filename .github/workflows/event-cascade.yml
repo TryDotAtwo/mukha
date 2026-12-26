@@ -1,0 +1,41 @@
+name: Continuous DN and point relay
+on:
+  workflow_dispatch:
+    inputs:
+      relay_run:
+        description: Previous compatible timed-relay run ID (blank to regenerate DN times)
+        type: string
+        required: false
+  push:
+    paths:
+      - 'simplified_flight/dnovs2_event_cascade.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  events:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.1.3 numba==0.61.2
+      - name: Read exact DN times from the original relay job
+        if: github.event_name == 'push' || inputs.relay_run != ''
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: timed-relay
+          path: recorded
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.relay_run || '51946573746' }}
+      - run: python -u -m simplified_flight.dnovs2_event_cascade --archived recorded
+      - uses: actions/upload-artifact@v4
+        with:
+          name: event-cascade
+          path: cascade/
+          if-no-files-found: error
