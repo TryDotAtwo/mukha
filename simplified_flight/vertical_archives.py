@@ -79,14 +79,19 @@ def stage(experiment,folder):
     fetch((url,digest),members,folder)
 
 
-def fetch(source,members,folder):
+def read_archive(source):
     url,digest=source
     with urlopen(url,timeout=90) as f:
         raw=f.read()
     if sha256(raw).hexdigest()!=digest:
         raise ValueError('wrong source release')
+    return ZipFile(BytesIO(raw))
+
+
+def fetch(source,members,folder):
+    url=source[0]
     folder.mkdir(exist_ok=True)
-    with ZipFile(BytesIO(raw)) as z:
+    with read_archive(source) as z:
         for item in members:
             (folder/Path(item).name).write_bytes(z.read(item))
     print('INPUTS',url,members,flush=True)
