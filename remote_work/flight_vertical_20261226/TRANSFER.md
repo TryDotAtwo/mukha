@@ -62,3 +62,34 @@ memory. No visual stimulus, induction, imposed interneuron events or
 mechanical controller. Check the compiled backend at the archived
 active 20 ms window against sparse events and monitored state before
 using it. The full anatomical input here has point kinetics throughout.
+
+## Withdrawal result
+
+[Consumer](../../simplified_flight/thermal_withdrawal.py) · [run](https://github.com/TryDotAtwo/mukha/actions/runs/51994756396)
+
+The compiled path reproduced all 1,880 archived spikes and the two
+state traces at 66 bodies byte for byte. The new observations span
+[700,1781), with the drive removed in the withdrawal arms from 900.
+The two assignments took 1.21 s and 1.08 s on the hosted CPU excluding
+load and compilation. They cover different neural trajectories.
+
+| Remaining signs | Arm | First 20 ms | Later spikes | Last tick | PPL101, 11900 / 11327 | 815678 |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| + | Sham | 18 | 32,323 | 1780 | 17 / 17 | 0 |
+| + | Heat | 104 | 43,133 | 1780 | 22 / 22 | 1 |
+| + | Sham then off | 18 | 176 | 1198 | 0 / 0 | 0 |
+| + | Heat then off | 104 | 41,917 | 1780 | 22 / 22 | 1 |
+| − | Sham | 18 | 15,420 | 1780 | 7 / 8 | 1 |
+| − | Heat | 104 | 19,444 | 1780 | 8 / 9 | 0 |
+| − | Sham then off | 18 | 175 | 1201 | 0 / 0 | 0 |
+| − | Heat then off | 104 | 19,348 | 1780 | 8 / 9 | 0 |
+
+Fifteen other right tibial candidates were silent. An elevated spike
+count on both PPL101 through the same absolute deadline can result
+from earlier recruitment. The motor contrast even changes direction.
+For the saved events, align at the first right and first left VP2
+spikes separately, truncate each pair to its common observed duration
+and count again. No alignment from the outcome. Also reconstruct the
+two PPL101 and every activated tibial cell from their original inputs
+including reset, spike rejection and queue timing. Report conditional
+incoming contributions at first spike or subthreshold maximum.
