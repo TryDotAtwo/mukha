@@ -21,6 +21,7 @@ ACCESS=('https://github.com/TryDotAtwo/mukha/releases/download/joint-access-2026
 HEAT=('https://github.com/TryDotAtwo/mukha/releases/download/thermal-point-20261226/thermal-point.zip',
       'b90c7c9896cc40648890d2896bd3fd4102eebb0803274c74844588b1c4249cc2')
 SOURCES={
+    'withdrawal': (HEAT, ('pulse/pulse.npz','pulse/pulse.json')),
     'first': (HEAT, ('pulse/pulse.npz','pulse/pulse.json')),
     'homologs': (HEAT, ('first/first.json',)),
     'refire': (ACCESS, ('joint_cut/joint_cut.npz',)),
