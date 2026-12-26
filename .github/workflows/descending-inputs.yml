@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut]
         default: anatomy
   push:
     paths:
@@ -29,7 +29,7 @@ jobs:
       - name: Measure a visual pathway or analyze recorded operant torque
         id: measurement
         env:
-          EXPERIMENT: ${{ inputs.experiment || 'torque' }}
+          EXPERIMENT: ${{ inputs.experiment || 'joint_cut' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -42,12 +42,13 @@ jobs:
             echo "name=vertical" >> "$GITHUB_OUTPUT"
             python -u -m simplified_flight.vertical_input_replay
           elif [[ "$EXPERIMENT" != "anatomy" ]]; then
-            if [[ "$EXPERIMENT" == gaze || "$EXPERIMENT" == anchors || "$EXPERIMENT" == inner || "$EXPERIMENT" == mi_chain ]]; then
+            if [[ "$EXPERIMENT" == gaze || "$EXPERIMENT" == anchors || "$EXPERIMENT" == inner || "$EXPERIMENT" == mi_chain || "$EXPERIMENT" == joint_cut ]]; then
               python -m pip install --quiet mujoco==3.14.0 matplotlib==3.10.7 scipy==1.15.3 Pillow==11.3.0
             else
               python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
             fi
             case "$EXPERIMENT" in
+              joint_cut) module=inner_access ;;
               mi_chain) module=inner_chain ;;
               inner) python -m pip install --quiet openpyxl==3.1.5
                      module=inner_visibility ;;

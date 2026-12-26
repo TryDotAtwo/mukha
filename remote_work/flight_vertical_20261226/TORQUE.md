@@ -42,3 +42,35 @@ power from a protocol flag. Compound the conclusion only if the direction
 agrees between assignments, clocks and tie bounds. Otherwise report the
 disagreement. No gain or threshold in the flight simulator depends on
 the numerical result.
+
+## Observed time courses in 43 author-selected wild-type flies
+
+[Reader](../../simplified_flight/torque_retention.py) ·
+[Run 51989710766](https://github.com/TryDotAtwo/mukha/actions/runs/51989710766) ·
+[Machine summary](torque_summary.json)
+
+The publication's YAML linked 22 left-punished and 21 right-punished
+records. All 43 XML files were accessible, distinct by content, and
+agreed with their roster side. No example data were used. The index is
+on [−1,1], with positive numbers favoring the unpunished side.
+
+| Punished side | First baseline | Second baseline | Intermediate | Post | Post − second (SE) | Prior drift | Difference of changes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Left | −0.0055 | 0.1603 | 0.1599 | 0.2355 | 0.0752 (0.1871) | 0.1658 | −0.0906 |
+| Right | −0.1534 | −0.1567 | 0.5796 | 0.6240 | 0.7807 (0.2267) | −0.0033 | 0.7839 |
+| Balanced | −0.0795 | 0.0018 | 0.3698 | 0.4297 | 0.4279 | 0.0813 | 0.3466 |
+
+The within-fly change was positive for 13 of 22 and 16 of 21 flies.
+Equal weighting of the assigned sides gives a change of 0.427916 using
+recorded phase starts and 0.427680 using the nominal schedule. The
+ambiguity from zero or unobserved time is at most 0.002110 on the
+balanced contrast. This is distinct from sampling uncertainty. Signs
+for the simple change agree. The prior-drift comparison differs by side
+and the left estimate is small compared to its sampling error.
+
+The observations constrain retained yaw behavior for this task. They
+do not identify a general bilateral motor gain, a local retention time
+constant, or a foot-lever response. There is no matched movement-only or
+yoked heat control in this comparison. The 30 s window is not a
+measurement at one time point. Using either group's number to tune
+the pitch motor circuit would conflate the behaviors.

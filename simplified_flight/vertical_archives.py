@@ -17,6 +17,7 @@ SENSORY=('https://github.com/TryDotAtwo/mukha/releases/download/sensory-access-2
 INNER=('https://github.com/TryDotAtwo/mukha/releases/download/inner-vision-20261226/inner-vision.zip',
        'a1a9bcead9ba609fed51a323937434252980337d1266ff487a020499a265181c')
 SOURCES={
+    'joint_cut': (INNER, ('inner/inner.npz','mi_chain/mi_chain.npz')),
     'mi_chain': (INNER, ('inner/inner.npz',)),
     'gaze': (SENSORY, ('rays/mcns.npz',)),
     'inner': (SENSORY, ('gaze/gaze.json',)),
