@@ -16,7 +16,6 @@ from .active_vs_transfer import extended
 from .lamina_ort import LaminaOrt
 from .point_frontier import Routes
 from .retinal_vertical import GRAPH_ID, PARAMETERS
-from .thermal_access import NONREFRACTORY_ID, NONREFRACTORY_ROW
 from .thermal_escape_replay import A,B,C,REST,RESET,REFRACTORY,THRESHOLD,DT_MS,DELAY
 
 
@@ -58,8 +57,6 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
 class Topology:
     """Bind once. Every replaced pair has one graded owner."""
     def __init__(self,a,paths,vision,labels):
-        if a.ids[NONREFRACTORY_ROW]!=NONREFRACTORY_ID:
-            raise ValueError('unmatched refractory exception')
         vs,lpi,dn,extension,rates,vpn=extended(a,paths,labels)
         ids,_,_,operators,_,excluded=layouts(a,paths,vision.body_ids,extend=extension)
         rows=np.array([a.lookup[b] for b in ids],np.intp)
@@ -132,7 +129,7 @@ class LivePoint:
         # Published() has already checked the graph. Bind changing model
         # parameters once, not the full adjacency on every window.
         config=(GRAPH_ID,A,B,C,REST,RESET,THRESHOLD,REFRACTORY,DT_MS,DELAY,
-                NONREFRACTORY_ID,tuple(o.config_sha256 for o,_ in self.owners))
+                'point-refractory-all-v2',tuple(o.config_sha256 for o,_ in self.owners))
         signature=sha256(repr(config).encode('utf8'))
         signature.update(self.units.astype('<f8',copy=False))
         self.identity=signature.hexdigest()
@@ -163,11 +160,9 @@ class LivePoint:
                         (ids[0]<0 or ids[-1]>=len(self.v) or s>=state.tick or np.any(ids[1:]<=ids[:-1])))):
                 raise ValueError('invalid delay frontier')
             if len(ids):
-                # A normal cell cannot have fired again before arrival
-                # under this model. The unique nonrefractory row can.
+                # Reset blocks every point cell until its own ready tick.
                 emitted=state.tick-1-((state.tick-1-s)%DELAY)
-                normal=ids[ids!=NONREFRACTORY_ROW]
-                if DELAY<=REFRACTORY and np.any(state.ready[normal]!=emitted+REFRACTORY):
+                if DELAY<=REFRACTORY and np.any(state.ready[ids]!=emitted+REFRACTORY):
                     raise ValueError('pending event does not match last spike time')
         owners=[]
         for item,(owner,tonic) in zip(state.graded,self.owners,strict=True):
@@ -223,8 +218,6 @@ class LivePoint:
                 self.v[fired]=RESET
                 self.g[fired]=0.
                 self.ready[fired]=t+REFRACTORY
-                if self.ready[NONREFRACTORY_ROW]==t+REFRACTORY:
-                    self.ready[NONREFRACTORY_ROW]=t
             if self.transmission is not None:
                 # Intervention acts on delayed point transmission only.
                 # Resets, recorded emissions and graded owners see actual activity.

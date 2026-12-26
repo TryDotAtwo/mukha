@@ -9,7 +9,7 @@ import numpy as np
 
 from .flight_reinforcement import AristaTonicProbe
 from .flight_vision import FlightVision
-from .live_signed_point import LivePoint,Topology
+from .live_signed_point import LivePoint,Topology,REFRACTORY
 from .live_thermal_bench import (Project,body,source_body,EmbodiedFlight,PitchBench,
                                  _SilentPilot,ResidentPilot,MOTOR_BODIES)
 from .pitch_response import assign
@@ -60,6 +60,8 @@ def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=Fals
     sim=EmbodiedFlight(plant,cabin(tilt),pilot,(5.,3.),**display)
     context=dict(graph=GRAPH_ID,condition=condition,tilt_deg=tilt,occluded=occluded,
         circuit=circuit.identity,vision=mapper.mapper.identity,mode='induction-off',
+        point_refractory_ticks=REFRACTORY,point_refractory_exceptions=[],
+        physiology_validated=False,
         preparation='passive neutral spring',receptors='per_arista',dt_s=DT_S,
         heating=[PARENT_S,BASE,WARM],actuators=list(MOTOR_BODIES),
         muscle=[MUSCLE_DECAY,SPIKE_ACTIVATION],plant=sim.plant.snapshot()['schema'],
