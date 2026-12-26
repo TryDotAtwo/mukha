@@ -1,0 +1,789 @@
+{
+  "artifact": {
+    "name": "rays",
+    "run": 51981083812,
+    "job": 160717454327,
+    "id": 17924933424,
+    "digest": "sha256:5426b9f723247a43e8bfc9db69f2b195844bda389b58032063e340c3fdc83a2f",
+    "commit": "c50f3e2559bcbe5c7b5a5ded6f7b94b37f722e96"
+  },
+  "profiles": {
+    "mcns": {
+      "cut": {
+        "grating": {
+          "up_down_mv": [
+            0.2075362452228186,
+            0.17534701878186545
+          ],
+          "second_period_mv": [
+            0.19524918912636807,
+            0.19425285101741757
+          ],
+          "down_minus_up_mv": -0.03218922644095315,
+          "signs": false,
+          "vs_mae_mv": 6.049736290062153,
+          "counts": {
+            "up": {
+              "vs": 0,
+              "lpi": 0,
+              "first": null
+            },
+            "down": {
+              "vs": 0,
+              "lpi": 0,
+              "first": null
+            }
+          },
+          "second_period_dsi": {
+            "T5c": {
+              "responding": 580,
+              "expected": 0,
+              "reversed": 0,
+              "median": 0.0003192266030273837,
+              "mean_peak_difference_uv": 0.9304509568772743
+            },
+            "T5d": {
+              "responding": 397,
+              "expected": 0,
+              "reversed": 0,
+              "median": 0.00005986908285372362,
+              "mean_peak_difference_uv": 0.5922663409750014
+            }
+          }
+        },
+        "pitch": {
+          "moving": {
+            "mean_uv": [
+              -4.491576932776324,
+              1.1895478229042502
+            ],
+            "peak_abs_uv": [
+              11.133847067476665,
+              4.577673995122211
+            ],
+            "signed_events": 0,
+            "identical_with_stationary": [
+              0,
+              0
+            ],
+            "unique_intervals": [
+              333,
+              333,
+              333
+            ],
+            "unique_counts": [
+              0,
+              4,
+              0
+            ]
+          },
+          "all": {
+            "mean_uv": [
+              -9.817729634091211,
+              -8.679410478837353
+            ],
+            "peak_abs_uv": [
+              13.004472018465663,
+              14.799278712388286
+            ],
+            "signed_events": 0,
+            "identical_with_stationary": [
+              0,
+              0
+            ],
+            "unique_intervals": [
+              333,
+              333,
+              333
+            ],
+            "unique_counts": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "local": {
+        "grating": {
+          "up_down_mv": [
+            0.2075588990320417,
+            0.1730433643072812
+          ],
+          "second_period_mv": [
+            0.1942744682998961,
+            0.18736639162364546
+          ],
+          "down_minus_up_mv": -0.03451553472476049,
+          "signs": false,
+          "vs_mae_mv": 6.050899444204056,
+          "counts": {
+            "up": {
+              "vs": 0,
+              "lpi": 0,
+              "first": null
+            },
+            "down": {
+              "vs": 0,
+              "lpi": 0,
+              "first": null
+            }
+          },
+          "second_period_dsi": {
+            "T5c": {
+              "responding": 635,
+              "expected": 31,
+              "reversed": 5,
+              "median": 0.006405763830064248,
+              "mean_peak_difference_uv": 14.895786303339138
+            },
+            "T5d": {
+              "responding": 436,
+              "expected": 10,
+              "reversed": 2,
+              "median": 0.006648729752319622,
+              "mean_peak_difference_uv": 13.687934894690128
+            }
+          }
+        },
+        "pitch": {
+          "moving": {
+            "mean_uv": [
+              -4.128762116378461,
+              0.9212081007044073
+            ],
+            "peak_abs_uv": [
+              10.029533055337936,
+              3.9679455244794326
+            ],
+            "signed_events": 0,
+            "identical_with_stationary": [
+              0,
+              0
+            ],
+            "unique_intervals": [
+              333,
+              333,
+              333
+            ],
+            "unique_counts": [
+              0,
+              1,
+              0
+            ]
+          },
+          "all": {
+            "mean_uv": [
+              -8.782074729492274,
+              -7.956180310957518
+            ],
+            "peak_abs_uv": [
+              11.565604069204483,
+              13.427203669223786
+            ],
+            "signed_events": 0,
+            "identical_with_stationary": [
+              0,
+              0
+            ],
+            "unique_intervals": [
+              333,
+              333,
+              333
+            ],
+            "unique_counts": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "retina": {
+        "zero": [
+          0,
+          0
+        ],
+        "positive": [
+          0,
+          112
+        ],
+        "negative": [
+          0,
+          106
+        ]
+      },
+      "boundary": []
+    },
+    "affine-supported": {
+      "cut": {
+        "grating": {
+          "up_down_mv": [
+            0.5115284996827768,
+            0.43985208914101304
+          ],
+          "second_period_mv": [
+            0.5856485326851272,
+            0.5865096846936456
+          ],
+          "down_minus_up_mv": -0.07167641054176377,
+          "signs": false,
+          "vs_mae_mv": 6.069479882112558,
+          "counts": {
+            "up": {
+              "vs": 0,
+              "lpi": 1251,
+              "first": [
+                838,
+                38693,
+                -44.992756672457496
+              ]
+            },
+            "down": {
+              "vs": 0,
+              "lpi": 1243,
+              "first": [
+                848,
+                44615,
+                -44.989356230864615
+              ]
+            }
+          },
+          "second_period_dsi": {
+            "T5c": {
+              "responding": 580,
+              "expected": 0,
+              "reversed": 0,
+              "median": 0.0001121092772280807,
+              "mean_peak_difference_uv": 0.34140800318559067
+            },
+            "T5d": {
+              "responding": 397,
+              "expected": 0,
+              "reversed": 0,
+              "median": 0.000026443673926721748,
+              "mean_peak_difference_uv": 0.23166646850211078
+            }
+          }
+        },
+        "pitch": {
+          "moving": {
+            "mean_uv": [
+              -42.09585769542667,
+              -65.10666015221635
+            ],
+            "peak_abs_uv": [
+              86.44962150699342,
+              155.29271443677573
+            ],
+            "signed_events": 0,
+            "identical_with_stationary": [
+              0,
+              0
+            ],
+            "unique_intervals": [
+              333,
+              333,
+              333
+            ],
+            "unique_counts": [
+              3,
+              0,
+              0
+            ]
+          },
+          "all": {
+            "mean_uv": [
+              90.54680991948257,
+              -278.0242399651516
+            ],
+            "peak_abs_uv": [
+              197.81240461884408,
+              419.10785961870545
+            ],
+            "signed_events": 0,
+            "identical_with_stationary": [
+              0,
+              0
+            ],
+            "unique_intervals": [
+              333,
+              333,
+              333
+            ],
+            "unique_counts": [
+              191,
+              136,
+              333
+            ]
+          }
+        }
+      },
+      "local": {
+        "grating": {
+          "up_down_mv": [
+            0.4660496028185111,
+            0.38751755447575026
+          ],
+          "second_period_mv": [
+            0.5072881112801328,
+            0.5056297910875879
+          ],
+          "down_minus_up_mv": -0.07853204834276084,
+          "signs": false,
+          "vs_mae_mv": 6.072907701013056,
+          "counts": {
+            "up": {
+              "vs": 0,
+              "lpi": 944,
+              "first": [
+                866,
+                38693,
+                -44.98402294571701
+              ]
+            },
+            "down": {
+              "vs": 0,
+              "lpi": 923,
+              "first": [
+                878,
+                44615,
+                -44.99015649101301
+              ]
+            }
+          },
+          "second_period_dsi": {
+            "T5c": {
+              "responding": 643,
+              "expected": 21,
+              "reversed": 9,
+              "median": 0.002240317314740968,
+              "mean_peak_difference_uv": 5.72147226779298
+            },
+            "T5d": {
+              "responding": 438,
+              "expected": 12,
+              "reversed": 4,
+              "median": 0.0025517625913990616,
+              "mean_peak_difference_uv": 6.379142718969398
+            }
+          }
+        },
+        "pitch": {
+          "moving": {
+            "mean_uv": [
+              -37.5840482774412,
+              -56.64222896121831
+            ],
+            "peak_abs_uv": [
+              76.7734357657801,
+              134.5790550209358
+            ],
+            "signed_events": 0,
+            "identical_with_stationary": [
+              0,
+              0
+            ],
+            "unique_intervals": [
+              333,
+              333,
+              333
+            ],
+            "unique_counts": [
+              3,
+              0,
+              0
+            ]
+          },
+          "all": {
+            "mean_uv": [
+              76.17850815456148,
+              -246.48513449570828
+            ],
+            "peak_abs_uv": [
+              167.73222354407835,
+              372.1740710341308
+            ],
+            "signed_events": 0,
+            "identical_with_stationary": [
+              0,
+              0
+            ],
+            "unique_intervals": [
+              333,
+              333,
+              333
+            ],
+            "unique_counts": [
+              191,
+              90,
+              333
+            ]
+          }
+        }
+      },
+      "retina": {
+        "zero": [
+          0,
+          0
+        ],
+        "positive": [
+          159,
+          612
+        ],
+        "negative": [
+          70,
+          503
+        ]
+      },
+      "boundary": []
+    }
+  },
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "vs": 10112,
+  "reference": [
+    -4.106722181522182,
+    7.960561172161171
+  ],
+  "registration": {
+    "url": "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "license": "CC BY-SA 4.0",
+    "projection": "Cartesian unit rays",
+    "matched_by": [
+      "side",
+      "hex1",
+      "hex2"
+    ],
+    "coverage": {
+      "L": {
+        "atlas_columns": 850,
+        "graph_columns": 286,
+        "mapped_columns": 272,
+        "mapped_receptors": 1022,
+        "unknown_columns": [
+          [
+            "L",
+            6,
+            22
+          ],
+          [
+            "L",
+            7,
+            24
+          ],
+          [
+            "L",
+            8,
+            26
+          ],
+          [
+            "L",
+            10,
+            29
+          ],
+          [
+            "L",
+            11,
+            30
+          ],
+          [
+            "L",
+            12,
+            31
+          ],
+          [
+            "L",
+            13,
+            32
+          ],
+          [
+            "L",
+            15,
+            33
+          ],
+          [
+            "L",
+            21,
+            36
+          ],
+          [
+            "L",
+            23,
+            37
+          ],
+          [
+            "L",
+            28,
+            39
+          ],
+          [
+            "L",
+            29,
+            39
+          ],
+          [
+            "L",
+            30,
+            39
+          ],
+          [
+            "L",
+            35,
+            24
+          ]
+        ],
+        "longitude_median_deg": 97.82275919028211,
+        "elevation_extent_deg": [
+          -52.84760918387925,
+          86.94233136833037
+        ]
+      },
+      "R": {
+        "atlas_columns": 846,
+        "graph_columns": 493,
+        "mapped_columns": 455,
+        "mapped_receptors": 1990,
+        "unknown_columns": [
+          [
+            "R",
+            9,
+            28
+          ],
+          [
+            "R",
+            10,
+            29
+          ],
+          [
+            "R",
+            11,
+            30
+          ],
+          [
+            "R",
+            12,
+            31
+          ],
+          [
+            "R",
+            13,
+            32
+          ],
+          [
+            "R",
+            14,
+            32
+          ],
+          [
+            "R",
+            15,
+            33
+          ],
+          [
+            "R",
+            16,
+            33
+          ],
+          [
+            "R",
+            17,
+            34
+          ],
+          [
+            "R",
+            18,
+            34
+          ],
+          [
+            "R",
+            19,
+            35
+          ],
+          [
+            "R",
+            20,
+            35
+          ],
+          [
+            "R",
+            21,
+            36
+          ],
+          [
+            "R",
+            22,
+            36
+          ],
+          [
+            "R",
+            23,
+            37
+          ],
+          [
+            "R",
+            24,
+            37
+          ],
+          [
+            "R",
+            25,
+            38
+          ],
+          [
+            "R",
+            26,
+            38
+          ],
+          [
+            "R",
+            27,
+            38
+          ],
+          [
+            "R",
+            27,
+            39
+          ],
+          [
+            "R",
+            28,
+            38
+          ],
+          [
+            "R",
+            28,
+            39
+          ],
+          [
+            "R",
+            29,
+            39
+          ],
+          [
+            "R",
+            30,
+            39
+          ],
+          [
+            "R",
+            31,
+            38
+          ],
+          [
+            "R",
+            31,
+            39
+          ],
+          [
+            "R",
+            32,
+            18
+          ],
+          [
+            "R",
+            32,
+            38
+          ],
+          [
+            "R",
+            33,
+            38
+          ],
+          [
+            "R",
+            34,
+            22
+          ],
+          [
+            "R",
+            34,
+            37
+          ],
+          [
+            "R",
+            34,
+            38
+          ],
+          [
+            "R",
+            35,
+            23
+          ],
+          [
+            "R",
+            35,
+            24
+          ],
+          [
+            "R",
+            35,
+            36
+          ],
+          [
+            "R",
+            36,
+            27
+          ],
+          [
+            "R",
+            36,
+            34
+          ],
+          [
+            "R",
+            36,
+            35
+          ]
+        ],
+        "longitude_median_deg": -92.15365086870251,
+        "elevation_extent_deg": [
+          -69.5259749544869,
+          86.46066334619789
+        ]
+      }
+    },
+    "unknown": "zero input with no affine fallback",
+    "camera_frame": "+X forward, +Y left, +Z up"
+  },
+  "vision_identity": "4e36877b2b3f105858e11daac026e60f4386776f730c21f9ff464c9c550a8bcc",
+  "camera_rotation": [
+    [
+      [
+        0.999376233485276,
+        -0.001252108799727832,
+        -0.03529272118067471
+      ],
+      [
+        0.0012232247489070665,
+        0.9999988990649233,
+        -0.0008399941397789172
+      ],
+      [
+        0.035293734089734144,
+        0.0007962992495574808,
+        0.9993766648473978
+      ]
+    ],
+    [
+      [
+        0.999376233485276,
+        -0.001252108799727832,
+        -0.03529272118067471
+      ],
+      [
+        0.0012232247489070665,
+        0.9999988990649233,
+        -0.0008399941397789172
+      ],
+      [
+        0.035293734089734144,
+        0.0007962992495574808,
+        0.9993766648473978
+      ]
+    ]
+  ],
+  "comparison": "affine-supported",
+  "held_ticks": 200,
+  "induction": false,
+  "motor": false
+}

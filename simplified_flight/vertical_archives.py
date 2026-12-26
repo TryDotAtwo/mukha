@@ -17,6 +17,7 @@ SOURCES={
     'tm_phase': (CT1, ('tm_sign/tm_native.npz',)),
     'ct1_live': (CT1, MAPPING),
     'vs_transfer': (CT1, MAPPING+('ct1_live/ct1_intervention.npz',)),
+    'capacity': (CT1, ('tm_sign/tm_native.npz','tm_sign/tm_sign.json')),
     'rays': (CT1, MAPPING+('vs_transfer/vs_calibration.json','vs_transfer/vs_transfer.json')),
 }
 

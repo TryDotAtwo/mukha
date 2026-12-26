@@ -154,7 +154,7 @@ def compact_path(paths):
             ('T5',paths['tm_to_t5'],0.)]
 
 
-def path_trace(drives,hold,retinal,rows,watch,*,emit=False):
+def path_trace(drives,hold,retinal,rows,watch,*,emit=False,lamina_feedback=None):
     """All presynaptic samples precede all deliveries on the same tick.
 
     With no point spikes or additional external inputs, only leak, the
@@ -180,10 +180,14 @@ def path_trace(drives,hold,retinal,rows,watch,*,emit=False):
     t=0
     v=np.full(len(ids),REST_MV)
     result=np.empty((hold*len(drives),len(watch)))
+    # Optional regional experiment. One state per selected lamina cell.
+    feedback=lamina_feedback(index) if lamina_feedback is not None else None
     active=np.array(optic)
     for drive in drives:
         for _ in range(hold):
             h=REST_MV+DECAY*(v-REST_MV)
+            if feedback is not None:
+                feedback.prepare(v,h)
             if h.max()>-45. or not np.isfinite(h).all():
                 raise ValueError(('left silent regime',t,ids[int(h.argmax())],float(h.max())))
             h[active]+=drive

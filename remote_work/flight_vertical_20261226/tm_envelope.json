@@ -1,0 +1,98 @@
+{
+  "bound_scope": "Original isolated R1-6 -> L2/L3 -> Tm population mean, gray 0.5 adaptation, no exogenous point events, silent membrane, first 100 ms observed at 0.2 ms",
+  "source": {
+    "name": "tm_sign",
+    "run": 51976786624,
+    "job": 160703881915,
+    "id": 17922794921,
+    "digest": "sha256:ceeb9d0ea7a75953f1bd7eb0edcc2b3f7c415fe3f9e96a50c34cfdb14053f63e",
+    "commit": "86f1012bfa4ecb3b0266ad490ea11a094fe8155c"
+  },
+  "active_drive_floor_mv_per_tick": -0.0125,
+  "tick_ms": 0.1,
+  "sample_ms": 0.2,
+  "prepare_max_depolarization_mv": 7,
+  "classes": {
+    "Tm1": {
+      "early_peak_cap_mv": 2.0276491134073686,
+      "observations": [
+        {
+          "duration_ms": 20,
+          "observed_peak_mv": 12.392187499999999,
+          "ratio_to_maximum": 6.111603540306593
+        },
+        {
+          "duration_ms": 40,
+          "observed_peak_mv": 14.2625,
+          "ratio_to_maximum": 7.034007958128683
+        },
+        {
+          "duration_ms": 160,
+          "observed_peak_mv": 14.865885416666666,
+          "ratio_to_maximum": 7.3315867712857115
+        }
+      ]
+    },
+    "Tm2": {
+      "early_peak_cap_mv": 2.0226904467389404,
+      "observations": [
+        {
+          "duration_ms": 20,
+          "observed_peak_mv": 14.027604166666668,
+          "ratio_to_maximum": 6.935121579914768
+        },
+        {
+          "duration_ms": 40,
+          "observed_peak_mv": 15.8109375,
+          "ratio_to_maximum": 7.816785571658285
+        },
+        {
+          "duration_ms": 160,
+          "observed_peak_mv": 16.8125,
+          "ratio_to_maximum": 8.31194908103994
+        }
+      ]
+    },
+    "Tm4": {
+      "early_peak_cap_mv": 1.5382901414314176,
+      "observations": [
+        {
+          "duration_ms": 20,
+          "observed_peak_mv": 10.080773571400707,
+          "ratio_to_maximum": 6.5532329044378415
+        },
+        {
+          "duration_ms": 40,
+          "observed_peak_mv": 13.17021112942481,
+          "ratio_to_maximum": 8.561591064459138
+        },
+        {
+          "duration_ms": 160,
+          "observed_peak_mv": 15.769495451562861,
+          "ratio_to_maximum": 10.251314122632905
+        }
+      ]
+    },
+    "Tm9": {
+      "early_peak_cap_mv": 0.11415344895464441,
+      "observations": [
+        {
+          "duration_ms": 20,
+          "observed_peak_mv": 4.61668057414395,
+          "ratio_to_maximum": 40.4427603057202
+        },
+        {
+          "duration_ms": 40,
+          "observed_peak_mv": 6.447637473175661,
+          "ratio_to_maximum": 56.48219595833188
+        },
+        {
+          "duration_ms": 160,
+          "observed_peak_mv": 7.5289833679981575,
+          "ratio_to_maximum": 65.954935544607
+        }
+      ]
+    }
+  },
+  "silent_next_tick_post_limit_mv": 7.035087646015807
+}
