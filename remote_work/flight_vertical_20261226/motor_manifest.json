@@ -1,0 +1,65 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Acute neural necessity of the first divergent projection class and first motor thresholds. No plasticity.",
+  "parent": [
+    "pitch-response-20261226/pitch-response.zip",
+    "thermal-clock-20261226/thermal-clock.zip"
+  ],
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "pitch_clamp-sham-unclear_inhibitory": [
+      "clamp.json",
+      "clamp.npz"
+    ],
+    "pitch_clamp-warm-unclear_inhibitory": [
+      "clamp.json",
+      "clamp.npz"
+    ],
+    "motor_readout": [
+      "readout.json"
+    ],
+    "pitch_figure": [
+      "response.png"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "pitch_clamp-sham-unclear_inhibitory",
+      "run": 51999791537,
+      "job": 160777065493,
+      "id": 17931862900,
+      "digest": "sha256:6447ed564f8f1dd044343772b7b4855759d25b90571c163b758fb127ea08199c",
+      "commit": "88c83ec18abfeb5400da29d9c6dcfe854f9d7921"
+    },
+    {
+      "name": "pitch_clamp-warm-unclear_inhibitory",
+      "run": 51999791537,
+      "job": 160777065821,
+      "id": 17932710699,
+      "digest": "sha256:8dfd7293fb8e65d3cdc076a4b6d50400f37bc756f8f5d900c794607fe17c67bd",
+      "commit": "88c83ec18abfeb5400da29d9c6dcfe854f9d7921"
+    },
+    {
+      "name": "motor_readout",
+      "run": 51999916385,
+      "job": 160777471357,
+      "id": 17931627821,
+      "digest": "sha256:609d4aeb962881ef2747c991d2c860c26589dddd59070d9ece6c60fece02bb86",
+      "commit": "1b14ed77d9b3a9e81bb7be61b4bdf26e28d4c7ef"
+    },
+    {
+      "name": "pitch_figure",
+      "run": 52000207952,
+      "job": 160778419550,
+      "id": 17932731267,
+      "digest": "sha256:190a08b6d3ec0407707dd3b6d5e1f8599abde2158515407b57448df83f460729",
+      "commit": "c6a8d9de6dc5d1137436330852a215e6c679aedb"
+    }
+  ]
+}

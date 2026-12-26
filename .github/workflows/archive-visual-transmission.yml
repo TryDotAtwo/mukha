@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor]
         default: transmission
   push:
     branches: [main]
@@ -21,6 +21,7 @@ on:
       - 'remote_work/flight_vertical_20261226/controls_manifest.json'
       - 'remote_work/flight_vertical_20261226/loop_manifest.json'
       - 'remote_work/flight_vertical_20261226/response_manifest.json'
+      - 'remote_work/flight_vertical_20261226/motor_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -74,7 +75,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/response_manifest.json'; then
             DATASET=response
           fi
-          if [[ "$DATASET" == response ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/motor_manifest.json'; then
+            DATASET=motor
+          fi
+          if [[ "$DATASET" == motor ]]; then
+            echo 'ZIP_NAME=pitch-motor.zip' >> "$GITHUB_ENV"
+            echo 'TAG=pitch-motor-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=motor_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · visual intervention and motor excitation' >> "$GITHUB_ENV"
+            echo 'NOTES=Conditional LLPC3 transmission intervention, measured projection to the motor units and a synchronized data plot. No training. [Results](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/CLAMP.md) · [Sources](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/motor_manifest.json).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == response ]]; then
             echo 'ZIP_NAME=pitch-response.zip' >> "$GITHUB_ENV"
             echo 'TAG=pitch-response-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
@@ -166,6 +177,7 @@ jobs:
           set -eu
           set -- "$ZIP_NAME"
           if test -f gaze.png; then set -- "$@" gaze.png; fi
+          if test -f response.png; then set -- "$@" response.png; fi
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" "$@" --target "$GITHUB_SHA" --latest=false \
               --title "$TITLE" --notes "$NOTES"
@@ -178,6 +190,12 @@ jobs:
               "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/gaze.png" -o public-gaze.png
             cmp public-gaze.png gaze.png
             echo "Plot matched"
+          fi
+          if test -f response.png; then
+            curl --silent --show-error --location --fail --retry 4 --retry-all-errors \
+              "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/response.png" -o public-response.png
+            cmp public-response.png response.png
+            echo "Pitch plot matched"
           fi
           echo "Public GitHub readback matched"
       - name: Mirror to the public dataset if a Hub writer is configured

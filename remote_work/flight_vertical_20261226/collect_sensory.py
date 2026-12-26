@@ -37,6 +37,8 @@ def main():
                 content[name+'/'+member]=z.read(matches[0])
     if len(content)!=1+sum(map(len,selected.values())):
         raise ValueError('missing observation')
+    if 'pitch_figure/response.png' in content:
+        Path('response.png').write_bytes(content['pitch_figure/response.png'])
     if 'gaze/gaze.png' in content:
         Path('gaze.png').write_bytes(content['gaze/gaze.png'])
     target=Path(os.environ.get('ZIP_NAME','sensory-access.zip'))
