@@ -56,6 +56,42 @@ def grid(max_contacts, max_kick):
         return scale, np.array(samples,dtype=np.int64), a, da
 
 
+def _recompute_rows(ptr,source,weight,eligible,unrestricted,direct,levels,tables,limit,intervals,refractory):
+    # Execute the same integer comparisons as PointClosure.earliest on
+    # recurrent rows. One accumulator per row, every parallel edge counted.
+    horizon=tables.shape[0]
+    result=intervals.copy()
+    for i in eligible:
+        if unrestricted[i]:
+            result[i]=1
+            continue
+        if direct[i]:
+            continue
+        lo=0
+        hi=intervals[i]-refractory if intervals[i] else horizon+1
+        while hi>lo+1:
+            mid=(lo+hi)//2
+            bound=0
+            for edge in range(ptr[i],ptr[i+1]):
+                value=tables[mid-1,levels[source[edge]]]
+                bound+=weight[edge]*value
+                if bound>limit:
+                    break
+            if bound>limit:
+                hi=mid
+            else:
+                lo=mid
+        result[i]=hi+refractory
+    return result
+
+
+try:
+    from numba import njit
+    _batch=njit(_recompute_rows)
+except ImportError:
+    _batch=None
+
+
 class PointClosure:
     """No dependence on endpoint identities. Input is a weighted incoming CSR."""
 
@@ -147,6 +183,9 @@ class PointClosure:
         for i in forced:
             period[i]=1 if i in self.unrestricted else REFRACTORY
         history=[]
+        special=np.zeros(n,bool)
+        special[list(self.unrestricted)]=True
+        has_drive=self.drive>0
         while True:
             values,inverse=np.unique(period,return_inverse=True)
             for r in values:
@@ -155,12 +194,29 @@ class PointClosure:
             cap=np.array([self.peaks[int(r)] for r in values],dtype=np.int64)
             upper=self.csr@cap[inverse]+self.drive
             eligible=np.flatnonzero((upper>self.limit)&~external)
-            nxt=period.copy()
-            for i in eligible:
+            # One column per *present* spacing, using the same rounded
+            # prefix tables as the scalar external-drive calculation.
+            space=len(self.h)*len(values)*self.h.itemsize
+            free=free_bytes()
+            if _batch is not None and free is not None and space<=free:
+                tables=np.zeros((len(self.h),len(values)),np.int64)
+                for column,r in enumerate(values):
+                    if r:
+                        tables[:,column]=self.table(int(r))
+                nxt=_batch(self.csr.indptr,self.csr.indices,self.csr.data,
+                           eligible,special,has_drive,inverse,tables,self.limit,period,REFRACTORY)
+                del tables
+                scalar=eligible[has_drive[eligible]]
+            else:
+                nxt=period.copy()
+                scalar=eligible
+            for i in scalar:
                 nxt[i]=self.earliest(int(i),period)
             if np.any((period>0)&((nxt==0)|(nxt>period))):
                 raise ArithmeticError('lost previously admitted spike train')
             changed=int(np.count_nonzero(nxt!=period))
+            if not changed:
+                print('CLOSED',len(history)+1,len(eligible),len(values),flush=True)
             history.append([int((period>0).sum()),changed])
             if not changed:
                 return period,upper,history

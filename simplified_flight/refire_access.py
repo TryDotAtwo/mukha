@@ -105,9 +105,9 @@ def run(root,recorded,out):
             if b not in forced:
                 i=a.lookup[b]
                 print('REGION',case,b,int(period[i]),int(upper[i])/solver.scale)
-    out.mkdir(exist_ok=True)
-    (out/'refire.json').write_text(json.dumps(results,indent=2,allow_nan=False)+'\n')
-    np.savez_compressed(out/'refire.npz',**saved)
+        out.mkdir(exist_ok=True)
+        (out/'refire.json').write_text(json.dumps(results,indent=2,allow_nan=False)+'\n')
+        np.savez_compressed(out/'refire.npz',**saved)
 
 
 if __name__=='__main__':

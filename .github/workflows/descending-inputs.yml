@@ -31,7 +31,7 @@ jobs:
       - name: Measure a visual pathway or analyze recorded operant torque
         id: measurement
         env:
-          EXPERIMENT: ${{ inputs.experiment || 'pulse' }}
+          EXPERIMENT: ${{ inputs.experiment || 'refire' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -53,7 +53,8 @@ jobs:
             fi
             case "$EXPERIMENT" in
               pulse) module=signed_heat_pulse ;;
-              refire) module=refire_access ;;
+              refire) python -m pip install --quiet numba==0.61.2
+                      module=refire_access ;;
               joint_cut) module=inner_access ;;
               mi_chain) module=inner_chain ;;
               inner) python -m pip install --quiet openpyxl==3.1.5
