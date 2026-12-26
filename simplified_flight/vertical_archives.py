@@ -24,7 +24,11 @@ CLOCK=('https://github.com/TryDotAtwo/mukha/releases/download/thermal-clock-2026
        '9f18b2949bf24c0e07cec4137abf053a67451845f7fd617c543afe4681d59455')
 EVENTS=('withdrawal/withdrawal.npz','withdrawal/withdrawal.json')
 LABELS=('homologs/homologs.json',)
+ACTIVE=('https://github.com/TryDotAtwo/mukha/releases/download/active-transfer-20261226/active-transfer.zip',
+        'af54a46ea7e0e1e2ef9b2b5df7a5311b9b9751973af86a157993c0979f9d1f83')
+VS_FILES=tuple('active_vs-'+a+'/'+a+'.'+kind for a in ('sham','warm') for kind in ('npz','json'))
 SOURCES={
+    'passive_gap': (ACTIVE, VS_FILES),
     'active_vs': (CLOCK, EVENTS+LABELS),
     'kc_input': (CLOCK, EVENTS+LABELS),
     'active_eye': (CLOCK, EVENTS+LABELS),

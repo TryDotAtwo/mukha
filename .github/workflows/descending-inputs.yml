@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input, active_vs, motor_torque]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze, thermal_access, anchors, tonic, inner, mi_chain, torque, joint_cut, refire, pulse, first, homologs, withdrawal, thermal_clock, stick, active_eye, kc_input, active_vs, motor_torque, passive_gap]
         default: anatomy
   push:
     paths:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        background: ${{ fromJSON(contains(fromJSON('["active_eye","active_vs"]'), inputs.experiment || 'motor_torque') && '["sham","warm"]' || '["single"]') }}
+        background: ${{ fromJSON(contains(fromJSON('["active_eye","active_vs"]'), inputs.experiment || 'passive_gap') && '["sham","warm"]' || '["single"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -36,7 +36,7 @@ jobs:
         id: measurement
         env:
           BACKGROUND: ${{ matrix.background }}
-          EXPERIMENT: ${{ inputs.experiment || 'motor_torque' }}
+          EXPERIMENT: ${{ inputs.experiment || 'passive_gap' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -61,6 +61,7 @@ jobs:
               python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
             fi
             case "$EXPERIMENT" in
+              passive_gap) module=passive_vs_gap ;;
               kc_input) python -m pip install --quiet numba==0.61.2
                         module=thermal_kc_input ;;
               active_vs) python -m pip install --quiet numba==0.61.2
