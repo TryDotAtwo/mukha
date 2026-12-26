@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange]
         default: transmission
   push:
     branches: [main]
@@ -24,6 +24,7 @@ on:
       - 'remote_work/flight_vertical_20261226/motor_manifest.json'
       - 'remote_work/flight_vertical_20261226/signs_manifest.json'
       - 'remote_work/flight_vertical_20261226/state_manifest.json'
+      - 'remote_work/flight_vertical_20261226/exchange_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -86,7 +87,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/state_manifest.json'; then
             DATASET=state
           fi
-          if [[ "$DATASET" == state ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/exchange_manifest.json'; then
+            DATASET=exchange
+          fi
+          if [[ "$DATASET" == exchange ]]; then
+            echo 'ZIP_NAME=pitch-exchange.zip' >> "$GITHUB_ENV"
+            echo 'TAG=pitch-exchange-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=exchange_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Heat contingency and bilateral motor signals' >> "$GITHUB_ENV"
+            echo 'NOTES=Dose-matched thermal exchange, active first switches and motor pool coverage. Induction off. [Results](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/HEAT_ACCESS.md) · [Sources](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/exchange_manifest.json).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == state ]]; then
             echo 'ZIP_NAME=pitch-state.zip' >> "$GITHUB_ENV"
             echo 'TAG=pitch-state-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"

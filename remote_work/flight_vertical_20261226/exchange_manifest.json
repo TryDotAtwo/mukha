@@ -1,0 +1,123 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Closed-loop feasible schedules, matched thermal exchange from common state, bilateral candidate trajectories and two independent peripheral observations.",
+  "parent": [
+    "pitch-chemistry-20261226/pitch-chemistry.zip",
+    "pitch-response-20261226/pitch-response.zip"
+  ],
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef",
+    "https://github.com/EllenLesser/Azevedo_Lesser_Phelps_Mark_2023/tree/ff363505fd1236e63ee77966239e99280fe1ba12/jsons",
+    "https://github.com/sagrawal/Lee_2024/tree/4328b1d5549749f1014c4d73cccc0c5241d98ae4/synapse_tables",
+    "https://faculty.washington.edu/tuthill/docs/Mamiya2018Data.zip"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "fanc-knee": [
+      "fanc.json"
+    ],
+    "heat-access": [
+      "switch.json"
+    ],
+    "side-0": [
+      "side-0.json"
+    ],
+    "side-1": [
+      "side-1.json"
+    ],
+    "joint-dose": [
+      "dose.json"
+    ],
+    "yoke-0": [
+      "exchange.npz",
+      "exchange.json"
+    ],
+    "yoke-1": [
+      "exchange.npz",
+      "exchange.json"
+    ],
+    "periphery-bilateral": [
+      "bilateral.json"
+    ],
+    "periphery-angle": [
+      "angle.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "fanc-knee",
+      "run": 52005234261,
+      "job": 160794543078,
+      "id": 17934650628,
+      "digest": "sha256:abff9aa62f37be50e9b5f776d431d498d4682ac094ac4d7b86fcc8e277eb61bf",
+      "commit": "9b94e62321ee6aa6a4b586f218a93578cc77cb78"
+    },
+    {
+      "name": "heat-access",
+      "run": 52005350284,
+      "job": 160794921011,
+      "id": 17934585553,
+      "digest": "sha256:609a81d7cef638466ed376985afac41f10df64bf47830c041d452efaf7695419",
+      "commit": "190314598be3fa4b2424aa79d22995dfc646a30b"
+    },
+    {
+      "name": "side-0",
+      "run": 52005789524,
+      "job": 160796447781,
+      "id": 17935075596,
+      "digest": "sha256:f88816ced7ea4f79e491368408dec611a1cb500a5f7629deb8719819f8e37249",
+      "commit": "aeadca910a2cf7562eb425482e389300aaa66403"
+    },
+    {
+      "name": "side-1",
+      "run": 52005789524,
+      "job": 160796447864,
+      "id": 17933778343,
+      "digest": "sha256:1281a8ed5f755f5bd33f7b78c35975bdaae494063b2318930185464d2ce4758e",
+      "commit": "aeadca910a2cf7562eb425482e389300aaa66403"
+    },
+    {
+      "name": "joint-dose",
+      "run": 52005789524,
+      "job": 160797660881,
+      "id": 17934492538,
+      "digest": "sha256:40197830f6ec37ed7e8011ba9299dea28488d1a92922806f50470d4aeabda8cf",
+      "commit": "aeadca910a2cf7562eb425482e389300aaa66403"
+    },
+    {
+      "name": "yoke-1",
+      "run": 52006415450,
+      "job": 160798419535,
+      "id": 17933969715,
+      "digest": "sha256:9af31273f4fcc44a610143b76b074cbdeebfa5d3553f85119e2285609551a1ea",
+      "commit": "ab526d300f2a52d41f691a6f1106ca66a4356924"
+    },
+    {
+      "name": "yoke-0",
+      "run": 52006415450,
+      "job": 160798419554,
+      "id": 17935305096,
+      "digest": "sha256:72c393e0f937749d4cfffb59c5199776859f39a644bd8b90e4f8df5b51aaaeb0",
+      "commit": "ab526d300f2a52d41f691a6f1106ca66a4356924"
+    },
+    {
+      "name": "periphery-bilateral",
+      "run": 52006106501,
+      "job": 160797354734,
+      "id": 17934349429,
+      "digest": "sha256:82bc2b0b9f46384830a382c6cc87518df8a7e29e80301bfe7938bd308e196f68",
+      "commit": "fc9b3da2578814c7d00979eba76da754ea3b0a3a"
+    },
+    {
+      "name": "periphery-angle",
+      "run": 52006106501,
+      "job": 160797355079,
+      "id": 17934841937,
+      "digest": "sha256:af88768cf6a9f439efe20207a94807778640a19843625dc6eae673606bb200ed",
+      "commit": "fc9b3da2578814c7d00979eba76da754ea3b0a3a"
+    }
+  ]
+}
