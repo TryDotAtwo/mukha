@@ -1,0 +1,88 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Nonspiking graded relay output, closed and held-light comparison at a common active snapshot, limits on isolated receptor voltage. Recorded physiology and model predictions are separate.",
+  "parent": [],
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef",
+    "https://doi.org/10.7554/eLife.26117.005",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4243710/",
+    "https://www.sciencedirect.com/science/article/pii/S0092867416305827",
+    "https://elifesciences.org/articles/24394"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . MaleCNS v1.0 from FlyEM, Janelia Research Campus, HHMI. APL contact projection derived from the published synapses and skeletons. See original data terms and citations at https://male-cns.janelia.org/ . R1-R6 summary statistics use Juusola et al. (2017) eLife 6:e26117, https://doi.org/10.7554/eLife.26117.005, CC BY. One photoreceptor with repeated presentations. No original workbook in the release.",
+  "members": {
+    "l1-direct": [
+      "on_flash.json",
+      "on_flash.npz"
+    ],
+    "l1-relay": [
+      "on_flash.json",
+      "on_flash.npz"
+    ],
+    "l1-offset": [
+      "on_flash.json",
+      "on_flash.npz",
+      "offset.npz"
+    ],
+    "l1-continued": [
+      "held.json",
+      "held.npz"
+    ],
+    "retinal-range": [
+      "range.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "l1-direct",
+      "run": 52016619235,
+      "job": 160831066363,
+      "id": 17937993268,
+      "digest": "sha256:b3a93c9f2fe987c738b0df3cb1da445372a55af83176be17244152da27a78563",
+      "commit": "872c689093d22515054ec880a4186eecf4c888ed"
+    },
+    {
+      "name": "l1-relay",
+      "run": 52017321019,
+      "job": 160833285943,
+      "id": 17937804667,
+      "digest": "sha256:804b5a62517c07e36e6fc598d44f87d55fca3fa17d20f7bc42686e869a673490",
+      "commit": "1ef7cf2cc962ff2ee60fa557d97840a5725ec78c"
+    },
+    {
+      "name": "l1-offset",
+      "run": 52017729707,
+      "job": 160834599670,
+      "id": 17939227598,
+      "digest": "sha256:f3718fbd61c34384a8bdb4fc8ed5abbe19ba8d0161eab647e72b5fdf9dd48b8c",
+      "commit": "6f6fe70b6badc5f97e8b3ed61ad2fc5510cf8872"
+    },
+    {
+      "name": "l1-continued",
+      "run": 52018151457,
+      "job": 160835972091,
+      "id": 17939088007,
+      "digest": "sha256:7360f488b3016cc0f3ce78c2160cb902b10a199327799d4f794f4fa7fa202b55",
+      "commit": "bf257abf496631aefb5122d6bac3208a98e729e6"
+    },
+    {
+      "name": "retinal-range",
+      "run": 52018078625,
+      "job": 160835732567,
+      "id": 17939217275,
+      "digest": "sha256:2abed076c8f8ec966cebc7ad4d7029978e0e8b9e05d7e5b086754afa1b2fbcc5",
+      "commit": "7fac52afe42107b143c3b64e81a6c10c93db95d9"
+    }
+  ],
+  "observations": {
+    "relay_emission": "active_nonspiking_output_verified",
+    "offset_polarity_specific": false,
+    "comparison_unit": "mV per Figure 1B. Source data 1, columns C:V are Run1:Run20, W is Mean, B is Time (ms).",
+    "isolated_pixel_voltage_range_compatible": false,
+    "accepted_physiology": false,
+    "learned_controller": false
+  }
+}
