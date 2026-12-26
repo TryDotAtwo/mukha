@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live]
         default: anatomy
   push:
     paths:
@@ -40,10 +40,17 @@ jobs:
           github-token: ${{ github.token }}
           name: tm_sign
           path: recorded
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'push' || inputs.experiment == 'ct1_live'
+        with:
+          run-id: 51978457744
+          github-token: ${{ github.token }}
+          name: ct1_map
+          path: recorded
       - name: Measure descending inputs or isolated vertical transmission with event timing
         id: measurement
         env:
-          EXPERIMENT: ${{ inputs.experiment || 'ct1_map' }}
+          EXPERIMENT: ${{ inputs.experiment || 'ct1_live' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -54,6 +61,7 @@ jobs:
           elif [[ "$EXPERIMENT" != "anatomy" ]]; then
             python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
             case "$EXPERIMENT" in
+              ct1_live) module=ct1_vertical_assay ;;
               tm_sign) module=tm_sign ;;
               tm_phase) module=tm_phase ;;
               ct1_map) python -m pip install --quiet numba==0.61.2

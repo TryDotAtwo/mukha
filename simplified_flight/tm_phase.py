@@ -33,7 +33,7 @@ def baseline():
         raise ValueError('different unshifted control')
     with ZipFile(BytesIO(z)) as src:
         with np.load(BytesIO(src.read('direction/direction.npz')),allow_pickle=False) as f:
-            return {k:f[k] for k in ['ids','legacy_up_peak','legacy_down_peak']}
+            return {k:f[k] for k in ['ids','legacy_up_peak','legacy_down_peak','author_v_up_peak','author_v_down_peak']}
 
 
 def freeze(parent):

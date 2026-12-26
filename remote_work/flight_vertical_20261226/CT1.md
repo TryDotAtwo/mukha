@@ -32,3 +32,33 @@ This question concerns the current vertical endpoints of the flight path.
    Do not infer receptor identity, a delay, the absolute release strength,
    voltage selectivity, a biological length constant or learning from this
    positional measurement.
+
+## Causal test frozen after geometry
+
+At λ=5 µm the assigned-column criterion holds in 681/698 T5c and
+459/464 T5d. With the implemented optical support it holds in 388/509
+and 290/359 on the original axis, 423/509 and 314/359 on author-V.
+The corresponding pooled counts are 342/698 and 259/464, 199/509 and
+177/359, 218/509 and 198/359. All three previous attenuation lengths
+increase simultaneous placement in both subtypes and both projections.
+
+Use the previously chosen focal condition of native_ct1_replay (5 µm,
+20 ms, maximal inhibitory conductance 0.15 times leak at 22 contacts).
+Hold the implied strength per contact fixed at other sites. Keep real
+Tm1/Tm9 sources and both chemical delays. Allow additional Tm inputs
+only through their own registered R1-6 and lamina contacts. Unrepresented
+sources hold resting release. Compare removal of Rdl, tonic-only Rdl,
+pooled versus spatially resolved inhibition and half-strength Rdl.
+Here the effective CT1 state is a low-pass of the spatially resolved
+deviation of Tm transmitter release, with a single intervening prepare
+between the two delays. The two graded kicks see the same initial voltage
+and subtract their respective tonic contributions. These changes apply
+only to the isolated T5 assay. There is no intervention in actual flies.
+
+Use both matched movies without the phase-only delays. Require the no-Rdl
+peaks to match the original stored peaks. For each class and eye map
+compare expected minus reversed counts at the existing thresholds. Report
+the median signed index. Locality would support further testing if it
+improves both counts and medians over pooling and tonic-only control
+in both subtypes. A consistent sign without meeting the threshold is
+evidence about the mechanism, not acceptance. Do not fit to this test.

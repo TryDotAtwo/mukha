@@ -1,0 +1,289 @@
+{
+  "artifact": {
+    "name": "ct1_map",
+    "run": 51978457744,
+    "job": 160709163026,
+    "id": 17924075843,
+    "digest": "sha256:c00e7f839c9a6b2adfb9dc75ceda67be08d05559887e3412f8a1258b43a79beb",
+    "commit": "a4f397d4a34b1d1250423568ce937fe46479d4f6"
+  },
+  "summary": {
+    "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+    "skeleton_sha256": "e12a20cb8aee8ae9c3d3232bd84a09742826ac81d61898e4e27e37c4ea5edf2b",
+    "ct1": 10009,
+    "sources": 1765,
+    "targets": 1162,
+    "innervated": 1162,
+    "input_contacts": 32728,
+    "output_contacts": 26214,
+    "projection_error_um_p50_p95_max": [
+      0.8525913440799173,
+      1.718803812380734,
+      3.069456012683665
+    ]
+  },
+  "geodesic_error": [
+    {
+      "scale_um": 2,
+      "max_error": 3.552713678800501e-15
+    },
+    {
+      "scale_um": 5,
+      "max_error": 1.7763568394002505e-15
+    },
+    {
+      "scale_um": 10,
+      "max_error": 1.7763568394002505e-15
+    }
+  ],
+  "weights": {
+    "pooled optical": {
+      "known_support": 874,
+      "usable_targets": 868,
+      "legacy_deg_T5c": {
+        "n": 509,
+        "ct1_expected": 255,
+        "tm9_expected": 439,
+        "both": 199,
+        "ct1_median": 0.22416570058453544,
+        "tm9_median": 0.8762062589471036,
+        "median_known_fraction": 0.4815142996822293
+      },
+      "legacy_deg_T5d": {
+        "n": 359,
+        "ct1_expected": 197,
+        "tm9_expected": 312,
+        "both": 177,
+        "ct1_median": 2.9222686622859495,
+        "tm9_median": 1.017662686974969,
+        "median_known_fraction": 0.4815142996822293
+      },
+      "author_v_deg_T5c": {
+        "n": 509,
+        "ct1_expected": 262,
+        "tm9_expected": 448,
+        "both": 218,
+        "ct1_median": 1.2033862346866537,
+        "tm9_median": 1.183556610017586,
+        "median_known_fraction": 0.4815142996822293
+      },
+      "author_v_deg_T5d": {
+        "n": 359,
+        "ct1_expected": 208,
+        "tm9_expected": 329,
+        "both": 198,
+        "ct1_median": 7.235309056588747,
+        "tm9_median": 1.1874446431040244,
+        "median_known_fraction": 0.4815142996822293
+      }
+    },
+    "pooled assigned": {
+      "known_support": 1765,
+      "usable_targets": 1162,
+      "column_v_T5c": {
+        "n": 698,
+        "ct1_expected": 352,
+        "tm9_expected": 687,
+        "both": 342,
+        "ct1_median": 0.05639461399502821,
+        "tm9_median": 0.8581756994964316,
+        "median_known_fraction": 0.9999999999999997
+      },
+      "column_v_T5d": {
+        "n": 464,
+        "ct1_expected": 260,
+        "tm9_expected": 463,
+        "both": 259,
+        "ct1_median": 3.763820042540708,
+        "tm9_median": 1.3086385524587758,
+        "median_known_fraction": 0.9999999999999997
+      }
+    },
+    "um2 optical": {
+      "known_support": 874,
+      "usable_targets": 868,
+      "legacy_deg_T5c": {
+        "n": 509,
+        "ct1_expected": 467,
+        "tm9_expected": 439,
+        "both": 402,
+        "ct1_median": 1.1154664681470337,
+        "tm9_median": 0.8762062589471036,
+        "median_known_fraction": 0.9558647592497233
+      },
+      "legacy_deg_T5d": {
+        "n": 359,
+        "ct1_expected": 336,
+        "tm9_expected": 312,
+        "both": 291,
+        "ct1_median": 1.4999136571404534,
+        "tm9_median": 1.017662686974969,
+        "median_known_fraction": 0.9234619956798269
+      },
+      "author_v_deg_T5c": {
+        "n": 509,
+        "ct1_expected": 494,
+        "tm9_expected": 448,
+        "both": 433,
+        "ct1_median": 1.5736946305248907,
+        "tm9_median": 1.183556610017586,
+        "median_known_fraction": 0.9558647592497233
+      },
+      "author_v_deg_T5d": {
+        "n": 359,
+        "ct1_expected": 338,
+        "tm9_expected": 329,
+        "both": 310,
+        "ct1_median": 1.8035459307624748,
+        "tm9_median": 1.1874446431040244,
+        "median_known_fraction": 0.9234619956798269
+      }
+    },
+    "um2 assigned": {
+      "known_support": 1765,
+      "usable_targets": 1162,
+      "column_v_T5c": {
+        "n": 698,
+        "ct1_expected": 697,
+        "tm9_expected": 687,
+        "both": 686,
+        "ct1_median": 1.6046505981893393,
+        "tm9_median": 0.8581756994964316,
+        "median_known_fraction": 1
+      },
+      "column_v_T5d": {
+        "n": 464,
+        "ct1_expected": 462,
+        "tm9_expected": 463,
+        "both": 461,
+        "ct1_median": 1.3763071624227834,
+        "tm9_median": 1.3086385524587758,
+        "median_known_fraction": 1
+      }
+    },
+    "um5 optical": {
+      "known_support": 874,
+      "usable_targets": 868,
+      "legacy_deg_T5c": {
+        "n": 509,
+        "ct1_expected": 451,
+        "tm9_expected": 439,
+        "both": 388,
+        "ct1_median": 1.103460733196986,
+        "tm9_median": 0.8762062589471036,
+        "median_known_fraction": 0.889029410763737
+      },
+      "legacy_deg_T5d": {
+        "n": 359,
+        "ct1_expected": 335,
+        "tm9_expected": 312,
+        "both": 290,
+        "ct1_median": 1.4454962017696644,
+        "tm9_median": 1.017662686974969,
+        "median_known_fraction": 0.8311423326650623
+      },
+      "author_v_deg_T5c": {
+        "n": 509,
+        "ct1_expected": 482,
+        "tm9_expected": 448,
+        "both": 423,
+        "ct1_median": 1.6208479788006525,
+        "tm9_median": 1.183556610017586,
+        "median_known_fraction": 0.889029410763737
+      },
+      "author_v_deg_T5d": {
+        "n": 359,
+        "ct1_expected": 342,
+        "tm9_expected": 329,
+        "both": 314,
+        "ct1_median": 1.7840758076118242,
+        "tm9_median": 1.1874446431040244,
+        "median_known_fraction": 0.8311423326650623
+      }
+    },
+    "um5 assigned": {
+      "known_support": 1765,
+      "usable_targets": 1162,
+      "column_v_T5c": {
+        "n": 698,
+        "ct1_expected": 692,
+        "tm9_expected": 687,
+        "both": 681,
+        "ct1_median": 1.6578991549671596,
+        "tm9_median": 0.8581756994964316,
+        "median_known_fraction": 0.9999999999999999
+      },
+      "column_v_T5d": {
+        "n": 464,
+        "ct1_expected": 460,
+        "tm9_expected": 463,
+        "both": 459,
+        "ct1_median": 1.3166529437541676,
+        "tm9_median": 1.3086385524587758,
+        "median_known_fraction": 0.9999999999999999
+      }
+    },
+    "um10 optical": {
+      "known_support": 874,
+      "usable_targets": 868,
+      "legacy_deg_T5c": {
+        "n": 509,
+        "ct1_expected": 392,
+        "tm9_expected": 439,
+        "both": 329,
+        "ct1_median": 1.090038669223464,
+        "tm9_median": 0.8762062589471036,
+        "median_known_fraction": 0.7912708134735023
+      },
+      "legacy_deg_T5d": {
+        "n": 359,
+        "ct1_expected": 292,
+        "tm9_expected": 312,
+        "both": 249,
+        "ct1_median": 1.253754072405881,
+        "tm9_median": 1.017662686974969,
+        "median_known_fraction": 0.7472263529004064
+      },
+      "author_v_deg_T5c": {
+        "n": 509,
+        "ct1_expected": 446,
+        "tm9_expected": 448,
+        "both": 390,
+        "ct1_median": 1.6722443764664447,
+        "tm9_median": 1.183556610017586,
+        "median_known_fraction": 0.7912708134735023
+      },
+      "author_v_deg_T5d": {
+        "n": 359,
+        "ct1_expected": 326,
+        "tm9_expected": 329,
+        "both": 298,
+        "ct1_median": 1.6413555595214504,
+        "tm9_median": 1.1874446431040244,
+        "median_known_fraction": 0.7472263529004064
+      }
+    },
+    "um10 assigned": {
+      "known_support": 1765,
+      "usable_targets": 1162,
+      "column_v_T5c": {
+        "n": 698,
+        "ct1_expected": 670,
+        "tm9_expected": 687,
+        "both": 659,
+        "ct1_median": 1.7783883475809787,
+        "tm9_median": 0.8581756994964316,
+        "median_known_fraction": 0.9999999999999999
+      },
+      "column_v_T5d": {
+        "n": 464,
+        "ct1_expected": 427,
+        "tm9_expected": 463,
+        "both": 426,
+        "ct1_median": 1.188263153288064,
+        "tm9_median": 1.3086385524587758,
+        "median_known_fraction": 0.9999999999999999
+      }
+    }
+  }
+}
