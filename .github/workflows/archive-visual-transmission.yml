@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch]
         default: transmission
   push:
     branches: [main]
@@ -25,6 +25,7 @@ on:
       - 'remote_work/flight_vertical_20261226/signs_manifest.json'
       - 'remote_work/flight_vertical_20261226/state_manifest.json'
       - 'remote_work/flight_vertical_20261226/exchange_manifest.json'
+      - 'remote_work/flight_vertical_20261226/launch_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -90,7 +91,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/exchange_manifest.json'; then
             DATASET=exchange
           fi
-          if [[ "$DATASET" == exchange ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/launch_manifest.json'; then
+            DATASET=launch
+          fi
+          if [[ "$DATASET" == launch ]]; then
+            echo 'ZIP_NAME=rocket-launch.zip' >> "$GITHUB_ENV"
+            echo 'TAG=rocket-launch-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=launch_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Bilateral motor output on a free six-DOF lander' >> "$GITHUB_ENV"
+            echo 'NOTES=Induction off. Early liftoff and incomplete flight. Generated observations, real state checkpoints and controls. [Results](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/GROUND.md) · [Sources](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/launch_manifest.json).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == exchange ]]; then
             echo 'ZIP_NAME=pitch-exchange.zip' >> "$GITHUB_ENV"
             echo 'TAG=pitch-exchange-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
@@ -203,6 +214,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python "$COLLECTOR"
+      - name: Read late discharge from the archived flight intervals
+        if: env.MANIFEST == 'launch_manifest.json'
+        run: |
+          python -m pip install --quiet numpy==2.1.3
+          python remote_work/flight_vertical_20261226/late_window.py "$ZIP_NAME"
       - name: Publish generated data on GitHub and read back the public asset
         env:
           GH_TOKEN: ${{ github.token }}
