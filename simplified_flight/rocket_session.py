@@ -21,7 +21,7 @@ CRAFT=('tick','throttle','pitch','yaw','roll','x','y','z','qw','qx','qy','qz','v
        'wx','wy','wz','fuel','thrust','support_mask','strike','clearance')
 
 
-def segment(sim,arm,end,path):
+def segment(sim,arm,end,path,*,on_step=None):
     c=sim.pilot.circuit
     start=c.tick
     if end<=start or (end-start)%sim.neural_ticks:
@@ -57,6 +57,7 @@ def segment(sim,arm,end,path):
         v,b=sim.advance(induction=False,temperature_c=temp,observe_body_step=pose,capture=view)
         if v.applied!=held or b.tick!=c.tick:raise ArithmeticError('unmeasured control or clock')
         vehicle(v)
+        if on_step is not None: on_step(v)
         commands.append(temp)
     duration=perf_counter()-began
     p=np.array(poses)

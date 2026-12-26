@@ -6,6 +6,8 @@ import math
 
 TARGETS = {"left": (5.0, 3.0), "right": (5.0, -3.0)}
 DURATION_S = 45.0
+START_CUE_S = 2.0
+LIFT_CLEARANCE_M = 0.01
 MIN_HEIGHT_M = 5.0
 MAX_TARGET_ERROR_M = 1.0
 MAX_TILT_RAD = math.radians(10.0)
@@ -54,9 +56,9 @@ class Mission:
         self.state = state
         if state.hull_contact:
             self.failure = self.failure or "hull_contact"
-        if self.lift_off is None and state.support_mask == 0 and state.foot_clearance > 0.01:
+        if self.lift_off is None and state.support_mask == 0 and state.foot_clearance > LIFT_CLEARANCE_M:
             self.lift_off = state.time
-            if self.lift_off < 2.0:
+            if self.lift_off < START_CUE_S:
                 self.failure = self.failure or "liftoff_before_start_cue"
         if self.lift_off is None:
             return
