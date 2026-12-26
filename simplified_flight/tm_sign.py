@@ -22,6 +22,9 @@ from . import tm_flash_evidence as source
 
 
 TYPES=('Tm1','Tm2','Tm4','Tm9')
+FILES={**source.SOURCES,
+       'Tm2':(19202737,'b187dfc061ca10802adc561b12b30768e000461a4c178c53ca87d7aa6d4c1605'),
+       'Tm4':(29203812,'68b6564e99c0df73e1534a8410a70ecb4a4dcef0e1c43db9783738e63b322e9d')}
 DURATIONS=source.CALIBRATION_DURATIONS_MS
 SAMPLE_MS=source.SAMPLE_INTERVAL_S*1000
 END=source.OBSERVATION_END_MS
@@ -34,15 +37,7 @@ def source_rows(kind):
     rel=source.source_path(kind)
     api=source.PROJECT_API+'/repository/files/'+quote(rel,safe='')
     name=api+'/raw?ref='+source.REVISION
-    if kind in source.SOURCES:
-        size,digest=source.SOURCES[kind]
-    else:
-        # The two remaining families use the same author's immutable commit.
-        with urlopen(Request(api+'?ref='+source.REVISION,method='HEAD'),timeout=20) as f:
-            if f.headers.get('x-gitlab-commit-id')!=source.REVISION:
-                raise ValueError('unmatched author revision')
-            size=int(f.headers['x-gitlab-size'])
-            digest=f.headers['x-gitlab-content-sha256']
+    size,digest=FILES[kind]
     for path in [name,source.REPOSITORY+'/-/raw/'+source.REVISION+'/'+rel]:
         try:
             with urlopen(Request(path,headers={'Accept-Encoding':'identity'}),timeout=50) as f:
