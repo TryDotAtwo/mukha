@@ -101,8 +101,10 @@ def camera(optics_record):
     return CockpitOptics(optics_record['optical_center_mm']),poses
 
 
-def pitch_exposures(opt,frames):
+def pitch_exposures(opt,frames,*,check_parent=True,optics_override=None):
     optics,poses=camera(opt)
+    if optics_override is not None:
+        optics=optics_override
     ticks=frames['exposure_ticks']
     angle=frames['yaw_deg']  # same angular schedule, rotation around the Y axis
     bench=PitchBench(0.)
@@ -120,7 +122,7 @@ def pitch_exposures(opt,frames):
             craft=replace(bench.state(),foot_clearance=neutral.foot_clearance)
             seq.append(render(optics,craft,poses,int(t)))
         scenes.append(seq)
-    if not all(np.array_equal(image,frames['rgb'][0,0,i]) for i,image in
+    if check_parent and not all(np.array_equal(image,frames['rgb'][0,0,i]) for i,image in
                enumerate((scenes[0][0].left_rgb,scenes[0][0].right_rgb))):
         raise ValueError('re-rendered neutral view differs from original camera')
     return scenes

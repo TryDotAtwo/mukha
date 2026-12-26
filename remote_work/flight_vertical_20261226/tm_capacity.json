@@ -1,0 +1,516 @@
+{
+  "artifact": {
+    "name": "capacity",
+    "run": 51981671690,
+    "job": 160719344709,
+    "id": 17924778091,
+    "digest": "sha256:e71986ac0e000902baac85622d9b7f8a950b35db4fedf98e5a38e2a7724ac6b3",
+    "commit": "dba89a7fa67df2bf0e01d913215a5faa8906bedd"
+  },
+  "saturation": {
+    "Tm1": {
+      "cells": 441,
+      "contacts": 53535,
+      "input_share": 0.313743531438819,
+      "per_cell_min_med_max": [
+        1,
+        129,
+        168
+      ],
+      "saturated_population_upper_mv": 5.032860233878822,
+      "max_single_cell_mv": 6.552525278327141,
+      "observed_peak_mv": {
+        "20": 12.392187499999999,
+        "40": 14.2625,
+        "160": 14.865885416666666
+      },
+      "exceeds_population_upper": {
+        "20": true,
+        "40": true,
+        "160": true
+      },
+      "exceeds_every_cell": {
+        "20": true,
+        "40": true,
+        "160": true
+      }
+    },
+    "Tm2": {
+      "cells": 460,
+      "contacts": 55951,
+      "input_share": 0.3234049686138053,
+      "per_cell_min_med_max": [
+        1,
+        132,
+        175
+      ],
+      "saturated_population_upper_mv": 4.99805338061919,
+      "max_single_cell_mv": 6.754645257821507,
+      "observed_peak_mv": {
+        "20": 14.027604166666668,
+        "40": 15.8109375,
+        "160": 16.8125
+      },
+      "exceeds_population_upper": {
+        "20": true,
+        "40": true,
+        "160": true
+      },
+      "exceeds_every_cell": {
+        "20": true,
+        "40": true,
+        "160": true
+      }
+    },
+    "Tm4": {
+      "cells": 546,
+      "contacts": 48871,
+      "input_share": 0.18481220408718935,
+      "per_cell_min_med_max": [
+        1,
+        96,
+        182
+      ],
+      "saturated_population_upper_mv": 3.8351963164150735,
+      "max_single_cell_mv": 6.952606767700127,
+      "observed_peak_mv": {
+        "20": 10.080773571400707,
+        "40": 13.17021112942481,
+        "160": 15.769495451562861
+      },
+      "exceeds_population_upper": {
+        "20": true,
+        "40": true,
+        "160": true
+      },
+      "exceeds_every_cell": {
+        "20": true,
+        "40": true,
+        "160": true
+      }
+    },
+    "Tm9": {
+      "cells": 442,
+      "contacts": 12081,
+      "input_share": 0.21786016987358664,
+      "per_cell_min_med_max": [
+        1,
+        29,
+        56
+      ],
+      "saturated_population_upper_mv": 1.3411836099785464,
+      "max_single_cell_mv": 2.6248891057072474,
+      "observed_peak_mv": {
+        "20": 4.61668057414395,
+        "40": 6.447637473175661,
+        "160": 7.5289833679981575
+      },
+      "exceeds_population_upper": {
+        "20": true,
+        "40": true,
+        "160": true
+      },
+      "exceeds_every_cell": {
+        "20": true,
+        "40": true,
+        "160": true
+      }
+    }
+  },
+  "signals": {
+    "20": {
+      "leak": {
+        "Tm1": {
+          "rows": 441,
+          "peak_mv": 0.6022746526383517,
+          "peak_time_ms": 59.800000000000004,
+          "late_mv": 0.0011938053858842918,
+          "late_range_mv": [
+            0.0000023673716001226807,
+            0.002697089108762931
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": false,
+          "peak_error_mv": -11.789912847361647
+        },
+        "Tm2": {
+          "rows": 460,
+          "peak_mv": 0.6022792276564959,
+          "peak_time_ms": 59.800000000000004,
+          "late_mv": 0.0011740756126042283,
+          "late_range_mv": [
+            1.4237314823972725e-7,
+            0.0027791543213202983
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -13.425324939010173
+        },
+        "Tm4": {
+          "rows": 546,
+          "peak_mv": 0.45439266807709633,
+          "peak_time_ms": 60,
+          "late_mv": 0.0009395306865390421,
+          "late_range_mv": [
+            0.0000019686681027231146,
+            0.002542576627208035
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -9.62638090332361
+        },
+        "Tm9": {
+          "rows": 442,
+          "peak_mv": 0.04043242659528648,
+          "peak_time_ms": 66.4,
+          "late_mv": 0.0002621446345800586,
+          "late_range_mv": [
+            4.460921210558411e-7,
+            0.001040040974892964
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -4.576248147548664,
+          "unchanged_max_error_mv": 0
+        }
+      },
+      "feedback": {
+        "Tm1": {
+          "rows": 441,
+          "peak_mv": 0.4988842176545941,
+          "peak_time_ms": 54.2,
+          "late_mv": -0.2054264452593514,
+          "late_range_mv": [
+            -0.5289111922600668,
+            -0.0002609011100613401
+          ],
+          "below_onset": 441,
+          "min_mean_mv": -0.28338074899389876,
+          "same_late_sign": true,
+          "peak_error_mv": -11.893303282345405
+        },
+        "Tm2": {
+          "rows": 460,
+          "peak_mv": 0.49912624797261407,
+          "peak_time_ms": 54.2,
+          "late_mv": -0.20513893165538125,
+          "late_range_mv": [
+            -0.5583621645469978,
+            -0.000015535529600434473
+          ],
+          "below_onset": 460,
+          "min_mean_mv": -0.2833213912318785,
+          "same_late_sign": false,
+          "peak_error_mv": -13.528477918694055
+        },
+        "Tm4": {
+          "rows": 546,
+          "peak_mv": 0.3760179073522163,
+          "peak_time_ms": 54.400000000000006,
+          "late_mv": -0.15536084515414408,
+          "late_range_mv": [
+            -0.4992185932087841,
+            -0.00021626614130603627
+          ],
+          "below_onset": 546,
+          "min_mean_mv": -0.21359911447665864,
+          "same_late_sign": false,
+          "peak_error_mv": -9.704755664048491
+        },
+        "Tm9": {
+          "rows": 442,
+          "peak_mv": 0.04043242659528648,
+          "peak_time_ms": 66.4,
+          "late_mv": 0.0002621446345800586,
+          "late_range_mv": [
+            4.460921210558411e-7,
+            0.001040040974892964
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -4.576248147548664,
+          "unchanged_max_error_mv": 0
+        }
+      }
+    },
+    "40": {
+      "leak": {
+        "Tm1": {
+          "rows": 441,
+          "peak_mv": 1.0559702583931136,
+          "peak_time_ms": 72.8,
+          "late_mv": 0.004160409637270468,
+          "late_range_mv": [
+            0.000007907402132403263,
+            0.009469330890419769
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": false,
+          "peak_error_mv": -13.206529741606886
+        },
+        "Tm2": {
+          "rows": 460,
+          "peak_mv": 1.0551364057785746,
+          "peak_time_ms": 72.60000000000001,
+          "late_mv": 0.00409729254572751,
+          "late_range_mv": [
+            4.7494535175829357e-7,
+            0.009777671051339335
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -14.755801094221425
+        },
+        "Tm4": {
+          "rows": 546,
+          "peak_mv": 0.7983296129392188,
+          "peak_time_ms": 72.8,
+          "late_mv": 0.0032619128896618187,
+          "late_range_mv": [
+            0.000006572764800036879,
+            0.008938825684952878
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -12.371881516485592
+        },
+        "Tm9": {
+          "rows": 442,
+          "peak_mv": 0.07381036365495011,
+          "peak_time_ms": 78.80000000000001,
+          "late_mv": 0.0008399577399004496,
+          "late_range_mv": [
+            0.0000014020707982886905,
+            0.0033949717065232753
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -6.37382710952071,
+          "unchanged_max_error_mv": 0
+        }
+      },
+      "feedback": {
+        "Tm1": {
+          "rows": 441,
+          "peak_mv": 0.8263062904723356,
+          "peak_time_ms": 66,
+          "late_mv": -0.41305690312185717,
+          "late_range_mv": [
+            -1.0709539862519453,
+            -0.0005185785207469174
+          ],
+          "below_onset": 441,
+          "min_mean_mv": -0.5330498742465624,
+          "same_late_sign": true,
+          "peak_error_mv": -13.436193709527664
+        },
+        "Tm2": {
+          "rows": 460,
+          "peak_mv": 0.8260955345806226,
+          "peak_time_ms": 66,
+          "late_mv": -0.41261289535085727,
+          "late_range_mv": [
+            -1.131397963665204,
+            -0.000030860143940216747
+          ],
+          "below_onset": 460,
+          "min_mean_mv": -0.5330750869078921,
+          "same_late_sign": false,
+          "peak_error_mv": -14.984841965419378
+        },
+        "Tm4": {
+          "rows": 546,
+          "peak_mv": 0.6239783103389305,
+          "peak_time_ms": 66,
+          "late_mv": -0.31208316674536324,
+          "late_range_mv": [
+            -1.0100098829730673,
+            -0.00042970622556172346
+          ],
+          "below_onset": 546,
+          "min_mean_mv": -0.4014969702049257,
+          "same_late_sign": false,
+          "peak_error_mv": -12.54623281908588
+        },
+        "Tm9": {
+          "rows": 442,
+          "peak_mv": 0.07381036365495011,
+          "peak_time_ms": 78.80000000000001,
+          "late_mv": 0.0008399577399004496,
+          "late_range_mv": [
+            0.0000014020707982886905,
+            0.0033949717065232753
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -6.37382710952071,
+          "unchanged_max_error_mv": 0
+        }
+      }
+    },
+    "160": {
+      "leak": {
+        "Tm1": {
+          "rows": 441,
+          "peak_mv": 1.5360835495745424,
+          "peak_time_ms": 99.80000000000001,
+          "late_mv": 0.589211698725851,
+          "late_range_mv": [
+            0.0008238744651097462,
+            1.4232035834594776
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -13.329801867092124
+        },
+        "Tm2": {
+          "rows": 460,
+          "peak_mv": 1.533067970411993,
+          "peak_time_ms": 99.80000000000001,
+          "late_mv": 0.5860553072727115,
+          "late_range_mv": [
+            0.00004893540687007203,
+            1.4913948913049975
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -15.279432029588007
+        },
+        "Tm4": {
+          "rows": 546,
+          "peak_mv": 1.1647164485424635,
+          "peak_time_ms": 99.80000000000001,
+          "late_mv": 0.45057754439316927,
+          "late_range_mv": [
+            0.0006816093420351166,
+            1.3545000995080525
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -14.604779003020397
+        },
+        "Tm9": {
+          "rows": 442,
+          "peak_mv": 0.11415344895464441,
+          "peak_time_ms": 99.80000000000001,
+          "late_mv": 0.059184403600281335,
+          "late_range_mv": [
+            0.00008780018450721627,
+            0.264569613064575
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -7.414829919043513,
+          "unchanged_max_error_mv": 0
+        }
+      },
+      "feedback": {
+        "Tm1": {
+          "rows": 441,
+          "peak_mv": 0.9788087493767721,
+          "peak_time_ms": 82.2,
+          "late_mv": -0.8249757386623524,
+          "late_range_mv": [
+            -2.1527478425712547,
+            -0.0009708085107801523
+          ],
+          "below_onset": 441,
+          "min_mean_mv": -1.1316851077146861,
+          "same_late_sign": false,
+          "peak_error_mv": -13.887076667289893
+        },
+        "Tm2": {
+          "rows": 460,
+          "peak_mv": 0.9776522872548195,
+          "peak_time_ms": 82.2,
+          "late_mv": -0.8263384668388538,
+          "late_range_mv": [
+            -2.289545396954764,
+            -0.00005765642435296314
+          ],
+          "below_onset": 460,
+          "min_mean_mv": -1.1323125668059728,
+          "same_late_sign": false,
+          "peak_error_mv": -15.83484771274518
+        },
+        "Tm4": {
+          "rows": 546,
+          "peak_mv": 0.74097260608964,
+          "peak_time_ms": 82.4,
+          "late_mv": -0.6190025646393426,
+          "late_range_mv": [
+            -2.0414715530751155,
+            -0.0008038406467154502
+          ],
+          "below_onset": 546,
+          "min_mean_mv": -0.8511749748633641,
+          "same_late_sign": false,
+          "peak_error_mv": -15.028522845473221
+        },
+        "Tm9": {
+          "rows": 442,
+          "peak_mv": 0.11415344895464441,
+          "peak_time_ms": 99.80000000000001,
+          "late_mv": 0.059184403600281335,
+          "late_range_mv": [
+            0.00008780018450721627,
+            0.264569613064575
+          ],
+          "below_onset": 0,
+          "min_mean_mv": 0,
+          "same_late_sign": true,
+          "peak_error_mv": -7.414829919043513,
+          "unchanged_max_error_mv": 0
+        }
+      }
+    }
+  },
+  "sources": {
+    "control": "86f1012bfa4ecb3b0266ad490ea11a094fe8155c",
+    "feedback": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11769683/"
+  },
+  "missed": [
+    [
+      20,
+      "Tm2"
+    ],
+    [
+      20,
+      "Tm4"
+    ],
+    [
+      40,
+      "Tm2"
+    ],
+    [
+      40,
+      "Tm4"
+    ],
+    [
+      160,
+      "Tm1"
+    ],
+    [
+      160,
+      "Tm2"
+    ],
+    [
+      160,
+      "Tm4"
+    ]
+  ]
+}

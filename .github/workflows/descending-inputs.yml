@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign, tm_phase, ct1_map, ct1_live, vs_transfer, rays, capacity, gaze]
         default: anatomy
   push:
     paths:
@@ -28,7 +28,7 @@ jobs:
       - name: Measure descending inputs or isolated vertical transmission with event timing
         id: measurement
         env:
-          EXPERIMENT: ${{ inputs.experiment || 'capacity' }}
+          EXPERIMENT: ${{ inputs.experiment || 'gaze' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
@@ -37,8 +37,13 @@ jobs:
             echo "name=vertical" >> "$GITHUB_OUTPUT"
             python -u -m simplified_flight.vertical_input_replay
           elif [[ "$EXPERIMENT" != "anatomy" ]]; then
-            python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
+            if [[ "$EXPERIMENT" == gaze ]]; then
+              python -m pip install --quiet mujoco==3.14.0 matplotlib==3.10.7 scipy==1.15.3 Pillow==11.3.0
+            else
+              python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
+            fi
             case "$EXPERIMENT" in
+              gaze) module=registered_gaze ;;
               capacity) module=tm_capacity ;;
               rays) module=column_ray_transfer ;;
               vs_transfer) module=ct1_vs_transfer ;;

@@ -36,3 +36,21 @@ files on an offline worker. A missing or modified file raises an error.
 The default remains the historical projection. Use the remote workflow
 with experiment `rays`, or run `python -m simplified_flight.vertical_archives rays`
 and `python -m simplified_flight.column_ray_transfer` in the same directory.
+
+## Coverage intervention after the recorded projection
+
+The [new projection](ray_transfer.json) produced no change at a left receptor
+on either movement. Discriminate lack of visual contrast, missing columns
+in the accepted input and dependence on pose. Count each atlas column
+once, then columns with a co-assigned L1 and L2, columns reached by the
+accepted photoreceptors, and finally individual registered R1–6. L1/L2
+co-assignment is a coverage diagnostic only. The full atlas is never
+injected into the circuit. Repeat the stock exposure at fixed pose with
+the exterior blocked to attribute the changing signal to the window
+and the moving instruments. Require agreement with the two original
+nonzero receptor counts, then use the existing 1e-8 mV optical floor.
+Retain all five physical head preparations in binocular_gaze_envelope,
+including neutral, without choosing a direction from the test.
+The 120 ms prescribed neck drives are mechanical reachability controls.
+The chart shows the archived pose and the prespecified left turn, since
+the missing input is in the left eye.
