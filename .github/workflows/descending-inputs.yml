@@ -4,7 +4,7 @@ on:
     inputs:
       experiment:
         type: choice
-        options: [anatomy, vertical, retina, recovery, both, direction]
+        options: [anatomy, vertical, retina, recovery, both, direction, tm_sign]
         default: anatomy
   push:
     paths:
@@ -36,38 +36,35 @@ jobs:
       - name: Measure descending inputs or isolated vertical transmission with event timing
         id: measurement
         env:
-          EXPERIMENT: ${{ inputs.experiment || 'direction' }}
+          EXPERIMENT: ${{ inputs.experiment || 'tm_sign' }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'simplified_flight/descending_visual_inputs.py'; then
             EXPERIMENT=anatomy
           fi
-          if [[ "$EXPERIMENT" == "direction" ]]; then
-            echo "name=direction" >> "$GITHUB_OUTPUT"
-            python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
-            python -u -m simplified_flight.vertical_direction
-          elif [[ "$EXPERIMENT" == "both" ]]; then
-            echo "name=both" >> "$GITHUB_OUTPUT"
-            python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
-            python -u -m simplified_flight.joint_vertical
-          elif [[ "$EXPERIMENT" == "recovery" ]]; then
-            echo "name=recovery" >> "$GITHUB_OUTPUT"
-            python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
-            python -u -m simplified_flight.recover_joint
-          elif [[ "$EXPERIMENT" == "retina" ]]; then
-            echo "name=retina" >> "$GITHUB_OUTPUT"
-            python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
-            python -u -m simplified_flight.retinal_vertical
-          elif [[ "$EXPERIMENT" == "vertical" ]]; then
+          if [[ "$EXPERIMENT" == "vertical" ]]; then
             echo "name=vertical" >> "$GITHUB_OUTPUT"
             python -u -m simplified_flight.vertical_input_replay
+          elif [[ "$EXPERIMENT" != "anatomy" ]]; then
+            python -m pip install --quiet mujoco==3.3.7 scipy==1.15.3 Pillow==11.3.0
+            case "$EXPERIMENT" in
+              tm_sign) module=tm_sign ;;
+              direction) module=vertical_direction ;;
+              both) module=joint_vertical ;;
+              recovery) module=recover_joint ;;
+              retina) module=retinal_vertical ;;
+              *) exit 2 ;;
+            esac
+            echo "name=$EXPERIMENT" >> "$GITHUB_OUTPUT"
+            python -u -m "simplified_flight.$module"
           else
             echo "name=descending-inputs" >> "$GITHUB_OUTPUT"
             python -u -m simplified_flight.descending_visual_inputs
           fi
       - uses: actions/upload-artifact@v4
+        if: always() && steps.measurement.outputs.name != ''
         with:
           name: ${{ steps.measurement.outputs.name }}
           path: |
             descending-inputs.json
             vertical/
-          if-no-files-found: error
+          if-no-files-found: warn
