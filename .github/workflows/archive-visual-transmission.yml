@@ -4,13 +4,14 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical]
+        options: [transmission, vertical, ct1]
         default: transmission
   push:
     branches: [main]
     paths:
       - 'remote_work/flight_dual_20261226/transmission.json'
       - 'remote_work/flight_vertical_20261226/observations.json'
+      - 'remote_work/flight_vertical_20261226/ct1_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -34,7 +35,16 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/observations.json'; then
             DATASET=vertical
           fi
-          if [[ "$DATASET" == vertical ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/ct1_manifest.json'; then
+            DATASET=ct1
+          fi
+          if [[ "$DATASET" == ct1 ]]; then
+            echo 'ZIP_NAME=ct1-vertical.zip' >> "$GITHUB_ENV"
+            echo 'TAG=ct1-vertical-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_ct1.py' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · CT1 and motion opponency' >> "$GITHUB_ENV"
+            echo 'NOTES=Generated Tm, CT1, T5, VS and DNp22 diagnostics. No raw third-party recordings, motor or training. [Sources and interpretation](https://github.com/TryDotAtwo/mukha/tree/main/remote_work/flight_vertical_20261226).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == vertical ]]; then
             echo 'ZIP_NAME=vertical-vision.zip' >> "$GITHUB_ENV"
             echo 'TAG=vertical-vision-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect.py' >> "$GITHUB_ENV"

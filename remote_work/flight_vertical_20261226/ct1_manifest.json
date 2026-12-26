@@ -1,0 +1,54 @@
+{
+  "purpose": "Isolated Tm, CT1 and downstream voltage diagnostics. Generated data only.",
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "archives": {
+    "vertical": "vertical-vision-20261226/vertical-vision.zip"
+  },
+  "sources": {
+    "anatomy": "https://male-cns.janelia.org/",
+    "tm": "https://gitlab.com/rbehnialab/flexible-filtering/-/tree/ecc7703e506d7491d01532e9e339f2246648447f/data/KohnPortes2021",
+    "vs": "https://doi.org/10.12751/g-node.7v3pe6"
+  },
+  "artifacts": [
+    {
+      "name": "tm_sign",
+      "run": 51976786624,
+      "job": 160703881915,
+      "id": 17922794921,
+      "digest": "sha256:ceeb9d0ea7a75953f1bd7eb0edcc2b3f7c415fe3f9e96a50c34cfdb14053f63e",
+      "commit": "86f1012bfa4ecb3b0266ad490ea11a094fe8155c"
+    },
+    {
+      "name": "tm_phase",
+      "run": 51977603931,
+      "job": 160706448041,
+      "id": 17923317081,
+      "digest": "sha256:88d8b850e736760a936536754e9bbd1c07764639b2174f5f613fc2ae959674d0",
+      "commit": "43bfe7dd022f9b909e08e0b023405f65af101da1"
+    },
+    {
+      "name": "ct1_map",
+      "run": 51978457744,
+      "job": 160709163026,
+      "id": 17924075843,
+      "digest": "sha256:c00e7f839c9a6b2adfb9dc75ceda67be08d05559887e3412f8a1258b43a79beb",
+      "commit": "a4f397d4a34b1d1250423568ce937fe46479d4f6"
+    },
+    {
+      "name": "ct1_live",
+      "run": 51978702260,
+      "job": 160709938926,
+      "id": 17923841881,
+      "digest": "sha256:c669a2882c01ffabe3732f6290fc8ab50f2618caa27a04bb1adf6dc0c4fc43fe",
+      "commit": "cdd5ebfba24843205a8f29c7924c2682c034ba9b"
+    },
+    {
+      "name": "vs_transfer",
+      "run": 51979896561,
+      "job": 160713691696,
+      "id": 17924133304,
+      "digest": "sha256:47da9536245caab836d5e767f4fb0c017dedf94ee0af0315e6d6279084941132",
+      "commit": "c7acd5a108b72ca537e619a92c80d88103e24adb"
+    }
+  ]
+}
