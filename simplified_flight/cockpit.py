@@ -269,10 +269,15 @@ def _throttle_frame(model, data, layout, gap):
     if layout == 'tangent':
         torque = (probe.qfrc_actuator - data.qfrc_actuator)[model.jnt_dofadr[knee]]
         axis = unit(np.sign(torque) * np.cross(data.xaxis[knee], center - data.xanchor[knee]))
-    elif layout == 'acceleration':
+    elif layout in ('acceleration', 'level'):
         jac = np.empty((3, model.nv))
         mj.mj_jac(model, data, jac, None, center, model.geom_bodyid[foot])
         axis = unit(jac @ (probe.qacc - data.qacc))
+        if layout == 'level' and np.any(model.opt.gravity):
+            normal = unit(model.opt.gravity)
+            # The closest unit direction to the free response among axes
+            # with zero gravitational loading at the reference posture.
+            axis = unit(axis - (axis @ normal) * normal)
     else:
         raise ValueError('unknown slider axis')
     basis = np.eye(3)[np.argmin(abs(axis))]

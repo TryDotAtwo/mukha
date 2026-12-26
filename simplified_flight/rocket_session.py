@@ -152,7 +152,7 @@ if __name__=='__main__':
         p.add_argument('--disconnect-left',action='store_true')
         p.add_argument('--no-antenna-drive',action='store_true')
         p.add_argument('--throttle-damping',choices=('stock','critical'),default='stock')
-        p.add_argument('--throttle-axis',choices=('longitudinal','tangent','acceleration'),default='longitudinal')
+        p.add_argument('--throttle-axis',choices=('longitudinal','tangent','acceleration','level'),default='longitudinal')
         p.add_argument('--display-start',type=float,help='Light up indexed altimeter at this time in s')
         p.add_argument('--cut',type=int)
         p.add_argument('--restore',type=Path)

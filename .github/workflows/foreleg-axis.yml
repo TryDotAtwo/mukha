@@ -1,4 +1,4 @@
-name: Compare a knee-tangent slider with a full limb response axis
+name: Measure the unloaded transverse response and true throttle travel
 on:
   workflow_dispatch:
   push:
@@ -29,10 +29,10 @@ jobs:
           run-id: 52009082059
           name: display-${{ matrix.chemistry }}
           path: parent
-      - run: python -u -m simplified_flight.foreleg_axis ${{ matrix.chemistry }}
+      - run: python -u -m simplified_flight.foreleg_axis ${{ matrix.chemistry }} level
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: axes-${{ matrix.chemistry }}
+          name: level-${{ matrix.chemistry }}
           path: vertical/
           if-no-files-found: warn

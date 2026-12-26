@@ -10,7 +10,7 @@ from .pad_geometry import replay_recorded
 from .rocket_session import BODY,CRAFT
 
 
-def run(chem):
+def run(chem,layouts):
     src=Path('parent')
     out=Path('vertical')
     out.mkdir(exist_ok=True)
@@ -21,11 +21,13 @@ def run(chem):
     dt=p['context']['vehicle_dt_s']
     report={}
     raw={}
-    for layout in ('tangent','acceleration'):
+    for layout in layouts:
         cabin=body(xml,0.,throttle_damping='critical',throttle_axis=layout)
         model=cabin.model
         axis=cabin.render_data().xaxis[model.joint(_THROTTLE_JOINT).id].tolist()
-        group=report[layout]=dict(axis=axis,model=cabin.model_identity)
+        q0=cabin.observe()
+        group=report[layout]=dict(axis=axis,model=cabin.model_identity,initial_slide=q0.throttle_mm)
+        print('EQUILIBRIUM',chem,layout,axis,q0.throttle_mm,q0.controls.throttle)
         def replay(branch,previous=None):
             rows=[]
             def capture(r,b):
@@ -58,4 +60,4 @@ def run(chem):
     (out/'axes.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
 
 
-if __name__=='__main__':run(sys.argv[1])
+if __name__=='__main__':run(sys.argv[1],sys.argv[2:] or ('tangent','acceleration'))
