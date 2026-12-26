@@ -83,7 +83,25 @@ def build(a,vision,topology,unit,reference,xml,angle,arm,steps,monitor):
     return arrays,elapsed
 
 
-def score(folder,a,variant,arm,angle,unit,top,m,arrays):
+def first_error(x,y):
+    change=np.argwhere(x!=y)
+    if not len(change):
+        return None
+    i,j=map(int,change[0])
+    return dict(row=i,field_index=j,tick=float(x[i,0]),actual=float(x[i,j]),
+                reference=float(y[i,j]),max_abs_by_column=abs(x-y).max(0).tolist())
+
+
+def mechanical_control(a,xml,angle,motor,end):
+    from .thermal_stick import Recorded,SilentProjection,trace
+    recorded=Recorded(a,end)
+    recorded.load(motor.tolist())
+    pilot=ResidentPilot(recorded,a.ids,SilentProjection())
+    rig=EmbodiedFlight(PitchBench(math.radians(angle)),body(xml,angle),pilot,(5.,3.))
+    return trace(rig,end//rig.neural_ticks)
+
+
+def score(folder,a,variant,arm,angle,xml,top,m,arrays):
     expected=json.loads((folder/'withdrawal.json').read_text())
     stick=json.loads((folder/'stick.json').read_text())
     if any(s['graph']!=GRAPH_ID or s['dt_s']!=DT_S for s in (expected,stick)):
@@ -124,9 +142,23 @@ def score(folder,a,variant,arm,angle,unit,top,m,arrays):
             raise ValueError('wrong physical interval')
         delta=arrays['body']-old
         effect=arrays['vehicle']-vehicle
-    if np.array_equal(motor,parent_motor) and (np.any(delta) or np.any(effect)):
-        raise ArithmeticError('identical decoded events produced different mechanics')
-    return dict(tilt=angle,spikes=len(live),motor=motor.tolist(),teacher=live[np.isin(live[:,1],PPL)].tolist(),
+    cross=dict(body=first_error(arrays['body'],old),vehicle=first_error(arrays['vehicle'],vehicle))
+    control='archived'
+    print('CROSS_MACHINE',angle,json.dumps(cross,allow_nan=False),flush=True)
+    if any(cross.values()) or os.environ.get('EXPERIMENT')=='mechanical_review':
+        # A same-host control separates a numerical/platform difference
+        # from an actual effect of different commands. Retain both traces.
+        measured,bench=mechanical_control(a,xml,angle,parent_motor,end)
+        control='new same-host control'
+        arrays['control_body']=measured
+        arrays['control_vehicle']=bench
+        delta=arrays['body']-measured
+        effect=arrays['vehicle']-bench
+        print('MATCHED_MACHINE',angle,first_error(arrays['body'],measured),
+              first_error(arrays['vehicle'],bench),flush=True)
+        if np.array_equal(motor,parent_motor) and (np.any(delta) or np.any(effect)):
+            raise ArithmeticError('identical commands differ on the matched host')
+    return dict(tilt=angle,cross_machine=cross,control=control,spikes=len(live),motor=motor.tolist(),teacher=live[np.isin(live[:,1],PPL)].tolist(),
                 control_spikes=len(parent),equal_events=same,first_difference=first,
                 different_body=[] if same else sorted(b for t,b in diff if t==first),
                 checked_point_voltages=len(outside)*max(0,stop-begin),
@@ -142,6 +174,9 @@ def run(root,folder,out,condition):
     arm,variant=condition.split('-',1)
     if arm not in ('warm','sham'):
         raise ValueError(arm)
+    cpu=next((l.split(':',1)[-1].strip() for l in Path('/proc/cpuinfo').read_text().splitlines()
+              if l.startswith('model name')),'unknown') if Path('/proc/cpuinfo').exists() else 'unknown'
+    print('HOST',cpu,'mujoco',mujoco.__version__,'numpy',np.__version__,flush=True)
     a,_,paths,_=published(root)
     spec,original,labels,lock=conditional(folder,a,root)
     unit=profile(spec,labels,variant)
@@ -157,7 +192,7 @@ def run(root,folder,out,condition):
     selected=set(top.vs+top.dn+top.vpn)|set(MOTOR_BODIES)|set(PPL)
     selected.update(b for b,k in a.kind.items() if k in ('DNp07','DNp10','DNb05','TRN_VP2'))
     monitor=sorted(selected)
-    summary=dict(graph=GRAPH_ID,condition=condition,dt_s=DT_S,mujoco=mujoco.__version__,
+    summary=dict(graph=GRAPH_ID,cpu=cpu,condition=condition,dt_s=DT_S,mujoco=mujoco.__version__,
                  profile=spec,graded_pairs=top.owned,vehicle_steps=steps,induction=False,
                  eyes=vision.metadata(),neutral_preparation='zero spring offset and pitch',
                  episodes={},scope='conditional mixed point and graded, no training, short pitch bench')
@@ -165,7 +200,12 @@ def run(root,folder,out,condition):
                 reference=np.stack([reference.left_rgb,reference.right_rgb]))
     for angle in sorted(SPRING_REFERENCES_RAD):
         rows,elapsed=build(a,vision,top,unit,reference,xml,angle,arm,steps,monitor)
-        result=score(folder,a,variant,arm,angle,unit,top,monitor,rows)
+        try:
+            result=score(folder,a,variant,arm,angle,xml,top,monitor,rows)
+        except Exception:
+            out.mkdir(exist_ok=True)
+            np.savez_compressed(out/'comparison_error.npz',**rows)
+            raise
         result['seconds']=elapsed
         summary['episodes'][angle]=result
         print('LIVE_EPISODE',condition,angle,json.dumps({k:v for k,v in result.items() if k!='teacher'}),flush=True)

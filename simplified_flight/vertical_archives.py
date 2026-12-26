@@ -30,6 +30,7 @@ VS_FILES=tuple('active_vs-'+a+'/'+a+'.'+kind for a in ('sham','warm') for kind i
 CONTROLS=('https://github.com/TryDotAtwo/mukha/releases/download/passive-and-torque-20261226/passive-and-torque.zip',
           'a0ae6db861c007e023245f0c8810c2d8fe0e3b69c0e905696fcef31929649be0')
 SOURCES={
+    'mechanical_review': (CLOCK, EVENTS+LABELS),
     'live_thermal': (CLOCK, EVENTS+LABELS),
     'active_vpn': (CLOCK, EVENTS+LABELS),
     'landing_trace': (CLOCK, EVENTS+LABELS),
@@ -61,7 +62,7 @@ def stage(experiment,folder):
     if experiment not in SOURCES:
         return
     (url,digest),members=SOURCES[experiment]
-    if experiment=='live_thermal':
+    if experiment in ('live_thermal','mechanical_review'):
         fetch(ACTIVE,('stick/stick.json','stick/stick.npz'),folder)
     if experiment=='fixed_pair':
         fetch(CONTROLS,('passive_gap/passive_gap.json',),folder)
