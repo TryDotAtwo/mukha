@@ -49,7 +49,12 @@ def run():
         raise ValueError('different prefix structure')
     condition=p['context']['condition']
     sim,context,_=setup(Path('resources'),condition,0.,reuse=False,occluded=False,ground=True)
-    if context!=p['context']: raise ValueError('configuration changed')
+    earlier=p['context']
+    different={key:(earlier.get(key),context.get(key)) for key in earlier.keys()|context.keys()
+               if earlier.get(key)!=context.get(key)}
+    print('CONTEXT_DIFF',different,'vision',context['vision'],'circuit',context['circuit'],flush=True)
+    if different:
+        raise ValueError(('configuration changed',sorted(different)))
     restore(sim,context,prefix/'end.npz')
     cp=sim.checkpoint()
     initial=sim.plant.state()

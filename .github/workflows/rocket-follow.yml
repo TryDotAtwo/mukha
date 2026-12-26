@@ -1,6 +1,11 @@
-name: Flight continuation through passive reference touchdown
+name: Continue the outstanding physical session with field-specific errors
 on:
   workflow_dispatch:
+    inputs:
+      chemistry:
+        description: 'JSON array of parent chemistry profiles to resume'
+        type: string
+        default: '["no_current","per_cell","unclear_excitatory","unclear_inhibitory"]'
   push:
     paths:
       - '.github/workflows/rocket-follow.yml'
@@ -12,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chemistry: [no_current, per_cell, unclear_excitatory, unclear_inhibitory]
+        chemistry: ${{ fromJSON(inputs.chemistry || '["per_cell"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
