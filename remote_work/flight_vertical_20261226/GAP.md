@@ -39,3 +39,38 @@ all side labels are available, and isolated single VS–DNp22 pairs.
 An upper bound at or below −45 mV excludes a first strict crossing.
 The first larger bound is inconclusive. Never classify it as a predicted
 spike or rely on a post-crossing continuation of the inequality.
+
+## Enclosure results and one fixed-pair refinement
+
+[Run](https://github.com/TryDotAtwo/mukha/actions/runs/51996901193).
+The minimum bound on f over all 20 cells was 0.23691247.
+Every mixing matrix in the stated model is excluded from causing a
+first spike on nine histories. For each row the number below is the
+largest upper voltage in mV over three films. A bound above threshold
+marks an open test, including if its maximum occurs after the first
+unexcluded tick.
+
+| Background | Unclear | Arbitrary 20-cell mixing | Arbitrary left only | Arbitrary right only |
+| --- | --- | ---: | ---: | ---: |
+| Sham | + | −43.2630 (open) | −49.6226 | −44.6219 (open) |
+| Sham | − | −47.2134 | −47.2185 | −49.4721 |
+| Heat | + | −46.2073 | −50.7458 | −46.2610 |
+| Heat | − | −47.8654 | −50.1179 | −48.7145 |
+
+The first enclosure also rules out all but 18 of 36 single VS–DNp22
+connections per unresolved film. Refine only those combinations.
+For an isolated equal-capacitance pair exchanging charge at a fixed
+conductance, the exact gap-only step has symmetric off-diagonal
+fraction a in [0,1/2]. No anatomical pairing or best a is selected.
+Use the confirmed nonnegative slopes. For deviations from the uncoupled
+trace the VS update before slope multiplication is
+
+    u' = (1−a) u + a (v + q_DN − q_VS)
+
+and conversely for the DN deviation v. Upper deviations suffice by
+monotonicity. Bound the affine expression at both ends of each a
+interval and use the higher slope for a positive result, lower for
+a negative result. Subdivide only where the envelope admits threshold.
+If a single fixed midpoint remains inconclusive, stop the refinement
+for that pair. This is a subset of the previous family and does not
+decide arbitrary network mixing for the unresolved histories.
