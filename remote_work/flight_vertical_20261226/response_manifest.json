@@ -1,0 +1,67 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Full circuit with unchanged thermal input and either physical vision or zero retinal contrast. First divergence, actual transmitted commands, and matched occluded controls. No training.",
+  "parent": [
+    "live-pitch-20261226/live-pitch.zip",
+    "thermal-clock-20261226/thermal-clock.zip"
+  ],
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "pitch_response-sham-unclear_inhibitory": [
+      "response.json",
+      "response.npz"
+    ],
+    "pitch_response-sham-unclear_excitatory": [
+      "response.json",
+      "response.npz"
+    ],
+    "pitch_response-warm-unclear_inhibitory": [
+      "response.json",
+      "response.npz"
+    ],
+    "pitch_response-warm-unclear_excitatory": [
+      "response.json",
+      "response.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "pitch_response-sham-unclear_inhibitory",
+      "run": 51999214240,
+      "job": 160775214744,
+      "id": 17932185665,
+      "digest": "sha256:02ae729805392b369663c6677f4600e60f83d57154f4b851645b46a730c0c0ad",
+      "commit": "2a6ab67a7524e7ce11fa4e03385425ef6cf77f01"
+    },
+    {
+      "name": "pitch_response-sham-unclear_excitatory",
+      "run": 51999214240,
+      "job": 160775215049,
+      "id": 17932190629,
+      "digest": "sha256:b057d4f9f79ecc360be783e20d6ddc5ef6ded2a80d33fabae038c43b348386d5",
+      "commit": "2a6ab67a7524e7ce11fa4e03385425ef6cf77f01"
+    },
+    {
+      "name": "pitch_response-warm-unclear_inhibitory",
+      "run": 51999214240,
+      "job": 160775215056,
+      "id": 17932126507,
+      "digest": "sha256:90b08f0fbb29ee1e24ad8babc3b87244f04a79a896e508a030af105f698fe603",
+      "commit": "2a6ab67a7524e7ce11fa4e03385425ef6cf77f01"
+    },
+    {
+      "name": "pitch_response-warm-unclear_excitatory",
+      "run": 51999214240,
+      "job": 160775215061,
+      "id": 17931674375,
+      "digest": "sha256:898fe22f2da7ca6383a6ea8c5666088663dde4ffcdc84db0e8a9fad37d278c6d",
+      "commit": "2a6ab67a7524e7ce11fa4e03385425ef6cf77f01"
+    }
+  ]
+}
