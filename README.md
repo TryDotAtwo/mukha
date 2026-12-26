@@ -11,9 +11,15 @@ Research implementation in progress. The accepted scope and gates are in
 [WORK_PLAN.md](WORK_PLAN.md). A successful landing cannot substitute for passing
 the biological and causal checks.
 
+## Flight status
+
+[Model and decision audit](docs/FLIGHT_DECISION_AUDIT_20261226.md) · [Free rocket logs](https://github.com/TryDotAtwo/mukha/releases/tag/rocket-launch-20261226) · [Controls and synaptic histories](https://github.com/TryDotAtwo/mukha/releases/tag/pad-controls-20261226)
+
+The signed CPU profile produces physical lever motion. The free rocket left the ground before permission, including with visual contrast removed. With a damped throttle and a delayed display, motor responses changed at the cue but the foot lost contact. [Retaining the grip](remote_work/flight_vertical_20261226/PAD.md) was tested on recorded muscle input. The current live profile runs with induction disabled. [Synaptic screening](remote_work/flight_vertical_20261226/TERMINALS.md) did not demonstrate learning or retention. The earlier CUDA experiments use a different profile.
+
 ## Visual transmission on the full MaleCNS graph
 
-[350 ms pitch experiment](remote_work/flight_vertical_20261226/RESPONSE.md) · [LLPC3 intervention](remote_work/flight_vertical_20261226/CLAMP.md) · [Motor input bound](remote_work/flight_vertical_20261226/READOUT.md) · [Recorded eyes and controls](https://github.com/TryDotAtwo/mukha/releases/download/pitch-motor-20261226/response.png). Vision changes the applied pitch command in three of eight scenarios. All four flexor channels remain silent. No acquisition or autonomous flight has been demonstrated.
+[350 ms pitch experiment](remote_work/flight_vertical_20261226/RESPONSE.md) · [LLPC3 intervention](remote_work/flight_vertical_20261226/CLAMP.md) · [Motor input bound](remote_work/flight_vertical_20261226/READOUT.md) · [Recorded eyes and controls](https://github.com/TryDotAtwo/mukha/releases/download/pitch-motor-20261226/response.png). Vision changes the applied pitch command in three of the original eight scenarios. All four flexor channels remain silent. No acquisition or autonomous flight has been demonstrated.
 
 [Short physical loop](remote_work/flight_vertical_20261226/LIVE.md) · [Observations](https://github.com/TryDotAtwo/mukha/releases/tag/live-pitch-20261226) · [Research status](remote_work/flight_vertical_20261226/RESULT.md). One first visual spike difference in eight 175 ms episodes under a conditional signed profile. The six knee motor channels had unchanged spike trains. Learning and flight remain open.
 
