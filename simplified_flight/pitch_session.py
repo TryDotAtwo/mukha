@@ -23,7 +23,7 @@ from .vertical_archives import fetch,CLOCK,LABELS
 
 
 def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=False,
-          throttle_damping='stock',display_start=None):
+          throttle_damping='stock',display_start=None,throttle_axis='longitudinal'):
     if (ground and tilt!=0.) or (disconnect_left and not ground):
         raise ValueError('incompatible foreleg and launch setup')
     root.mkdir(exist_ok=True,parents=True)
@@ -42,7 +42,7 @@ def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=Fals
     vision=FlightVision.from_files(root/'status.csv',root/'body_ids.npy',ray_profile='mcns')
     display={} if display_start is None else dict(front_altimeter=True,wide_altimeter=True,
                 indexed_altimeter=True,altimeter_start_s=display_start)
-    def cabin(angle):return body(xml,angle,throttle_damping=throttle_damping)
+    def cabin(angle):return body(xml,angle,throttle_damping=throttle_damping,throttle_axis=throttle_axis)
     reference=EmbodiedFlight(PitchBench(0.),cabin(0),_SilentPilot(),(5.,3.),**display).eyes
     mapper=Project(vision,reference,occluded=occluded)
     top=Topology(a,paths,vision,original)
@@ -68,6 +68,7 @@ def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=Fals
         context.update(actuators=[list(g) for g in pilot.groups],disconnect_left=disconnect_left,
                        twitch='per emitted motor spike',initial='ground',plant_model=plant.snapshot()['model'])
     if throttle_damping!='stock':context['throttle_damping']=throttle_damping
+    if throttle_axis!='longitudinal':context['throttle_axis']=throttle_axis
     context.update(display)
     return sim,context,monitors
 

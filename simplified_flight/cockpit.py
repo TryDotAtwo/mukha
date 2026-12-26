@@ -239,9 +239,55 @@ def _install_stick(world, bounds, gap, pitch_only, fork_offset_mm):
                       contype="0", conaffinity="0", rgba="0.22 0.35 0.44 1")
 
 
+def _throttle_frame(model, data, layout, gap):
+    """Set the pad from the relaxed anatomy only, before any neural trial."""
+    if layout == 'longitudinal':
+        return None
+    foot = _object_id(model, mj.mjtObj.mjOBJ_GEOM, _PAIRS[0][1])
+    muscle = _object_id(model, mj.mjtObj.mjOBJ_ACTUATOR, 'LFTibia_extensor_93932')
+    knee = _object_id(model, mj.mjtObj.mjOBJ_JOINT, 'joint_LFTibia_pitch')
+    adr = int(model.actuator_actadr[muscle])
+    if adr < 0:
+        raise ValueError('extensor has no muscle state')
+    probe = mj.MjData(model)
+    spec = mj.mjtState.mjSTATE_INTEGRATION
+    buf = np.empty(mj.mj_stateSize(model, spec))
+    mj.mj_getState(model, data, buf, spec)
+    mj.mj_setState(model, probe, buf, spec)
+    probe.act[adr] = model.actuator_ctrlrange[muscle, 1]
+    mj.mj_forward(model, probe)
+    def unit(v):
+        norm = np.linalg.norm(v)
+        if not np.isfinite(norm) or norm == 0:
+            raise ValueError('degenerate extensor direction')
+        return v / norm
+    mesh = model.geom_dataid[foot]
+    lo = model.mesh_vertadr[mesh]
+    vertices = model.mesh_vert[lo:lo + model.mesh_vertnum[mesh]].astype(np.float64)
+    vertices = vertices @ data.geom_xmat[foot].reshape(3, 3).T + data.geom_xpos[foot]
+    center = (vertices.max(axis=0) + vertices.min(axis=0)) / 2
+    if layout == 'tangent':
+        torque = (probe.qfrc_actuator - data.qfrc_actuator)[model.jnt_dofadr[knee]]
+        axis = unit(np.sign(torque) * np.cross(data.xaxis[knee], center - data.xanchor[knee]))
+    elif layout == 'acceleration':
+        jac = np.empty((3, model.nv))
+        mj.mj_jac(model, data, jac, None, center, model.geom_bodyid[foot])
+        axis = unit(jac @ (probe.qacc - data.qacc))
+    else:
+        raise ValueError('unknown slider axis')
+    basis = np.eye(3)[np.argmin(abs(axis))]
+    z = unit(np.cross(axis, basis))
+    y = np.cross(z, axis)
+    orientation = np.column_stack((axis, y, z))
+    local = vertices @ orientation
+    position = (local.max(axis=0) + local.min(axis=0)) / 2
+    position[0] = local[:, 0].max() + gap + 0.01
+    return orientation @ position, axis, y
+
+
 def _install_cockpit(root, left_bounds, right_bounds, enabled, throttle_gap, stick_gap, probes,
                      right_knee, neck_reference_support, right_knee_passive_centering,
-                     right_knee_spring_reference_rad, fork_offset_mm, throttle_return_stiffness, throttle_damping):
+                     right_knee_spring_reference_rad, fork_offset_mm, throttle_return_stiffness, throttle_damping, throttle_frame):
     world = root.find("worldbody")
     head = world.find(".//body[@name='Head']")
     actuators = root.find("actuator")
@@ -272,7 +318,11 @@ def _install_cockpit(root, left_bounds, right_bounds, enabled, throttle_gap, sti
     left_low, left_high = left_bounds
     left_mid = (left_low + left_high) / 2
     throttle_pos = (left_high[0] + throttle_gap + 0.01, left_mid[1], left_mid[2])
-    throttle = ET.SubElement(world, "body", name="throttle_slider", pos=_numbers(throttle_pos))
+    alignment = {}
+    if throttle_frame is not None:
+        throttle_pos, axis, second = throttle_frame
+        alignment['xyaxes'] = _numbers((*axis, *second))
+    throttle = ET.SubElement(world, "body", name="throttle_slider", pos=_numbers(throttle_pos), **alignment)
     # For the unloaded translational joint the armature is zero.
     slider_mass = 0.001
     damping = 0.002 if throttle_damping == "stock" else 2 * np.sqrt(slider_mass * throttle_return_stiffness)
@@ -322,6 +372,7 @@ class Cockpit:
         left_knee_return_offset_rad: float = 0.0,
         throttle_return_stiffness: float = 0.5,
         throttle_damping: str = "stock",
+        throttle_axis: str = "longitudinal",
     ):
         if dt_s != DT_S:
             raise ValueError(f"cockpit clock must be {DT_S} seconds per tick")
@@ -387,7 +438,8 @@ class Cockpit:
         self._pairs = _install_cockpit(root, left, right, (throttle_contact, stick_contact), throttle_gap_mm,
                                       stick_gap_mm, right_foreleg_diagnostics, right_knee_actuation,
                                       neck_reference_support, right_knee_passive_centering, spring_reference,
-                                      pitch_fork_offset_mm, throttle_return_stiffness, throttle_damping)
+                                      pitch_fork_offset_mm, throttle_return_stiffness, throttle_damping,
+                                      _throttle_frame(author, relaxed, throttle_axis, throttle_gap_mm))
         xml = ET.tostring(root, encoding="unicode")
         digest = hashlib.sha256(b"flymimic-passive-cockpit-v1\0")
         digest.update(mj.__version__.encode("ascii") + b"\0")

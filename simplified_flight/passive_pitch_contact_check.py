@@ -29,23 +29,23 @@ SPRING_REFERENCES_RAD = {
 }
 
 
-def _cockpit(body, asset_manifest, spring_reference_rad, *, stick_gap_mm=0.01, pitch_fork_offset_mm=0., throttle_damping='stock'):
+def _cockpit(body, asset_manifest, spring_reference_rad, *, stick_gap_mm=0.01, pitch_fork_offset_mm=0., throttle_damping='stock', throttle_axis='longitudinal'):
     return Cockpit(body, asset_manifest=asset_manifest, right_knee_actuation=True,
                    right_knee_passive_centering=True, neck_reference_support=True, right_knee_sensing=True,
                    pitch_contact_force_sensing=True, rest_gravity_mm_s2=-1000 * GRAVITY,
                    right_knee_spring_reference_rad=spring_reference_rad, stick_gap_mm=stick_gap_mm,
-                   pitch_fork_offset_mm=pitch_fork_offset_mm, throttle_damping=throttle_damping)
+                   pitch_fork_offset_mm=pitch_fork_offset_mm, throttle_damping=throttle_damping, throttle_axis=throttle_axis)
 
 
 def prepare_passive_pitch_start(body, asset_manifest, tilt_deg, *, spring_reference_rad=None, stick_gap_mm=0.01,
-                                pitch_fork_offset_mm=0., throttle_damping='stock'):
+                                pitch_fork_offset_mm=0., throttle_damping='stock', throttle_axis='longitudinal'):
     """Return tick-zero body settled under the gravity of a bench at tilt_deg."""
     if spring_reference_rad is None:
         spring_reference_rad = SPRING_REFERENCES_RAD[tilt_deg]
     bench = PitchBench(math.radians(tilt_deg))
     gravity = rotation(bench.state().quaternion).T @ (0.0, 0.0, -1000 * GRAVITY)
     cockpit = _cockpit(body, asset_manifest, spring_reference_rad, stick_gap_mm=stick_gap_mm,
-                       pitch_fork_offset_mm=pitch_fork_offset_mm, throttle_damping=throttle_damping)
+                       pitch_fork_offset_mm=pitch_fork_offset_mm, throttle_damping=throttle_damping, throttle_axis=throttle_axis)
     motors = MotorActivation()
     for _ in range(SETTLE_TICKS):
         cockpit.step(motors, effective_gravity_mm_s2=gravity)
