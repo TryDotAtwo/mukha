@@ -42,3 +42,25 @@ R8y source that actually fired in the stored regional test. A negative
 result excludes these inputs and equations from initiating a lever
 correction by themselves. A positive possibility requires its own
 timed test. It cannot be scored as acquisition.
+
+## Result from the full graph
+
+[Run 51990049893](https://github.com/TryDotAtwo/mukha/actions/runs/51990049893)
+· [Code](../../simplified_flight/inner_access.py)
+· [Arrays and per-body bounds](https://github.com/TryDotAtwo/mukha/releases/tag/joint-access-20261226)
+
+In both cases, 12 bodies can be admitted. These are the four previously
+observed R8y cells, the seven warm afferents and the imposed knee afferent.
+No cell outside the inputs is admitted. The highest excluded prepare
+bound is 6.915350 mV on R8y 322574, below the 7 mV gap. With either
+model both PPL101 cells have zero input from these sources. The most
+exposed of the six motor neurons is 810098 at 0.091091 mV. The two
+graded replacements jointly cover 4,664 pairs.
+
+The result excludes relay spiking by the stated combination, even if the
+maxima for each afferent were available together. It leaves open
+graded outputs elsewhere, thermal transients outside the adapter,
+tonic activity of a living animal and the outer photoreceptor pathway.
+An arbitrary extra DC drive chosen to cross this gap would make this
+test uninformative. Use recordings with identified cells and behavior
+to discriminate those alternatives.

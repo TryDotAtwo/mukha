@@ -1,0 +1,39 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Bounds for signal propagation from three sensory modalities under two circuit hypotheses, with an independent reference for time-resolved yaw preference. No simulated flight or foot retention.",
+  "parent": "inner-vision-20261226/inner-vision.zip",
+  "sources": [
+    "https://github.com/flyconnectome/2025malecns/tree/67767d2233657983993ff6c2be48e836a935863c/supplemental_data",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "https://epub.uni-regensburg.de/54804/1/torquetest_twogroups.yml",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11109550/"
+  ],
+  "attribution": "Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "torque": [
+      "torque.json"
+    ],
+    "joint_cut": [
+      "joint_cut.json",
+      "joint_cut.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "torque",
+      "run": 51989710766,
+      "job": 160744865340,
+      "id": 17927893514,
+      "digest": "sha256:e302b3b74317d97f12eaac4d7b787337eb6f03bdfeda2603ba22f0130519502f",
+      "commit": "f0d30821fc98b90fee3e0fbc1648ead4f20c9ef6"
+    },
+    {
+      "name": "joint_cut",
+      "run": 51990049893,
+      "job": 160745972024,
+      "id": 17927408872,
+      "digest": "sha256:863e77364131c5e05b367cf0bdf9e0d7c2a58abbb08e3af57e83118cd2c20afd",
+      "commit": "4738b15a24edbc61b273f9e878ab1a70e9d63ff7"
+    }
+  ]
+}
