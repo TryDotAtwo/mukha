@@ -51,7 +51,9 @@ def save(path,context,state,*,mapper=None):
     part.replace(path)
 
 
-def read(path,context,*,mapper=None):
+def read(path,context,*,mapper=None,state_type=FlightSnapshot):
+    if state_type not in (FlightSnapshot,PointState) or (mapper is not None and state_type is not FlightSnapshot):
+        raise ValueError('unexpected session type')
     def invalid(word): raise ValueError('nonfinite number '+word)
     with np.load(path,allow_pickle=False) as z:
         if len(set(z.files))!=len(z.files): raise ValueError('duplicate snapshot field')
@@ -88,7 +90,7 @@ def read(path,context,*,mapper=None):
                 raise ValueError('unknown or incomplete record')
             return TYPES[kind](**{k:decode(v) for k,v in value.items()})
         state=decode(encoded)
-        if left or not isinstance(state,FlightSnapshot): raise ValueError('unattached state')
+        if left or not isinstance(state,state_type): raise ValueError('unattached state')
         if restore_exposure:
             mapper.restore_reference(z["adaptation"],saved["vision"])
             context["vision"]=mapper.identity
