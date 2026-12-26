@@ -1,0 +1,309 @@
+{
+  "artifact": {
+    "name": "inner",
+    "run": 51987347981,
+    "job": 160737362704,
+    "id": 17927211995,
+    "digest": "sha256:3f65eb562f03dfbc44a03b1d4a4fb0a2607dc5f2384c6c7ce4fdcbf1b6c9ad77",
+    "commit": "2d91aab2d79ba9ac3a09d059afb48e9e0cefc05d"
+  },
+  "data": {
+    "L_R7": {
+      "mapped": 608,
+      "ordered": 0,
+      "separated": 8,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 2,
+      "separated_original": 31,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0,
+      "no_ray": 0
+    },
+    "L_R7_unclear": {
+      "mapped": 165,
+      "ordered": 0,
+      "separated": 3,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 1,
+      "separated_original": 11,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "L_R7d": {
+      "mapped": 40,
+      "ordered": 0,
+      "separated": 0,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 0,
+      "separated_original": 0,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "L_R7p": {
+      "mapped": 173,
+      "ordered": 0,
+      "separated": 2,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 0,
+      "separated_original": 10,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "L_R7y": {
+      "mapped": 230,
+      "ordered": 0,
+      "separated": 3,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 1,
+      "separated_original": 10,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "L_R8": {
+      "mapped": 625,
+      "ordered": 0,
+      "separated": 11,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 6,
+      "separated_original": 39,
+      "route_complete": 204,
+      "ordered_with_route": 0,
+      "separated_with_route": 1,
+      "no_ray": 0
+    },
+    "L_R8_unclear": {
+      "mapped": 188,
+      "ordered": 0,
+      "separated": 6,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 5,
+      "separated_original": 20,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "L_R8d": {
+      "mapped": 35,
+      "ordered": 0,
+      "separated": 0,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 0,
+      "separated_original": 0,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "L_R8p": {
+      "mapped": 172,
+      "ordered": 0,
+      "separated": 2,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 0,
+      "separated_original": 9,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "L_R8y": {
+      "mapped": 230,
+      "ordered": 0,
+      "separated": 3,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 1,
+      "separated_original": 10,
+      "route_complete": 204,
+      "ordered_with_route": 0,
+      "separated_with_route": 1
+    },
+    "R_R7": {
+      "mapped": 680,
+      "ordered": 0,
+      "separated": 14,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 9,
+      "separated_original": 42,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0,
+      "no_ray": 11
+    },
+    "R_R7_unclear": {
+      "mapped": 238,
+      "ordered": 0,
+      "separated": 9,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 6,
+      "separated_original": 30,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "R_R7d": {
+      "mapped": 31,
+      "ordered": 0,
+      "separated": 0,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 0,
+      "separated_original": 0,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "R_R7p": {
+      "mapped": 159,
+      "ordered": 0,
+      "separated": 3,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 0,
+      "separated_original": 7,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "R_R7y": {
+      "mapped": 252,
+      "ordered": 0,
+      "separated": 2,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 3,
+      "separated_original": 5,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "R_R8": {
+      "mapped": 693,
+      "ordered": 0,
+      "separated": 19,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 12,
+      "separated_original": 51,
+      "route_complete": 235,
+      "ordered_with_route": 0,
+      "separated_with_route": 1,
+      "no_ray": 11
+    },
+    "R_R8_unclear": {
+      "mapped": 254,
+      "ordered": 0,
+      "separated": 14,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 9,
+      "separated_original": 39,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "R_R8d": {
+      "mapped": 30,
+      "ordered": 0,
+      "separated": 0,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 0,
+      "separated_original": 0,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "R_R8p": {
+      "mapped": 158,
+      "ordered": 0,
+      "separated": 3,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 0,
+      "separated_original": 7,
+      "route_complete": 0,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "R_R8y": {
+      "mapped": 251,
+      "ordered": 0,
+      "separated": 2,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 3,
+      "separated_original": 5,
+      "route_complete": 235,
+      "ordered_with_route": 0,
+      "separated_with_route": 1
+    }
+  },
+  "route": {
+    "vertices": [
+      439,
+      652,
+      165,
+      30,
+      24
+    ],
+    "pairs_contacts": [
+      [
+        819,
+        10321
+      ],
+      [
+        3806,
+        34063
+      ],
+      [
+        609,
+        9643
+      ],
+      [
+        53,
+        1550
+      ]
+    ]
+  },
+  "prior": {
+    "192346": {
+      "mapped": 1,
+      "ordered": 0,
+      "separated": 0,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 0,
+      "separated_original": 0,
+      "route_complete": 1,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    },
+    "231360": {
+      "mapped": 1,
+      "ordered": 0,
+      "separated": 0,
+      "positive_brighter": 0,
+      "negative_brighter": 0,
+      "ordered_original": 0,
+      "separated_original": 0,
+      "route_complete": 1,
+      "ordered_with_route": 0,
+      "separated_with_route": 0
+    }
+  }
+}

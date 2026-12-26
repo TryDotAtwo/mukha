@@ -43,3 +43,61 @@ a UV receptor on an RGB display) has no such guarantee. Measured spectral
 radiance, adaptation, noise, receptor potential, postsynaptic chemistry
 and transmission are further questions. Copies of projected data retain
 the [CC BY-SA 4.0 notice](../../THIRD_PARTY.md).
+
+
+## Result on incident light
+
+[Run](https://github.com/TryDotAtwo/mukha/actions/runs/51987347981) · [Body-group counts](inner_observations.json)
+
+| Role | Mapped | Separated in original pose | Ordered in original pose | Separated across poses | Ordered across poses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L R7 | 608 | 31 | 2 | 8 | 0 |
+| L R8 | 625 | 39 | 6 | 11 | 0 |
+| R R7 | 680 | 42 | 9 | 14 | 0 |
+| R R8 | 693 | 51 | 12 | 19 | 0 |
+
+Of 2,628 author-assigned bodies, 2,606 map to known rays. Among R8y,
+204 left and 235 right have a complete path through the named classes.
+Exactly one on each side also satisfies the two-direction light criterion
+across all poses. The two previously selected right-side bodies 231360
+and 192346 satisfy neither criterion even at the original pose in this
+stock cockpit. This is a different scene and registration from their
+original two-column side-panel measurement.
+
+## Graded transmission hypothesis
+
+Apply the existing R8 panel and Mi15 replay parameters unchanged to
+**all** R8y → Mi15 → MeTu3c pairs on the graph. Reuse the saved 18 films.
+The original neutral eye provides one frozen zero for all head poses.
+The conditional source voltage uses the earlier average of linear RGB
+and panel conversion of 0.10 mV/tick. Both stages use the original
+positive conductance hypothesis, including baseline compensation. See
+[earlier assay](../../simplified_flight/resident_r8_panel_check.py),
+[second stage](../../simplified_flight/mi15_metu_replay.py) and
+[Davis et al.](https://doi.org/10.7554/eLife.50901). Transmitter markers
+do not measure the sign or gain of a specific connection. Unmapped
+sources remain at baseline in the replay. The envelope separately lets
+every R8y release maximally, including those without a camera ray.
+
+A conditional first spike past Mi15 would warrant testing a point link
+to the next layer. If the upper bound excludes a spike, characterize
+the graded response first. Report the same terminal-pose criteria on
+voltage with the existing numerical tolerance per operand, any spike
+during the movie, and the upper bound for every recipient at every time.
+
+For each target sum the real contacts times the presynaptic release
+ceilings. Let this be M and let the total contact count be N. With
+h(x) = 1 − exp(−dt·rate·x), c = exp(−dt/τm) and D the difference between
+reversal and rest, the invariant rise is
+
+    B = D [ h(M) − h(N/2) ] / [ 1 − c (1 − h(M)) ].
+
+This follows by maximizing the compensated step at the upper limit of
+its incoming conductance. Steps are monotone in voltage and the upper
+limit is below reversal. A reset cannot increase this nonnegative upper
+bound. The two filters and the delay preserve their source caps. At
+the second stage bound the presynaptic samples by cB since both stages
+read before either writes. The absolute second-stage ceiling for any
+common positive rate follows from concavity of h and a denominator ≥ h(M).
+It is D [1 − N/(2M)] with stage one fixed. This says nothing about
+arbitrary additional inputs or other receptor laws.

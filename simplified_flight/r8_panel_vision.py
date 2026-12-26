@@ -10,6 +10,7 @@ from .flight_vision import BODY_COUNT, BODY_IDS_SHA256, _EyeSampler, _pinned_byt
 from .resident_pilot import compact_indices
 
 
+PANEL_GAIN_MV = .10  # legacy two-column hypothesis, uncalibrated
 R8_BODIES = (231360, 192346)
 NEAREST_FORWARD_LENSES = (695, 540)
 REGISTRATION_SHA256 = '1dc96d18adf30f5dbc90b5acaaa84a6f1dac61455aa62ecae87c23e60ea0ce08'
@@ -24,7 +25,7 @@ class R8PanelVision:
     """
 
     def __init__(self, body_ids_path, registration_path, neutral_eyes, *, lenses=NEAREST_FORWARD_LENSES,
-                 gain_mv_per_tick=.10):
+                 gain_mv_per_tick=PANEL_GAIN_MV):
         body_ids_path = Path(body_ids_path)
         _pinned_bytes(body_ids_path, BODY_IDS_SHA256)
         ids = np.load(body_ids_path, mmap_mode='r', allow_pickle=False)
