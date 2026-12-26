@@ -74,3 +74,16 @@ a negative result. Subdivide only where the envelope admits threshold.
 If a single fixed midpoint remains inconclusive, stop the refinement
 for that pair. This is a subset of the previous family and does not
 decide arbitrary network mixing for the unresolved histories.
+
+## Fixed-pair result
+
+[Run](https://github.com/TryDotAtwo/mukha/actions/runs/51997300090) · [archive](https://github.com/TryDotAtwo/mukha/releases/tag/passive-and-torque-20261226)
+
+Every previously unresolved isolated pair now has an upper bound below
+threshold across the entire fixed exchange interval. Per film, the 18
+open pairs required 108 accepted intervals altogether. The least
+negative upper bound was −45.07974848 mV. This quantifies an exclusion
+for any isolated equal-capacitance link in this model with these inputs.
+The three unrestricted multi-cell cases above remain undecided. There
+is no free tonic current, active channel or added flight-state input.
+The result cannot establish the absence of electrical coupling in flies.

@@ -1,0 +1,50 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Electrical envelope and delayed torque under steering-motor perturbations. Separate tests with no parameter transfer.",
+  "parent": "active-transfer-20261226/active-transfer.zip",
+  "sources": [
+    "https://doi.org/10.5283/epub.59672",
+    "https://www.jneurosci.org/content/36/46/11768",
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701"
+  ],
+  "attribution": "Brembs lab primary yaw-torque data via Regensburg. Eyemap Archive by Arthur Zhao / Reiser Lab. Projected eye maps and derivatives retain CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ .",
+  "members": {
+    "motor_torque": [
+      "motor_torque.json"
+    ],
+    "passive_gap": [
+      "passive_gap.json"
+    ],
+    "fixed_pair": [
+      "fixed_pair.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "motor_torque",
+      "run": 51996577339,
+      "job": 160766720776,
+      "id": 17930178384,
+      "digest": "sha256:22f0d48f46ec67a9496ec98941418985517810f34aac5ae4325ad0cfe0ae8fb1",
+      "commit": "e6f7c90cc44625c2a63270386342be0b3bb0d8dc"
+    },
+    {
+      "name": "passive_gap",
+      "run": 51996901193,
+      "job": 160767760723,
+      "id": 17929924080,
+      "digest": "sha256:1a0f31c5acfdc37fdb3f19752c6121f111c5e2c1b7bc36932e0ed9d7a4ca9e81",
+      "commit": "892294590fd83aa8a14886e3b4214f7aad8ce915"
+    },
+    {
+      "name": "fixed_pair",
+      "run": 51997300090,
+      "job": 160769075104,
+      "id": 17931426187,
+      "digest": "sha256:2fb462262441e5e898fde7f1613847d8a4c8155698e13959e5ba5d1e3abfc9d4",
+      "commit": "6f0bde25482760c4f4b56a5ab3490debab7ed977"
+    }
+  ]
+}

@@ -25,3 +25,30 @@ learning site. Side or clock reversals undermine this interpretation at
 the selected delay. Neither direction identifies a tibial plasticity
 rule or calibrates a flight controller. The published analysis is public,
 so this is a secondary outcome, without a claim of blinding.
+
+## Result on the 73 author-included XML records
+
+[Run](https://github.com/TryDotAtwo/mukha/actions/runs/51996577339) ·
+[Analysis](../../simplified_flight/motor_torque_intervention.py) ·
+[Derived measurements](https://github.com/TryDotAtwo/mukha/releases/tag/passive-and-torque-20261226)
+
+All 23 b1 (11 left, 12 right), 26 b3 (12 left, 14 right) and 24
+control (12 left, 12 right) records were compatible. At the measured
+clock, balanced changes were +0.30552 for the control, +0.77060 for
+b1 and +0.55139 for b3. A positive deficit would favor the hypothesized
+loss of retained change under intervention. Observed signs are negative.
+
+| Cross | Control minus test | SE | Left | Right | Unresolved radius |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| b1 | −0.46508 | 0.24351 | −0.66674 | −0.26342 | 0.00191 |
+| b3 | −0.24586 | 0.24556 | −0.47761 | −0.01411 | 0.00225 |
+| b1 with drift subtraction | −0.67568 | 0.40683 | −0.44018 | −0.91118 | 0.00419 |
+| b3 with drift subtraction | −0.51083 | 0.38805 | −0.64787 | −0.37379 | 0.00498 |
+
+The nominal timing contrasts also have negative signs. Sampling
+uncertainty is much larger than unmapped time. The grouping is by
+cross. Individual records are not days or independent laboratories,
+and the author's annotations mention weeks with poor control learning.
+No increase from removing a particular kinase can be inferred here.
+The proposed deficit receives no support from this statistic. No
+tibial synapse, motor sign or decay constant is set from these data.

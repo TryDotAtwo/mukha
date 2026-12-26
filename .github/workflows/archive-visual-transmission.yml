@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls]
         default: transmission
   push:
     branches: [main]
@@ -18,6 +18,7 @@ on:
       - 'remote_work/flight_vertical_20261226/heat_manifest.json'
       - 'remote_work/flight_vertical_20261226/clock_manifest.json'
       - 'remote_work/flight_vertical_20261226/active_manifest.json'
+      - 'remote_work/flight_vertical_20261226/controls_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -62,7 +63,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/active_manifest.json'; then
             DATASET=active
           fi
-          if [[ "$DATASET" == active ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/controls_manifest.json'; then
+            DATASET=controls
+          fi
+          if [[ "$DATASET" == controls ]]; then
+            echo 'ZIP_NAME=passive-and-torque.zip' >> "$GITHUB_ENV"
+            echo 'TAG=passive-and-torque-20261226' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=controls_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Electrical transfer bounds and independent torque contrasts' >> "$GITHUB_ENV"
+            echo 'NOTES=Enclosures on the archived active-voltage histories and computed statistics from Regensburg 59672. No raw fly recordings. [Results](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/GAP.md) · [Sources](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/controls_manifest.json).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == active ]]; then
             echo 'ZIP_NAME=active-transfer.zip' >> "$GITHUB_ENV"
             echo 'TAG=active-transfer-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
