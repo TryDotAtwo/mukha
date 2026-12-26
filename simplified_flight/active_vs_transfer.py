@@ -33,9 +33,32 @@ def paths_to_vs(a):
     return vs,lpi,dn,extension,rates
 
 
-def run(root,folder,out,arm):
+def extended(a,paths,labels):
+    """Transfer already modeled graded outputs to anatomical projection cells."""
+    from .landing_event_trace import VISUAL
+    from .retinal_vertical import PARAMETERS
+    vs,lpi,dn,extension,rates=paths_to_vs(a)
+    cells=sorted(b for b,k in a.kind.items() if k in VISUAL)
+    sources={'Tm_VPN':{y for x,y,n in paths['lamina_to_tm']},
+             'T5_VPN':{y for x,y,n in paths['tm_to_t5']},
+             'LPi_VPN':set(lpi)}
+    extra=[]
+    for key,src in sources.items():
+        nt='glutamate' if key=='LPi_VPN' else 'acetylcholine'
+        pairs=[(x,y,n) for y in cells for x,e,n in a.inputs(y) if x in src]
+        selected=[(x,y,n) for x,y,n in pairs if labels[a.lookup[x]]==nt]
+        print('VPN_ROUTE',key,len(pairs),len(selected),sum(n for x,y,n in selected),flush=True)
+        if not selected:
+            continue
+        extra.append((key,selected,GLUCL_REVERSAL_MV if key=='LPi_VPN' else ACH_REVERSAL_MV))
+        rates[key]=dict(Tm_VPN=PARAMETERS['max_rate_per_contact_ms'],
+                        T5_VPN=ACH_MAX_RATE_PER_CONTACT_MS,LPi_VPN=GLUCL_MAX_RATE_PER_CONTACT_MS)[key]
+    return vs,lpi,dn,extension+extra,rates,cells
+
+
+def run(root,folder,out,arm,*,landing=False):
     a,vision,paths,_=published(root)
-    spec,_,labels,lock=conditional(folder,a,root)
+    spec,original,labels,lock=conditional(folder,a,root)
     d=json.loads((folder/'withdrawal.json').read_text())
     r=json.loads((folder/'rays.json').read_text())
     if d['graph']!=GRAPH_ID or d['chemistry']!=lock or r['graph']!=GRAPH_ID or d['dt_s']!=DT_MS/1000:
@@ -53,14 +76,18 @@ def run(root,folder,out,arm):
     begin,end=d['start'],d['end']
     if (len(change)-fork)*hold<end-begin:
         raise ValueError('short movie')
-    vs,lpi,dn,extension,rates=paths_to_vs(a)
-    monitor=vs+dn+lpi
+    if landing:
+        vs,lpi,dn,extension,rates,vpn=extended(a,paths,original)
+    else:
+        vs,lpi,dn,extension,rates=paths_to_vs(a)
+        vpn=[]
+    monitor=vs+dn+lpi+vpn
     ids,pos,active,operators,sub,excluded=layouts(a,paths,retina,extend=extension,monitor=monitor)
     watch=np.array([pos[b] for b in monitor])
     routes={k:dict(pairs=len(p),contacts=sum(n for x,y,n in p),
                    from_upstream=len({x for x,y,n in p}&{y for x,y,n in paths['tm_to_t5']}))
             for k,p,rev in extension}
-    info=dict(graph=GRAPH_ID,arm=arm,vs=vs,dn=dn,lpi=lpi,
+    info=dict(graph=GRAPH_ID,arm=arm,vs=vs,dn=dn,lpi=lpi,vpn=vpn,
               monitored={b:[a.kind[b],a.side[b],a.instance[b]] for b in monitor},
               rates=rates,additional=routes,replaced=int(excluded.sum()),start=begin,end=end,
               hold=hold,first_exposure=fork,sensitivity={})
@@ -82,13 +109,24 @@ def run(root,folder,out,arm):
                     baseline=v
                 n=min(len(baseline),len(v))
                 for cls,p,q in [('VS',0,len(vs)),('DNp22',len(vs),len(vs)+len(dn)),
-                                ('LPi34',len(vs)+len(dn),len(watch))]:
+                                ('LPi34',len(vs)+len(dn),len(vs)+len(dn)+len(lpi)),
+                                ('VPN',len(vs)+len(dn)+len(lpi),len(watch))]:
                     if q<=p:
                         continue
                     z=v[:n,p:q]
                     diff=z-baseline[:n,p:q]
                     row[cls]=dict(max_prepare=float(z.max()),min_change=float(diff.min()),
                                   max_change=float(diff.max()),nonzero=int(np.any(diff!=0,axis=0).sum()))
+                if vpn:
+                    part={}
+                    for label in sorted({a.kind[b] for b in vpn}):
+                        col=[i for i,b in enumerate(monitor) if a.kind[b]==label]
+                        change=v[:n,col]-baseline[:n,col]
+                        part[label]=dict(peak_mv=float(v[:n,col].max()),
+                                       negative_mv=float(change.min()),positive_mv=float(change.max()),
+                                       changed=int(np.any(change!=0,axis=0).sum()))
+                    row['types']=part
+                    print('VPN_TRANSFER',variant,arm,k,row['last_checked'],row['first_difference'][:2],part,flush=True)
                 rows[k]=row
                 print('VS_OUTPUT',variant,arm,k,row['last_checked'],row['first_difference'][:3],
                       row.get('VS'),row.get('DNp22'),row.get('LPi34'),flush=True)
@@ -100,4 +138,5 @@ def run(root,folder,out,arm):
 
 if __name__=='__main__':
     with TemporaryDirectory() as tmp:
-        run(Path(tmp),Path('recorded'),Path('vertical'),os.environ['BACKGROUND'])
+        run(Path(tmp),Path('recorded'),Path('vertical'),os.environ['BACKGROUND'],
+            landing=os.environ.get('EXPERIMENT')=='active_vpn')

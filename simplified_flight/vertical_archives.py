@@ -27,7 +27,10 @@ LABELS=('homologs/homologs.json',)
 ACTIVE=('https://github.com/TryDotAtwo/mukha/releases/download/active-transfer-20261226/active-transfer.zip',
         'af54a46ea7e0e1e2ef9b2b5df7a5311b9b9751973af86a157993c0979f9d1f83')
 VS_FILES=tuple('active_vs-'+a+'/'+a+'.'+kind for a in ('sham','warm') for kind in ('npz','json'))
+CONTROLS=('https://github.com/TryDotAtwo/mukha/releases/download/passive-and-torque-20261226/passive-and-torque.zip',
+          'a0ae6db861c007e023245f0c8810c2d8fe0e3b69c0e905696fcef31929649be0')
 SOURCES={
+    'active_vpn': (CLOCK, EVENTS+LABELS),
     'landing_trace': (CLOCK, EVENTS+LABELS),
     'fixed_pair': (ACTIVE, VS_FILES),
     'passive_gap': (ACTIVE, VS_FILES),
@@ -57,7 +60,9 @@ def stage(experiment,folder):
     if experiment not in SOURCES:
         return
     (url,digest),members=SOURCES[experiment]
-    if experiment in ('active_eye','active_vs'):
+    if experiment=='fixed_pair':
+        fetch(CONTROLS,('passive_gap/passive_gap.json',),folder)
+    if experiment in ('active_eye','active_vs','active_vpn'):
         fetch(SENSORY,('rays/mcns.npz','rays/rays.json'),folder)
     if experiment=='withdrawal':
         fetch(CLOCK,LABELS,folder)
