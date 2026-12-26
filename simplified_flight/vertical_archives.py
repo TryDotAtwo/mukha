@@ -14,7 +14,10 @@ CT1=('https://github.com/TryDotAtwo/mukha/releases/download/ct1-vertical-2026122
 MAPPING=('ct1_map/ct1.json','ct1_map/ct1.npz')
 SENSORY=('https://github.com/TryDotAtwo/mukha/releases/download/sensory-access-20261226/sensory-access.zip',
          'f8623a61ebc5679d1b1edcc3a4d22606a59c323b0c530e9991215b95ecf09cc4')
+INNER=('https://github.com/TryDotAtwo/mukha/releases/download/inner-vision-20261226/inner-vision.zip',
+       'a1a9bcead9ba609fed51a323937434252980337d1266ff487a020499a265181c')
 SOURCES={
+    'mi_chain': (INNER, ('inner/inner.npz',)),
     'gaze': (SENSORY, ('rays/mcns.npz',)),
     'inner': (SENSORY, ('gaze/gaze.json',)),
     'both': ((ORIGINAL,ARCHIVE_SHA), ('retina/inputs.npz',)),

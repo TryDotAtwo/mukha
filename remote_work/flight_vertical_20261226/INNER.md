@@ -128,3 +128,7 @@ Input from other receptors, receptor identity, graded transfer through the
 remaining stages, actual light and voltage sensitivity, and feedback
 remain outside this result. The next whole-graph question is whether a
 different edge carrying the R8y events can bypass these silent stages.
+
+[Remote readback](https://github.com/TryDotAtwo/mukha/actions/runs/51989222495)
+verified all 4,160,277 bytes of the inner-vision archive. SHA-256
+`a1a9bcead9ba609fed51a323937434252980337d1266ff487a020499a265181c`. The replay reads this archive directly on the worker.
