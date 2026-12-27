@@ -19,19 +19,28 @@ from .retinal_vertical import published,GRAPH_ID
 from .thermal_escape_replay import A,REST,THRESHOLD,DT_MS,DELAY
 
 
-def tangent(graph):
+def tangent(graph,*,level=None,sensitivity=None):
+    """Optional source operating point and relative slope at the original rest.
+
+    The default midpoint Jacobian is preserved. Relative sensitivity multiplies
+    the original 1/(4*rise) derivative. Level changes both shunting and driving.
+    """
     n=len(graph.ids)
     params={(op[-1]['release_tau_ms'],op[-1]['receptor_tau_ms'],op[-1]['rise_mv'])
             for op in graph.operators}
     if len(params)!=1 or REST>=THRESHOLD:raise ValueError('different linearization')
     release,receptor,rise=params.pop()
+    for values in (level,sensitivity):
+        if values is not None and (np.shape(values)!=(n,) or not np.isfinite(values).all()
+                                   or np.any(values<0.) or np.any(values>1.)):
+            raise ValueError('invalid source activation reference')
     resting=np.zeros(n)
     initial=np.zeros(n)
     terms=[]
     for src,dst,counts,config in graph.operators:
         rate=config['max_rate_per_contact_ms']*counts
         emf=config['chloride_mv']-REST
-        base=np.bincount(dst,rate*.5,minlength=n)
+        base=np.bincount(dst,rate*(.5 if level is None else level[src]),minlength=n)
         resting+=base
         initial+=base*emf
         terms.append((src,dst,rate,emf))
@@ -41,10 +50,12 @@ def tangent(graph):
     entries=[]
     for src,dst,rate,emf in terms:
         g=resting[dst]
-        f=-np.expm1(-DT_MS*g)/g
-        mean=initial[dst]/g
+        f=np.divide(-np.expm1(-DT_MS*g),g,out=np.full_like(g,DT_MS),where=g>0.)
+        mean=np.divide(initial[dst],g,out=np.zeros_like(g),where=g>0.)
         effect=f*(emf-mean)+DT_MS*h[dst]*mean
-        entries.append((dst,src,effect*rate*A/(4*rise)))
+        value=effect*rate*A/(4*rise)
+        if sensitivity is not None:value*=sensitivity[src]
+        entries.append((dst,src,value))
     y,x,data=(np.concatenate(column) for column in zip(*entries))
     w=coo_matrix((data,(y,x)),shape=(n,n)).tocsr()
     w.eliminate_zeros()
