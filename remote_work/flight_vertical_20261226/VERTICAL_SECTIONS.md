@@ -1,0 +1,7 @@
+# Are the repeated SWC radii compatible with the original volume?
+
+The six skeleton headers report ds_intv=[63,63,63]. All minima equal 32, and the second repeated level is 58.5097. A fine label cross-section can disprove a simple constant-radius interpretation of those centre lines, even though it cannot calibrate a full cable.
+
+Use the original six [contact partitions](VERTICAL_SITES.md). Find the arclength midpoint of each shared separating interval. Inspect just one coordinate plane per cell at the [native 8 nm segmentation](https://male-cns.janelia.org/download/), using the axis most aligned with the local tangent to minimize obliquity. No new parameter selection or voltage simulation. Inspect the whole label in a window covering the projected cylinder and a coarse voxel diagonal. Report component counts, clipping and correspondence of the centre. Avoid choosing the nearest of multiple profiles.
+
+A centred circular cylinder of radius r voxels intersects the plane in an ellipse containing a disk of that radius. The union of unit squares centred at sampled foreground pixels must cover the inner disk of radius r−√(1/2). Fewer labelled pixels than its area rule out that assigned cylinder on this slice, conditional on voxel sampling, centre and alignment. Extra disconnected foreground can only weaken this exclusion. For a unique unclipped component give an area-equivalent circular radius assuming the local tangent. No label volume or image is redistributed, no geometric or biological parameter is changed by this result.

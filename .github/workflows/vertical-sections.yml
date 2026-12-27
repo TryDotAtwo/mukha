@@ -1,0 +1,39 @@
+name: Check coarse T5 geometry at the native segmentation scale
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/vertical-sections.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet numpy==2.1.3 pyarrow==19.0.1 mujoco==3.14.0 scipy==1.15.3 Pillow==11.3.0 numba==0.61.2 openpyxl==3.1.5 tensorstore
+      - name: Read the selected sites and the full receptor response
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17988933281/zip" > sites.zip
+          echo 'cc70d3b10558adf85db683f9c4eaefc5f9ffec3d3a925327d0936503ce39f299  sites.zip' | sha256sum -c -
+          unzip -q sites.zip -d sites
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17990135444/zip" > ports.zip
+          echo '8c954dea186d6cedc95ba39195206b4114251da4148549ee9c366f8bf33ac187  ports.zip' | sha256sum -c -
+          unzip -q ports.zip -d ports
+      - run: python -u -m simplified_flight.vertical_sections
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vertical-sections
+          path: vertical/
+          if-no-files-found: error
