@@ -13,6 +13,10 @@ the biological and causal checks.
 
 ## Physiological inference
 
+[Return census](remote_work/flight_vertical_20261226/RETINAL_RETURNS.md) · [Active L2 loop](remote_work/flight_vertical_20261226/L2_RECEPTOR.md) · [Intervention](remote_work/flight_vertical_20261226/L2_LOSS.md) · [Данные и расчёты](https://github.com/TryDotAtwo/mukha/releases/tag/retinal-return-20261227) · [График](https://github.com/TryDotAtwo/mukha/releases/download/retinal-return-20261227/visual.png)
+
+The original relay has no graded return to the registered outer receptors. A receptor-specific L2 pathway now closes a measured anatomical loop with an explicitly provisional conductance. It reproduces pending-state continuation, yet adding it worsened the response error on each WT column at the prescribed current. Removing the terminal conductance and holding its background give opposite conclusions about modulation. Neither test establishes a biologically faithful optical system.
+
 [Optical chemistry](docs/ABSORBED_LIGHT.md) · [One registered ray in MaleCNS](remote_work/flight_vertical_20261226/MOLECULAR_RAY.md) · [WT and mutant transfer](docs/LI_CHANNEL_TRANSFER.md) · [Machine-readable results](https://github.com/TryDotAtwo/mukha/releases/tag/molecular-ray-20261227) · [Plot](https://github.com/TryDotAtwo/mukha/releases/download/molecular-ray-20261227/visual.png)
 
 The opt-in CPU receptor now separates input arrivals from molecular reaction hazards. A diagnostic ray reached the L1, L2, Mi1 and Tm3 cells through the published anatomy. One Tm3 voltage appeared one tick late due to rounding. The [bright-flash amplitude](docs/BRIGHT_RESPONSE.md) is strongly dependent on the dark voltage. A tonic input brought the peak into the typical range but failed the [naturalistic time-course comparison](docs/WT_TRANSFER.md). The native CUDA path remains separate.

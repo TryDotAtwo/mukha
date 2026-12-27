@@ -1,0 +1,75 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Retinal afferents, active reciprocal L2 path, permissive box and projected intervention at the prescribed simulated current. No full-field, physiology or flight acceptance.",
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/FlyBrainLab/VisTrans/tree/ba096778d4bd895a0e0fab02b9c519c5941bc82b",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6733542/",
+    "https://github.com/JuusolaLab/SK_Slo_Paper/tree/a207530b6ad7377d63a779f2842ffce7f6f1c5c4",
+    "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0004306"
+  ],
+  "related": "https://github.com/TryDotAtwo/mukha/releases/tag/molecular-ray-20261227",
+  "attribution": "MaleCNS connectome from Janelia. VisTrans from FlyBrainLab. Li et al. for digital stimulus and response comparison. Nikolaev et al. for an independent intervention direction. Project-generated results only. No author input arrays, voltage records or images.",
+  "members": {
+    "retinal-returns": [
+      "afferents.json"
+    ],
+    "l2-return": [
+      "loop.json",
+      "loop.npz"
+    ],
+    "return-box": [
+      "box.json",
+      "envelope.npz"
+    ],
+    "l2-current": [
+      "lic_loop.json",
+      "lic_loop.npz"
+    ],
+    "l2-loss": [
+      "block.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "retinal-returns",
+      "run": 52125570733,
+      "job": 161180199828,
+      "id": 17982651053,
+      "digest": "sha256:4f294f7298c9495e048fe3c2f8690351427fd7eaf8ee5230d9d53b5f50fa199c",
+      "commit": "3d835bf46f1d0e09214cddb624115ccc01bf7a72"
+    },
+    {
+      "name": "l2-return",
+      "run": 52126044429,
+      "job": 161181713559,
+      "id": 17982742627,
+      "digest": "sha256:406ee2d02bad807ac799b09b628122a4e67e4c8c103edd29ea5c3b6bb8067e17",
+      "commit": "f8d959127499e3739cf6632e4dd2ac394d2b19a4"
+    },
+    {
+      "name": "return-box",
+      "run": 52126644747,
+      "job": 161183675781,
+      "id": 17982692547,
+      "digest": "sha256:c93ea6e695f4c6efefcb2547f99cad563382de4767667bc2b3a3928ccefd901b",
+      "commit": "071527f772f2700473364e49bec92e347bca69c9"
+    },
+    {
+      "name": "l2-current",
+      "run": 52126997663,
+      "job": 161184746255,
+      "id": 17983251899,
+      "digest": "sha256:072c75a8d83ebf36c868b776af5693d0bda0d8de24e547a215dbb8a9333c76b5",
+      "commit": "e9a763345a0730656b634fc52541e1f65a9c5e03"
+    },
+    {
+      "name": "l2-loss",
+      "run": 52127497674,
+      "job": 161186342538,
+      "id": 17983386201,
+      "digest": "sha256:ee57022206028a1095cc23494114a29a461704ff9f45fa89650cdbe66b51870f",
+      "commit": "c988ca68a80fce50a319ee5913edb37701a97a8f"
+    }
+  ]
+}
