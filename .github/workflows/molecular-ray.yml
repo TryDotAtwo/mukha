@@ -1,4 +1,4 @@
-name: Single molecular receptor and the live registered MaleCNS relay
+name: Measure single-ray second-hop resolution and preserve the original voltage verdict
 on:
   workflow_dispatch:
   push:

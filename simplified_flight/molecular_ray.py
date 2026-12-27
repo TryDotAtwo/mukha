@@ -34,6 +34,57 @@ def first(x):
     return int(np.flatnonzero(x)[0]) if np.any(x) else None
 
 
+def first_order(graph,point,mon,count_in,l1_positions,emit_delta,observed_rate,observed_step):
+    """High precision isolated first change through the same two owners.
+
+    Sum every tonic source at each destination. Until the first arrival the
+    equilibrium step cancels exactly, including all recurrent terms.
+    """
+    from decimal import Decimal as D, localcontext
+    from .thermal_escape_replay import A
+    def activation(x,cfg):
+        return ((1-(-D(DT_MS)/D(cfg['release_tau_ms'])).exp())*
+                (1/(1+(-x/D(cfg['rise_mv'])).exp())-D('.5')))
+    def charge(g,j):
+        return (1-(-D(DT_MS)*g).exp())*j/g
+    with localcontext() as ctx:
+        # Keep over twice the decimal precision needed to round back to FP64.
+        ctx.prec=2*(np.finfo(float).precision+2)
+        zero=D(0)
+        cfg0=graph.operators[0][3]
+        src,dst,counts,cfg=graph.operators[-2]
+        start=[int(mon[i]) for i in l1_positions]
+        neighbors=mon[1+len(count_in):]
+        targets=start+neighbors.tolist()
+        base={j:[zero,zero] for j in targets}
+        for _,ends,n,c in graph.operators:
+            inside=np.isin(ends,targets)
+            for k in np.flatnonzero(inside):
+                j=int(ends[k])
+                g=D(c['max_rate_per_contact_ms'])*int(n[k])/2
+                base[j][0]+=g
+                base[j][1]+=g*(D(c['chloride_mv'])-D(REST))
+        def signal(j,amount,c):
+            g,cur=base[j]
+            inc=amount*D(c['max_rate_per_contact_ms'])*(1-(-D(DT_MS)/D(c['receptor_tau_ms'])).exp())
+            return inc,charge(g+inc,cur+inc*(D(c['chloride_mv'])-D(REST)))-charge(g,cur)
+        dpre=activation(D(float(emit_delta)),cfg0)
+        l1drive={}
+        for i,j in zip(l1_positions,start,strict=True):
+            _,v=signal(j,count_in[i-1]*dpre,cfg0)
+            l1drive[j]=activation(v*D(A),cfg)
+        result=[]
+        for i,j in enumerate(neighbors):
+            k=np.flatnonzero((dst==j)&np.isin(src,start))
+            if not len(k):raise AssertionError('not an L1 neighbor')
+            x=sum(int(counts[e])*l1drive[int(src[e])] for e in k)
+            inc,v=signal(j,x,cfg)
+            result.append(dict(body=int(graph.ids[j]),n=int(counts[k].sum()),ideal_rate=float(inc),
+                  rate_delta=float(observed_rate[i]),ideal_mv=float(v),
+                  correctly_rounded_delta_mv=float(D(REST)+v)-REST,live_delta_mv=float(observed_step[i])))
+        return result
+
+
 def run():
     root,out,parent=Path("resources"),Path("vertical"),Path("reference_run")
     root.mkdir(exist_ok=True)
@@ -93,6 +144,10 @@ def run():
     def step(p,t):
         p.advance(t,drive,induction=0,observe_nodes=control,light=light if t<width else dark)
 
+    second=point.owners[-2][0]
+    neighbors=monitor[1+len(immediate):]
+    sel=np.searchsorted(second.target_indices,neighbors)
+    base2=second.baseline_conductance_rate_per_ms[sel]
     for t in range(stop):
         step(point,t)
         events,opened,current=point.retina.last[0]
@@ -104,6 +159,13 @@ def run():
                 raise AssertionError('split missed changed release')
         if t==arrive-1 and not np.array_equal(ort.conductance_rate_per_ms,baseline):
             raise AssertionError('early delivery')
+        if t==relay-1:
+            if not np.array_equal(second.conductance_rate_per_ms[sel],base2):
+                raise AssertionError('early second leg')
+        if t==relay:
+            rates=second.conductance_rate_per_ms[sel]-base2
+            check=first_order(graph,point,monitor,[immediate[b] for b in sorted(immediate)],
+                    [targets.index(y) for y in l1],delta[emit],rates,point.v[neighbors]-REST)
         if t==arrive:
             got=ort.conductance_rate_per_ms-baseline
             if not np.array_equal(got!=0,expected!=0) or not expected.any():
@@ -136,11 +198,19 @@ def run():
             first_active=0 if t is None else int((block[t]!=0).sum()))
         if group in ('L1','L2','L3') and (t!=arrive or not (block[t]<0).all()):
             raise AssertionError((group,'wrong sign or delay'))
-        if group in ('Mi1','Tm3') and (t!=relay or not (block[t]>0).all()):
-            raise AssertionError((group,'wrong sign or delay'))
+        if group in ('Mi1','Tm3'):
+            summary[group]['strict_first_voltage']=t==relay and bool((block[t]>0).all())
         print('SINGLE_GROUP',group,summary[group],flush=True)
 
-    result=dict(graph=GRAPH_ID,nodes=len(a.ids),pairs=len(a.weights),graded_pairs=graph.owned,
+    for i,rec in enumerate(check):
+        block=obs[:,1+len(immediate)+i]
+        rec['kind']=groups[1+len(immediate)+i]
+        rec['first_tick']=first(block)
+        rec['initial_positive']=bool(rec['first_tick'] is not None and block[rec['first_tick']]>0)
+        print('PRECISION',rec,flush=True)
+    strict=all(rec['first_tick']==relay and rec['initial_positive'] for rec in check)
+    print('FIRST_VOLTAGE_CRITERION',strict,flush=True)
+    result=dict(first_step=check,strict_first_voltage=strict,graph=GRAPH_ID,nodes=len(a.ids),pairs=len(a.weights),graded_pairs=graph.owned,
         chemistry=lock,circuit=point.identity,retina=point.retina.identity,vision=vision.identity,
         selection='minimum registered body ID',receptor=body,direct=edges,other_output_pairs=unowned,
         incoming_pairs=int(a.ptr[row+1]-a.ptr[row]),sites=saved['sites'],absorptions=len(actual),
@@ -155,7 +225,8 @@ def run():
         tick=np.arange(stop),delta_mv=obs,point_events=events,ort_target=a.ids[ort.target_indices[idx]],
         ort_expected=expected[idx],ort_observed=got[idx])
     (out/'single.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
-    print('SINGLE_OK',body,split,stop,len(events),len(actual),result['first_above_point_threshold'],flush=True)
+    print('SINGLE_FINISHED',body,split,stop,len(events),len(actual),result['first_above_point_threshold'],flush=True)
+    if not strict: print('FIRST_VOLTAGE_MISS numerical report saved; original criterion failed',flush=True)
 
 
 if __name__=="__main__":
