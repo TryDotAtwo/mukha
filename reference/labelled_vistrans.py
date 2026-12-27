@@ -85,13 +85,13 @@ class Labelled:
         self.chemistry=np.random.Generator(np.random.PCG64(stream))
         self.valid=True
 
-    def advance(self,tick,rate_s):
+    def advance(self,tick,rate_s,*,tonic=None):
         if not self.valid or tick!=self.tick:raise ValueError('invalid labelled clock')
         self.valid=False
         events=tick_input(self.light,rate_s,len(self.population))
         times,sites=ordered(events)
         opened=_sites(self.population,self.state[0],self.state[-1],times,sites,self.chemistry)
-        self.state=membrane(self.state,opened)
+        self.state=membrane(self.state,opened,tonic=tonic)
         self.tick+=1
         self.valid=True
         return events,opened

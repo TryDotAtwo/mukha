@@ -13,7 +13,7 @@ from .absorbed_photons import AREA_FACTOR,membrane
 from .grouped_vistrans import DT
 
 PIN='a207530b6ad7377d63a779f2842ffce7f6f1c5c4'
-BLOBS={"NS_xf_BG105_MacroC":"c5dd5c6a94055d2afcbf51eecff5999cfb081240","WTVol":"221f8f638fbf280e611f2f150c670040baacb309"}
+BLOBS={"NS_xf_BG105_MacroC":"c5dd5c6a94055d2afcbf51eecff5999cfb081240","SKVol":"977227bc6846ecb7ed73256ead0b595d9ad87578","SKsloVol":"a528bc989edb275d789e4487612fc24a979fcd4c","WTVol":"221f8f638fbf280e611f2f150c670040baacb309","sloVol":"a9802930b2c7dde30a84121e94d81df5285aa2a9"}
 N=980
 HZ=1000
 SUB=round(1./(HZ*DT))
@@ -25,7 +25,11 @@ def matrix(name):
     with urlopen(url,timeout=60) as f:raw=f.read()
     if sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=BLOBS[name]:
         raise ValueError('different published Matlab input')
-    a=loadmat(BytesIO(raw),variable_names=[name])[name]
+    content=loadmat(BytesIO(raw))
+    fields=[key for key in content if not key.startswith('__')]
+    if len(fields)!=1:raise ValueError(('ambiguous published input',name,fields))
+    print('LI_FIELD',name,fields[0],flush=True)
+    a=content[fields[0]]
     print('LI_INPUT',name,a.shape,a.dtype,flush=True)
     if a.ndim!=2 or len(a)<N or not a.shape[1] or a.dtype.kind!='f' or not np.isfinite(a).all():
         raise ValueError('bad published signal')
