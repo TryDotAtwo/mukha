@@ -25,7 +25,7 @@ def direct(a,labels):
     return ('L1_GluCl',pairs,GLUCL_REVERSAL_MV),GLUCL_MAX_RATE_PER_CONTACT_MS
 
 
-def relay_outputs(a,labels,point):
+def relay_outputs(a,labels,point,*,offsets_mv=None):
     """All outputs, including recurrence. No selection by postsynaptic behavior."""
     from .t5_vs_opponency import ACH_REVERSAL_MV,ACH_MAX_RATE_PER_CONTACT_MS
     from .retinal_vertical import PARAMETERS
@@ -43,6 +43,12 @@ def relay_outputs(a,labels,point):
         raise ValueError('relay transmitter or ownership conflict')
     config=dict(PARAMETERS,chloride_mv=ACH_REVERSAL_MV,
                 max_rate_per_contact_ms=ACH_MAX_RATE_PER_CONTACT_MS)
+    if offsets_mv is not None:
+        if set(offsets_mv)!=set(TARGETS):raise ValueError('incomplete source populations')
+        # Same hypothesis for every member of a type, no anatomical matching
+        # or gain choice based on downstream response.
+        config['source_offsets_mv']={int(i):tuple(offsets_mv[a.kind[int(a.ids[i])]])
+                                     for i in np.unique(src)}
     point[edges]=0
     graded.flags.writeable=False
     return graded,(src,dst,counts,config)

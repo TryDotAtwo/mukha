@@ -47,6 +47,31 @@ def _voltages(values, size, name):
     return array
 
 
+def offset_groups(indices, offsets):
+    """Group by identical discrete distributions without changing row identity."""
+    if offsets is None:
+        return ()
+    if not isinstance(offsets,dict) or set(indices.tolist())!=set(offsets):
+        raise ValueError("supply a voltage reference for every source and no other row")
+    groups={}
+    for k,row in enumerate(indices):
+        vals=np.asarray(offsets[int(row)],np.float64)
+        if vals.ndim!=1 or not len(vals) or not np.isfinite(vals).all():
+            raise ValueError("invalid voltage reference")
+        groups.setdefault(tuple(vals),[]).append(k)
+    return tuple((np.asarray(ix,np.intp),np.asarray(a,np.float64)) for a,ix in groups.items())
+
+
+def offset_moments(indices,offsets,rise):
+    levels=np.empty(len(indices))
+    slopes=np.empty(len(indices))
+    for ix,dv in offset_groups(indices,offsets):
+        q=.5+.5*np.tanh(.5*dv/rise)
+        levels[ix]=q.mean()
+        slopes[ix]=(4*q*(1-q)).mean()
+    return levels,slopes
+
+
 class LaminaOrt:
     """Step one causal graded-release, delayed-arrival and Ort filter per tick.
 
@@ -67,7 +92,8 @@ class LaminaOrt:
 
     def __init__(self, pre_indices, post_indices, contact_counts, *, dt_ms, delay_ticks,
                  release_tau_ms, rise_mv, release_midpoint_mv, chloride_mv,
-                 max_rate_per_contact_ms, baseline_pre_mv, receptor_tau_ms, start_tick=0):
+                 max_rate_per_contact_ms, baseline_pre_mv, receptor_tau_ms, start_tick=0,
+                 source_offsets_mv=None):
         pre = _integer_vector(pre_indices, "Ort source indices")
         post = _integer_vector(post_indices, "Ort target indices")
         counts = _integer_vector(contact_counts, "Ort contact counts")
@@ -102,6 +128,7 @@ class LaminaOrt:
         if not np.isfinite(self._max_conductance).all():
             raise ValueError("Ort maximum aggregate conductance must be finite")
 
+        self._groups = offset_groups(self.source_indices, source_offsets_mv)
         self._release = self._sigmoid(np.full(len(self.source_indices), baseline))
         self._history = np.repeat(self._release[None, :], self._delay + 1, axis=0)
         self._baseline_conductance = self._route(self._release)
@@ -111,9 +138,24 @@ class LaminaOrt:
         digest.update(struct.pack("<qq8d", len(pre), self._delay, *parameters))
         for column in (pre, post, counts):
             digest.update(column.astype("<i8", copy=False).tobytes())
+        if self._groups:
+            digest.update(b"distributed-voltage-offset-v1")
+            for ix,dv in self._groups:
+                ix.flags.writeable=dv.flags.writeable=False
+                digest.update(struct.pack("<QQ",len(ix),len(dv)))
+                digest.update(ix.astype("<i8",copy=False).tobytes())
+                digest.update(dv.astype("<f8",copy=False).tobytes())
         self.config_sha256 = digest.hexdigest()
 
     def _sigmoid(self, voltage):
+        if self._groups:
+            # Voltage samples are a fixed distribution of offsets. Every
+            # source keeps its own evolving voltage, history and targets.
+            result=np.empty_like(voltage)
+            for ix,dv in self._groups:
+                z=voltage[ix,None]-self._midpoint+dv
+                result[ix]=(.5+.5*np.tanh(.5*z/self._rise)).mean(axis=1)
+            return result
         return .5 + .5 * np.tanh(.5 * (voltage - self._midpoint) / self._rise)
 
     def _route(self, release):

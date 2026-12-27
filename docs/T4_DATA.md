@@ -18,3 +18,22 @@ For any two trials separated by a constant holding current, let R(t) = ΔV(t)/Δ
 on a step of constant G. The units are pF, nS and ms. Thus R≤1/gL is invariant from any equilibrium or bounded past. It applies to arbitrary nonnegative graded waveforms and reversal potentials, onset times, capacitances, contact allocations and delays. Least-squares slopes with an intercept recover this same quantity by affinity in holding current. A normalized nonnegative temporal average, including the authors' 13 ms Gaussian, cannot raise this limit. A voltage-sensitive channel, an input whose conductance depends on the holding current, or an unaccounted varying background can invalidate the bound.
 
 Use the maximum of the published Fig. 4b control mean resistance for the bright edge moving at 30°/s in the preferred direction over its whole supplied interval. Compare the other directions, contrast polarity and RNAi separately, without selecting on the outcome. Compare panel a with b sample by sample. Carry through any published SEM where the time and quantity match. Check the two-current calculation independently on Extended Data 9. Report the maximum attainable resistance and the minimum conductance change required by the observed peak. Primary decision in absolute GΩ. Normalization to each curve's first point is descriptive only. Model and experiment have different starting states. This is a comparison to a mean curve and cannot give a confidence statement or a transfer to each MaleCNS cell.
+
+## Result
+
+[Readout and source checks](https://github.com/TryDotAtwo/mukha/actions/runs/52133677892/job/161206187023) · [code](../reference/t4_current_limit.py). The first version reached the primary readout then failed on blank spreadsheet columns while counting Fig. 3 inputs. The final version verifies that every skipped column is empty of numbers and records all measurements in one result.
+
+Both Extended Data 9 examples have ΔI = −1 pA. The two traces independently recover all 2,000 resistance samples per example using ΔV/ΔI, with maximum difference zero. In all eight group curves panels 4a and 4b agree exactly on time and mean resistance. Those are duplicated measurements. Figure 2h gives 209 GFP cells (mean 5.2833 GΩ) and 105 RNAi cells (mean 6.7013 GΩ). The corresponding mean conductances are 0.21332 and 0.16037 nS. The [fixed-background convention](../simplified_flight/t4_joint_assay.py) gives limits of 6.23544 GΩ for the reciprocal mean conductance and 6.70128 GΩ for the mean of the individual limits. These are model limits from these data. The historical derived JSON is not needed to claim a new GPU result and no such result is asserted.
+
+| Fig. 4b, peak of mean over the provided 300 samples, GΩ | GFP | RNAi |
+|---|---:|---:|
+| ON preferred | 7.7660 | 7.7306 |
+| ON null | 5.2796 | 7.6591 |
+| OFF preferred | 5.7690 | 8.2273 |
+| OFF null | 5.9356 | 8.0590 |
+
+The primary ON preferred GFP mean starts at 5.2601 GΩ and reaches 7.7660 ± 0.9368 GΩ (author SEM) at 1.40 s. Its ratio to the first point is 1.476. The voltage maximum is at 1.64 s. Peaks over entire curves include spontaneous variation. The RNAi mean already starts at 7.2399 GΩ on the ON preferred trace, above the Fig. 2 inferred limit. Different cohorts or states and uncertainty matter. This comparison cannot establish a significance level or a genotype effect on its own.
+
+To represent the principal **mean trace** with this passive family, the fixed conductance must be at most 0.12877 nS. At least 0.03161 nS (19.71%) of the assigned 0.16037 nS would have to cease being a fixed lower bound. Moving one more nonnegative input into the model while keeping the entire leak fixed cannot solve this discrepancy. If the initial resistance sample represents equilibrium, the required decrease from that initial total is at least 0.06134 nS. The field `minimum_drop_from_first_nS` is conditional on that equilibrium. The experiment does not establish that 1/R(t) equals instantaneous conductance during a transient. No model parameter was set from this discrepancy. A matched dark and moving-edge conductance experiment would distinguish a persistent leak from a background that is released by the visual input.
+
+The raw aligned inputs span 0 to 7.99 s at 10 ms cadence, with columns for 29 Mi9, 24 Mi1, 12 Tm3, 19 Mi4 and 16 C3 traces in each polarity. No numerical values are missing in these 100 columns. See [the independent relay calculation](../remote_work/flight_vertical_20261226/RELAY_OPERATING.md) for a conditional use of the Mi1 and Tm3 voltages.

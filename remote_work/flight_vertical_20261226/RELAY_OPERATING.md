@@ -13,3 +13,20 @@ Use the nonnegative comparison matrix K from [the linear calculation](EQUILIBRIU
 For a positive w, the maximum entrywise ratio (Pw)/w below one excludes such modes. A ratio exceeding one does not diagnose an instability in a signed circuit. Compute the two-sided Collatz bounds on ρ(P) using the computed eigenvector only as a witness. With fixed tonic levels and uniform Mi1/Tm3 relative slope a, P becomes aP. Thus 1/ρ(P) gives a boundary for this sufficient test, and a common absolute displacement exceeding 2r arcosh(1/√a) is sufficient when both classes have at most this slope. A matrix-specific check at each landmark also allows different factors. Classify as unresolved whenever this test cannot decide. Across all 800 samples report the count meeting the conservative common bound, without claiming that pointwise stability establishes stability of a varying system.
 
 The difference between a predicted stable operating point and a measured stable neuron is consequential. Even a certificate on both sides does not determine how to move the operating point, prove validity throughout the data or justify replacing the ordinary profile.
+
+## Linear result
+
+[Measured comparison ratios](https://github.com/TryDotAtwo/mukha/actions/runs/52134051225/job/161207410014). For the original shunt, the two upper ratios are 8.54075 and 8.22927. A shared relative slope strictly below 0.1170857 is sufficient. On the present sigmoid, with a single voltage per class, a common magnitude of displacement greater than 6.940 mV suffices. Neither quantity is a biological cutoff. For a distribution the mean slope must be computed directly. The component-specific calculation is less conservative.
+
+| ON first sample | Mi1 relative slope | Tm3 relative slope | Sufficient upper ratios, old tonic | Sufficient upper ratios, updated tonic |
+|---|---:|---:|---|---|
+| Sigmoid applied to mean | 0.00343 | 0.00927 | 0.05044 / 0.04833 | 0.06863 / 0.06629 |
+| Average across individual sigmoid responses | 0.04256 | 0.13872 | 0.71225 / 0.68114 | 0.95752 / 0.92198 |
+
+The last OFF sample also satisfies the two component tests. The opposite endpoints are unresolved by these positive majorants. A highly localized eigenvector can give a very loose upper ratio over small coordinates. Do not interpret such values as estimates of physical gain. Of 800 ON samples, the simple common bound at fixed tonic holds for 384 using the first averaging order and just 4 using the second. The OFF counts are 397 and 392. Passing this condition does not require every cell to have the class-averaged derivative in the animal. The numerical model here assigns that derivative to every cell in the class.
+
+## Finite check on the same inputs
+
+Keep the old profile as the default. Add one explicit conditional release option to the current full graph with fixed voltage offsets for each transmitter cohort. Use the first sample of the ON recording, the operating point that motivated the question. Give each measured trace equal weight. Apply the cohort average after the sigmoid at every live source voltage, retaining source identity, tonic level, target order, delayed history and original kinetics. This is the more demanding of the two ON-first comparisons and retains the measured dispersion. The source values specify only a distribution at initialization. Neither subsequent frames of the experimental voltage trace nor target voltages are injected. Do not select between variants after observing the result.
+
+Repeat the archived dark trajectory and fork the same weak pulse and no-light control from one active checkpoint. Record any mismatch in light, channels, L2 voltage, return conductance or receptor voltage. Compare the recurrent voltage norms, spikes and the range of paired voltage differences over all cells per readout, indexed from zero at the fork. In particular, a reduction of spontaneous amplification accompanied by loss of downstream drive is insufficient for a flight demonstration. Firing anywhere in darkness is not itself a failure. The only new claim is about the conditional release law on the finite test.

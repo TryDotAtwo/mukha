@@ -60,8 +60,10 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
 
 class Topology:
     """Bind once. Every replaced pair has one graded owner."""
-    def __init__(self,a,paths,vision,labels,*,apl_map=None,on_path='point',l2_return_to=None):
+    def __init__(self,a,paths,vision,labels,*,apl_map=None,on_path='point',l2_return_to=None,relay_offsets_mv=None):
         vs,lpi,dn,extension,rates,vpn=extended(a,paths,labels)
+        if relay_offsets_mv is not None and on_path!='relay':
+            raise ValueError('voltage offsets apply only to the nonspiking relay')
         self.on_path=on_path
         self.on_edges=()
         if on_path in ('direct','relay'):
@@ -95,7 +97,7 @@ class Topology:
         self.continuous=np.zeros(len(a.ids),bool)
         if on_path=='relay':
             from .l1_on import relay_outputs
-            self.continuous,operator=relay_outputs(a,labels,point)
+            self.continuous,operator=relay_outputs(a,labels,point,offsets_mv=relay_offsets_mv)
             self.operators.append(operator)
             owned+=len(operator[0])
         self.continuous.flags.writeable=False

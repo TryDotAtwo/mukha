@@ -34,6 +34,21 @@ def tangent(graph,*,level=None,sensitivity=None):
         if values is not None and (np.shape(values)!=(n,) or not np.isfinite(values).all()
                                    or np.any(values<0.) or np.any(values>1.)):
             raise ValueError('invalid source activation reference')
+    if any('source_offsets_mv' in op[-1] for op in graph.operators):
+        if level is not None or sensitivity is not None:
+            raise ValueError('ambiguous operating point')
+        from .lamina_ort import offset_moments
+        level=np.full(n,.5)
+        sensitivity=np.ones(n)
+        assigned=np.zeros(n,bool)
+        for x,_,_,config in graph.operators:
+            ix=np.unique(x)
+            if 'source_offsets_mv' in config:
+                if assigned[ix].any():raise ValueError('source has multiple release laws')
+                level[ix],sensitivity[ix]=offset_moments(ix,config['source_offsets_mv'],rise)
+                assigned[ix]=True
+        if any(assigned[x].any() and 'source_offsets_mv' not in config for x,_,_,config in graph.operators):
+            raise ValueError('source shared with a midpoint release law')
     resting=np.zeros(n)
     initial=np.zeros(n)
     terms=[]
