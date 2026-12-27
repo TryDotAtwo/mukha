@@ -41,6 +41,24 @@ def main():
         Path('response.png').write_bytes(content['pitch_figure/response.png'])
     if 'gaze/gaze.png' in content:
         Path('gaze.png').write_bytes(content['gaze/gaze.png'])
+    # Only the historical, source-pinned diagnostic emitted an object
+    # column (the full annotation vector had nulls before subsetting).
+    if "same-site/susceptibility.npz" in content:
+        import numpy as np
+        name="same-site/susceptibility.npz"
+        # This is our own job's verified archive, not arbitrary numpy input.
+        expected="sha256:b0db39f0e493ea1aa15d18e7388b34955dd875b930820a0b37aa2fd7653a7d1d"
+        if [a["digest"] for a in meta["artifacts"] if a["name"]=="same-site"]==[expected]:
+            with np.load(io.BytesIO(content[name]),allow_pickle=False) as z:
+                arrays={k:z[k] for k in z.files if k!="kind"}
+            with np.load(io.BytesIO(content[name]),allow_pickle=True) as legacy:
+                kind=legacy["kind"]
+            if (kind.shape!=arrays["body_id"].shape or
+                    not all(type(k) is str and k in ("Mi1","Tm3","L1") for k in kind)):
+                raise ValueError("unexpected legacy annotations")
+            dst=io.BytesIO()
+            np.savez_compressed(dst,kind=kind.astype(str),**arrays)
+            content[name]=dst.getvalue()
     target=Path(os.environ.get('ZIP_NAME','sensory-access.zip'))
     with ZipFile(target,'w') as z:
         for name,blob in sorted(content.items()):

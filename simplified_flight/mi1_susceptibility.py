@@ -62,7 +62,7 @@ def run():
                   ordering=["min","mean","max"], passive={}, components=[],
                   quantitative_closed_loop_pA=False, biology_passed=False)
     obs = np.isin(kind, ["L1","Mi1","Tm3"])
-    data = dict(body_id=a.ids[obs], kind=kind[obs], clamped_tau_ms=tau[obs],
+    data = dict(body_id=a.ids[obs], kind=kind[obs].astype(str), clamped_tau_ms=tau[obs],
                 tonic_rate_per_ms=shunt[obs])
     for name in sorted(set(kind[obs])):
         take = kind == name

@@ -102,5 +102,6 @@
       30000
     ],
     "physiological_acceptance": false
-  }
+  },
+  "packaging": "The kind column of same-site/susceptibility.npz is exported as Unicode from our pinned producer. All released arrays support allow_pickle=False."
 }
