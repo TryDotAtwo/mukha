@@ -86,6 +86,7 @@ class MolecularEye:
         cells=tuple(Receptor.restore(item) for item in items)
         if (len(cells)!=len(self.cells) or len(dark)!=len(cells) or
                 any(c.tick!=self.origin+tick or c.sites!=old.sites
+                    or c.spontaneous_rate_per_g!=old.spontaneous_rate_per_g
                     for c,old in zip(cells,self.cells,strict=True)) or
                 any(len(d)!=len(c.state) or not all(map(math.isfinite,d)) or
                     any(not 0<=g<=1 for g in d[1:6]) or d[-1]<1.

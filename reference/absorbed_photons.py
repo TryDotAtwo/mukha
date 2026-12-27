@@ -55,8 +55,8 @@ def tick_input(clock, rate_per_s, sites):
     return tuple((float(t), int(i)) for t, i in zip(offsets, ranks, strict=True))
 
 
-def absorb(population, rank):
-    """Move exactly one microvillus to its post-absorption chemical state."""
+def _jump(population, rank, slot):
+    """Select by rank at arrival. A dark proposal also tests the available G pool."""
     if type(rank) is not int or rank < 0:
         raise ValueError("bad population rank")
     for x, count in population.items():
@@ -65,29 +65,49 @@ def absorb(population, rank):
         rank -= count
     else:
         raise ValueError("rank outside population")
-    advanced = apply_reaction(x, 13)
+    if slot is not None:
+        if not 0<=slot<BASAL[1]:raise ValueError('invalid molecular slot')
+        if slot>=x[1]:return False
+    advanced = apply_reaction(x, 13 if slot is None else 2)
     if count == 1:
         del population[x]
     else:
         population[x] -= 1
     population[advanced] += 1
+    return True
+
+
+def absorb(population, rank):
+    _jump(population,rank,None)
 
 
 def molecular_tick(population, voltage, ns, events, chemistry):
+    population,consumed,_=_tick(population,voltage,ns,events,chemistry,())
+    return population,consumed
+
+
+def _tick(population, voltage, ns, events, chemistry, proposals):
     """Tick with prescribed optical arrivals, never sampled inside chemistry."""
     start = 0.
     done = []
-    for t, rank in events:
+    attempts=[]
+    # The first stream wins ties of probability zero. Keep multiplicity.
+    arrivals=sorted((*events,*proposals),key=lambda a:a[0]) if proposals else events
+    for item in arrivals:
+        t,rank=item[:2]
         if not start <= t < DT:
             raise ValueError("incident event outside tick or out of order")
         population = grouped_tick(population, voltage, ns, 0., chemistry,
                                   duration_s=t-start)
-        absorb(population, rank)
-        done.append((t, rank))
+        if len(item)==2:
+            absorb(population,rank)
+            done.append((t, rank))
+        else:
+            attempts.append((*item,_jump(population,rank,item[2])))
         start = t
     population = grouped_tick(population, voltage, ns, 0., chemistry,
                               duration_s=DT-start)
-    return population, tuple(done)
+    return population, tuple(done),tuple(attempts)
 
 
 # Source baseline in native/photon.cu. Exact scalar gates and substep TRP
@@ -152,14 +172,35 @@ class Receptor:
         self.chemistry = random.Random(int(chemistry.generate_state(1, dtype=np.uint64)[0]))
         self.tick = 0
         self.valid = True
+        self.source = None
+        self.last_dark = ()
+
+    @property
+    def spontaneous_rate_per_g(self):
+        return None if self.source is None else self.source.hazard
+
+    def with_dark_source(self, hazard, seed):
+        """Create an independent branch at the current boundary. Preserve both old RNGs."""
+        from .dark_gq import Proposals
+        if self.source is not None:raise ValueError('already enabled')
+        obj=Receptor.restore(self.checkpoint())
+        obj.source=Proposals(self.sites,hazard,seed)
+        obj.source.next+=self.tick*DT
+        return obj
 
     def advance(self, tick, rate_per_s, *, feedback=0., tonic=None):
         if not self.valid or tick != self.tick or not math.isfinite(feedback):
             raise ValueError("invalid receptor, clock or feedback")
         self.valid = False
         events = tick_input(self.light, rate_per_s, self.sites)
-        self.population, consumed = molecular_tick(self.population, self.state[0],
-                                                    self.state[-1], events, self.chemistry)
+        start = self.tick*DT
+        attempts=()
+        if self.source is not None:
+            # An event left of the absolute boundary can round to DT after subtraction.
+            attempts=tuple((min(math.nextafter(DT,0.),t-start),rank,slot)
+                           for t,rank,slot in self.source.before((self.tick+1)*DT))
+        self.population,consumed,self.last_dark=_tick(
+            self.population,self.state[0],self.state[-1],events,self.chemistry,attempts)
         opened = sum(state[6]*count for state,count in self.population.items())
         current_pa = G_TRP_PS*.001*max(-self.state[0],0.)*opened
         self.state = membrane(self.state, opened, feedback, tonic=tonic)
@@ -171,14 +212,18 @@ class Receptor:
         if not self.valid:
             raise ValueError("cannot save an incomplete transition")
         # Preserve insertion order because ranks are resolved by that order.
-        return dict(version="absorbed-photons-v1", sites=self.sites, state=self.state,
+        saved=dict(version="absorbed-photons-v1", sites=self.sites, state=self.state,
                     population=list(self.population.items()), tick=self.tick,
                     input_rng=self.light.bit_generator.state,
                     reactions_rng=self.chemistry.getstate())
+        if self.source is not None:
+            saved.update(version="absorbed-photons-gq-v1",spontaneous=self.source.checkpoint())
+        return saved
 
     @classmethod
     def restore(cls, saved):
-        if saved["version"] != "absorbed-photons-v1":
+        expected="absorbed-photons-gq-v1" if "spontaneous" in saved else "absorbed-photons-v1"
+        if saved["version"] != expected:
             raise ValueError("unknown receptor model")
         obj = cls(saved["sites"], 0)
         pop = Counter()
@@ -199,4 +244,8 @@ class Receptor:
         obj.light.bit_generator.state = saved["input_rng"]
         version, keys, cached = saved["reactions_rng"]
         obj.chemistry.setstate((version,tuple(keys),cached))
+        if "spontaneous" in saved:
+            from .dark_gq import Proposals
+            obj.source=Proposals.restore(saved["spontaneous"],obj.tick*DT)
+            if obj.source.sites!=obj.sites:raise ValueError('wrong molecular pool for source')
         return obj
