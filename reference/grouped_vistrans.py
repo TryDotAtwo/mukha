@@ -139,12 +139,16 @@ def independent_tick(states: Iterable[State], vm_mV: float, ns: float,
 
 
 def grouped_tick(histogram: Counter[State], vm_mV: float, ns: float,
-                 photon_rate_s: float, rng: random.Random) -> Counter[State]:
+                 photon_rate_s: float, rng: random.Random, *, duration_s: float = DT) -> Counter[State]:
     """Population SSA with the same within-tick count-process law.
 
     This simple reference scans active groups after every event. Its purpose is
     correctness; a native implementation needs an indexed propensity tree.
     """
+    if not 0 <= duration_s <= DT:
+        raise ValueError("interval must be contained in one fixed-voltage tick")
+    if duration_s == 0:
+        return +histogram
     counts = +histogram
     n = sum(counts.values())
     lam = photon_rate_s / n
@@ -152,7 +156,7 @@ def grouped_tick(histogram: Counter[State], vm_mV: float, ns: float,
     propensity = {state: count * (LA + rates[state].compact) for state, count in counts.items()}
     total = sum(propensity.values())
     time = _wait(total, rng)
-    while time <= DT:
+    while time <= duration_s:
         target = rng.random() * total
         cumulative = 0.0
         chosen = None
