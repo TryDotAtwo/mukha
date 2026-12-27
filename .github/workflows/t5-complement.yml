@@ -1,4 +1,4 @@
-name: Challenge linear somatic transmission with paired grating phases from Gruntman
+name: Integrate each grating on its actual recording clock and common support
 on:
   workflow_dispatch:
   push:
