@@ -95,6 +95,12 @@ class ResidentPilot:
         if left_throttle and THROTTLE_EXTENSOR_BODY not in readout:
             readout += (THROTTLE_EXTENSOR_BODY,)
         self._left_extensor_column = readout.index(THROTTLE_EXTENSOR_BODY) if left_throttle else None
+        # An optical owner consumes rates, never a simultaneous voltage image.
+        self._retina = getattr(circuit, "retina", None)
+        if self._retina is not None and projector is not None:
+            raise ValueError("molecular optics and a point image cannot drive the same eye")
+        if self._retina is None and projector is None:
+            raise ValueError("provide the circuit retina or a point image projector")
         self.circuit, self.projector, self.thermal = circuit, projector, thermal
         self.activation = (0.0, 0.0)
         self.left_extensor_activation = 0.0 if left_throttle else None
@@ -138,17 +144,28 @@ class ResidentPilot:
         if eyes.tick > tick:
             raise ValueError("eye exposure is ahead of the resident clock")
         if self._cached_eye is not eyes:
-            self._vision_inputs = self.projector.project(eyes)
+            self._vision_inputs = (self._retina.rates(eyes) if self._retina is not None
+                                   else self.projector.project(eyes))
             self._cached_eye = eyes
-        if self._drive is None or len(self._drive) != ticks:
-            self._drive = np.empty((ticks, self.n), dtype=np.float64)
-        self._drive.fill(0.0)
-        self._add_drive(self._vision_inputs)
+        channels = {}
+        if self._retina is not None:
+            channels["light"] = np.broadcast_to(self._vision_inputs, (ticks, len(self._vision_inputs)))
+        if self._retina is not None and self.thermal is None and self._right_knee is None:
+            # One read-only zero row for a whole camera exposure.
+            if self._drive is None or len(self._drive) != ticks:
+                self._drive = np.broadcast_to(np.zeros(self.n), (ticks, self.n))
+        else:
+            if self._drive is None or len(self._drive) != ticks:
+                self._drive = np.empty((ticks, self.n), dtype=np.float64)
+            self._drive.fill(0.0)
+            if self._retina is None:
+                self._add_drive(self._vision_inputs)
         if self.thermal is not None:
             self._add_drive(self.thermal.project(tick, temperature_c, ticks))
         if right_knee_drive:
             self._drive[0, self._right_knee_index] += right_knee_drive
-        result = self.circuit.advance(tick, self._drive, induction=int(induction), observe_nodes=self.observe)
+        result = self.circuit.advance(tick, self._drive, induction=int(induction),
+                                      observe_nodes=self.observe, **channels)
         spikes = result["spikes"]
         if (self.circuit.tick != tick + ticks or spikes.dtype != np.uint8 or
                 spikes.shape != (ticks, len(self.observe)) or np.any(spikes > 1)):
