@@ -84,18 +84,35 @@ def response(matrix,kind,z,block):
     return obs,rec
 
 
-def check_visual(x,archive):
+def check_visual(x,archive,h):
     if archive.shape!=(len(TYPES),9,STEPS):raise ValueError('saved shape')
-    # The author shifts one sample towards the left after filtering.
-    y=archive[:,2:7]
-    change=y[:,:,1:-1]-y[:,:,:-2]
-    err=x[:,:,2:]-y[:,:,:-2]
-    idx=np.unravel_index(np.argmax(abs(err)),err.shape)
-    coef=change[idx]/err[idx]
-    def residual(a):return float(abs(change-a*err).max())
-    return dict(coefficient=float(coef),transition=list(map(int,idx)),
-                max_relation_error_mv=residual(coef),euler_error_mv=residual(DT/50.),
-                duplicate_last=bool(np.array_equal(y[:,:,-1],y[:,:,-2])))
+    # Undo the explicit one-sample left shift. Do not count its terminal copy twice.
+    if archive[:,:,:START-1].any() or not np.array_equal(archive[:,:,-1],archive[:,:,-2]):
+        raise ValueError('different observation support')
+    n=STEPS-START
+    xs=x[:,:,START:].reshape(-1,n)
+    ys=archive[:,2:7,START-1:-1].reshape(-1,n)
+    info={}
+    if h is None:
+        # Identify the shared observation transform on artificial outputs
+        # of the with-Ih model only. No patch or animal observation here.
+        padded=np.pad(xs,((0,0),(n-1,0)))
+        operator=np.lib.stride_tricks.sliding_window_view(padded,n,axis=1)[:,:,::-1].reshape(-1,n)
+        h,_,rank,sv=np.linalg.lstsq(operator,ys.ravel(),rcond=None)
+        if rank!=n:raise ArithmeticError(('ambiguous causal kernel',rank,n))
+        print('OBSERVER_TAPS',h[:8].tolist(),h[-2:].tolist(),float(h.sum()),flush=True)
+        info.update(estimated_from='with_Ih artificial display',rank=int(rank),
+                    condition=float(sv.max()/sv.min()))
+    def distance(k):
+        estimate=np.array([np.convolve(row,k)[:n] for row in xs])
+        return float(abs(estimate-ys).max())
+    # A causal one-pole filter can use the current or previous sample.
+    # Both conventions use the published 10 ms update and 50 ms decay.
+    left=np.r_[0.,DT/50.*(1.-DT/50.)**np.arange(n-1)]
+    right=DT/50.*(1.-DT/50.)**np.arange(n)
+    info.update(common_response_max_mv=distance(h),lagged_euler_max_mv=distance(left),
+                current_euler_max_mv=distance(right))
+    return info,h
 
 
 def summarize(rec,j,r):
@@ -130,12 +147,13 @@ def run():
     fitted_off=array('FiveCol_Parameter/no_Ih/best_parameter_no_Ih.npy')
     curves={}
     visual={}
-    for name,z,block in [('with_Ih',params,False),('Ih_turned_off',params,True),('no_Ih',fitted_off,False)]:
+    h=None
+    for name,z,block in [('with_Ih',params,False),('Ih_turned_off',params,True),('no_Ih',fitted_off,True)]:
         a,curves[name]=response(matrix,kind,z,block)
-        visual[name]=check_visual(a,array('Models/best_model_'+name+'.npy'))
+        visual[name],h=check_visual(a,array('Models/best_model_'+name+'.npy'),h)
         print('BORST_CHECK',name,visual[name],flush=True)
     np.savez_compressed(out/'electrical.npz',time_ms=np.arange(STEPS)*DT,negative_pa=I,
-                        **{k:v[1:] for k,v in curves.items()})
+                        observer=h,**{k:v[1:] for k,v in curves.items()})
     observed=json.loads(Path('parent/patch-readout/patch.json').read_text())['series']['GOhm']['groups']
     scores={}
     for name,rec in curves.items():

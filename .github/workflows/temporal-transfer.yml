@@ -1,4 +1,4 @@
-name: Test the published five-column temporal response model on measured current steps
+name: Restore the no-Ih intervention and identify the common visual observation
 on:
   workflow_dispatch:
   push:
