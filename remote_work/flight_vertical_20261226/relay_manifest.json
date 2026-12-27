@@ -1,0 +1,44 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Intrinsic dark input and interrupted-output control in full MaleCNS. Separate current transfer of an external five-column model.",
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://doi.org/10.1007/s10827-025-00914-5",
+    "https://github.com/axelborst/temporal_filtering/tree/2e277fef43139230fafc598c93301bf7b27645dd",
+    "https://edoc.ub.uni-muenchen.de/30141/1/Malis_Jonatan.pdf#page=82",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3628032/"
+  ],
+  "related": [
+    "https://github.com/TryDotAtwo/mukha/releases/tag/retinal-dark-20261227",
+    "https://github.com/TryDotAtwo/mukha/releases/tag/relay-physiology-20261227"
+  ],
+  "attribution": "Project-generated model outputs only. MaleCNS from Janelia. Separate transfer test of the Borst temporal model. No original recordings, original parameter arrays, or source images.",
+  "members": {
+    "temporal-transfer": [
+      "electrical.npz",
+      "donor.json"
+    ],
+    "intrinsic-full": [
+      "response.json",
+      "response.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "temporal-transfer",
+      "run": 52131500316,
+      "job": 161199206300,
+      "id": 17984683693,
+      "digest": "sha256:cca77b234ba58f0167b7c3a09f307efdb5318eb4cf16ccbdf16aacbf97427c91",
+      "commit": "15706a596bf319fd0032a6a111949478c2d02afa"
+    },
+    {
+      "name": "intrinsic-full",
+      "run": 52132010374,
+      "job": 161200847755,
+      "id": 17984129712,
+      "digest": "sha256:0a12d855d6e0cc7edfd5abaf6116020a3171c8e43046cb20a63a21bb3ad99f70",
+      "commit": "54357bdfa4e1dbd00a86808e508a5d2acc90c406"
+    }
+  ]
+}

@@ -21,3 +21,18 @@ Scaling all cellular capacitances, conductances and visual input currents by a c
 [First attempt](https://github.com/TryDotAtwo/mukha/actions/runs/52130644743) used the no-Ih parameter file without switching off Ih. That file retains nonzero H conductance parameters. Its result labeled no_Ih is invalid. In the [order and filter check](https://github.com/TryDotAtwo/mukha/actions/runs/52130940358), the maximum retained parameter was 52.07. Numerical order changed the calculated voltages by less than 3 × 10⁻¹³ mV and all readout indices matched. For a shared causal linear filter h and channel inputs x and outputs y, convolution commutes, so x_i ∗ y_j − x_j ∗ y_i vanishes. Dividing its absolute value by the sum of the input prefix L1 norms gives a lower bound on the worst output error under any such filter. After undoing the final left shift the diagnostic lower bounds were about 10⁻¹³ mV for the first two cases and 17.06 mV for the incorrectly enabled case.
 
 Apply the [explicit Ih switch](https://github.com/axelborst/temporal_filtering/blob/2e277fef43139230fafc598c93301bf7b27645dd/SimulationCode/FiveCol_MedSim_Python.py#L65) to **both** the acute block and the no-Ih fit. Check a single causal linear observation kernel derived by full-rank deconvolution of the with-Ih synthetic display. The other two model outputs receive the same filter with no re-estimation. Compare left-end and right-end Euler conventions using the stated 50 ms. Do not feed this observation into the electrical model. Even exact agreement with an author's simulation cannot supply independent physiological evidence.
+
+## Electrical result after correction
+
+[Corrected run](https://github.com/TryDotAtwo/mukha/actions/runs/52131500316/job/161199206300) · [implementation](../reference/temporal_transfer.py). The [early filter investigation](../reference/temporal_observer.py) reproduces the original no-Ih discrepancy, including the wrongly enabled conductance. It is not a source of electrical predictions.
+
+The common response recovered from the with-Ih display has rank 150 and begins with 0, 0.2, 0.16, 0.128. Its sum is 1 to 1.3 × 10⁻¹⁴. The analytic update y[t] = 0.8 y[t−1] + 0.2 x[t−1] gives errors below 2.1 × 10⁻¹³ mV on each of the three saved displays after accounting for the final shift. Using x[t] instead gives 3.80 to 6.83 mV error. All results below use unfiltered model voltage.
+
+| Published model, one central cell | Mi1 final slope, GΩ | Mi1 upper, GΩ | Tm3 final slope, GΩ | Tm3 upper, GΩ |
+|---|---:|---:|---:|---:|
+| With Ih | 0.03643 | 0.04120 | 0.00573 | 0.00596 |
+| Same parameters, acute Ih off | 0.04123 | 0.04488 | 0.01238 | 0.01597 |
+| Refit without Ih | 0.01630 | 0.01642 | 0.01532 | 0.01572 |
+| Lower reading limit of experimental group mean | 4.43066 | | 5.82756 | |
+
+Every first crossing of 63% of the terminal effect is in the first 10 ms sample. The negative electrical transfer conclusion uses the slope, independently of this coarse timing diagnostic. Even using the largest model slope at any time and in any branch leaves factors of about 99 (Mi1) and 365 (Tm3) to the experimental mean's lower reading limit. The controls answer a narrower question than group variation or genotype matching. This rules out taking the released parameters as the absolute electrical calibration under the stated units and map. It does not rule out H currents in the fly. Keep the parameters of the full network unchanged.

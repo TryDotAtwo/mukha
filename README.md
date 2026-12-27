@@ -13,6 +13,10 @@ the biological and causal checks.
 
 ## Physiological inference
 
+[Full graph in darkness](remote_work/flight_vertical_20261226/INTRINSIC_FULL.md) · [Independent electrical transfer](docs/TEMPORAL_TRANSFER.md) · [Archive](https://github.com/TryDotAtwo/mukha/releases/tag/dark-relay-20261227) · [Plot](https://github.com/TryDotAtwo/mukha/releases/download/dark-relay-20261227/visual.png)
+
+A molecular disturbance recruits a growing response in one recurrent visual group even after holding the subsequent receptor outputs at their resting level. The trial has five active molecular receptors. Separate simulations match the three published artificial displays of the Borst model but miss the absolute response to current. No network parameters have been tuned to hide the growth.
+
 [Spontaneous Gq](docs/DARK_GQ.md) · [Five free membranes and L2](remote_work/flight_vertical_20261226/INTRINSIC_RETINA.md) · [Calcium bound](docs/CA_FIRST_OPEN.md) · [Архив](https://github.com/TryDotAtwo/mukha/releases/tag/retinal-dark-20261227) · [График](https://github.com/TryDotAtwo/mukha/releases/download/retinal-dark-20261227/visual.png)
 
 An opt-in Gq clock produces dark current and a downstream L2 response without injecting voltage. In the tested projection a matched pulse and a dark branch resumed from the same active state. The conditional first-opening calculation restricts the calcium mechanism. The whole-cell detector and [exact recorded optical waveform](docs/R16_INPUT.md) remain open.
