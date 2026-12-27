@@ -69,6 +69,7 @@ def dc_bounds(w, d):
     # Work SCC by SCC. Each positive vector gives a two-sided
     # Collatz-Wielandt bound for the *absolute* zero-frequency gain.
     bounds = []
+    expanding = False
     k = diags(1/(1-d)) @ abs(w)
     for ix in recurrent(k):
         sub = k[ix][:, ix]
@@ -82,10 +83,12 @@ def dc_bounds(w, d):
             return dict(outcome="unresolved")
         ratio = (sub@weight)/weight
         bounds.append((float(ratio.min()), float(ratio.max())))
+        # Feedforward inhibition outside this SCC does not change its poles.
+        expanding |= bool(np.all(w[ix][:, ix].data >= 0) and ratio.min() > 1)
     lo = max((x for x, _ in bounds), default=0.)
     hi = max((x for _, x in bounds), default=0.)
     result = ("contracting" if hi < 1 else
-              "positive_growth" if lo > 1 and np.all(w.data >= 0) else
+              "positive_growth" if expanding else
               "inconclusive_for_signed_map")
     return dict(lower=lo, upper=hi, outcome=result, cycles=len(bounds))
 
