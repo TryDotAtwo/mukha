@@ -1,0 +1,106 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Unforced dark equilibrium, local current susceptibility, summary of printed group measurements and conditional molecular clamp trials. Non-physiological controls are identified in the linked protocols.",
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://edoc.ub.uni-muenchen.de/30141/1/Malis_Jonatan.pdf#page=82",
+    "https://github.com/FlyBrainLab/VisTrans/tree/ba096778d4bd895a0e0fab02b9c519c5941bc82b",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2269851/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3319679/"
+  ],
+  "attribution": "MaleCNS v1.0, FlyEM at HHMI Janelia. Malis, LMU Munich, thesis, manuscript 2 Fig. 3b,c. Group summaries digitized from plotted bars, not raw records. VisTrans author reaction law. No paper, artwork, author software or third-party source files redistributed.",
+  "members": {
+    "graded-rest": [
+      "linear.json"
+    ],
+    "graded-dark": [
+      "dark.json",
+      "dark.npz"
+    ],
+    "patch-readout": [
+      "patch.json"
+    ],
+    "same-site": [
+      "susceptibility.json",
+      "susceptibility.npz"
+    ],
+    "clamp-gq": [
+      "gq.json",
+      "gq.npz"
+    ],
+    "clamp-pigment": [
+      "pigment.json",
+      "pigment.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "graded-rest",
+      "run": 52018648981,
+      "job": 160837538660,
+      "id": 17939493276,
+      "digest": "sha256:7d8c674f2b997b245e8559f1e15e8e4024e1c67fae66d8c3e7331bd6cc44aa2c",
+      "commit": "8fc3f927e2c2be98fee3c233b3658f49ef3d547f"
+    },
+    {
+      "name": "graded-dark",
+      "run": 52099667729,
+      "job": 161097388644,
+      "id": 17972490976,
+      "digest": "sha256:2b962f693f8c70b87d8a0176faa3b9fe9d59601b44b0595834936d49d52a2e01",
+      "commit": "db070a20dbb40a3326d275957928f789c60ad92c"
+    },
+    {
+      "name": "patch-readout",
+      "run": 52100456998,
+      "job": 161099931495,
+      "id": 17972851149,
+      "digest": "sha256:eae9a9c4b9013e5147baca93b58acdcce6d235bac7db0709e15dfee13f9042a4",
+      "commit": "e54b6b9a56c9ae4830d240f7a59eedfc35d98b69"
+    },
+    {
+      "name": "same-site",
+      "run": 52100456998,
+      "job": 161099931837,
+      "id": 17972322567,
+      "digest": "sha256:b0db39f0e493ea1aa15d18e7388b34955dd875b930820a0b37aa2fd7653a7d1d",
+      "commit": "e54b6b9a56c9ae4830d240f7a59eedfc35d98b69"
+    },
+    {
+      "name": "clamp-gq",
+      "run": 52101041959,
+      "job": 161101778298,
+      "id": 17973200321,
+      "digest": "sha256:a42d1973db4bc253f2bd2697d242e5471d4aaee4f9ae956df37f04c5500c4b11",
+      "commit": "4f409412d66c785add4e0ab9c5fe85227327bcba"
+    },
+    {
+      "name": "clamp-pigment",
+      "run": 52101041959,
+      "job": 161101778683,
+      "id": 17972962136,
+      "digest": "sha256:2d745a6061dcf557dab9045ed569372e8ae93562c38c5b414d6a9e35850845b9",
+      "commit": "4f409412d66c785add4e0ab9c5fe85227327bcba"
+    }
+  ],
+  "observations": {
+    "observed_one_period_growth_without_spikes": true,
+    "stable_dark_relay": false,
+    "corrected_interpretation": {
+      "freeze_feedback_to_L1_2816": "positive_growth_in_remaining_SCC",
+      "freeze_feedback_to_L1_2787": "contracting"
+    },
+    "matched_patch_trace": false,
+    "spontaneous_TRP_from_dark_reset": false,
+    "historical_photon_hazard_equals_input": false,
+    "pigment_activation_2pa": [
+      28924,
+      30000
+    ],
+    "single_gq_activation_2pa": [
+      3496,
+      30000
+    ],
+    "physiological_acceptance": false
+  }
+}

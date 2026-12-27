@@ -13,6 +13,10 @@ the biological and causal checks.
 
 ## Physiological inference
 
+[Current-step observation](remote_work/flight_vertical_20261226/IMPEDANCE.md) · [Molecular response](docs/QUANTUM_CLAMP.md) · [Data](https://github.com/TryDotAtwo/mukha/releases/tag/relay-physiology-20261227) · [Plot](https://github.com/TryDotAtwo/mukha/releases/download/relay-physiology-20261227/visual.png)
+
+The historical photoreceptor code changes the effective photon hazard with molecular state. A single G protein can produce a current, but the event cannot arise spontaneously in that model after a dark reset. The published relay, input calibration and biological flight claims remain separate.
+
 [Matched light-offset control](remote_work/flight_vertical_20261226/L1_ON.md) · [One-receptor voltage bound](remote_work/flight_vertical_20261226/RETINAL_RANGE.md) · [Curves](https://github.com/TryDotAtwo/mukha/releases/download/vision-voltage-20261226/visual.png)
 
 The optional relay profile gives Mi1 and Tm3 continuous output on all of their annotated outgoing pairs. Both cell populations cross below their initial voltage even when illumination continues. The direct pixel increment also cannot span the observed photoreceptor voltages in isolation. Both physiological tests remain open. A [dark perturbation](remote_work/flight_vertical_20261226/EQUILIBRIUM.md) grew 14.47-fold and 13.82-fold within one period on the two recurrent components without a single spike. The current relay is unsuitable for interpreting natural vision.

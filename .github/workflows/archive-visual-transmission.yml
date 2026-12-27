@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark]
         default: transmission
   push:
     branches: [main]
@@ -29,6 +29,7 @@ on:
       - 'remote_work/flight_vertical_20261226/pad_manifest.json'
       - 'remote_work/flight_vertical_20261226/physiology_manifest.json'
       - 'remote_work/flight_vertical_20261226/eyes_manifest.json'
+      - 'remote_work/flight_vertical_20261226/dark_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -106,7 +107,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/eyes_manifest.json'; then
             DATASET=eyes
           fi
-          if [[ "$DATASET" == eyes ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/dark_manifest.json'; then
+            DATASET=dark
+          fi
+          if [[ "$DATASET" == dark ]]; then
+            echo 'ZIP_NAME=relay-physiology.zip' >> "$GITHUB_ENV"
+            echo 'TAG=relay-physiology-20261227' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=dark_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Unforced relay activity and molecular currents' >> "$GITHUB_ENV"
+            echo 'NOTES=[Dark response](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/EQUILIBRIUM.md) · [Current steps](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/IMPEDANCE.md) · [Quantum clamp](https://github.com/TryDotAtwo/mukha/blob/main/docs/QUANTUM_CLAMP.md) · [Inputs](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/dark_manifest.json). Model diagnostics. No physiological acceptance.' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == eyes ]]; then
             echo 'ZIP_NAME=vision-voltage.zip' >> "$GITHUB_ENV"
             echo 'TAG=vision-voltage-20261226' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
@@ -263,6 +274,11 @@ jobs:
         run: |
           python -m pip install --quiet matplotlib==3.10.0
           python remote_work/flight_vertical_20261226/plot_on_held.py "$ZIP_NAME"
+      - name: Plot dark observations from the frozen package
+        if: env.MANIFEST == 'dark_manifest.json'
+        run: |
+          python -m pip install --quiet matplotlib==3.10.0
+          python remote_work/flight_vertical_20261226/plot_dark.py "$ZIP_NAME"
       - name: Publish generated data on GitHub and read back the public asset
         env:
           GH_TOKEN: ${{ github.token }}
