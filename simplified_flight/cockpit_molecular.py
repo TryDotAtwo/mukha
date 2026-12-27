@@ -8,7 +8,7 @@ import numpy as np
 from reference.absorbed_light_assay import FLUX,SEED,MICROVILLI
 from reference.dark_conductance import LI_V,E_SYN
 from .retinal_vertical import GRAPH_ID,published
-from .flight_vision import FlightVision
+from .flight_vision import FlightVision,_RGB_COEFFICIENTS
 from .live_signed_point import Topology,LivePoint
 from .point_frontier import chemistry
 from .pitch_response import assign
@@ -32,7 +32,7 @@ class RecordingEye(PackedEye):
         self.proposals.extend((t,j,*q[:-1]) for j,c in enumerate(self.cells) for q in c.last_dark)
 
 
-def run():
+def run(*,registered=False):
     out,root=Path('vertical'),Path('resources')
     out.mkdir(exist_ok=True)
     root.mkdir(exist_ok=True)
@@ -45,14 +45,31 @@ def run():
     units,_=assign(a,root,spec,labels,lock,'no_current')
     vision=FlightVision.from_files(root/'status.csv',root/'body_ids.npy',ray_profile='mcns')
     if (GRAPH_ID,vision.identity)!=(parent['graph'],parent['vision']):raise ValueError('wrong graph')
+    facet_config={}
+    if registered:
+        from .column_camera import ColumnCamera
+        from .lens_positions import lens_centres
+        from .eye_geometry import APERTURE_DEG
+        assets=lens_centres(axis_field='ucl_rot')
+        lens,stats=assets
+        print('REGISTERED',stats,flush=True)
+        standard=ColumnCamera.from_files(root,aperture_deg=APERTURE_DEG,assets=assets)
+        h,w,n=vision.image_shape
+        vision=ColumnCamera.from_files(root,aperture_deg=APERTURE_DEG,shape=(2*h,2*w,n),assets=assets)
+        facet_config=dict(eye_origin='eye_mass',facet_sensor=vision)
     cells=sorted(map(int,vision.body_ids[vision.registered_mask()]))
-    graph=Topology(a,paths,vision,labels,on_path='relay',l2_return_to=cells,relay_offsets_mv=offset)
+    graph=Topology(a,paths,vision,labels,on_path='relay',l2_return_to=cells,relay_offsets_mv=offset,
+                   vertical='bilateral' if registered else 'historical')
     base={x:new_cell(SEED if x==parent['aperture'] else [SEED,x]).checkpoint() for x in cells}
     xml=source_body(root)
     eye=RecordingEye(vision,base,FLUX,resting_mv=LI_V,reversal_mv=E_SYN,share=1.)
     del base
     groups=readings(a,np.array([a.kind[int(x)] for x in a.ids]))
     groups['R']=eye.rows
+    if registered:
+        from .bilateral_vertical import POLARITY
+        family=np.array([a.kind[int(b)] or '' for b in a.ids])
+        for k in POLARITY:groups[k]=np.flatnonzero(family==k)
     monitor=np.unique(np.concatenate(tuple(groups.values())))
     circuit=LivePoint(graph,units,monitor,retina=eye)
     try:
@@ -71,18 +88,33 @@ def run():
         motor_ids=list(MOTOR_BODIES),spring_reference_rad=0.,angles_deg=angles,
         arms={},effects={},biological_acceptance=False,training=False)
     arrays=dict(body_ids=np.array(cells),monitor_ids=a.ids[monitor],angles_deg=np.array(angles))
+    if registered:
+        watched=np.unique(np.concatenate([groups[k] for k in (*POLARITY,'R')]))
+        arrays.update(record_ids=a.ids[watched],record_types=family[watched].astype(str))
+        result.update(lens_match=stats,quadrature_shape=vision.preview.image_shape,
+                      fwhm_deg=APERTURE_DEG,optical_unit='registered column, individual origin unresolved',
+                      graded_profile=graph.vertical)
     volts=[]
     clocks=[]
     for angle,name in zip(angles,('minus','plus'),strict=True):
         if volts:pilot.restore(initial)
         eye.reset_record()
         bench=PitchBench(math.radians(angle))
-        sim=EmbodiedFlight(bench,body(xml,angle),pilot,(5.,3.))
+        sim=EmbodiedFlight(bench,body(xml,angle),pilot,(5.,3.),**facet_config)
+        coarse=[];collapsed=[];common=[]
         print('CABIN_START',name,angle,sim.neural_ticks,sim.eye_ticks,flush=True)
         pictures=[];rates=[];posture=[];vehicle=[];motor=[]
         def capture(plant,cockpit,eyes):
             pictures.append(np.stack((eyes.left_rgb,eyes.right_rgb)))
             rates.append(eye.rates(eyes))
+            if registered:
+                from .diagnostic import rotation
+                args=(sim.optics,sim.camera_poses(cockpit.observe()),plant.state(),
+                      rotation(plant.state().quaternion),sim.target_xy)
+                for out_rates,collapse in ((coarse,False),(collapsed,True)):
+                    rgb=standard.capture(*args,collapse=collapse)
+                    out_rates.append(FLUX*(rgb[eye.positions] @ _RGB_COEFFICIENTS))
+                common.append(FLUX*standard.preview.sample_relative(eyes)[eye.positions])
         def observe(row):
             # Contact sensing forces per-tick observation on this physical rig.
             if row.tick:
@@ -108,6 +140,10 @@ def run():
         result.update(eye_ticks=sim.eye_ticks,vehicle_ticks=sim.neural_ticks,ticks=circuit.tick)
         data=dict(eyes=np.asarray(pictures),rates=np.asarray(rates),photons=np.asarray(eye.counts),
                   posture=np.asarray(posture),vehicle=np.asarray(vehicle),events=ev,motor=np.asarray(motor))
+        if registered:
+            # Only ionic displacements and vertical cells, ordered by record_ids.
+            data.update(coarse=np.asarray(coarse),collapsed=np.asarray(collapsed),common=np.asarray(common),
+                        voltage=v[:,np.searchsorted(monitor,watched)])
         if not all(np.isfinite(y).all() for y in data.values()):raise ArithmeticError('invalid evidence')
         if not data['photons'].sum():raise AssertionError('dark cockpit')
         arrays.update({name+'_'+k:y for k,y in data.items()})
@@ -124,6 +160,18 @@ def run():
         result['changed_'+feature]=int(np.count_nonzero(x!=y))
         if np.array_equal(x,y):raise AssertionError('no optical contrast '+feature)
     print('CABIN_DIFFER',result['changed_rates'],result['changed_eyes'],result['changed_photons'])
+    if registered:
+        def contrast(k):return arrays['plus_'+k]-arrays['minus_'+k]
+        result['optical_control']={}
+        a0=contrast('rates')
+        norm=np.linalg.norm(a0)
+        for k in ('coarse','collapsed','common'):
+            b0=contrast(k)
+            item=result['optical_control'][k]=dict(relative_change=float(np.linalg.norm(a0-b0)/norm),
+                    cosine=float(np.sum(a0*b0)/(norm*np.linalg.norm(b0))))
+        result['optical_control']['coincident_max_error_per_s']=max(float(np.max(abs(
+            arrays[s+'_common']-arrays[s+'_collapsed']))) for s in ('plus','minus'))
+        print('OPTICAL_CONTROL',result['optical_control'])
     for label,idx in groups.items():
         cols=np.searchsorted(monitor,idx)
         dv=volts[1][:,cols]-volts[0][:,cols]
@@ -139,4 +187,8 @@ def run():
     (out/'cockpit.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    import argparse
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--registered-columns',action='store_true')
+    run(registered=cli.parse_args().registered_columns)

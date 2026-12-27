@@ -110,7 +110,22 @@ class CockpitOptics:
 
     def frame(self, *, craft, craft_rotation, target_xy, eye_origin_mm, eye_rotation):
         origin, rays = self._eye_rays(eye_origin_mm, eye_rotation)
-        out = np.empty((*rays.shape[:2], 3), dtype=np.float32)
+        return self._radiance(craft, craft_rotation, target_xy, origin, rays)
+
+    def facet_samples(self, craft, craft_rotation, target_xy, origins_mm, directions):
+        """Trace an array of rays with individual camera origins against the same scene."""
+        if self.spectral_spot is not None:
+            raise ValueError("facet sensor expects the linear RGB scene")
+        if (origins_mm.shape != directions.shape or directions.ndim != 2 or directions.shape[1] != 3
+                or not np.isfinite(origins_mm).all() or not np.isfinite(directions).all()):
+            raise ValueError("expected finite ray pairs")
+        origin = (origins_mm - self.center).T
+        if np.any(origin[0] >= 1.5):
+            raise ValueError("facet origin outside cabin")
+        return self._radiance(craft, craft_rotation, target_xy, origin, directions)
+
+    def _radiance(self, craft, craft_rotation, target_xy, origin, rays):
+        out = np.empty(rays.shape, dtype=np.float32)
         out[...] = (.026, .032, .04)
 
         forward, distance = self.front_intersection(origin, rays)
@@ -126,7 +141,8 @@ class CockpitOptics:
         if self.front_altimeter:
             window &= ~altimeter
         if np.any(window):
-            out[window] = self._outside(craft, craft_rotation, origin, rays[window], target_xy)
+            base = origin if origin.ndim == 1 else origin[:, window].T
+            out[window] = self._outside(craft, craft_rotation, base, rays[window], target_xy)
         out[panel] = (.075, .086, .072)
 
         up_cosine = float(craft_rotation[2, 2])
@@ -245,13 +261,14 @@ class CockpitOptics:
 
     @staticmethod
     def _outside(craft, craft_rotation, origin_mm, rays, target_xy):
-        eye = np.asarray(craft.position) + craft_rotation @ (
-            np.array([.30, 0.0, .66]) + origin_mm * .001
-        )
+        offset = np.array([.30, 0.0, .66]) + origin_mm * .001
+        eye = np.asarray(craft.position) + (craft_rotation @ offset if offset.ndim == 1
+                                          else offset @ craft_rotation.T)
         direction = rays @ craft_rotation.T
         rgb = np.broadcast_to([.009, .014, .027], (len(direction), 3)).copy()
         down = direction[:, 2] < -1e-7
-        xy = eye[:2] - (eye[2] / direction[down, 2, None]) * direction[down, :2]
+        ground_eye = eye if eye.ndim == 1 else eye[down]
+        xy = ground_eye[..., :2] - (ground_eye[..., 2, None] / direction[down, 2, None]) * direction[down, :2]
         checker = (np.floor(xy[:, 0] / 1.5) + np.floor(xy[:, 1] / 1.5)) % 2
         shades = .19 + .10 * checker
         ground = shades[:, None] * [1.0, .92, .77]

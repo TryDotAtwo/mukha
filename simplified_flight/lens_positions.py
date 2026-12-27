@@ -1,5 +1,4 @@
 """Join the direction of a registered column to the anatomical lens, if unique."""
-from pathlib import Path
 from urllib.request import urlopen
 from hashlib import sha1
 from io import BytesIO
@@ -12,7 +11,7 @@ BLOB='78c05b5aac401cfd3d53893a98dd926aac637988'
 SOURCE=f'https://raw.githubusercontent.com/reiserlab/eyemap_T4/{REVISION}/data/microCT/20240701.RData'
 
 
-def lens_centres(folder=None):
+def lens_centres(folder=None,*,axis_field="ucl_rot_sm"):
     import rdata
     with urlopen(SOURCE,timeout=60) as req:
         blob=req.read()
@@ -23,7 +22,8 @@ def lens_centres(folder=None):
     lens=np.asarray(obj['lens'],float)
     match=np.asarray(obj['i_match']).ravel()
     left=np.asarray(obj['ind_left_lens'],bool).ravel()
-    axis=np.asarray(obj['ucl_rot_sm'],float)
+    if axis_field not in ('ucl_rot','ucl_rot_sm'):raise ValueError('unknown microCT direction field')
+    axis=np.asarray(obj[axis_field],float)
     if (axis.shape!=lens.shape or lens.shape!=(len(match),3) or left.shape!=match.shape
             or not np.array_equal(np.sort(match),np.arange(1,len(match)+1))
             or not (np.isfinite(axis).all() and np.isfinite(lens).all())):

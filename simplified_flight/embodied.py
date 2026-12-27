@@ -19,6 +19,8 @@ class EyeFrame:
     right_rgb: np.ndarray
     left_spectral: np.ndarray | None = None
     right_spectral: np.ndarray | None = None
+    facet_rgb: np.ndarray | None = None
+    facet_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -65,13 +67,17 @@ class EmbodiedFlight:
     def __init__(self, plant, cockpit, pilot, target_xy, *, neural_start_tick=0, side_attitude_panel=False,
                  spectral_spot=None, attitude_grating=None, front_altimeter=False, altimeter_dither=False,
                  wide_altimeter=False, altimeter_tape=False, indexed_altimeter=False, altimeter_start_s=0.,
-                 eye_origin='body'):
+                 eye_origin='body', facet_sensor=None):
         if type(neural_start_tick) is not int or neural_start_tick < 0:
             raise ValueError("invalid absolute neural start tick")
         self.plant, self.cockpit, self.pilot = plant, cockpit, pilot
         self.neural_start_tick = neural_start_tick
         if eye_origin not in ('body','eye_mass'):
             raise ValueError('unrecognized eye origin')
+        if facet_sensor is not None and (eye_origin!='eye_mass' or attitude_grating is not None
+                                        or spectral_spot is not None):
+            raise ValueError('facet optics require the physical RGB instrument and eye mass reference')
+        self.facet_sensor = facet_sensor
         self.eye_origin = eye_origin
         self._eye_offsets = None
         if eye_origin == 'eye_mass':
@@ -145,7 +151,10 @@ class EmbodiedFlight:
             images.append(rgb)
             spectral.append(self.optics.spectral_frame(tick=body.tick, eye_origin_mm=eye.position_mm,
                                                         eye_rotation=eye.rotation))
-        return EyeFrame(body.tick, *images, *spectral)
+        if self.facet_sensor is None:
+            return EyeFrame(body.tick, *images, *spectral)
+        rgb=self.facet_sensor.capture(self.optics, self.camera_poses(body),craft,transform,self.target_xy)
+        return EyeFrame(body.tick, *images, *spectral, rgb, self.facet_sensor.identity)
 
     def advance(self, *, induction=False, temperature_c=25.0, capture=None, observe_body_step=None,
                 external_pitch_torque_nm=0.):
@@ -217,6 +226,8 @@ class EmbodiedFlight:
             raise ValueError("checkpoint belongs to a different mission or has misaligned clocks")
         if getattr(state, 'eye_origin', 'body') != self.eye_origin:
             raise ValueError('checkpoint has a different eye origin')
+        if getattr(state.eyes,'facet_id',None) != getattr(self.facet_sensor,'identity',None):
+            raise ValueError('checkpoint has a different facet sensor')
         if state.side_attitude_panel != self.optics.side_attitude_panel:
             raise ValueError("checkpoint has a different attitude instrument layout")
         if state.spectral_spot != self.optics.spectral_spot:
