@@ -17,7 +17,7 @@ CUTOFF=.5   # pA, their Mini Analysis criterion
 
 
 @njit
-def clamp(times,sites,slots,chem):
+def clamp(times,sites,slots,chem,na_i=8.,na_o=120.):
     """Schedule each occupied site's chemistry along its own clock."""
     order=np.argsort(sites,kind='mergesort')
     steps=round(SECONDS/DT)
@@ -42,7 +42,7 @@ def clamp(times,sites,slots,chem):
                 if (not incident and state[2]==0 and state[3]==0 and state[4]<2 and state[6]==0):
                     # No pigment, activated Gq, PLC or DAG pair. Calcium only.
                     break
-                s,rates=_terms(state,VM,NS,0.)
+                s,rates=_terms(state,VM,NS,0.,na_i,na_o)
                 if s<0 or not math.isfinite(s) or min(rates)<0:
                     raise ArithmeticError('invalid chemistry')
                 due=now-math.log1p(-chem.random())/(LA+s)

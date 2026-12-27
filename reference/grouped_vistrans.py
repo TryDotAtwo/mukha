@@ -36,7 +36,7 @@ class Rates:
     branches: tuple[float, ...]
 
 
-def reaction_terms(state, vm_mV, ns, photons_per_microvillus_s):
+def reaction_terms(state, vm_mV, ns, photons_per_microvillus_s, na_i=8., na_o=120.):
     """Mirror the author's compact hazard and sequential branch weights.
 
     Python float64 differs slightly from the source's mixed float/double CUDA
@@ -46,8 +46,14 @@ def reaction_terms(state, vm_mV, ns, photons_per_microvillus_s):
     vm = vm_mV * 1e-3
     cstar = x5 * 5.5353e-4
     i_in = x6 * 8 * max(-vm, 0.0)
-    denominator = 1060 - 120 * cstar + 179.0952 * math.exp(-39.60793 * vm)
-    ca = max(1.6e-4, (i_in * 690.9537 + 0.0795979 + 22 * cstar) / denominator)
+    # Exchanger factors in VisTrans compute_ca (concentrations in mM).
+    # Keep its two rounded constants at the published background.
+    if not (0<=na_i and 0<=na_o and math.isfinite(na_i) and math.isfinite(na_o)):
+        raise ValueError('invalid sodium concentration')
+    influx = 0.0795979 * (na_i / 8.)**3
+    extrusion = 179.0952 * (na_o / 120.)**3
+    denominator = 1060 - 120 * cstar + extrusion * math.exp(-39.60793 * vm)
+    ca = max(1.6e-4, (i_in * 690.9537 + influx + 22 * cstar) / denominator)
     fn_tmp = cstar * 5.55555555
     fn_tmp *= fn_tmp * fn_tmp
     fn = ns * fn_tmp / (1 + fn_tmp)
