@@ -1,0 +1,5 @@
+# What reverses the direction in the intact circuit?
+
+Use the [stored complex amplitudes](COLUMNS_RESULT.md) once. A return that dominates the sensory signal, a phase interaction with the sensory signal and loss of direct visual coverage are distinct possibilities. They would suggest different corrections. Quantify contributions without modifying the graph.
+
+For each cell, let b be the response with phasic LPi→T held and v the intact response. With r=v−b, split the PD minus ND difference of squared magnitudes into the differences of |b|², |r|² and 2 Re(conj(b) r). Divide each contribution by |v_PD|+|v_ND| before averaging. Keep the original population denominator and define zero output for a double zero. Report the numerical closure and the share of the mean from cells whose direct signal was unresolved at the saved error scale. Check sensitivity of the mean to any one cell by the two leave-one-out extremes. These are exact partitions conditional on this intervention. They do not identify the conductance or separate orders of recurrence.
