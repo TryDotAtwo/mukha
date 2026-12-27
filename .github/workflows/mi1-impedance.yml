@@ -1,0 +1,20 @@
+name: Locate resistance and membrane time axes in the independent recording
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mi1-impedance.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet PyMuPDF==1.25.5
+      - run: python -u -m simplified_flight.mi1_impedance
