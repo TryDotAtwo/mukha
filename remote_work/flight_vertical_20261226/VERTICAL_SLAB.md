@@ -1,0 +1,7 @@
+# Local axial conductance without guessed radii
+
+Four [native label sections](VERTICAL_SECTIONS.md) excluded the centred, circular SWC cylinder. Use the original positions and transverse windows. With end faces one SWC coarse sampling interval apart, keep all voxels carrying the body ID. Connect face-neighbours with equal conductance h/ρ, h the voxel edge and ρ the unknown intracellular resistivity. Both end planes are equipotential. Other boundaries are insulating. Components not connecting both end faces carry no end-to-end current.
+
+In units of h/ρ a straight column of n edges has conductance 1/n. The sum over fully labelled columns is a lower bound by monotonicity. A unit flow must cross every plane cut. If the cut contains N_j edges, Cauchy bounds energy there by at least 1/N_j. Since these cuts do not share edges, total conductance is at most 1/(sum_j 1/N_j). The two certificates use exact rational arithmetic. Report the cut sizes. No arbitrary convergence threshold is needed.
+
+Compare with π r² |u_axis|/n, using the midpoint SWC radius r in voxels, tangent u and axial separation n. It is the 1D cable estimate and a lower bound for a straight continuous cylinder with oblique equipotential faces, by the admissible uniform axial flow. A smaller voxel upper bound excludes that particular estimate for the finite graph under these boundaries. Do not promote a cropped or ambiguous region into a unique anatomical tube. No conversion into terminal feedback, fitted cell radii or population frequency.
