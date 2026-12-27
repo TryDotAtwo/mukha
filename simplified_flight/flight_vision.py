@@ -101,15 +101,48 @@ class _EyeSampler:
         return (pixels * self.weights).sum(axis=1)
 
 
+class _ApertureSampler:
+    """Spherical Gaussian acceptance at pixel centres, normalized over solid angle."""
+    def __init__(self,angles_deg,image_shape,fwhm_deg):
+        from scipy.sparse import csr_matrix
+        height,width,_=image_shape
+        # Map equal anatomical columns once. Receptors still own distinct chemistry.
+        angles,self.column=np.unique(angles_deg,axis=0,return_inverse=True)
+        self.column=self.column.ravel()
+        az=((np.arange(width)+.5)/width-.5)*(2*math.pi)
+        edges=(.5-np.arange(height+1)/height)*math.pi
+        el=.5*(edges[1:]+edges[:-1])
+        scale=(np.sin(edges[:-1])-np.sin(edges[1:]))[:,None]
+        rows=[0]
+        values=[]
+        columns=[]
+        for a,b in np.deg2rad(angles):
+            dot=(np.sin(el)[:,None]*np.sin(b)
+                 +np.cos(el)[:,None]*np.cos(b)*np.cos(az-a))
+            r=np.arccos(np.clip(dot,-1.,1.))/np.deg2rad(fwhm_deg)
+            weights=(scale*np.exp(-4*np.log(2.)*r*r)).ravel()
+            ix=np.flatnonzero(weights)
+            if not len(ix):raise ValueError('angular acceptance unresolved by panorama')
+            columns.append(ix)
+            values.append(weights[ix]/weights.sum())
+            rows.append(rows[-1]+len(ix))
+        self.weights=csr_matrix((np.concatenate(values),np.concatenate(columns),rows),
+                                shape=(len(angles),width*height))
+
+    def sample(self,rgb):
+        y=rgb.reshape(-1,3) @ _RGB_COEFFICIENTS
+        return (self.weights @ y)[self.column]
+
+
 class FlightVision:
     @classmethod
     def from_files(cls, path_status_csv, body_ids_npy, *, image_shape=(96, 192, 3), drive_max_mv=DEFAULT_DV_MV,
-                   author_vertical=False, ray_profile=None, ray_folder=None):
+                   author_vertical=False, ray_profile=None, ray_folder=None, aperture_deg=None):
         return cls(path_status_csv, body_ids_npy, image_shape=image_shape, drive_max_mv=drive_max_mv,
-                   author_vertical=author_vertical, ray_profile=ray_profile, ray_folder=ray_folder)
+                   author_vertical=author_vertical, ray_profile=ray_profile, ray_folder=ray_folder, aperture_deg=aperture_deg)
 
     def __init__(self, path_status_csv, body_ids_npy, *, image_shape=(96, 192, 3), drive_max_mv=DEFAULT_DV_MV,
-                 author_vertical=False, ray_profile=None, ray_folder=None):
+                 author_vertical=False, ray_profile=None, ray_folder=None, aperture_deg=None):
         self.image_shape = tuple(image_shape)
         if (len(self.image_shape) != 3 or self.image_shape[-1] != 3 or
                 any(type(value) is not int or value < 2 for value in self.image_shape)):
@@ -129,6 +162,10 @@ class FlightVision:
         sides = np.array([row[2] for row in receptors])
         self._left = sides == "L"
         self._right = sides == "R"
+        if aperture_deg is not None and (ray_profile!='mcns' or isinstance(aperture_deg,bool)
+                                         or not math.isfinite(aperture_deg) or aperture_deg<=0):
+            raise ValueError('angular acceptance requires registered rays and a positive FWHM')
+        self.aperture_deg=None if aperture_deg is None else float(aperture_deg)
         self.ray_profile = ray_profile
         self._registration = None
         self._known = np.ones(len(sides), dtype=bool)
@@ -143,7 +180,11 @@ class FlightVision:
         # angular bounds before masking. Re-scaling would change the control.
         self._masks = (self._left & self._known, self._right & self._known)
         if ray_profile == 'mcns':
-            self._samplers = tuple(_EyeSampler(angles[mask], self.image_shape) for mask in self._masks)
+            if aperture_deg is None:
+                self._samplers = tuple(_EyeSampler(angles[mask], self.image_shape) for mask in self._masks)
+            else:
+                self._samplers = tuple(_ApertureSampler(angles[m],self.image_shape,self.aperture_deg)
+                                       for m in self._masks)
         else:
             self._samplers = tuple(
                 _EyeSampler(_angles_deg(hexes[mask], sign, author_vertical=author_vertical)[self._known[mask]],
@@ -193,6 +234,9 @@ class FlightVision:
                             'right_azimuth_mirrors_left'):
                     del result[key]
                 result['geometry_assumption'] = 'upstream column rays expressed in the two eye camera frames'
+        if self.aperture_deg is not None:
+            result['angular_acceptance']={'fwhm_deg':self.aperture_deg,
+                                          'model':'spherical Gaussian, pixel centres weighted by solid angle'}
         return result
 
     def _rgb(self, image, side):

@@ -1,6 +1,6 @@
 """Fixed-clock connection between a sensory pilot, physical cockpit and vehicle."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
 
 import numpy as np
@@ -50,6 +50,7 @@ class FlightSnapshot:
     altimeter_tape: bool = False
     indexed_altimeter: bool = False
     altimeter_start_s: float = 0.
+    eye_origin: str = 'body'
 
 
 class EmbodiedFlight:
@@ -63,11 +64,20 @@ class EmbodiedFlight:
 
     def __init__(self, plant, cockpit, pilot, target_xy, *, neural_start_tick=0, side_attitude_panel=False,
                  spectral_spot=None, attitude_grating=None, front_altimeter=False, altimeter_dither=False,
-                 wide_altimeter=False, altimeter_tape=False, indexed_altimeter=False, altimeter_start_s=0.):
+                 wide_altimeter=False, altimeter_tape=False, indexed_altimeter=False, altimeter_start_s=0.,
+                 eye_origin='body'):
         if type(neural_start_tick) is not int or neural_start_tick < 0:
             raise ValueError("invalid absolute neural start tick")
         self.plant, self.cockpit, self.pilot = plant, cockpit, pilot
         self.neural_start_tick = neural_start_tick
+        if eye_origin not in ('body','eye_mass'):
+            raise ValueError('unrecognized eye origin')
+        self.eye_origin = eye_origin
+        self._eye_offsets = None
+        if eye_origin == 'eye_mass':
+            # Local offsets only. The principal axes of inertia are not eye axes.
+            self._eye_offsets = tuple(cockpit.model.body(name).ipos.copy()
+                                      for name in ('LEye','REye'))
         contact_force = getattr(cockpit, "pitch_contact_force_sensing", False)
         if contact_force and not callable(getattr(pilot, "advance", None)):
             raise TypeError("pitch contact force sensing requires a pilot with a per-tick advance method")
@@ -86,6 +96,7 @@ class EmbodiedFlight:
             raise ValueError("create a fresh loop before restoring a saved episode")
         center = np.mean([body.left_eye.position_mm, body.right_eye.position_mm], axis=0)
         transform = rotation(craft.quaternion)
+        # Keep the original panel mount fixed when the sensor moves.
         self._grating = None
         if attitude_grating is None:
             self.optics = CockpitOptics(center, side_attitude_panel=side_attitude_panel,
@@ -115,10 +126,18 @@ class EmbodiedFlight:
         pitch = math.atan2(transform[0, 2], transform[2, 2])
         self._grating.display.advance(body_tick * (DT_S * 1000), pitch, enabled=True)
 
+    def camera_poses(self, body):
+        eyes = body.left_eye, body.right_eye
+        if self._eye_offsets is None:
+            return eyes
+        return tuple(replace(eye, position_mm=tuple(np.asarray(eye.position_mm) +
+                                                   np.asarray(eye.rotation) @ offset))
+                     for eye,offset in zip(eyes,self._eye_offsets,strict=True))
+
     def _render_eye_frame(self, craft, body):
         transform = rotation(craft.quaternion)
         images, spectral = [], []
-        for eye in (body.left_eye, body.right_eye):
+        for eye in self.camera_poses(body):
             rgb = self.optics.frame(craft=craft, craft_rotation=transform,
                                     target_xy=self.target_xy, eye_origin_mm=eye.position_mm,
                                     eye_rotation=eye.rotation)
@@ -190,12 +209,14 @@ class EmbodiedFlight:
                               getattr(self.optics, "wide_altimeter", False),
                               getattr(self.optics, "altimeter_tape", False),
                               getattr(self.optics, "indexed_altimeter", False),
-                              getattr(self.optics, "altimeter_start_s", 0.))
+                              getattr(self.optics, "altimeter_start_s", 0.), self.eye_origin)
 
     def restore(self, state):
         if (state.target_xy != self.target_xy or state.neural_start_tick != self.neural_start_tick or
                 state.plant["tick"] * self.neural_ticks != state.body.tick):
             raise ValueError("checkpoint belongs to a different mission or has misaligned clocks")
+        if getattr(state, 'eye_origin', 'body') != self.eye_origin:
+            raise ValueError('checkpoint has a different eye origin')
         if state.side_attitude_panel != self.optics.side_attitude_panel:
             raise ValueError("checkpoint has a different attitude instrument layout")
         if state.spectral_spot != self.optics.spectral_spot:

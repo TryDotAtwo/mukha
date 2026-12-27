@@ -23,7 +23,7 @@ BLOBS = {'L': ('left.csv',47525,'84201645102929cf0a955f1af292227f15e5e453'),
          'R': ('right.csv',47338,'4d0e7ac2d001600775f45af1200ae8b49574591f')}
 
 
-def read_map(folder=None):
+def read_map(folder=None, *, normalized=True):
     """Validate the upstream Git blobs once. No credentials or script execution."""
     rays={}
     for side,(name,size,expected) in BLOBS.items():
@@ -61,7 +61,7 @@ def read_map(folder=None):
             rounding=np.sqrt(3.)*5e-7+2.*np.deg2rad(5e-5)
             if not np.linalg.norm(xyz-reconstructed)<=rounding:
                 raise ValueError(('angle, Cartesian or sign mismatch',k))
-            rays[k]=xyz/np.linalg.norm(xyz)
+            rays[k]=xyz/np.linalg.norm(xyz) if normalized else xyz
     return rays
 
 
