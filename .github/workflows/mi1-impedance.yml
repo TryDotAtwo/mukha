@@ -1,4 +1,4 @@
-name: Locate resistance and membrane time axes in the independent recording
+name: Resolve the mean and uncertainty marks of Malis 3b and 3c
 on:
   workflow_dispatch:
   push:
