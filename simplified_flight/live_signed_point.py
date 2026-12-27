@@ -60,8 +60,17 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
 
 class Topology:
     """Bind once. Every replaced pair has one graded owner."""
-    def __init__(self,a,paths,vision,labels,*,apl_map=None,on_path='point',l2_return_to=None,relay_offsets_mv=None):
-        vs,lpi,dn,extension,rates,vpn=extended(a,paths,labels)
+    def __init__(self,a,paths,vision,labels,*,apl_map=None,on_path='point',l2_return_to=None,relay_offsets_mv=None,
+                 vertical='historical'):
+        if vertical=='bilateral' and on_path=='relay':
+            from .bilateral_vertical import bilateral
+            paths,combined=bilateral(a,paths,labels)
+        elif vertical=='historical':
+            combined=extended(a,paths,labels)
+        else:
+            raise ValueError('unknown vertical path or missing nonspiking relay')
+        self.vertical=vertical
+        vs,lpi,dn,extension,rates,vpn=combined
         if relay_offsets_mv is not None and on_path!='relay':
             raise ValueError('voltage offsets apply only to the nonspiking relay')
         self.on_path=on_path
@@ -77,6 +86,7 @@ class Topology:
         ids,_,_,operators,_,excluded=layouts(a,paths,vision.body_ids,extend=extension)
         rows=np.array([a.lookup[b] for b in ids],np.intp)
         self.operators=[]
+        self.roles=[]
         point=a.weights.copy()
         owned=0
         for role,src,dst,n,rev in operators:
@@ -92,6 +102,7 @@ class Topology:
             config=dict(PARAMETERS,chloride_mv=rev,
                         max_rate_per_contact_ms=rates.get(role,PARAMETERS['max_rate_per_contact_ms']))
             self.operators.append((source,target,n,config))
+            self.roles.append(role)
         if owned!=int(excluded.sum()):
             raise ValueError('graded count')
         self.continuous=np.zeros(len(a.ids),bool)
@@ -99,6 +110,7 @@ class Topology:
             from .l1_on import relay_outputs
             self.continuous,operator=relay_outputs(a,labels,point,offsets_mv=relay_offsets_mv)
             self.operators.append(operator)
+            self.roles.append("Mi1_Tm3_outputs")
             owned+=len(operator[0])
         self.continuous.flags.writeable=False
         self.apl=None

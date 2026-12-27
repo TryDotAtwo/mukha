@@ -4,7 +4,7 @@ from .vs_visual_population import RELAY_TO_LAMINA
 from .active_vs_transfer import paths_to_vs
 
 
-def projection(a,paths,labels):
+def projection(a,paths,labels,*,all_vertical=False):
     vs,lpi,_,ext,_=paths_to_vs(a)
     rows={k:list(v) for k,v in paths.items() if k in ('l1','l2')}
     rows.update({k:v for k,v,_ in ext})
@@ -13,6 +13,8 @@ def projection(a,paths,labels):
     allowed=RELAY_TO_LAMINA['T5']
     # Use the union of all direct and opponent endpoint bodies, independent of side.
     t5=sorted({x for k in ('T5d_VS','T5c_LPi34') for x,_,_ in rows[k]})
+    if all_vertical:
+        t5=sorted(y for y,k in a.kind.items() if k in ('T5c','T5d'))
     direction=[(x,y,n) for y in t5 for x,_,n in a.inputs(y) if a.kind[x] in allowed]
     medulla=[(x,y,n) for y in sorted({x for x,_,_ in direction})
              for x,_,n in a.inputs(y) if a.kind[x]==allowed[a.kind[y]]]
