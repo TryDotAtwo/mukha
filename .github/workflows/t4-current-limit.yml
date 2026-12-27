@@ -1,4 +1,4 @@
-name: Test the passive conductance bound against published resistance trajectories
+name: Distinguish numerical traces from empty layout columns in the T4 source
 on:
   workflow_dispatch:
   push:

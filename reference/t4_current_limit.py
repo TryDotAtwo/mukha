@@ -76,6 +76,8 @@ def main():
             if delta==0.:
                 item.update(companion_at_peak=float(a[k,ia+1]),companion_label=ha[2][ia+1])
             print('T4_MAX',name,cell,r[0],r[k],t[k],t[kv],delta,a[k,ia+1],r[k]>cap,r[k]>conservative)
+    # Store generated quantities only, without copying author time courses.
+    out['on_pd_gfp_fixed_conductance_upper_nS']=float(1/np.max(b[:,1]))
     principal=out['conditions']['On PD GFP']
     out['time_grid_s']=grid(b[:,0])
     out['fixed_scale_fails_for_reported_mean']=principal['above_ceiling']
@@ -96,7 +98,14 @@ def main():
     for title in book.sheetnames:
         if not title.startswith('Fig. 3a,'):continue
         ht,x=rows(book[title],1)
-        lab=ht[0][1:]
+        # These workbooks have empty layout columns. Never discard an
+        # unnamed numerical trace or guess a label from an adjacent column.
+        ix=[i for i,s in enumerate(ht[0]) if i and s is not None]
+        skipped=sorted(set(range(1,x.shape[1]))-set(ix))
+        if skipped and not np.isnan(x[:,skipped]).all():
+            raise ValueError(('numerical values without source label',skipped))
+        lab=[ht[0][i] for i in ix]
+        x=x[:,[0]+ix]
         groups=[s.split('-')[0] for s in lab]
         item=out['inputs'][title]=dict(time=grid(x[:,0]),groups={},listed=len(lab))
         print('T4_FIELDS',title,item['time'],Counter(groups))
