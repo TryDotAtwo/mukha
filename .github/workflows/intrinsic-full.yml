@@ -1,4 +1,4 @@
-name: Trace spontaneous retinal activity through the full signed graph
+name: Measure the two-coordinate voltage projection after spontaneous retinal activation
 on:
   workflow_dispatch:
   push:

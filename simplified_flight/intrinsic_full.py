@@ -152,7 +152,7 @@ def run():
                 label='loop'+str(j)
                 row[label+'_norm']=np.linalg.norm(v)
                 row[label+'_max']=np.max(abs(v))
-                row[label+'_proj']=q.T@v
+                row[label+'_proj']=np.linalg.norm(q.T@v)
                 if cut is None and name=='before' and v.any():
                     cut=obj.checkpoint()
                     print('DARK_CUT',t+1,j,int(a.ids[rows[np.argmax(abs(v))]]),flush=True)
