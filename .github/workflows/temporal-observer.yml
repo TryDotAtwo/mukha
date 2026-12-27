@@ -1,0 +1,29 @@
+name: Test execution order and all common causal filters on the published replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/temporal-observer.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet numpy==2.1.3
+      - run: python -u -m reference.temporal_observer
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: temporal-observer
+          path: vertical/
+          if-no-files-found: error
