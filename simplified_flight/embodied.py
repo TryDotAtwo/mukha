@@ -21,6 +21,7 @@ class EyeFrame:
     right_spectral: np.ndarray | None = None
     facet_rgb: np.ndarray | None = None
     facet_id: str | None = None
+    photon_packet: object | None = None
 
 
 @dataclass(frozen=True)
@@ -153,6 +154,10 @@ class EmbodiedFlight:
                                                         eye_rotation=eye.rotation))
         if self.facet_sensor is None:
             return EyeFrame(body.tick, *images, *spectral)
+        if getattr(self.facet_sensor,'emits_photons',False):
+            packet=self.facet_sensor.expose(self.optics,self.camera_poses(body),craft,transform,
+                self.target_xy,self.neural_start_tick+body.tick,self.eye_ticks)
+            return EyeFrame(body.tick,*images,*spectral,None,self.facet_sensor.identity,packet)
         rgb=self.facet_sensor.capture(self.optics, self.camera_poses(body),craft,transform,self.target_xy)
         return EyeFrame(body.tick, *images, *spectral, rgb, self.facet_sensor.identity)
 

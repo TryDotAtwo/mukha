@@ -32,7 +32,68 @@ class RecordingEye(PackedEye):
         self.proposals.extend((t,j,*q[:-1]) for j,c in enumerate(self.cells) for q in c.last_dark)
 
 
-def run(*,registered=False):
+class MarkedEye(RecordingEye):
+    """Consume only ordered receptor absorptions in the normal pre-release phase."""
+    reads_photons=True
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        if (tuple(map(int,self.vision.body_ids[self.positions]))!=self.vision.keys or
+                self.white!=self.vision.white or any(c.sites!=self.vision.sites for c in self.cells)):
+            raise ValueError('molecular map and photon camera disagree')
+
+    def packet(self,eyes):
+        from .continuous_photons import Packet
+        p=eyes.photon_packet
+        if (not isinstance(p,Packet) or eyes.facet_id!=self.vision.identity or
+                p.identity!=self.vision.identity or eyes.facet_rgb is not None):
+            raise ValueError('expected the bound optical packet alone')
+        return p
+
+    def check(self,tick,drive,light):
+        self._time(tick)
+        if (light is None or len(light)!=len(drive) or drive[:,self.rows].any() or
+                any(row.tick!=tick+i for i,row in enumerate(light))):
+            raise ValueError('wrong exposure clock or duplicate point drive')
+
+    def _step_cells(self,t,light,g):
+        events=dict(light.events)
+        if (len(events)!=len(light.events) or any(type(j) is not int or not 0<=j<len(g) for j in events)):
+            raise ValueError('invalid receptor index')
+        self.last=tuple(c.advance(self.origin+t,None,tonic=(float(gi),self.reversal),
+                        observed=events.get(j,())) for j,(c,gi) in enumerate(zip(self.cells,g,strict=True)))
+
+
+def census(scores,arrays):
+    """Pair the two poses on the same proposal process. Never feed regions into the pilot."""
+    labels=['cabin','window','instruments','attitude']
+    n=len(labels)
+    table=[]
+    for m,p in zip(scores['minus'],scores['plus'],strict=True):
+        start,c,threshold,region,keep,w=m
+        t,d,h,other,take,y=p
+        if start!=t or not np.array_equal(c,d) or not np.array_equal(threshold,h):
+            raise ValueError('unpaired rays')
+        key=n*region+other
+        def bins(weight):
+            z=np.bincount(key,weights=weight,minlength=n*n).reshape(n,n)
+            return (z.astype(np.int64) if weight.dtype.kind=='b' else z).tolist()
+        table.append(dict(tick=start,proposed=bins(np.ones(len(key),bool)),
+            common=bins(keep&take),minus_only=bins(keep&~take),plus_only=bins(take&~keep),
+            expected_net_given_rays=bins(y-w),expected_changes_given_rays=bins(abs(y-w))))
+        print('RAYS',start,'minus / plus',int(keep.sum()),int(take.sum()),
+              'changed',int((keep!=take).sum()),'by source',bins(keep!=take),
+              'signed expectation',bins(y-w),flush=True)
+    for arm in ('minus','plus'):
+        accepted=np.stack([np.bincount(c[keep],minlength=len(arrays['body_ids']))
+                           for _,c,_,_,keep,_ in scores[arm]])
+        recorded=arrays[arm+'_photons']
+        if not np.array_equal(accepted,recorded.reshape(len(accepted),-1,len(arrays['body_ids'])).sum(axis=1)):
+            raise AssertionError('missing or extra molecular absorptions')
+    return dict(row_minus_column_plus=labels,frames=table,paired_proposals=True,per_body_counts_agree=True)
+
+
+def run(*,registered=False,continuous=False):
+    registered=registered or continuous
     out,root=Path('vertical'),Path('resources')
     out.mkdir(exist_ok=True)
     root.mkdir(exist_ok=True)
@@ -53,16 +114,21 @@ def run(*,registered=False):
         assets=lens_centres(axis_field='ucl_rot')
         lens,stats=assets
         print('REGISTERED',stats,flush=True)
-        standard=ColumnCamera.from_files(root,aperture_deg=APERTURE_DEG,assets=assets)
-        h,w,n=vision.image_shape
-        vision=ColumnCamera.from_files(root,aperture_deg=APERTURE_DEG,shape=(2*h,2*w,n),assets=assets)
+        if continuous:
+            from .continuous_photons import ContinuousCamera
+            vision=ContinuousCamera(root,vision,assets,aperture_deg=APERTURE_DEG,
+                                    white=FLUX,sites=MICROVILLI,seed=SEED,score=True)
+        else:
+            standard=ColumnCamera.from_files(root,aperture_deg=APERTURE_DEG,assets=assets)
+            h,w,n=vision.image_shape
+            vision=ColumnCamera.from_files(root,aperture_deg=APERTURE_DEG,shape=(2*h,2*w,n),assets=assets)
         facet_config=dict(eye_origin='eye_mass',facet_sensor=vision)
     cells=sorted(map(int,vision.body_ids[vision.registered_mask()]))
     graph=Topology(a,paths,vision,labels,on_path='relay',l2_return_to=cells,relay_offsets_mv=offset,
                    vertical='bilateral' if registered else 'historical')
     base={x:new_cell(SEED if x==parent['aperture'] else [SEED,x]).checkpoint() for x in cells}
     xml=source_body(root)
-    eye=RecordingEye(vision,base,FLUX,resting_mv=LI_V,reversal_mv=E_SYN,share=1.)
+    eye=(MarkedEye if continuous else RecordingEye)(vision,base,FLUX,resting_mv=LI_V,reversal_mv=E_SYN,share=1.)
     del base
     groups=readings(a,np.array([a.kind[int(x)] for x in a.ids]))
     groups['R']=eye.rows
@@ -91,9 +157,14 @@ def run(*,registered=False):
     if registered:
         watched=np.unique(np.concatenate([groups[k] for k in (*POLARITY,'R')]))
         arrays.update(record_ids=a.ids[watched],record_types=family[watched].astype(str))
-        result.update(lens_match=stats,quadrature_shape=vision.preview.image_shape,
+        result.update(lens_match=stats,quadrature_shape=None if continuous else vision.preview.image_shape,
                       fwhm_deg=APERTURE_DEG,optical_unit='registered column, individual origin unresolved',
                       graded_profile=graph.vertical)
+    scores={s:[] for s in ('minus','plus')}
+    if continuous:
+        result.update(optics='continuous Gaussian on sphere, Poisson thinning',proposal_rng='Philox',
+                      seed=SEED,rgb_weights=_RGB_COEFFICIENTS,held_exposure=True)
+    light_key='expected_given_rays' if continuous else 'rates'
     volts=[]
     clocks=[]
     for angle,name in zip(angles,('minus','plus'),strict=True):
@@ -106,8 +177,13 @@ def run(*,registered=False):
         pictures=[];rates=[];posture=[];vehicle=[];motor=[]
         def capture(plant,cockpit,eyes):
             pictures.append(np.stack((eyes.left_rgb,eyes.right_rgb)))
-            rates.append(eye.rates(eyes))
-            if registered:
+            if continuous:
+                scores[name].append(vision.last)
+                _,c,_,_,_,value=vision.last
+                rates.append(np.bincount(c,weights=value,minlength=len(cells)))
+            else:
+                rates.append(eye.rates(eyes))
+            if registered and not continuous:
                 from .diagnostic import rotation
                 args=(sim.optics,sim.camera_poses(cockpit.observe()),plant.state(),
                       rotation(plant.state().quaternion),sim.target_xy)
@@ -119,7 +195,8 @@ def run(*,registered=False):
             # Contact sensing forces per-tick observation on this physical rig.
             if row.tick:
                 if (row.tick!=circuit.tick or pilot._drive.any() or len(pilot.last_trace['spikes'])!=1
-                        or not np.array_equal(pilot._vision_inputs,rates[-1])):
+                        or (pilot._vision_inputs is not sim.eyes.photon_packet if continuous
+                            else not np.array_equal(pilot._vision_inputs,rates[-1]))):
                     raise AssertionError('exposure, clock or non-optical drive')
                 motor.append(pilot.last_trace['spikes'][0])
             posture.append((row.tick,row.right_knee_opening_rad,row.stick_rad[1],row.controls.pitch,*pilot.activation))
@@ -138,12 +215,13 @@ def run(*,registered=False):
         clocks.append(eye.proposals)
         if len(pictures)!=2 or len(v)!=2*sim.eye_ticks:raise AssertionError('missing frame')
         result.update(eye_ticks=sim.eye_ticks,vehicle_ticks=sim.neural_ticks,ticks=circuit.tick)
-        data=dict(eyes=np.asarray(pictures),rates=np.asarray(rates),photons=np.asarray(eye.counts),
+        data=dict(eyes=np.asarray(pictures),photons=np.asarray(eye.counts),
                   posture=np.asarray(posture),vehicle=np.asarray(vehicle),events=ev,motor=np.asarray(motor))
+        data[light_key]=np.asarray(rates)
         if registered:
-            # Only ionic displacements and vertical cells, ordered by record_ids.
-            data.update(coarse=np.asarray(coarse),collapsed=np.asarray(collapsed),common=np.asarray(common),
-                        voltage=v[:,np.searchsorted(monitor,watched)])
+            data['voltage']=v[:,np.searchsorted(monitor,watched)]
+            if not continuous:
+                data.update(coarse=np.asarray(coarse),collapsed=np.asarray(collapsed),common=np.asarray(common))
         if not all(np.isfinite(y).all() for y in data.values()):raise ArithmeticError('invalid evidence')
         if not data['photons'].sum():raise AssertionError('dark cockpit')
         arrays.update({name+'_'+k:y for k,y in data.items()})
@@ -155,12 +233,14 @@ def run(*,registered=False):
             stick_start_end_rad=data['posture'][[0,-1],2].tolist(),advance_wall_s=wall)
         print('CABIN_ARM',name,item,flush=True)
     if clocks[0]!=clocks[1]:raise AssertionError('different spontaneous proposal clocks')
-    for feature in ('rates','eyes','photons'):
+    for feature in (light_key,'eyes','photons'):
         x,y=(arrays[arm+'_'+feature] for arm in ('minus','plus'))
         result['changed_'+feature]=int(np.count_nonzero(x!=y))
         if np.array_equal(x,y):raise AssertionError('no optical contrast '+feature)
-    print('CABIN_DIFFER',result['changed_rates'],result['changed_eyes'],result['changed_photons'])
-    if registered:
+    print('CABIN_DIFFER',result['changed_'+light_key],result['changed_eyes'],result['changed_photons'])
+    if continuous:
+        result['census']=census(scores,arrays)
+    elif registered:
         def contrast(k):return arrays['plus_'+k]-arrays['minus_'+k]
         result['optical_control']={}
         a0=contrast('rates')
@@ -185,10 +265,16 @@ def run(*,registered=False):
     result['max_rss_kib']=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     np.savez_compressed(out/'cockpit.npz',**arrays)
     (out/'cockpit.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+    if continuous and not any(x['events'] for x in result['arms'].values()):
+        from .vertical_channel import compare
+        compare(out,result,a,graph,units,cells,arrays['record_ids'],arrays['record_types'],
+                {k:arrays[k+'_voltage'] for k in result['arms']})
 
 
 if __name__=='__main__':
     import argparse
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--registered-columns',action='store_true')
-    run(registered=cli.parse_args().registered_columns)
+    cli.add_argument('--continuous-photons',action='store_true')
+    args=cli.parse_args()
+    run(registered=args.registered_columns,continuous=args.continuous_photons)

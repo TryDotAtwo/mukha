@@ -157,12 +157,22 @@ class PackedReceptor:
         self.rng=np.random.Generator(mt)
         self.last_dark=()
 
-    def advance(self,tick,rate_per_s,*,feedback=0.,tonic=None):
+    def advance(self,tick,rate_per_s,*,feedback=0.,tonic=None,observed=None):
         cell=self.origin
         if not cell.valid or tick!=self.tick or not math.isfinite(feedback):
             raise ValueError('invalid receptor or clock')
+        if observed is None:
+            events=tick_input(cell.light,rate_per_s,self.sites) if rate_per_s else ()
+        else:
+            if rate_per_s is not None:
+                raise ValueError('choose an optical stream or an absorption rate')
+            previous=0.
+            for offset,rank in observed:
+                if not (previous<=offset<DT and type(rank) is int and 0<=rank<self.sites):
+                    raise ValueError('invalid ordered photon marks')
+                previous=offset
+            events=observed
         cell.valid=False
-        events=tick_input(cell.light,rate_per_s,self.sites) if rate_per_s else ()
         start=tick*DT
         end=(tick+1)*DT
         attempts=()

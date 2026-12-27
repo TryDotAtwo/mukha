@@ -144,12 +144,19 @@ class ResidentPilot:
         if eyes.tick > tick:
             raise ValueError("eye exposure is ahead of the resident clock")
         if self._cached_eye is not eyes:
-            self._vision_inputs = (self._retina.rates(eyes) if self._retina is not None
-                                   else self.projector.project(eyes))
+            if self._retina is None:
+                self._vision_inputs = self.projector.project(eyes)
+            elif getattr(self._retina, 'reads_photons', False):
+                self._vision_inputs = self._retina.packet(eyes)
+            else:
+                self._vision_inputs = self._retina.rates(eyes)
             self._cached_eye = eyes
         channels = {}
         if self._retina is not None:
-            channels["light"] = np.broadcast_to(self._vision_inputs, (ticks, len(self._vision_inputs)))
+            if getattr(self._retina, 'reads_photons', False):
+                channels['light'] = self._vision_inputs.window(tick,ticks)
+            else:
+                channels["light"] = np.broadcast_to(self._vision_inputs, (ticks, len(self._vision_inputs)))
         if self._retina is not None and self.thermal is None and self._right_knee is None:
             # One read-only zero row for a whole camera exposure.
             if self._drive is None or len(self._drive) != ticks:

@@ -112,7 +112,7 @@ class CockpitOptics:
         origin, rays = self._eye_rays(eye_origin_mm, eye_rotation)
         return self._radiance(craft, craft_rotation, target_xy, origin, rays)
 
-    def facet_samples(self, craft, craft_rotation, target_xy, origins_mm, directions):
+    def facet_samples(self, craft, craft_rotation, target_xy, origins_mm, directions, *, regions=False):
         """Trace an array of rays with individual camera origins against the same scene."""
         if self.spectral_spot is not None:
             raise ValueError("facet sensor expects the linear RGB scene")
@@ -122,9 +122,9 @@ class CockpitOptics:
         origin = (origins_mm - self.center).T
         if np.any(origin[0] >= 1.5):
             raise ValueError("facet origin outside cabin")
-        return self._radiance(craft, craft_rotation, target_xy, origin, directions)
+        return self._radiance(craft, craft_rotation, target_xy, origin, directions, regions=regions)
 
-    def _radiance(self, craft, craft_rotation, target_xy, origin, rays):
+    def _radiance(self, craft, craft_rotation, target_xy, origin, rays, *, regions=False):
         out = np.empty(rays.shape, dtype=np.float32)
         out[...] = (.026, .032, .04)
 
@@ -189,6 +189,15 @@ class CockpitOptics:
         if self.side_attitude_panel:
             self._side_attitude(out, origin, rays, forward, distance, forward_tilt,
                                 craft.angular_velocity[1])
+        if regions:
+            if self.front_altimeter or self.side_attitude_panel:
+                raise ValueError('region census only covers the original panel')
+            # Only used by the scorer. No labels travel in the retinal packet.
+            labels=np.zeros(window.shape,np.uint8)
+            labels[window]=1
+            labels[panel]=2
+            labels[attitude]=3
+            return out,labels
         return out
 
     def spectral_frame(self, *, tick, eye_origin_mm, eye_rotation):

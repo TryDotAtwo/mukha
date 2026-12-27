@@ -91,10 +91,13 @@ class ReturnEye(MolecularEye):
         # of t. Sample L2 before any same-step graded deliveries or resets.
         g=self.incoming()
         self.used=g
-        self.last=tuple(c.advance(self.origin+t,float(f),tonic=(float(gi),self.reversal))
-            for c,f,gi in zip(self.cells,light,g,strict=True))
+        self._step_cells(t,light,g)
         v[self.rows]=self._reference(self.cells,self.dark)
         self.route.advance_channels(t,v[self.route.source_indices])
+
+    def _step_cells(self,t,light,g):
+        self.last=tuple(c.advance(self.origin+t,float(f),tonic=(float(gi),self.reversal))
+            for c,f,gi in zip(self.cells,light,g,strict=True))
 
     def checkpoint(self,tick):
         if self.route.tick!=tick:
