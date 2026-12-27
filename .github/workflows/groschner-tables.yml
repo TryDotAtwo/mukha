@@ -1,0 +1,35 @@
+name: Locate the physical units and aggregation of the public visual tables
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/groschner-tables.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet openpyxl==3.1.5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52133117515
+          name: t4-index
+          path: prior
+      - run: python -u -m reference.groschner_tables
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t4-tables
+          path: vertical/
+          if-no-files-found: error
