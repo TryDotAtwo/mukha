@@ -1,4 +1,4 @@
-name: Resolve the per-tick optical boundary before vertical channel interventions
+name: Localize drift using the physical call boundaries and conditional ISA control
 on:
   workflow_dispatch:
   push:

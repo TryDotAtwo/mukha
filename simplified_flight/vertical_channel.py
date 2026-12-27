@@ -71,7 +71,8 @@ def run():
     if par['graded_profile']!='bilateral' or par['graph']!=GRAPH_ID or par['induction'] or par['spatial_apl']:
         raise ValueError('wrong parent mode')
     if any(q['events'] for q in par['arms'].values()):raise ValueError('not a silent point history')
-    a,_,paths,_=published(root)
+    from .retinal_vertical import staged
+    a,_,paths,_=(staged if (root/'graph.zip').exists() else published)(root)
     spec,labels,lock=chemistry(a,root)
     units,_=assign(a,root,spec,labels,lock,'no_current')
     key,_,tr=next(traces())
@@ -97,7 +98,7 @@ def run():
     total=par['ticks']
     drive=np.broadcast_to(np.zeros(len(a.ids)),(total,len(a.ids)))
     result=dict(graph=GRAPH_ID,parent=par['model'],phasic_holds=FACTORS,dt_ms=DT_MS,ticks=total,
-                identical_reference=True,identical_l2=True,biological_acceptance=False,branches={})
+                identical_reference=True,identical_l2=True,dispatch=dispatch,disabled=disabled,biological_acceptance=False,branches={})
     groups={k:np.flatnonzero(types==k) for k in ('VS','LPi34','LPi43','T4c','T4d','T5c','T5d')}
     arrays={}
     for name,cols in groups.items():arrays['ids_'+name]=ids[cols]
@@ -110,14 +111,28 @@ def run():
                 if k in freeze:
                     owner,tonic=point.owners[i]
                     point.owners[i]=Hold(owner),tonic
-            point.advance(0,drive,induction=0,observe_nodes=ri[:0],light=receptor)
+            # Match the per-tick contact sensing call boundaries.
+            for t in range(total):
+                point.advance(t,drive[t:t+1],induction=0,observe_nodes=ri[:0],light=receptor[t:t+1])
             events,trace=point.evidence()
             if len(events):raise ValueError(('point recruitment',arm,tag,events[0]))
             if tag=='intact':
                 x=trace[:,:len(rec)]
                 if not np.array_equal(x,volts):
                     t,i=np.argwhere(x!=volts)[0]
-                    raise ValueError(('mismatch',arm,int(t),int(ids[i]),x[t,i],volts[t,i]))
+                    print('FIRST_MISMATCH',arm,int(t),int(ids[i]),x[t,i],volts[t,i],flush=True)
+                    for k in ['R',*groups]:
+                        ix=column if k=='R' else groups[k]
+                        change=np.abs(x[:,ix]-volts[:,ix])
+                        print('DRIFT',k,first(np.max(change,axis=1)),int((change!=0).sum()),
+                              float(np.max(change)),flush=True)
+                    # Repeat only if the platform offers a distinct vector-math
+                    # dispatch for the same FP64 kernels. Do not relax equality.
+                    if not disabled and 'AVX512F' in features:
+                        os.environ['NPY_DISABLE_CPU_FEATURES']=','.join(k for k in features if k.startswith('AVX512'))
+                        print('DISPATCH_CONTROL',os.environ['NPY_DISABLE_CPU_FEATURES'],flush=True)
+                        os.execv(sys.executable,[sys.executable,'-u','-m',__spec__.name])
+                    raise ValueError('recorded molecular boundary does not reproduce vertical voltages')
                 baseline=trace[:,len(rec):].copy()
             elif not np.array_equal(trace[:,len(rec):],baseline):
                 raise ValueError(('L2 source changed',arm,tag))
