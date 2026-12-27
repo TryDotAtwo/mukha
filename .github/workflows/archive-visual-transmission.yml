@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column, cable]
         default: transmission
   push:
     branches: [main]
@@ -36,6 +36,7 @@ on:
       - 'remote_work/flight_vertical_20261226/relay_manifest.json'
       - 'remote_work/flight_vertical_20261226/gain_manifest.json'
       - 'remote_work/flight_vertical_20261226/column_manifest.json'
+      - 'remote_work/flight_vertical_20261226/cable_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -134,7 +135,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/column_manifest.json'; then
             DATASET=column
           fi
-          if [[ "$DATASET" == column ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/cable_manifest.json'; then
+            DATASET=cable
+          fi
+          if [[ "$DATASET" == cable ]]; then
+            echo 'ZIP_NAME=visual-cable.zip' >> "$GITHUB_ENV"
+            echo 'TAG=visual-cable-20261227' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=cable_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · T5 input sites, local conductance and somatic voltage' >> "$GITHUB_ENV"
+            echo 'NOTES=Diagnostic T5 waveforms, derived anatomy and voltage summaries. [Results](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/CABLE_RESULT.md) · [Attribution](https://github.com/TryDotAtwo/mukha/blob/main/THIRD_PARTY.md). Janelia FlyEM CC BY 4.0, adapted Eyemap Archive by Arthur Zhao / Reiser Lab CC BY-SA 4.0. Measurements by Gruntman, Romani and Reiser (2019).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == column ]]; then
             echo 'ZIP_NAME=visual-columns.zip' >> "$GITHUB_ENV"
             echo 'TAG=visual-columns-20261227' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
@@ -375,6 +386,11 @@ jobs:
         run: |
           python -m pip install --quiet matplotlib==3.10.0
           python remote_work/flight_vertical_20261226/plot_column.py "$ZIP_NAME"
+      - name: Plot cable observations from the frozen package
+        if: env.MANIFEST == 'cable_manifest.json'
+        run: |
+          python -m pip install --quiet matplotlib==3.10.0
+          python remote_work/flight_vertical_20261226/plot_cable.py "$ZIP_NAME"
       - name: Publish generated data on GitHub and read back the public asset
         env:
           GH_TOKEN: ${{ github.token }}

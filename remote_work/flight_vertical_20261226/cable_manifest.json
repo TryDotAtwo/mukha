@@ -1,0 +1,100 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Conditional motion response decomposition, targeted T5 anatomy and voltage, axial conductance limits. Includes the unreproduced named row and its completion from omitted Tm3 sources.",
+  "parent": {
+    "url": "https://github.com/TryDotAtwo/mukha/releases/download/visual-columns-20261227/visual-columns.zip",
+    "sha256": "eee8e8b3a3048213e241291301d0068b24bffe530da88f05d57c03aa958096c5"
+  },
+  "sources": {
+    "morphology": "https://male-cns.janelia.org/download/",
+    "segmentation": "https://storage.googleapis.com/flyem-male-cns/v1.0/segmentation/",
+    "passive_parameters": "https://github.com/groschner-lab/ion_channels/blob/c15c9963de9546de8d5f4da1f323fbe13c03abfa/notebooks/fig5/01_generate_data_three_arm_model_new_params.ipynb",
+    "T5_somatic": "https://github.com/reiserlab/T5ConductanceModel/tree/fe52053dda84d49a124e6c1f141dd461eba9630c"
+  },
+  "attribution": "Generated graph and cable summaries. No segmentation arrays, meshes or original SWC files. Original data remain with Janelia FlyEM. Direction response derivatives use Eyemap Archive data by Arthur Zhao / Reiser Lab, CC BY-SA 4.0. Male CNS by Janelia FlyEM, CC BY 4.0. Complement summaries derived from Gruntman, Romani & Reiser 2019 eLife.50706. No upstream traces or code copied.",
+  "members": {
+    "vertical-power": [
+      "power.json",
+      "power.npz"
+    ],
+    "vertical-sites": [
+      "sites.json",
+      "sites.npz"
+    ],
+    "vertical-ports": [
+      "port.json",
+      "port.npz"
+    ],
+    "vertical-completion": [
+      "completed.json",
+      "completed.npz"
+    ],
+    "vertical-sections": [
+      "sections.json"
+    ],
+    "vertical-slab": [
+      "slab.json"
+    ],
+    "t5-complement": [
+      "complement.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "vertical-power",
+      "run": 52142691734,
+      "job": 161235096206,
+      "id": 17989675426,
+      "digest": "sha256:1cd4eca3da0b921a1578edc947b395e9d033f63e392de345d8c587f6230c427f",
+      "commit": "901c6e5cca014f258380372a310ca6387f0fe3cf"
+    },
+    {
+      "name": "vertical-sites",
+      "run": 52143356890,
+      "job": 161237224166,
+      "id": 17988933281,
+      "digest": "sha256:cc70d3b10558adf85db683f9c4eaefc5f9ffec3d3a925327d0936503ce39f299",
+      "commit": "7a6ed93ec639c9a2bbe4fddf0f084caa16b22bd4"
+    },
+    {
+      "name": "vertical-ports",
+      "run": 52143863885,
+      "job": 161238840083,
+      "id": 17990135444,
+      "digest": "sha256:8c954dea186d6cedc95ba39195206b4114251da4148549ee9c366f8bf33ac187",
+      "commit": "067ca861a755c071395df1cd7014f6998c941575"
+    },
+    {
+      "name": "vertical-completion",
+      "run": 52144183435,
+      "job": 161239826126,
+      "id": 17990110586,
+      "digest": "sha256:a764df5345c2e58eae1a49cd725014be17d04fa785848e08a15477bac813e5b6",
+      "commit": "0eda8314c6f47d929a83923b3433b0bccb1e5ba3"
+    },
+    {
+      "name": "vertical-sections",
+      "run": 52144343902,
+      "job": 161240331244,
+      "id": 17989722740,
+      "digest": "sha256:b70413e74a8b3741a144442ab99ea335ff5d8b035623245b1db7d954668f610f",
+      "commit": "4d9c0921bf911240d3f6635bab1dbe72f1d08268"
+    },
+    {
+      "name": "vertical-slab",
+      "run": 52144915623,
+      "job": 161242163779,
+      "id": 17990108119,
+      "digest": "sha256:ef93e8751d1bb7352476f3fa8a9376849050140f07a175522bc48488bcb3c6d8",
+      "commit": "cfac45d01962df927051b9b14bdeb192a2c77095"
+    },
+    {
+      "name": "t5-complement",
+      "run": 52145364430,
+      "job": 161243623889,
+      "id": 17990256436,
+      "digest": "sha256:afaa4f8b84d47ba0bc8e6cc801e18f75d35f86060e62aa57eda042881eb048a8",
+      "commit": "7d87d487eb1234f89aa745b9bd6479ba6184580c"
+    }
+  ]
+}

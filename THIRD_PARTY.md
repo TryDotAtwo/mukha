@@ -23,3 +23,16 @@ The continuous column camera pairs those directions with the lens centres
 in the [Reiser Lab microCT analysis](https://github.com/reiserlab/eyemap_T4/blob/99d2a43123db636cedb55af9ff31a59657e7d17e/proc_uCT.R#L139-L151).
 The source RData and cockpit meshes remain separate inputs. The optical
 analysis is described in [COLUMNS_RESULT](remote_work/flight_vertical_20261226/COLUMNS_RESULT.md).
+
+## Targeted T5 anatomy and recorded voltage
+
+The Male CNS v1.0 anatomy, SWC and 8 nm segmentation are provided by Janelia
+FlyEM under [CC BY 4.0](https://male-cns.janelia.org/download/). Derived work
+includes synapse placement, path statistics, response calculations and local
+conductance bounds. Original label volumes are not redistributed.
+The [T5 data](https://github.com/reiserlab/T5ConductanceModel/tree/fe52053dda84d49a124e6c1f141dd461eba9630c)
+are from [Gruntman, Romani and Reiser (2019)](https://doi.org/10.7554/eLife.50706).
+The analysis reads the measured MAT vectors, implements its own complementary-phase
+comparison and distributes numerical summaries. No original MATLAB code or raw
+voltage files are included. The [Vieira and Deistler model](https://github.com/groschner-lab/ion_channels)
+provided the passive reference parameters. See [analysis and limitations](remote_work/flight_vertical_20261226/CABLE_RESULT.md).

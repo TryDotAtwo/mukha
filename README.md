@@ -13,6 +13,10 @@ the biological and causal checks.
 
 ## Physiological inference
 
+[T5 anatomy and somatic recordings](remote_work/flight_vertical_20261226/CABLE_RESULT.md) · [Conductance bounds](https://github.com/TryDotAtwo/mukha/releases/download/visual-cable-20261227/visual.png) · [Phase test](https://github.com/TryDotAtwo/mukha/releases/download/visual-cable-20261227/response.png)
+
+Fine label geometry rules out a uniform scaling of the coarse T5 shaft estimates in the targeted sample. Complementary phases expose a directional voltage signal in recordings. The whole-cell origin of this contrast remains open.
+
 [Paired photon and direction results](remote_work/flight_vertical_20261226/COLUMNS_RESULT.md) · [Public archive](https://github.com/TryDotAtwo/mukha/releases/tag/visual-columns-20261227) · [Measurements](https://github.com/TryDotAtwo/mukha/releases/download/visual-columns-20261227/visual.png)
 
 The continuous column camera now drives molecular absorption on the physical pitch rig. Both T4 and T5 contribute to the VS difference. The current bilateral model fails the expected direction in right T5c and T5d for the 25°/1 Hz test. No motor spike was observed in these 40 ms windows.
