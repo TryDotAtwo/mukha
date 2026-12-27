@@ -1,0 +1,105 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Independent optical input, conditional molecular calculations, single-source transmission, membrane and selected response diagnostics. No physiological or flight acceptance.",
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/FlyBrainLab/VisTrans/tree/ba096778d4bd895a0e0fab02b9c519c5941bc82b",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4323538/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2151524/",
+    "https://www.frontiersin.org/journals/neural-circuits/articles/10.3389/fncir.2016.00019/full",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6733542/",
+    "https://github.com/JuusolaLab/SK_Slo_Paper/tree/a207530b6ad7377d63a779f2842ffce7f6f1c5c4"
+  ],
+  "attribution": "MaleCNS v1.0, FlyEM at HHMI Janelia. VisTrans reaction law from FlyBrainLab. Randall et al., Zheng et al., Dau et al., and Li et al. for experimental comparisons. Only project-generated observations, estimates and scores. No author recordings, software or artwork bundled.",
+  "members": {
+    "absorbed-light": [
+      "before.json",
+      "during.json",
+      "response.npz",
+      "result.json"
+    ],
+    "molecular-ray": [
+      "single.npz",
+      "single.json"
+    ],
+    "bright-response": [
+      "bright.npz",
+      "bright.json"
+    ],
+    "dark-constraint": [
+      "bounds.json",
+      "bounds.npz",
+      "forward.json",
+      "prediction.npz"
+    ],
+    "tonic-coupled": [
+      "tonic_flash.json",
+      "tonic_flash.npz"
+    ],
+    "li-transfer": [
+      "channels.json",
+      "li_prediction.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "absorbed-light",
+      "run": 52121227035,
+      "job": 161166336476,
+      "id": 17980024315,
+      "digest": "sha256:5915caf5a28ddf7ce5282031577328e12e4b582008a6302a6dfe3777ec96cd7d",
+      "commit": "83dfd28b3d9dc97447088832d3532619582bdc47"
+    },
+    {
+      "name": "molecular-ray",
+      "run": 52122296343,
+      "job": 161169731971,
+      "id": 17981146912,
+      "digest": "sha256:7e5a1eead8da65dc4e0491fb644daa75baa90758637a0e2d5289c9626ad3c283",
+      "commit": "20f0c84c6b68704faf28116142393d030235925e"
+    },
+    {
+      "name": "bright-response",
+      "run": 52122794104,
+      "job": 161171341045,
+      "id": 17981152218,
+      "digest": "sha256:d1dca98ec6c71139d00330fcf99d307f51a7a79fefb58636e8fe7c376f59b163",
+      "commit": "e1cc43b6b5a595df134e67acffeded89eef25a0a"
+    },
+    {
+      "name": "dark-constraint",
+      "run": 52123887839,
+      "job": 161174806557,
+      "id": 17981248510,
+      "digest": "sha256:57b61c4a275a1a7d9b7a2171029e35459257ff4cfaf4f669c520b841b0d1bf20",
+      "commit": "f98703d94d25e1f081cef96435dee2c401c8bfe6"
+    },
+    {
+      "name": "tonic-coupled",
+      "run": 52124401819,
+      "job": 161176471984,
+      "id": 17981702648,
+      "digest": "sha256:9a55453ba3c6908b0f2ad1d508c1c32b92cf0c6f1744ad1ec8cc3b91a3214ab8",
+      "commit": "be6a18497a225afc6339b1c0081bef00f125801b"
+    },
+    {
+      "name": "li-transfer",
+      "run": 52124401819,
+      "job": 161176472320,
+      "id": 17982530637,
+      "digest": "sha256:4a488057920c8f4636a97e8f0de0244c0d7177d28588e3edb82a78d689b0b855",
+      "commit": "be6a18497a225afc6339b1c0081bef00f125801b"
+    }
+  ],
+  "observations": {
+    "first_voltage_run": 52122061893,
+    "first_voltage_all_targets_on_requested_tick": false,
+    "one_tm3_first_visible_delay_ticks": 1,
+    "held_conductance_has_no_time_modulation_by_itself": true,
+    "rate_to_first_order_two_hops_diagnostic": true,
+    "membrane_control_beats_zero_modulation": false,
+    "mutant_columns_improving_both": 0,
+    "mutant_columns": 39,
+    "biological_acceptance": false
+  }
+}

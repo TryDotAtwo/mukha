@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular]
         default: transmission
   push:
     branches: [main]
@@ -30,6 +30,7 @@ on:
       - 'remote_work/flight_vertical_20261226/physiology_manifest.json'
       - 'remote_work/flight_vertical_20261226/eyes_manifest.json'
       - 'remote_work/flight_vertical_20261226/dark_manifest.json'
+      - 'remote_work/flight_vertical_20261226/molecular_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -110,7 +111,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/dark_manifest.json'; then
             DATASET=dark
           fi
-          if [[ "$DATASET" == dark ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/molecular_manifest.json'; then
+            DATASET=molecular
+          fi
+          if [[ "$DATASET" == molecular ]]; then
+            echo 'ZIP_NAME=molecular-ray.zip' >> "$GITHUB_ENV"
+            echo 'TAG=molecular-ray-20261227' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=molecular_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=Molecular light, the registered relay and a conditional membrane test' >> "$GITHUB_ENV"
+            echo 'NOTES=[Single ray](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/MOLECULAR_RAY.md) · [Bright pulse](https://github.com/TryDotAtwo/mukha/blob/main/docs/BRIGHT_RESPONSE.md) · [WT](https://github.com/TryDotAtwo/mukha/blob/main/docs/WT_TRANSFER.md) · [Genotype test](https://github.com/TryDotAtwo/mukha/blob/main/docs/LI_CHANNEL_TRANSFER.md). Simulated traces, checkpoints and comparison errors. Includes a failed first-voltage criterion. No physiological acceptance.' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == dark ]]; then
             echo 'ZIP_NAME=relay-physiology.zip' >> "$GITHUB_ENV"
             echo 'TAG=relay-physiology-20261227' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
@@ -279,6 +290,11 @@ jobs:
         run: |
           python -m pip install --quiet matplotlib==3.10.0
           python remote_work/flight_vertical_20261226/plot_dark.py "$ZIP_NAME"
+      - name: Plot molecular observations from the frozen package
+        if: env.MANIFEST == 'molecular_manifest.json'
+        run: |
+          python -m pip install --quiet matplotlib==3.10.0
+          python remote_work/flight_vertical_20261226/plot_molecular.py "$ZIP_NAME"
       - name: Publish generated data on GitHub and read back the public asset
         env:
           GH_TOKEN: ${{ github.token }}

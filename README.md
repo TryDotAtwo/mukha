@@ -13,6 +13,10 @@ the biological and causal checks.
 
 ## Physiological inference
 
+[Optical chemistry](docs/ABSORBED_LIGHT.md) · [One registered ray in MaleCNS](remote_work/flight_vertical_20261226/MOLECULAR_RAY.md) · [WT and mutant transfer](docs/LI_CHANNEL_TRANSFER.md) · [Machine-readable results](https://github.com/TryDotAtwo/mukha/releases/tag/molecular-ray-20261227) · [Plot](https://github.com/TryDotAtwo/mukha/releases/download/molecular-ray-20261227/visual.png)
+
+The opt-in CPU receptor now separates input arrivals from molecular reaction hazards. A diagnostic ray reached the L1, L2, Mi1 and Tm3 cells through the published anatomy. One Tm3 voltage appeared one tick late due to rounding. The [bright-flash amplitude](docs/BRIGHT_RESPONSE.md) is strongly dependent on the dark voltage. A tonic input brought the peak into the typical range but failed the [naturalistic time-course comparison](docs/WT_TRANSFER.md). The native CUDA path remains separate.
+
 [Current-step observation](remote_work/flight_vertical_20261226/IMPEDANCE.md) · [Molecular response](docs/QUANTUM_CLAMP.md) · [Data](https://github.com/TryDotAtwo/mukha/releases/tag/relay-physiology-20261227) · [Plot](https://github.com/TryDotAtwo/mukha/releases/download/relay-physiology-20261227/visual.png)
 
 The historical photoreceptor code changes the effective photon hazard with molecular state. A single G protein can produce a current, but the event cannot arise spontaneously in that model after a dark reset. The published relay, input calibration and biological flight claims remain separate.

@@ -11,3 +11,21 @@ Use the same VisTrans membrane for the whole comparison, with no external input 
 Compare the group-anchored and isolated membrane on each column, using mean absolute error in mV for level and time course together, and mean absolute error after subtraction of each trace's mean to isolate modulation. Report mean bias, standard deviations, correlation at zero lag and errors relative to a constant resting voltage. A claim of general improvement on this file requires reducing both errors on every column. If either metric or the direction differs by column preserve the ambiguity. Compare current and conductance by the same rule. Report the authors' initial voltage (−65 mV) as a sensitivity at identical background choices, initializing gates at that voltage. No waveform from the inverse dynamic clamp can count as a prediction.
 
 Only the authors' digital current/voltage time convention is being tested. The full optical repeat, adaptation prehistory, preparation-specific bandwidth, animal identities, physiological feedback and absolute calibration of the model LIC are unresolved. No accepted graph or flight path is changed.
+
+## Observations
+
+[Forward run, f98703d](https://github.com/TryDotAtwo/mukha/actions/runs/52123887839/job/161174806557) · [Code at measurement](https://github.com/TryDotAtwo/mukha/blob/f98703d94d25e1f081cef96435dee2c401c8bfe6/reference/wt_transfer.py)
+
+The current matrix was 2,000 × 20. The WT response matrix was 1,000 × 6. The latter contains six selected column means, without independent animal identifiers. The table averages error over the six columns using equal weights. The last two columns restart the alternative backgrounds from the same −65 mV.
+
+| VisTrans background | MAE, mV | Centered MAE, mV | Mean zero-lag r | Shared initial MAE | Shared initial centered MAE |
+|---|---:|---:|---:|---:|---:|
+| Isolated | 16.832 | 10.883 | 0.801 | 16.798 | 10.832 |
+| Added current | 16.177 | 8.932 | 0.766 | 16.199 | 8.946 |
+| Added conductance | 15.695 | 8.879 | 0.774 | 15.716 | 8.895 |
+
+The tonic background improved both error measures in all six columns compared to either alternative at both starts. **All three lose to zero modulation** on centered error in every column. For a constant prediction, centered MAE equals the observation's mean absolute deviation, at most its population standard deviation. Those standard deviations are 4.018–6.553 mV. Even the smallest centered model error is 8.334 mV. The correlations alone were misleading. Centering is a waveform diagnostic, not a way of providing future offsets to the simulated controller.
+
+A different set of potassium conductances is tested [separately](LI_CHANNEL_TRANSFER.md). No performance here establishes that a measured receptor generated the supplied LIC or that the cause of the residual is synaptic feedback.
+
+[Данные и снимки](https://github.com/TryDotAtwo/mukha/releases/tag/molecular-ray-20261227) · [Графики](https://github.com/TryDotAtwo/mukha/releases/download/molecular-ray-20261227/visual.png)

@@ -11,3 +11,21 @@ For the membrane step write K for the sum of open potassium conductances, G for 
 For every grid phase, filter the pointwise lower and upper envelopes with the signed weights of the same Bessel observation. Apply the lower voltage wherever the impulse weight is positive, the upper voltage otherwise. Include the dark baseline separately. The bound is numerical for the sampled model. If the lowest possible peak at the most depolarized endpoint exceeds 60 mV at every sampled phase, the entire corresponding interval of shifts is insufficient in this conditional family. Otherwise leave the interval unresolved. The 60 mV here is the top of Randall's typical selected-cell range only.
 
 In parallel, for each proposed resting voltage, use the actual stationary K and chloride currents. Report the tonic current required at that voltage, instantaneous and stationary differential input resistances and the additional conductance needed to match the Li group resistance under a DC interpretation. Voltage and current alone give a continuum of pairs (conductance, reversal). If the two group means are interpreted as one DC operating point, solve the two equations for the required pair and compare to an explicitly hypothetical −5 mV reversal in the author WT example. The experimental step, neuronal feedback and gating kinetics may invalidate the DC assumption. These calculations are for discrimination, not a new graph profile.
+
+## Results
+
+[Calculation](https://github.com/TryDotAtwo/mukha/blob/f98703d94d25e1f081cef96435dee2c401c8bfe6/reference/dark_conductance.py) · [Run](https://github.com/TryDotAtwo/mukha/actions/runs/52123887839/job/161174806557)
+
+The potassium ceiling is 5.55661 mS/cm². The minimum discrete multiplier on this channel history is 0.33029. Reconstructing the original Bessel output using the triangular basis differed by at most 5.69·10⁻¹⁴ mV. The raw lower envelope reaches −1.76379 mV.
+
+| Conditional dark voltage | Lower bound on raw peak, mV from dark | Filtered lower bound across phases, mV |
+|---|---:|---:|
+| Isolated plus 15 mV | 65.229 | 65.213 |
+| Isolated plus 20 mV | 60.229 | 60.213 |
+| −57.2 mV | 55.436 | 55.421 |
+
+At fixed openings and with the stated inward-current condition, even the most depolarized endpoint of each temperature-based comparison exceeds the upper selected-cell scale. The second margin (~0.21 mV) is too small to treat as a biological exclusion given the approximate source values. The Li mean permits a lower envelope below 60 mV. The [coupled check](LI_CHANNEL_TRANSFER.md) explicitly allows changing openings and a current reversal, outside this bound.
+
+At −57.2 mV the dark steady membrane requires 85.5565 pA of depolarizing input. Its intrinsic instantaneous and DC slopes are 3.264 and 4.944 nS. The additional 1.639 nS at −5 mV gives 151.9 MΩ in the DC limit, or 204.0 MΩ with gates frozen. A current source at the same voltage gives 202.3 MΩ at DC. The original isolated resting equilibrium is close to −81.993 mV with a stationary resistance of 554.3 MΩ. The 124.8 MΩ group mean taken literally as a DC constraint would instead require an additional 3.069 nS with reversal −29.323 mV. That inversion is not a measurement of a specific synapse, and it does not license assigning this value to the graph.
+
+[Данные и снимки](https://github.com/TryDotAtwo/mukha/releases/tag/molecular-ray-20261227) · [Графики](https://github.com/TryDotAtwo/mukha/releases/download/molecular-ray-20261227/visual.png)

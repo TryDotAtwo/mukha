@@ -11,3 +11,22 @@ Initialize *all* cells at the published −65 mV with gates at equilibrium for t
 For every mutant separately, compare the genotype-specific prediction to its WT counterpart with exactly the same input and background. Count improvements of both ordinary MAE and mean-subtracted MAE in the same column. A shared genotype rule would have to improve both in every held-out column and beat zero modulation on centered MAE. Report failures directly. Record signed mean bias, standard deviations, correlation at zero lag and mean absolute errors. Check whether each predicted dark voltage moves in the direction in Fig. 4D as a separate sign observation. The dark measurements are not numerical holdouts. If gains disagree across columns or genotypes, retain the result as a membrane sensitivity test only. Do not change the active graph.
 
 Separately close the open conditional test in [the bright-pulse bound](RETINAL_FEEDBACK_BOUND.md). With all other physical and numerical settings frozen, change only the background in VisTrans. Use the same dark chemical population, illumination and initial random streams as the bright-pulse parent. Put membrane gates and slow feedback at the Li WT equilibrium. Include the voltage-dependent tonic conductance at each substep, including its sign change above −5 mV. Recompute channel openings with the changing calcium and adaptation. This is not a voltage translation or a reuse of the opening history. If the peak comes into the 40–60 mV scale, retain any failure on the independent naturalistic waveform. One saturating pulse cannot validate a tonic-feedback model.
+
+## Observations
+
+[Forward channel test](https://github.com/TryDotAtwo/mukha/actions/runs/52124401819/job/161176472320) · [Code](../../reference/li_channels.py) · [Live coupled pulse](https://github.com/TryDotAtwo/mukha/actions/runs/52124401819/job/161176471984) · [Code](../../reference/tonic_flash.py)
+
+At an additional 8.715 nS common to the Table 1 cells the predicted equilibrium voltages (WT, dSK−, dSlo−, double) are −57.200, −55.781, −55.981, −56.696 mV. The WT value is imposed by the calibration. The corresponding measured mutant means in Fig. 4D are −46.1, −47.0 and −43.9 mV. The shifts are in the observed direction but much smaller. Without added conductance all four equilibria are −85 mV.
+
+| Response set | Selected columns | MAE, mV | Centered MAE, mV | Zero modulation, mV | Simulated SD, mV | Mean column SD, mV |
+|---|---:|---:|---:|---:|---:|---:|
+| WT | 6 | 16.659 | 8.007 | 4.526 | 14.496 | 5.522 |
+| dSK− | 10 | 13.274 | 8.501 | 5.184 | 15.758 | 6.349 |
+| dSlo− | 23 | 13.526 | 8.051 | 4.933 | 14.980 | 6.019 |
+| Double | 6 | 11.246 | 8.417 | 4.300 | 14.447 | 5.146 |
+
+**0/39** mutant response columns improved both error metrics with the genotype-specific coefficients over their WT counterpart. All 45 columns had larger centered error than zero modulation. The absence of added conductance also failed both comparisons. This excludes the tested open-loop transfer as an adequate predictor under these inputs. It does not refute the authors' inverse calculation or identify a unique cause of the residual. In particular neither an independently observed LIC nor a measured synaptic input waveform was supplied.
+
+**Separate VisTrans pulse.** Using 1.639 nS for the VisTrans equilibrium, with the same 99,758 optical events, the number of open channels differed from the isolated calculation on 4,070 ticks. The maximum was 504,134. Peak voltage reached −0.8282 mV, very near the isolated −0.8099 mV. Its displacement from dark decreased from 81.1826 to 56.3718 mV. After filtering the new peak was 56.3716–56.3717 mV, inside the typical selected-cell scale. The 24.79 mV shift in starting voltage accounts for nearly all the 24.81 mV change in amplitude. It would be misleading to select this background on the pulse alone because the same background failed the [naturalistic waveform check](WT_TRANSFER.md). No fitted waveform was put into a controller.
+
+[Данные и снимки](https://github.com/TryDotAtwo/mukha/releases/tag/molecular-ray-20261227) · [Графики](https://github.com/TryDotAtwo/mukha/releases/download/molecular-ray-20261227/visual.png)
