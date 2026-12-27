@@ -1,4 +1,4 @@
-name: Localize drift using the physical call boundaries and conditional ISA control
+name: Test the aligned replay with an explicit monotone clock on the receptor boundary
 on:
   workflow_dispatch:
   push:

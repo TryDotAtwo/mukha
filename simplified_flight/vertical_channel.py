@@ -24,6 +24,7 @@ class Boundary:
     identity='diagnostic-only-recorded-column-boundary'
     def __init__(self,rows):
         self.rows=rows
+        self.next=0
 
     def bind(self,top):
         if tuple(top.ids[self.rows])!=top.l2_return[0]:raise ValueError('wrong cells')
@@ -32,10 +33,12 @@ class Boundary:
         return mask
 
     def check(self,t,drive,light):
-        if t!=0 or drive.any() or light.shape!=(len(drive),len(self.rows)):
+        if t!=self.next or drive.any() or light.shape!=(len(drive),len(self.rows)):
             raise ValueError('recorded optically driven history only')
 
     def advance(self,t,sample,v):
+        if t!=self.next:raise ValueError('non-contiguous receptor history')
+        self.next+=1
         self.sample=sample
         v[self.rows]=sample
 
@@ -56,13 +59,6 @@ class Hold:
 
 
 def run():
-    import os,sys
-    from numpy._core._multiarray_umath import __cpu_features__
-    start=perf_counter()
-    disabled=os.getenv('NPY_DISABLE_CPU_FEATURES','')
-    features=[k for k,v in __cpu_features__.items() if v]
-    dispatch=np.lib.introspect.opt_func_info(func_name="tanh|expm1|exp",signature="float64")
-    print('HOST',features,disabled,dispatch,flush=True)
     root,out=Path('resources'),Path('vertical')
     root.mkdir(exist_ok=True)
     out.mkdir(exist_ok=True)
@@ -87,6 +83,19 @@ def run():
     if len(set(cells))!=len(cells) or not np.isin(cells,ids).all():raise ValueError('R observations')
     graph=Topology(a,paths,view,labels,on_path='relay',l2_return_to=cells,
                    relay_offsets_mv=offset,vertical='bilateral')
+    compare(out,par,a,graph,units,cells,ids,types,history,standalone=True)
+
+
+def compare(out,par,a,graph,units,cells,ids,types,history,*,standalone=False):
+    """Attribution only after exact replay of the corresponding intact observation."""
+    if any(q['events'] for q in par['arms'].values()):raise ValueError('not a silent point history')
+    import os,sys
+    from numpy._core._multiarray_umath import __cpu_features__
+    start=perf_counter()
+    disabled=os.getenv('NPY_DISABLE_CPU_FEATURES','')
+    features=[k for k,v in __cpu_features__.items() if v]
+    dispatch=np.lib.introspect.opt_func_info(func_name="tanh|expm1|exp",signature="float64")
+    print('HOST',features,disabled,dispatch,flush=True)
     if graph.owned!=par['graded_pairs'] or not set(ON+OFF)<=set(graph.roles):
         raise ValueError('different owners')
     ri=np.array([a.lookup[b] for b in cells])
@@ -128,7 +137,7 @@ def run():
                               float(np.max(change)),flush=True)
                     # Repeat only if the platform offers a distinct vector-math
                     # dispatch for the same FP64 kernels. Do not relax equality.
-                    if not disabled and 'AVX512F' in features:
+                    if standalone and not disabled and 'AVX512F' in features:
                         os.environ['NPY_DISABLE_CPU_FEATURES']=','.join(k for k in features if k.startswith('AVX512'))
                         print('DISPATCH_CONTROL',os.environ['NPY_DISABLE_CPU_FEATURES'],flush=True)
                         os.execv(sys.executable,[sys.executable,'-u','-m',__spec__.name])
