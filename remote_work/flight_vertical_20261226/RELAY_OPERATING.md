@@ -30,3 +30,24 @@ The last OFF sample also satisfies the two component tests. The opposite endpoin
 Keep the old profile as the default. Add one explicit conditional release option to the current full graph with fixed voltage offsets for each transmitter cohort. Use the first sample of the ON recording, the operating point that motivated the question. Give each measured trace equal weight. Apply the cohort average after the sigmoid at every live source voltage, retaining source identity, tonic level, target order, delayed history and original kinetics. This is the more demanding of the two ON-first comparisons and retains the measured dispersion. The source values specify only a distribution at initialization. Neither subsequent frames of the experimental voltage trace nor target voltages are injected. Do not select between variants after observing the result.
 
 Repeat the archived dark trajectory and fork the same weak pulse and no-light control from one active checkpoint. Record any mismatch in light, channels, L2 voltage, return conductance or receptor voltage. Compare the recurrent voltage norms, spikes and the range of paired voltage differences over all cells per readout, indexed from zero at the fork. In particular, a reduction of spontaneous amplification accompanied by loss of downstream drive is insufficient for a flight demonstration. Firing anywhere in darkness is not itself a failure. The only new claim is about the conditional release law on the finite test.
+
+## Finite result
+
+[Full signed CPU job](https://github.com/TryDotAtwo/mukha/actions/runs/52134655222/job/161209290536) · [live run](../../simplified_flight/relay_live.py) · [optional law](../../simplified_flight/lamina_ort.py). With `relay_offsets_mv` the 3,827 Mi1 and Tm3 bodies each see their own simulated voltage displacement at a discrete distribution of release offsets. There is no tuning to this graph or reassignment of contacts. The profile represents a population average at each source. It does not resolve cell-specific release properties. The electrode-to-terminal mapping remains unmeasured.
+
+Both local comparison ratios remain below unity. The 500 ms dark history now gives zero point emissions and peak norm 0.15574 mV in the active component, versus 13 emissions and 18.82777 mV at the old midpoint. The other side remains at rest. Asynchronous molecular activation continues, so monotone decrease during the ongoing dark input is not implied. All receptor and L2 fields compared to the archive, including photon counts, match.
+
+During the 42.3 ms following the split, the pulse and sham each give zero spikes. Extrema below are over all bodies of each label and times in the observation, with the post-tick voltage in the light branch minus its counterpart in the dark branch. Initial differences are at floating-point resolution.
+
+| Readout | First relative tick | Max absolute ΔV, mV |
+|---|---:|---:|
+| L1 | 76 | 0.302825 |
+| L2 | 76 | 0.327474 |
+| Mi1 | 95 | 0.193942 |
+| Tm3 | 95 | 0.072025 |
+| T4 | 124 | 0.001570 |
+| T5 | 128 | 0.000055 |
+| VS | 175 | 0.000000244 |
+| Decoded motors, monitored PPL and descending readouts | none | 0 |
+
+This establishes a finite graded response in the implementation. The reduction in spontaneous amplification could conceal loss of useful output and is not grounds to make this the production profile. The [first-spike bound](RELAY_ENVELOPE.md) asks about changing illumination without changing the model.
