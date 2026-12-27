@@ -13,6 +13,10 @@ the biological and causal checks.
 
 ## Physiological inference
 
+[First molecular cockpit frames](remote_work/flight_vertical_20261226/PITCH_MOLECULAR.md) · [Field stimulus](remote_work/flight_vertical_20261226/FIELD_MOLECULAR.md) · [Initiation bound](remote_work/flight_vertical_20261226/RELAY_ENVELOPE.md) · [Seven generated datasets](https://github.com/TryDotAtwo/mukha/releases/tag/visual-gain-20261227) · [Cockpit readout](https://github.com/TryDotAtwo/mukha/releases/download/visual-gain-20261227/response.png)
+
+The eye-to-pilot connection ran at both tilts. No motor spike was observed over the first 40 ms. The small movement at negative tilt was passive.
+
 [Full graph in darkness](remote_work/flight_vertical_20261226/INTRINSIC_FULL.md) · [Independent electrical transfer](docs/TEMPORAL_TRANSFER.md) · [Archive](https://github.com/TryDotAtwo/mukha/releases/tag/dark-relay-20261227) · [Plot](https://github.com/TryDotAtwo/mukha/releases/download/dark-relay-20261227/visual.png)
 
 A molecular disturbance recruits a growing response in one recurrent visual group even after holding the subsequent receptor outputs at their resting level. The trial has five active molecular receptors. Separate simulations match the three published artificial displays of the Borst model but miss the absolute response to current. No network parameters have been tuned to hide the growth.

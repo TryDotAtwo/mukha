@@ -1,0 +1,102 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Isolate the recurrent response, compare independent electrical measurements, and trace real eye exposures through molecular populations to six motor readouts.",
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8891015/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3628032/",
+    "https://github.com/gizemozd/FlyMimic/tree/9ea1131626cd76f7203b74076ef8f0e9cab30bef",
+    "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081"
+  ],
+  "related": [
+    "https://github.com/TryDotAtwo/mukha/releases/tag/dark-relay-20261227"
+  ],
+  "attribution": "Project-generated responses, rendering, summary statistics and diagnostics. Janelia MaleCNS. Optical registration with artxz/eyemap-archive CC BY-SA 4.0. No author source files, underlying recordings or meshes.",
+  "members": {
+    "relay-causal": [
+      "circuit.npz",
+      "circuit.json"
+    ],
+    "t4-limit": [
+      "limit.json"
+    ],
+    "relay-operating": [
+      "operating.json",
+      "operating.npz"
+    ],
+    "relay-live": [
+      "conditional.npz",
+      "conditional.json"
+    ],
+    "relay-envelope": [
+      "envelope.npz",
+      "envelope.json"
+    ],
+    "field-molecular": [
+      "field.npz",
+      "field.json"
+    ],
+    "cockpit-molecular": [
+      "cockpit.npz",
+      "cockpit.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "relay-causal",
+      "run": 52132803470,
+      "job": 161203377529,
+      "id": 17984767998,
+      "digest": "sha256:327d8edb863b5d2e313b8038049b04c4efb14e7ee9db95a5a83e14c85bc22cee",
+      "commit": "97d67182ab7033c25796c11164e0f9918945a482"
+    },
+    {
+      "name": "t4-limit",
+      "run": 52133677892,
+      "job": 161206187023,
+      "id": 17985573659,
+      "digest": "sha256:d2146fb0cb93a8fb0619d4880958f8be2a84b13799d18f16216a453ebcf81699",
+      "commit": "86e4d146f856d666c9c82c17434c1367e0cfc9c1"
+    },
+    {
+      "name": "relay-operating",
+      "run": 52134051225,
+      "job": 161207410014,
+      "id": 17986330087,
+      "digest": "sha256:384eea2978a2a72221cb033e21649b64ed70ab106be169cc9c63974878a914d1",
+      "commit": "0aed2a07031e3dde6f9e6516c12cb4c35fe7182b"
+    },
+    {
+      "name": "relay-live",
+      "run": 52134655222,
+      "job": 161209290536,
+      "id": 17985542922,
+      "digest": "sha256:3be1c83e261e8f59c26c1174632808eaa598e31234e092787c3aae492682bc76",
+      "commit": "714b7da9d5a62266e2216d6c4a5a234857571bfe"
+    },
+    {
+      "name": "relay-envelope",
+      "run": 52135344672,
+      "job": 161211514387,
+      "id": 17986062589,
+      "digest": "sha256:8810cf7a441771b180a7e56ffa04b42eb8b73d5c2a5ef05af4aa9441dd4a02de",
+      "commit": "3f779827a73ba111c31d13ebcab86557090a2405"
+    },
+    {
+      "name": "field-molecular",
+      "run": 52135998266,
+      "job": 161213625236,
+      "id": 17987330969,
+      "digest": "sha256:89c312b36ffbbcf3a6ea31996ccc3eddfda675f097749e5135f72fecd92a3015",
+      "commit": "d81669871f1b6d0c2c4539b3897c4800b15bb2a9"
+    },
+    {
+      "name": "cockpit-molecular",
+      "run": 52137125643,
+      "job": 161217243811,
+      "id": 17986794965,
+      "digest": "sha256:7a72a70c0da5f8149621c888e0123767ad3c621aad95ce577b3b40c127f8ba8e",
+      "commit": "0e631b174a343d0cc0ca05f39c1d81504b694219"
+    }
+  ]
+}
