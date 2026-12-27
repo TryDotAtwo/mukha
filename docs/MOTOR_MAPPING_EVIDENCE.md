@@ -357,3 +357,19 @@ physical foot-pad contact and passive slide motion under an engineering
 filter. It did not resolve the individual MaleCNS-to-MANC identity or prove
 muscle activation physiology. See `docs/MUSCLE_REFERENCE.md` for the
 intervention and its controls.
+
+## Right tibia scope of the molecular eye experiment
+
+The two-frame experiment retains two extensor and four flexor cells. [ResidentPilot](../simplified_flight/resident_pilot.py) tests whether any member of each pool fired at the tick. A single flexor spike and simultaneous spikes from all four produce the same command. Permuting cell identities inside a pool cannot change the result. A common gain and decay cannot distinguish unit-specific force transients such as those of [Azevedo et al., Fig. 4](https://faculty.washington.edu/tuthill/docs/azevedo_2020.pdf#page=9). Those flexor measurements do not calibrate a right-side extensor.
+
+A source check joined the [MaleCNS candidates](../reports/malecns_manc_motor_targets.csv), the [supplemental matching](https://github.com/flyconnectome/2023neckconnective/blob/94637d7d82920234ef0bfdbf383c000e74a8b45a/Supplemental_files/Supplemental_file13_other_MANC_FANC_matching.tsv#L732-L754) and a [retained source notebook](https://github.com/tuthill-lab/Lesser_Azevedo_2023/blob/93cafa55b8bbdb1493e8d73c941035969349b223/MN_15_NBlast_T1_MNs.ipynb). Preserve root IDs as text.
+
+| MaleCNS right flexor | Candidate MANC | Candidate FANC | Label suffix |
+| --- | --- | --- | --- |
+| 810098 | 14848 | 648518346479055568 | 2 |
+| 821635 | 13399 | 648518346494269831 | 0 |
+| 827188 | unknown | unknown | unknown |
+| 1050031705 | unknown | unknown | unknown |
+| 1050189039 outside current decoder | 13283 | 648518346493836024 | 0 |
+
+The suffix is a [rank extracted from a name](https://github.com/tuthill-lab/Lesser_Azevedo_2023/blob/93cafa55b8bbdb1493e8d73c941035969349b223/utils.py#L23-L45). No force class follows. The five lack curated MANC groups. The [prediction documentation](https://natverse.org/malecns/reference/mcns_predict_group.html) describes matching errors. The supplement reports right while the notebook selects left in FANC. Two candidates share a MANC group. The FANC notebook labels 648518346477806231 SETi and 648518346493238080 FETi. Neither identifies 815678. Individual matching, side conventions and force transients under known load are still needed. These limits preserve the conclusion that zero spikes with zero initial activation generate no active command.
