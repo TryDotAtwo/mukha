@@ -1,0 +1,90 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Registered columns, optical discretization, marked absorptions, matched release interventions, independent harmonic test.",
+  "sources": {
+    "map": "https://github.com/artxz/eyemap-archive/tree/637b743100ed6ffd4c5f078fcec1cb85c1c5e081/docs/data/eyemap_mcns_f20240701",
+    "microCT": "https://github.com/reiserlab/eyemap_T4/blob/99d2a43123db636cedb55af9ff31a59657e7d17e/proc_uCT.R#L139-L151",
+    "direction": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6107374/#F2",
+    "opponency": "https://doi.org/10.1038/s41593-023-01443-z",
+    "related": "https://github.com/TryDotAtwo/mukha/releases/tag/visual-gain-20261227"
+  },
+  "attribution": "Adapted column map and derivatives under CC BY-SA 4.0. Arthur Zhao / Reiser Lab, Janelia Research Campus. See THIRD_PARTY.md. Generated responses only, no upstream RData, meshes or electrophysiology recordings.",
+  "members": {
+    "eye-geometry": [
+      "geometry.json",
+      "geometry.npz"
+    ],
+    "vertical-observations": [
+      "join.json",
+      "opponency.json"
+    ],
+    "bilateral-linear": [
+      "vertical.npz",
+      "vertical.json"
+    ],
+    "registered-columns": [
+      "cockpit.npz",
+      "cockpit.json"
+    ],
+    "continuous-photons": [
+      "cockpit.npz",
+      "cockpit.json",
+      "channel.json",
+      "channel.npz"
+    ],
+    "vertical-frequency": [
+      "frequency.json",
+      "frequency.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "eye-geometry",
+      "run": 52138342117,
+      "job": 161221148655,
+      "id": 17987047912,
+      "digest": "sha256:c12177ff41506399e2a72229e20096858a254c0e567bed91cecb616507e2c262",
+      "commit": "d9bcaa2f35ee90994efbbbb7b9bb220bbd14142b"
+    },
+    {
+      "name": "vertical-observations",
+      "run": 52138726544,
+      "job": 161222365944,
+      "id": 17987527704,
+      "digest": "sha256:3d3771a91e42a4188d1ee2188ddf706d0e4205bdaaa925e6e8c3d54958861f02",
+      "commit": "943a612d9c5aa125c4d696bf55bb0012a92f4a28"
+    },
+    {
+      "name": "bilateral-linear",
+      "run": 52139178414,
+      "job": 161223835399,
+      "id": 17988231689,
+      "digest": "sha256:c2718b989fe0537d1fe8acc0afc284cbbc624a677994fa3d5c94c18b967d1af8",
+      "commit": "38c03600d511c0c6691a808d5db4f16f55fd9b4e"
+    },
+    {
+      "name": "registered-columns",
+      "run": 52139575930,
+      "job": 161225109525,
+      "id": 17988685507,
+      "digest": "sha256:59fcef9bb51f9f747907e4b05f20c30821020903668790fa215607bbbc0ed79a",
+      "commit": "5525187bb6e6fcea62768130e28a0755163faa47"
+    },
+    {
+      "name": "continuous-photons",
+      "run": 52141420032,
+      "job": 161231086884,
+      "id": 17988602201,
+      "digest": "sha256:595f5fc9b73ee9e9bb092c8d14f46279e4a89f1d3d36c10210619372e34a2e62",
+      "commit": "7c58c94f7b4eb22ea1362e012986ca9b2b037556"
+    },
+    {
+      "name": "vertical-frequency",
+      "run": 52141700154,
+      "job": 161231947495,
+      "id": 17988756896,
+      "digest": "sha256:f1aebb8888cee1900d85cc1401fb1f6153429b03ab449c9c73d3ad7ce417942e",
+      "commit": "f6bab98aced3e78310d436cf95e57eb0bbcb9606"
+    }
+  ]
+}

@@ -18,3 +18,8 @@ See the [upstream license and attribution](https://github.com/artxz/eyemap-archi
 associates rays with matching columns and converts the unit vectors into
 panorama coordinates. The coordinate files are fetched separately.
 Adapted map data and any distributed derivatives retain CC BY-SA 4.0.
+
+The continuous column camera pairs those directions with the lens centres
+in the [Reiser Lab microCT analysis](https://github.com/reiserlab/eyemap_T4/blob/99d2a43123db636cedb55af9ff31a59657e7d17e/proc_uCT.R#L139-L151).
+The source RData and cockpit meshes remain separate inputs. The optical
+analysis is described in [COLUMNS_RESULT](remote_work/flight_vertical_20261226/COLUMNS_RESULT.md).

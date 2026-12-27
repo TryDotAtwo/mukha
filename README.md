@@ -13,6 +13,10 @@ the biological and causal checks.
 
 ## Physiological inference
 
+[Paired photon and direction results](remote_work/flight_vertical_20261226/COLUMNS_RESULT.md) · [Public archive](https://github.com/TryDotAtwo/mukha/releases/tag/visual-columns-20261227) · [Measurements](https://github.com/TryDotAtwo/mukha/releases/download/visual-columns-20261227/visual.png)
+
+The continuous column camera now drives molecular absorption on the physical pitch rig. Both T4 and T5 contribute to the VS difference. The current bilateral model fails the expected direction in right T5c and T5d for the 25°/1 Hz test. No motor spike was observed in these 40 ms windows.
+
 [First molecular cockpit frames](remote_work/flight_vertical_20261226/PITCH_MOLECULAR.md) · [Field stimulus](remote_work/flight_vertical_20261226/FIELD_MOLECULAR.md) · [Initiation bound](remote_work/flight_vertical_20261226/RELAY_ENVELOPE.md) · [Seven generated datasets](https://github.com/TryDotAtwo/mukha/releases/tag/visual-gain-20261227) · [Cockpit readout](https://github.com/TryDotAtwo/mukha/releases/download/visual-gain-20261227/response.png)
 
 The eye-to-pilot connection ran at both tilts. No motor spike was observed over the first 40 ms. The small movement at negative tilt was passive.

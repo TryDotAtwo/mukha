@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column]
         default: transmission
   push:
     branches: [main]
@@ -35,6 +35,7 @@ on:
       - 'remote_work/flight_vertical_20261226/intrinsic_manifest.json'
       - 'remote_work/flight_vertical_20261226/relay_manifest.json'
       - 'remote_work/flight_vertical_20261226/gain_manifest.json'
+      - 'remote_work/flight_vertical_20261226/column_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -130,7 +131,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/gain_manifest.json'; then
             DATASET=gain
           fi
-          if [[ "$DATASET" == gain ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/column_manifest.json'; then
+            DATASET=column
+          fi
+          if [[ "$DATASET" == column ]]; then
+            echo 'ZIP_NAME=visual-columns.zip' >> "$GITHUB_ENV"
+            echo 'TAG=visual-columns-20261227' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=column_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · visual columns and moving light' >> "$GITHUB_ENV"
+            echo 'NOTES=Six optical and graded-response datasets on published MaleCNS. No motor response or learning in these trials. Adapted Eyemap Archive data and derivatives, Arthur Zhao / Reiser Lab, CC BY-SA 4.0. [Methods and limits](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/COLUMNS_RESULT.md) · [Credits](https://github.com/TryDotAtwo/mukha/blob/main/THIRD_PARTY.md).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == gain ]]; then
             echo 'ZIP_NAME=visual-gain.zip' >> "$GITHUB_ENV"
             echo 'TAG=visual-gain-20261227' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
@@ -359,6 +370,11 @@ jobs:
         run: |
           python -m pip install --quiet matplotlib==3.10.0
           python remote_work/flight_vertical_20261226/plot_gain.py "$ZIP_NAME"
+      - name: Plot column observations from the frozen package
+        if: env.MANIFEST == 'column_manifest.json'
+        run: |
+          python -m pip install --quiet matplotlib==3.10.0
+          python remote_work/flight_vertical_20261226/plot_column.py "$ZIP_NAME"
       - name: Publish generated data on GitHub and read back the public asset
         env:
           GH_TOKEN: ${{ github.token }}
