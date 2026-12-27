@@ -1,0 +1,35 @@
+name: Can graded retinal release from rest ever cause a first point spike
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/relay-envelope.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet numpy==2.1.3 pyarrow==19.0.1 mujoco==3.14.0 scipy==1.15.3 Pillow==11.3.0 numba==0.61.2 openpyxl==3.1.5
+      - name: Read the public parent without relaying it through a workstation
+        run: |
+          curl --silent --show-error --location --fail --retry 3 --retry-all-errors \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/dark-relay-20261227/dark-relay.zip" -o parent.zip
+          echo 'cb0bcdaf50f873da69e92af01eb0f2b96212a6b49cbf12e5f7973824cd95c0d6  parent.zip' | sha256sum -c -
+          unzip -q parent.zip -d parent
+      - run: python -u -m simplified_flight.relay_envelope
+        env:
+          OPENBLAS_NUM_THREADS: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relay-envelope
+          path: vertical/
+          if-no-files-found: error
