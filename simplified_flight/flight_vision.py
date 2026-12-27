@@ -206,15 +206,18 @@ class FlightVision:
         """Optically supported rows in project() order. Other rows stay dark."""
         return self._known.copy()
 
-    def project(self, eyes):
-        """Read only the two eye arrays. Return reusable indices and one FP64 drive row's values."""
+    def sample_relative(self, eyes):
+        """Read registered linear RGB, independent of the legacy voltage scale."""
         left = self._rgb(eyes.left_rgb, "left")
         right = self._rgb(eyes.right_rgb, "right")
         values = np.zeros(len(self.indices), dtype=np.float64)
         values[self._masks[0]] = self._samplers[0].sample(left)
         values[self._masks[1]] = self._samplers[1].sample(right)
-        values = np.clip(values, 0., 1.) * self.drive_max_mv
-        return self.indices, values
+        return np.clip(values, 0., 1.)
+
+    def project(self, eyes):
+        """Legacy point drive in mV per step."""
+        return self.indices, self.sample_relative(eyes) * self.drive_max_mv
 
     def drive_into(self, eyes, output):
         """Fill one dedicated, caller-owned dense resident point-drive row in place."""

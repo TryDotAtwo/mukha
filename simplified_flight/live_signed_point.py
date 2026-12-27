@@ -20,7 +20,7 @@ from .thermal_escape_replay import A,B,C,REST,RESET,REFRACTORY,THRESHOLD,DT_MS,D
 
 
 @njit
-def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,stimulus,continuous):
+def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,stimulus,continuous,external=None):
     s=t%DELAY
     if count[s]:
         if outgoing:
@@ -44,6 +44,10 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
     for j in range(len(v)):
         if not np.isfinite(stimulus[j]):
             raise ValueError('nonfinite physical drive')
+        if external is not None and external[j]:
+            if inbox[j] or g[j] or ready[j] or stimulus[j]:
+                raise ValueError('external receptor received unsupported point input')
+            continue
         if t>=ready[j]:
             v[j]=REST+A*(v[j]-REST)+C*g[j]
             if v[j]>THRESHOLD and not continuous[j]:
@@ -132,8 +136,13 @@ class SpatialPointState(PointState):
     apl: tuple
 
 
+@dataclass(frozen=True)
+class RetinalPointState(PointState):
+    retina: tuple
+
+
 class LivePoint:
-    def __init__(self,topology,unit,monitor,*,transmission=None):
+    def __init__(self,topology,unit,monitor,*,transmission=None,retina=None):
         self.transmission=transmission
         self.topology=topology
         self.tick=0
@@ -180,6 +189,13 @@ class LivePoint:
             if np.isin(self.monitor,self.feedback.indices).any():
                 raise ValueError('a distributed APL requires an explicit spatial observer')
             signature.update(repr(CONFIG).encode('utf8'))
+        self.retina=retina
+        self.external=None
+        if retina is not None:
+            if self.joint is None or self.feedback is not None:
+                raise ValueError('molecular forward test requires graded relay without spatial APL')
+            self.external=retina.bind(topology)
+            signature.update(retina.identity.encode())
         self.identity=signature.hexdigest()
 
     def checkpoint(self):
@@ -190,11 +206,14 @@ class LivePoint:
         point=(self.identity,self.tick,self.v.copy(),self.g.copy(),self.ready.copy(),
                           tuple(row[:n].copy() for row,n in zip(self.queued,self.count,strict=True)),
                           tuple(o.checkpoint() for o,_ in self.owners))
+        if self.retina is not None:
+            return RetinalPointState(*point,self.retina.checkpoint(self.tick))
         if self.feedback is None:return PointState(*point)
         return SpatialPointState(*point,self.feedback.checkpoint(self.tick))
 
     def restore(self,state):
         schema=SpatialPointState if self.feedback is not None else PointState
+        if self.retina is not None:schema=RetinalPointState
         if (type(state) is not schema or self.transmission is not None or
             state.identity!=self.identity or type(state.tick) is not int or state.tick<0 or
             len(state.graded)!=len(self.owners) or len(state.pending)!=DELAY):
@@ -216,6 +235,9 @@ class LivePoint:
                 if DELAY<=REFRACTORY and np.any(state.ready[ids]!=emitted+REFRACTORY):
                     raise ValueError('pending event does not match last spike time')
         mask=self.topology.continuous
+        if self.external is not None:
+            mask=mask|self.external
+            if np.any(state.g[self.external]): raise ValueError('point trace in molecular cell')
         if np.any(state.ready[mask]) or any(mask[q].any() for q in state.pending):
             raise ValueError('nonspiking cells cannot be refractory or queued')
         owners=[]
@@ -230,6 +252,8 @@ class LivePoint:
                     or any(np.isin(ids,ii).any() for ids in state.pending)):
                 raise ValueError('inactive point columns contain APL state')
             self.feedback.restore(state.tick,state.apl)
+        if self.retina is not None:
+            self.retina.restore(state.tick,state.retina,state.v)
         self.v[:]=state.v
         self.g[:]=state.g
         self.ready[:]=state.ready
@@ -244,7 +268,7 @@ class LivePoint:
         self.tick=state.tick
         self.valid=True
 
-    def advance(self,tick,drive,*,induction,observe_nodes):
+    def advance(self,tick,drive,*,induction,observe_nodes,light=None):
         top=self.topology
         obs=np.asarray(observe_nodes)
         if (not self.valid or type(tick) is not int or self.tick!=tick or type(induction) is not int
@@ -256,6 +280,10 @@ class LivePoint:
             ii=self.feedback.indices
             if np.any(drive[:,ii]) or np.isin(obs,ii).any():
                 raise ValueError('direct point drive and point readout forbidden for APL')
+        if self.retina is not None:
+            self.retina.check(tick,drive,light)
+        elif light is not None:
+            raise ValueError('no molecular owner')
         self.valid=False
         r=top.routes
         events=np.zeros((len(drive),len(obs)),np.uint8)
@@ -265,11 +293,15 @@ class LivePoint:
                 s=t%DELAY
                 self.feedback.advance(t,self.queued[s,:self.count[s]],self.inbox)
             _prepare(t,top.outgoing,r.indptr,r.indices,r.data,self.units,self.queued,self.count,
-                     self.activity,self.v,self.g,self.ready,self.inbox,stim,top.continuous)
+                     self.activity,self.v,self.g,self.ready,self.inbox,stim,top.continuous,self.external)
+            if self.retina is not None:
+                self.retina.advance(t,light[k],self.v)
             # All emitters see the same voltage before deliveries. A point
             # threshold was tested before adding either drive or graded kick.
             if self.joint is not None:
                 self.joint.deliver(t,self.owners,self.v,self.ready)
+                if self.retina is not None:
+                    self.retina.no_return(self.v)
             else:
                 kicks=[]
                 for owner,tonic in self.owners:
