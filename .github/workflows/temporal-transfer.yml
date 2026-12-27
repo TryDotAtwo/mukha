@@ -1,4 +1,4 @@
-name: Restore the no-Ih intervention and identify the common visual observation
+name: Check the common visual response and electrical transfer from pinned blobs
 on:
   workflow_dispatch:
   push:

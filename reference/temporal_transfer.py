@@ -3,7 +3,8 @@ from hashlib import sha1
 from io import BytesIO
 import json
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import urlopen, Request
+from urllib.error import HTTPError
 
 import numpy as np
 
@@ -31,7 +32,12 @@ CELLS=5*NX
 
 def array(path):
     url=f'https://raw.githubusercontent.com/axelborst/temporal_filtering/{REV}/SimulationCode/{path}'
-    with urlopen(url) as f:s=f.read()
+    try:
+        with urlopen(url) as f:s=f.read()
+    except HTTPError as e:
+        if e.code<500:raise
+        endpoint=f'https://api.github.com/repos/axelborst/temporal_filtering/git/blobs/{BLOBS[path]}'
+        with urlopen(Request(endpoint,headers={'Accept':'application/vnd.github.raw+json'})) as f:s=f.read()
     if sha1(b'blob '+str(len(s)).encode()+b'\0'+s).hexdigest()!=BLOBS[path]:
         raise ValueError(path)
     return np.load(BytesIO(s),allow_pickle=False)
