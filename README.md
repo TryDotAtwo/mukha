@@ -13,6 +13,11 @@ the biological and causal checks.
 
 ## Physiological inference
 
+[Spontaneous Gq](docs/DARK_GQ.md) · [Five free membranes and L2](remote_work/flight_vertical_20261226/INTRINSIC_RETINA.md) · [Calcium bound](docs/CA_FIRST_OPEN.md) · [Архив](https://github.com/TryDotAtwo/mukha/releases/tag/retinal-dark-20261227) · [График](https://github.com/TryDotAtwo/mukha/releases/download/retinal-dark-20261227/visual.png)
+
+An opt-in Gq clock produces dark current and a downstream L2 response without injecting voltage. In the tested projection a matched pulse and a dark branch resumed from the same active state. The conditional first-opening calculation restricts the calcium mechanism. The whole-cell detector and [exact recorded optical waveform](docs/R16_INPUT.md) remain open.
+
+
 [Return census](remote_work/flight_vertical_20261226/RETINAL_RETURNS.md) · [Active L2 loop](remote_work/flight_vertical_20261226/L2_RECEPTOR.md) · [Intervention](remote_work/flight_vertical_20261226/L2_LOSS.md) · [Данные и расчёты](https://github.com/TryDotAtwo/mukha/releases/tag/retinal-return-20261227) · [График](https://github.com/TryDotAtwo/mukha/releases/download/retinal-return-20261227/visual.png)
 
 The original relay has no graded return to the registered outer receptors. A receptor-specific L2 pathway now closes a measured anatomical loop with an explicitly provisional conductance. It reproduces pending-state continuation, yet adding it worsened the response error on each WT column at the prescribed current. Removing the terminal conductance and holding its background give opposite conclusions about modulation. Neither test establishes a biologically faithful optical system.
@@ -23,7 +28,7 @@ The opt-in CPU receptor now separates input arrivals from molecular reaction haz
 
 [Current-step observation](remote_work/flight_vertical_20261226/IMPEDANCE.md) · [Molecular response](docs/QUANTUM_CLAMP.md) · [Data](https://github.com/TryDotAtwo/mukha/releases/tag/relay-physiology-20261227) · [Plot](https://github.com/TryDotAtwo/mukha/releases/download/relay-physiology-20261227/visual.png)
 
-The historical photoreceptor code changes the effective photon hazard with molecular state. A single G protein can produce a current, but the event cannot arise spontaneously in that model after a dark reset. The published relay, input calibration and biological flight claims remain separate.
+The historical photoreceptor code changes the effective photon hazard with molecular state. A single G protein can produce a current, but the original model lacks the spontaneous source after a dark reset. The published relay, input calibration and biological flight claims remain separate.
 
 [Matched light-offset control](remote_work/flight_vertical_20261226/L1_ON.md) · [One-receptor voltage bound](remote_work/flight_vertical_20261226/RETINAL_RANGE.md) · [Curves](https://github.com/TryDotAtwo/mukha/releases/download/vision-voltage-20261226/visual.png)
 

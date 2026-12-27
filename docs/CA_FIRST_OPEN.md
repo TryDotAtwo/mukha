@@ -30,3 +30,18 @@ This excludes a twofold boost **at that stage** through the stated exchanger and
 ## Separate whole-cell diagnostic
 
 For 100 s preserve the [identical proposal times, sites and inactive slots](DARK_GQ.md) in the two baths. Compute whole-cell current, excursions across 0.5 pA on the native clock, average excursion peak, charge and channel occupancy. One stochastic trace per bath can reveal a large discrepancy. It cannot resolve a small effect or reproduce manual selection. Report both ratios and their signs. Keep downstream channel kinetics and the input hypothesis fixed. Do not tune calcium to reproduce the paper.
+
+## Results and limits
+
+[Computed constants and comparison](https://github.com/TryDotAtwo/mukha/actions/runs/52129812016/job/161193749484). The minimum pre-truncation binding weight is 0.00140837 at occupancy 903. The uniform upper cap is 12.244 µM with M = 1.019124 rounded upward. For the selected 10/120 to 10/80 comparison the cap is 6.034 µM rounded upward and M ≤ 1.004650. Both bounds concern the chance of *any first opening* in the specified isolated process. For example, a probability of 0.5 could at most rise to 0.502325 under the latter bound.
+
+| Bath, internal/external Na in mM | Sites opening, one proposal only | Total openings | Threshold runs/s | Mean peak magnitude pA | Charge pA·ms |
+|---|---:|---:|---:|---:|---:|
+| 10/120 | 711 / 1,420 | 2,532 | 6.90 | 1.561 | 31,237 |
+| 10/80 | 689 / 1,420 | 2,568 | 6.66 | 1.680 | 22,130 |
+
+The ratio of counts is 0.965 and of mean peaks 1.076. Neither direction matches the experimental trend in this single comparison. The same 1,494 inputs were accepted. The intracellular draws were independent between baths. The apparent small inversions do not establish the signs of population means. This observation compares whole traces and cannot falsify or certify the first-opening inequality by comparing two empirical fractions. The original [absorption check](https://github.com/TryDotAtwo/mukha/actions/runs/52129812052/job/161193749458) also passed.
+
+Discriminating evidence would be an event-resolved recording with the actual detector or independently constrained baseline noise and bandwidth during the sodium intervention, plus a constraint on the fraction of single Gq activations that open channels. The published counts alone cannot distinguish a change in source frequency from a change in transduction or event recognition.
+
+[Архив](https://github.com/TryDotAtwo/mukha/releases/tag/retinal-dark-20261227) · [График](https://github.com/TryDotAtwo/mukha/releases/download/retinal-dark-20261227/visual.png)

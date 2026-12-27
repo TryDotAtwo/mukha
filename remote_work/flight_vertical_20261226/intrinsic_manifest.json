@@ -1,0 +1,52 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "An explicit dark activation clock, free receptor projection and a fixed-voltage exchanger test. The inputs do not establish flight or physiological acceptance.",
+  "sources": [
+    "https://male-cns.janelia.org/download/",
+    "https://github.com/FlyBrainLab/VisTrans/tree/ba096778d4bd895a0e0fab02b9c519c5941bc82b",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3628032/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3319679/"
+  ],
+  "related": "https://github.com/TryDotAtwo/mukha/releases/tag/retinal-return-20261227",
+  "attribution": "MaleCNS from Janelia. Conditional VisTrans law from FlyBrainLab. Model inputs and intervention from Chu et al., Katz and Minke. Project-generated outputs only. No experimental arrays or source images.",
+  "members": {
+    "dark-gq": [
+      "gq_clamp.json",
+      "gq_clamp.npz"
+    ],
+    "intrinsic-retina": [
+      "intrinsic.json",
+      "intrinsic.npz"
+    ],
+    "gq-sodium": [
+      "sodium.json",
+      "sodium.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "dark-gq",
+      "run": 52128888710,
+      "job": 161190796722,
+      "id": 17984310320,
+      "digest": "sha256:f0c8c2cfec0b56570904f4cdb441600e010d0f959bda0213bda2657a705c71fe",
+      "commit": "5c84498136c50537e39318f16cd4220777a61cb9"
+    },
+    {
+      "name": "intrinsic-retina",
+      "run": 52129312064,
+      "job": 161192148339,
+      "id": 17983712303,
+      "digest": "sha256:812ba92a48fc45b1711be9056f6ebba6491a9906e5651aa707d8f60cad414944",
+      "commit": "a2551fcba6d01d5e8f69f24de5dff70e7076f722"
+    },
+    {
+      "name": "gq-sodium",
+      "run": 52129812016,
+      "job": 161193749484,
+      "id": 17984141509,
+      "digest": "sha256:6b09a8500faf250f87d0502ad5ca330df4007d345da7bb78cab55ada1a82c812",
+      "commit": "f8a2f66198bfcb958a377e4e0be62957fbcd251e"
+    }
+  ]
+}

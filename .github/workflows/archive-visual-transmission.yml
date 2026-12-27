@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic]
         default: transmission
   push:
     branches: [main]
@@ -32,6 +32,7 @@ on:
       - 'remote_work/flight_vertical_20261226/dark_manifest.json'
       - 'remote_work/flight_vertical_20261226/molecular_manifest.json'
       - 'remote_work/flight_vertical_20261226/returns_manifest.json'
+      - 'remote_work/flight_vertical_20261226/intrinsic_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -118,7 +119,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/returns_manifest.json'; then
             DATASET=returns
           fi
-          if [[ "$DATASET" == returns ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/intrinsic_manifest.json'; then
+            DATASET=intrinsic
+          fi
+          if [[ "$DATASET" == intrinsic ]]; then
+            echo 'ZIP_NAME=retinal-dark.zip' >> "$GITHUB_ENV"
+            echo 'TAG=retinal-dark-20261227' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=intrinsic_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Spontaneous Gq, active restoration and calcium mechanism' >> "$GITHUB_ENV"
+            echo 'NOTES=[Clock](https://github.com/TryDotAtwo/mukha/blob/main/docs/DARK_GQ.md) · [Membranes](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/INTRINSIC_RETINA.md) · [First-opening inequality](https://github.com/TryDotAtwo/mukha/blob/main/docs/CA_FIRST_OPEN.md). Model observations with an incomplete instrument model.' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == returns ]]; then
             echo 'ZIP_NAME=retinal-return.zip' >> "$GITHUB_ENV"
             echo 'TAG=retinal-return-20261227' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
@@ -311,6 +322,11 @@ jobs:
         run: |
           python -m pip install --quiet matplotlib==3.10.0
           python remote_work/flight_vertical_20261226/plot_returns.py "$ZIP_NAME"
+      - name: Plot intrinsic observations from the frozen package
+        if: env.MANIFEST == 'intrinsic_manifest.json'
+        run: |
+          python -m pip install --quiet matplotlib==3.10.0
+          python remote_work/flight_vertical_20261226/plot_intrinsic.py "$ZIP_NAME"
       - name: Publish generated data on GitHub and read back the public asset
         env:
           GH_TOKEN: ${{ github.token }}
