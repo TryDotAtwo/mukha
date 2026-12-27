@@ -60,7 +60,7 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
 
 class Topology:
     """Bind once. Every replaced pair has one graded owner."""
-    def __init__(self,a,paths,vision,labels,*,apl_map=None,on_path='point'):
+    def __init__(self,a,paths,vision,labels,*,apl_map=None,on_path='point',l2_return_to=None):
         vs,lpi,dn,extension,rates,vpn=extended(a,paths,labels)
         self.on_path=on_path
         self.on_edges=()
@@ -110,6 +110,13 @@ class Topology:
                 raise ValueError('APL contact owner conflict')
             point[boundary.edge_id]=0
             owned+=len(boundary.edge_id)
+        self.l2_return=None
+        if l2_return_to is not None:
+            if on_path!='relay' or self.apl is not None:
+                raise ValueError('the molecular return requires the non-spatial relay profile')
+            from .l2_receptor_return import bind_return
+            self.l2_return=bind_return(a,vision,labels,point,l2_return_to)
+            owned+=len(self.l2_return[1])
         self.owned=owned
         self.rows=rows
         self.vs,self.lpi,self.dn,self.vpn=vs,lpi,dn,vpn
@@ -189,6 +196,8 @@ class LivePoint:
             if np.isin(self.monitor,self.feedback.indices).any():
                 raise ValueError('a distributed APL requires an explicit spatial observer')
             signature.update(repr(CONFIG).encode('utf8'))
+        if (getattr(topology,'l2_return',None) is not None)!=getattr(retina,'uses_l2_return',False):
+            raise ValueError('retinal return topology and membrane owner must match')
         self.retina=retina
         self.external=None
         if retina is not None:

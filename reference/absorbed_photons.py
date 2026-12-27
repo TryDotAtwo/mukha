@@ -153,7 +153,7 @@ class Receptor:
         self.tick = 0
         self.valid = True
 
-    def advance(self, tick, rate_per_s, *, feedback=0.):
+    def advance(self, tick, rate_per_s, *, feedback=0., tonic=None):
         if not self.valid or tick != self.tick or not math.isfinite(feedback):
             raise ValueError("invalid receptor, clock or feedback")
         self.valid = False
@@ -162,7 +162,7 @@ class Receptor:
                                                     self.state[-1], events, self.chemistry)
         opened = sum(state[6]*count for state,count in self.population.items())
         current_pa = G_TRP_PS*.001*max(-self.state[0],0.)*opened
-        self.state = membrane(self.state, opened, feedback)
+        self.state = membrane(self.state, opened, feedback, tonic=tonic)
         self.tick += 1
         self.valid = True
         return consumed, opened, current_pa
