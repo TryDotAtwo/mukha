@@ -36,7 +36,7 @@ class Rates:
     branches: tuple[float, ...]
 
 
-def reaction_rates(state: State, vm_mV: float, ns: float, photons_per_microvillus_s: float) -> Rates:
+def reaction_terms(state, vm_mV, ns, photons_per_microvillus_s):
     """Mirror the author's compact hazard and sequential branch weights.
 
     Python float64 differs slightly from the source's mixed float/double CUDA
@@ -65,22 +65,20 @@ def reaction_rates(state: State, vm_mV: float, ns: float, photons_per_microvillu
     r5 = 3.5 * (50 - x2 - x1 - x3)
     r9 = 0.015 * (1 + 11.5 * fp) * x4 * (x4 - 1) * (25 - x6) * 0.5
     compact = photon + r11 + r12_compact + r10 + r8 + r76 + r12_pair + r34 + r5 + r9
-    branch_by_code = {
-        13: photon,
-        11: round(30 * 1806.6) * ca * (0.5 - cstar),
-        12: round(5.5 * 1806.6) * cstar,
-        10: r10,
-        8: r8,
-        7: 144 * (1 + 11.1 * fn) * x3,
-        1: 3.7 * (1 + 40 * fn) * x0,
-        6: 1300 * x3,
-        4: 3.0 * x2 * x3,
-        3: 15.6 * x2 * (100 - x3),
-        5: r5,
-        2: 7.05 * x1 * x0,
-        9: r9,
-    }
-    branches = tuple(branch_by_code[code] for code in _SELECTION_ORDER)
+    # Match _SELECTION_ORDER. This tuple is also used by the compiled
+    # individual-site solver, without constructing a dictionary per update.
+    branches = (photon,
+                round(30 * 1806.6) * ca * (0.5 - cstar),
+                round(5.5 * 1806.6) * cstar,
+                r10, r8, 144 * (1 + 11.1 * fn) * x3,
+                3.7 * (1 + 40 * fn) * x0,
+                1300. * x3, 3.0 * x2 * x3, 15.6 * x2 * (100 - x3),
+                r5, 7.05 * x1 * x0, r9)
+    return compact, branches
+
+
+def reaction_rates(state: State, vm_mV: float, ns: float, photons_per_microvillus_s: float) -> Rates:
+    compact, branches = reaction_terms(state, vm_mV, ns, photons_per_microvillus_s)
     if compact < 0 or not math.isfinite(compact) or any(r < 0 or not math.isfinite(r) for r in branches):
         raise ValueError(f"Invalid propensity for state {state}")
     return Rates(compact, branches)
