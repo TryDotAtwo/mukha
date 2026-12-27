@@ -22,7 +22,21 @@ def outer(x,upper):
 
 
 def decay(d,base,peak,w):
-    return math.exp(-H/(base+peak*math.exp(-d*d/w)))
+    tau=base+peak*math.exp(-d*d/w)
+    # Limit of exp(-H/tau) at tau -> 0+ in an overexpanded box.
+    return math.exp(-H/tau) if tau else 0.
+
+
+def targets(v):
+    # Stable Boltzmann functions including the extreme ends of a loose box.
+    def s(t):
+        if t>=0:
+            x=math.exp(-t)
+            return x/(1+x)
+        return 1/(1+math.exp(t))
+    return (math.cbrt(s((-23.7-v)/12.8)),
+            .9*s((-55-v)/-3.9)+.1*s((-74.8-v)/-10.7),
+            math.sqrt(s((-1-v)/9.1)),s((-25.7-v)/-6.4),s((-12-v)/11))
 
 
 def gate(state,target,rmin,rmax,upper):
@@ -51,7 +65,7 @@ def enclose(current,v):
     for amp in current[:-1]:
         p=float(amp)/AREA_FACTOR
         for _ in range(SUB*SUBSTEPS):
-            tl,th=gate_targets(lo),gate_targets(hi)
+            tl,th=targets(lo),targets(hi)
             low,high=[],[]
             for i,(base,peak,c,w) in enumerate(KINETICS):
                 rmin=decay(max(abs(lo-c),abs(hi-c)),base,peak,w)

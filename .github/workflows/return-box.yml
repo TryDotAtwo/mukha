@@ -1,4 +1,4 @@
-name: Bound the available L2 modulation against WT response means
+name: Bound arbitrary L2 modulation against WT response means
 on:
   workflow_dispatch:
   push:
