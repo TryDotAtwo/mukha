@@ -6,24 +6,24 @@ a persistent physical label. Use a labeled solver for nonuniform subcell
 illumination. Conditional chemistry is the archived VisTrans FP64 law.
 """
 # BSD 3-Clause License
-#
+# 
 # Copyright (c) 2021, FlyBrainLab
 # All rights reserved.
-#
+# 
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are met:
-#
+# 
 # 1. Redistributions of source code must retain the above copyright notice, this
 #    list of conditions and the following disclaimer.
-#
+# 
 # 2. Redistributions in binary form must reproduce the above copyright notice,
 #    this list of conditions and the following disclaimer in the documentation
 #    and/or other materials provided with the distribution.
-#
+# 
 # 3. Neither the name of the copyright holder nor the names of its
 #    contributors may be used to endorse or promote products derived from
 #    this software without specific prior written permission.
-#
+# 
 # THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
 # AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
 # IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -98,15 +98,28 @@ G_TRP_PS = 8.
 AREA_FACTOR = 15.7  # VisTrans pA to microampere/cm² conversion
 
 
-def membrane(state, open_count, feedback=0.):
+def gate_targets(v):
+    return (math.cbrt(1/(1+math.exp((-23.7-v)/12.8))),
+            .9/(1+math.exp((-55-v)/-3.9))+.1/(1+math.exp((-74.8-v)/-10.7)),
+            math.sqrt(1/(1+math.exp((-1-v)/9.1))),
+            1/(1+math.exp((-25.7-v)/-6.4)),
+            1/(1+math.exp((-12-v)/11)))
+
+
+def adaptation_target(v):
+    return 8.5652*(v+53)+5 if v >= -53 else max(1.,.2354*(v+70)+1)
+
+
+def membrane(state, open_count, feedback=0., *, tonic=None):
+    """External current density and optional fixed (nS, mV) conductance."""
+    if tonic is not None:
+        g, reversal = tonic
+        if not math.isfinite(g) or not math.isfinite(reversal) or g<0:
+            raise ValueError('invalid tonic conductance')
     v, sa, si, dra, dri, nov, ns = state
     h = DT * 1000 / SUBSTEPS
     for _ in range(SUBSTEPS):
-        target = (math.cbrt(1/(1+math.exp((-23.7-v)/12.8))),
-                  .9/(1+math.exp((-55-v)/-3.9))+.1/(1+math.exp((-74.8-v)/-10.7)),
-                  math.sqrt(1/(1+math.exp((-1-v)/9.1))),
-                  1/(1+math.exp((-25.7-v)/-6.4)),
-                  1/(1+math.exp((-12-v)/11)))
+        target = gate_targets(v)
         tau = (.13+3.39*math.exp(-(-73-v)**2/400),
                113*math.exp(-(-71-v)**2/841),
                .5+5.75*math.exp(-(-25-v)**2/1024),890.,
@@ -116,8 +129,9 @@ def membrane(state, open_count, feedback=0.):
         potassium = (.082+1.6*sa**3*si+3.5*dra**2*dri+3*nov)*(v+85)
         chloride = .006*(v+30)
         trp = open_count*G_TRP_PS*.001*max(-v,0.) / AREA_FACTOR
-        v += h*(feedback+trp-potassium-chloride)/4
-    ns_inf = 8.5652*(v+53)+5 if v >= -53 else max(1.,.2354*(v+70)+1)
+        external = feedback if tonic is None else feedback + g*(reversal-v)/AREA_FACTOR
+        v += h*(external+trp-potassium-chloride)/4
+    ns_inf = adaptation_target(v)
     ns += (ns_inf-ns)*DT
     result = (v,sa,si,dra,dri,nov,ns)
     if not all(map(math.isfinite,result)) or any(not 0<=g<=1 for g in result[1:6]):
