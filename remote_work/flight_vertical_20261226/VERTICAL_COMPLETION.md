@@ -1,0 +1,3 @@
+# One open point reconstruction
+
+The named-contact approximation failed in one of the six targets. The response discrepancy at 128423 is 0.03994 compared with an assembled error scale of 1.28e−7. Preserve the five compatible results. For each failed row only, enumerate actual owners, retrieve missing synapse locations from the same graph and use the full derivative of that row. Mi1 or Tm3 cross-channel drive is a possible cause since those relays act on all their outgoing contacts. Existing complex source waves stay fixed. Solve only for missing sources with the earlier measured boundary. Retain the same two directions, ordering and geometry. If the row still disagrees, that cell remains unresolved. No gain fitting.
