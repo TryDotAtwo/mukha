@@ -1,4 +1,4 @@
-name: Identify vertical branch effects using preserved retinal histories
+name: Compare the per-tick optical boundary before vertical channel interventions
 on:
   workflow_dispatch:
   push:
