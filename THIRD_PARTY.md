@@ -33,6 +33,6 @@ conductance bounds. Original label volumes are not redistributed.
 The [T5 data](https://github.com/reiserlab/T5ConductanceModel/tree/fe52053dda84d49a124e6c1f141dd461eba9630c)
 are from [Gruntman, Romani and Reiser (2019)](https://doi.org/10.7554/eLife.50706).
 The analysis reads the measured MAT vectors, implements its own complementary-phase
-comparison and distributes numerical summaries. No original MATLAB code or raw
+and matched isolated-frame comparisons and distributes numerical summaries. No original MATLAB code or raw
 voltage files are included. The [Vieira and Deistler model](https://github.com/groschner-lab/ion_channels)
 provided the passive reference parameters. See [analysis and limitations](remote_work/flight_vertical_20261226/CABLE_RESULT.md).

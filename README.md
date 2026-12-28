@@ -13,6 +13,10 @@ the biological and causal checks.
 
 ## Physiological inference
 
+[Delayed motor events and two T5 tests](remote_work/flight_vertical_20261226/RECTIFICATION_RESULT.md) · [Data](https://github.com/TryDotAtwo/mukha/releases/tag/visual-response-20261228)
+
+A recorded 40 ms retinal pulse changed right extensor timing on a common diagnostic background. Only one pose changed the applied stick command and its error worsened. The calculation ends with a retinal clamp. Learning and sustained control remain open.
+
 [T5 anatomy and somatic recordings](remote_work/flight_vertical_20261226/CABLE_RESULT.md) · [Conductance bounds](https://github.com/TryDotAtwo/mukha/releases/download/visual-cable-20261227/visual.png) · [Phase test](https://github.com/TryDotAtwo/mukha/releases/download/visual-cable-20261227/response.png)
 
 Fine label geometry rules out a uniform scaling of the coarse T5 shaft estimates in the targeted sample. Complementary phases expose a directional voltage signal in recordings. The whole-cell origin of this contrast remains open.

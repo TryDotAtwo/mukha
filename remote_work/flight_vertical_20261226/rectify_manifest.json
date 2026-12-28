@@ -1,0 +1,52 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Motor and descending response to the finite R pulse, steady second-order coefficients, measured motion vs isolated frames.",
+  "parent": {
+    "url": "https://github.com/TryDotAtwo/mukha/releases/download/visual-columns-20261227/visual-columns.zip",
+    "sha256": "eee8e8b3a3048213e241291301d0068b24bffe530da88f05d57c03aa958096c5"
+  },
+  "sources": {
+    "T5_somatic": "https://github.com/reiserlab/T5ConductanceModel/tree/fe52053dda84d49a124e6c1f141dd461eba9630c",
+    "anatomy": "https://male-cns.janelia.org/download/"
+  },
+  "attribution": "Generated summaries only. T5 motion residuals based on Gruntman, Romani & Reiser 2019 eLife.50706. Male CNS by Janelia FlyEM CC BY 4.0. Receptor directions adapted from Eyemap Archive by Arthur Zhao / Reiser Lab, CC BY-SA 4.0. No original MATLAB or raw voltage files.",
+  "members": {
+    "vertical-rectification": [
+      "rectification.npz",
+      "rectification.json"
+    ],
+    "t5-static-pairs": [
+      "static-pairs.json"
+    ],
+    "ambient-response": [
+      "ambient.json",
+      "ambient.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "vertical-rectification",
+      "run": 52146566090,
+      "job": 161247485339,
+      "id": 17991385026,
+      "digest": "sha256:fc3a3b58c43bc464c975566be2fa61e3745b8d091b2093184541ced32229cd63",
+      "commit": "ad9ffd4dde4b907b7e93c00bca132eebaa7d4ef8"
+    },
+    {
+      "name": "t5-static-pairs",
+      "run": 52406595727,
+      "job": 162108001184,
+      "id": 18095433326,
+      "digest": "sha256:b33e096dce0f3395ed1521337d4ccf1e036097c07fdb4cdc36bd4c8b6b9d9452",
+      "commit": "4c3a1093a8a9de93124b515967f747a9b02168ca"
+    },
+    {
+      "name": "ambient-response",
+      "run": 52407528234,
+      "job": 162111147983,
+      "id": 18096219610,
+      "digest": "sha256:5e930aafd04785fba48dcfa543d4aae7e83be71a228bb9ab318e8b67916a7225",
+      "commit": "aadebc207b17f4c7e8a5354baa8690d502782161"
+    }
+  ]
+}
