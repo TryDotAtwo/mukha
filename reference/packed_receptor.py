@@ -134,6 +134,8 @@ def _advance(state,n,p,q,v,ns,chem,arrivals,accepted,sites):
 
 class PackedReceptor:
     """Take ownership of a reference cell. The original must not be stepped."""
+    membrane_step=staticmethod(membrane)
+
     def __init__(self,cell):
         if not cell.valid:raise ValueError('incomplete molecular step')
         self.origin=cell
@@ -189,7 +191,7 @@ class PackedReceptor:
             arrivals,flags,self.sites)
         self.last_dark=tuple((*x,bool(y)) for x,y in zip(items,flags) if x[-1]>=0) if attempts else ()
         current=G_TRP_PS*.001*max(-self.state[0],0.)*opened
-        self.state=membrane(self.state,opened,feedback,tonic=tonic)
+        self.state=self.membrane_step(self.state,opened,feedback,tonic=tonic)
         self.tick+=1
         cell.valid=True
         return events,opened,current

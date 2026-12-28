@@ -28,27 +28,30 @@ def new_cell(seed):
 
 
 class PackedEye(ReturnEye):
+    cell_type=PackedReceptor
+
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
-        self.cells=tuple(PackedReceptor(cell) for cell in self.cells)
+        self.cells=tuple(self.cell_type(cell) for cell in self.cells)
 
     def restore(self,tick,saved,v):
         super().restore(tick,saved,v)
-        self.cells=tuple(PackedReceptor(cell) for cell in self.cells)
+        self.cells=tuple(self.cell_type(cell) for cell in self.cells)
 
 
-def agreement(n):
+def agreement(n,cell_type=PackedReceptor):
     """Same supported molecular population and streams across the real pulse."""
     from .l2_current import G0
     ref=new_cell(SEED)
-    cell=PackedReceptor(Receptor.restore(ref.checkpoint()))
+    cell=cell_type(Receptor.restore(ref.checkpoint()))
     light=opened=attempts=0
     for t in range(n):
         rate=FLUX if t<WIDTH else 0.
         args=(t,rate)
         x=ref.advance(*args,tonic=(G0,E_SYN))
         y=cell.advance(*args,tonic=(G0,E_SYN))
-        if x!=y or cell.last_dark!=ref.last_dark or cell.state!=ref.state:
+        if (x!=y or cell.last_dark!=ref.last_dark or
+                np.asarray(cell.state).tobytes()!=np.asarray(ref.state).tobytes()):
             raise AssertionError(('different molecular output at tick',t,x,y,cell.state,ref.state))
         light+=len(y[0])
         opened+=y[1]
@@ -56,7 +59,7 @@ def agreement(n):
         if t+1==WIDTH//2:
             at=cell.checkpoint()
             same(at,ref.checkpoint())
-            cell=PackedReceptor(Receptor.restore(at))
+            cell=cell_type(Receptor.restore(at))
     same(ref.checkpoint(),cell.checkpoint())
     if not min(light,opened,attempts):raise AssertionError(('insensitive path',light,opened,attempts))
     print('PACKED_AGREE',n,light,opened,attempts,cell.n,flush=True)
