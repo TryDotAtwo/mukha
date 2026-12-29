@@ -133,59 +133,10 @@ in the alternative anatomical interpretations until individual axons are
 identified. Separately resolve why the passive throttle is already on a
 stop before using it in a full mission.
 
-## Transfer is only partially identified
+## Subsequent evidence
 
-[Candidate implementation](../../simplified_flight/motor_transfer.md) ·
-[Independent input and cost selection](../../simplified_flight/motor_study.py) ·
-[Observed histories and algebraic result](../../reports/foreleg_identification.json) ·
-[Run](https://github.com/TryDotAtwo/mukha/actions/runs/52432425956)
-
-The nerve constraint assigns 15 of 138 and 15 of 147 events. The right
-tibial extensor candidate 815678 is the only assigned right unit present
-in both histories. Its [fast or slow identity remains unresolved](../../reports/published_fanc_manc_ti_extensor_audit.json).
-There is no paired biological measurement or priced cohort in these
-histories. The program recommends no purchased screen. The earlier
-fixed twitch is an archived diagnostic.
-
-The two triples are (1308, 1539, 3319) and (1902, 2553, 2827).
-For any fixed positive gain g ≤ 1 in the first-order saturating model,
-the sign of the difference in integrated normalized excitation, plus
-minus minus, reverses once with survival. Divide out the common factor
-g² d^231 / (1−d). With q = 1−g, the remaining polynomial is
-
-    1 − d^43 − d^420 − q d^694 + d^1549 + q d^1780.
-
-All crossover times lie between 21.53246 and 23.56186 ms. Faster
-decays favor plus, slower decays favor minus. This uses the silent
-continuation through the entire tail. At the original finite endpoint
-T the correction to each integral is −d u(T)/(1−d). Compare those
-terms if measuring only inside the recording. This result precedes
-the actuator floor, force-length dependence and contact.
-
-Under equal absolute readout errors a measurement of isolated excitation
-at tick 225 (22.5 ms) after a measured initial amplitude gives the
-largest separation of these boundary ratios, 0.35172 vs 0.38484.
-This describes which observation could resolve a sign, subject to an
-independently identified right T1 unit, known timing, load and observer.
-The recorded peak alone is insufficient. Biological uncertainty remains.
-
-## Excitation actually observed through tick 3499
-
-[The finite-window calculation](../../reports/foreleg_window.json) uses the
-same histories and the two matched 350 ms endpoints from the
-[sustained replay](../../reports/afferent_access.json). For each positive
-event gain the crossover exists and is unique in this conditional law.
-It falls between **87.04057 and 101.90543 ms**. The fastest boundary
-occurs at an interior gain. Sampling only gains near zero and one would
-miss it.
-
-For every time constant strictly between 23.56186 ms and 87.04057 ms,
-the two readouts have opposite signs at every positive gain. The
-minus record ends only 181 ticks after its last pulse. Much more of
-that pulse remains outside the recorded sum. The optional single
-normalized sample for the finite-window question moves to 94.1 ms
-under the same error and cost assumptions (0.33922 vs 0.39716).
-The crossing estimates are conditional on fixed discharge times and
-zero starting excitation. They supply no physiological time constant for
-this cell. Neither a force ordering nor a change of policy follows.
-[Run with the recorded endpoint](https://github.com/TryDotAtwo/mukha/actions/runs/52437952106).
+The [joint impulse check](../../reports/foreleg_joint_observations.json)
+retains a range of possible gains and survival. The [promotor mechanics
+test](PROMOTOR.md) distinguishes a shared axial direction at sampled
+poses from three independent joint moments. No single muscle assignment
+is supported by these observations.
