@@ -80,7 +80,8 @@ def prepare(graph):
         raise ValueError('KC pair counts did not reconcile')
     spatial=apl[pre]|apl[post]
     fast=(u[pre]>0.)
-    masks={'gL':gl*fast,'all_gamma':weight*gg*fast}
+    masks={'gL':gl*fast,'all_gamma':weight*gg*fast,
+           'KC_to_gamma':weight*kc[pre]*gamma[post]*fast}
     meta={}
     for name,r in masks.items():
         meta[name]=dict(contacts=int(r.sum()),pairs=int(np.sum(r>0)),
@@ -134,7 +135,7 @@ def schedules(a,row):
     return [(x[a.inside[x]],x[~a.inside[x]]) for x in times]
 
 
-def simulate(a,mode,mask,row,stimuli,assembly):
+def simulate(a,mode,mask,row,stimuli,assembly,on_input=None):
     spatial=mode=='spatial'
     feedback=LocalFeedback(assembly,a.u) if spatial else None
     cells=a.cells[~a.apl[a.cells]] if spatial else a.cells
@@ -155,6 +156,8 @@ def simulate(a,mode,mask,row,stimuli,assembly):
         inbox.fill(0.)
         if feedback is not None:
             feedback.advance(t,arrived,inbox)
+        if on_input is not None:
+            on_input(t,arrived,inbox,v,g)
         spikes=advance(t,arrived,a.offsets,a.destination,a.delivery[mode,mask],
                        cells,v,g,ready,inbox)
         if first is None and not np.array_equal(original,spikes):
