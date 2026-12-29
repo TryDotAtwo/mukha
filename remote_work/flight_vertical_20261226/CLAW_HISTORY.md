@@ -101,3 +101,53 @@ above a possible step gives the remaining multiplier of R.
 This tests conditional explanations at the recorded cadence. It
 does not model unobserved within-frame motion. Report required
 scales or residual bounds, with no fitted biological cutoff.
+
+## A history test without fitting a range, gain or time constant
+
+A fixed double exponential can be too specific. To test the larger
+family, compare two portions of one row at the same lag to their next
+step. Let x be the angle relative to the minimum, oriented so increasing
+x is preferred. Assume a common nondecreasing instantaneous drive for
+x ≥ 0. Find intervals on which x in the activating passage is always
+no greater than in the opposite passage, with both on that side.
+Across such intervals the difference in drives F must be nonpositive.
+
+Use the difference D of the two observed outputs and allow two stages
+
+    Z[k] = b Z[k−1] + c F[k]
+    D[k+1] = a D[k] + e Z[k].
+
+Initial states are arbitrary. Coefficients are shared by the two
+passages, with 0 ≤ a ≤ 1 and b,c,e ≥ 0. In particular this includes
+all positive rise and fall times of the sampled double exponential,
+in either order and with any gain. A common constant baseline cancels.
+A coincident final update works too if ordering holds through its
+input. These assumptions do not cover additional delay, several
+independently filtered inputs, varying gains between passages, or
+a separate adapting or nonmonotone neural stage.
+
+Suppose there are three disjoint consecutive-in-order blocks with
+mean differences S, T, U, where T < min(0,S) and U > 0. There must
+be ordered individual samples s,t,u with D[s] ≥ S, D[t] ≤ T,
+D[u] ≥ U. If Z were always nonnegative from s through t−1, then
+D[t] ≥ min(0,D[s]). Therefore some Z there is negative. The ordered
+drives keep Z nonpositive afterwards. Starting with D[t] negative,
+D[u] cannot be positive, a contradiction. One leaky stage by itself
+also forbids U > max(0,T).
+
+Use the five inset frames for U and every disjoint pair of earlier
+five-frame blocks for S and T, never crossing a reversal of the
+measured driving order. Keep the full trade-off between two error
+bounds. With independent per-frame angular error at most h, both
+conditions hold if h is at most the minimum preferred coordinate
+and half the gap at every sample. With absolute per-frame response
+error r measured in fractions of that row's recorded peak, the
+three inequalities survive whenever
+
+    r < min(−T/2, (S−T)/4, U/2).
+
+This is a deterministic necessary condition. Maximizing the violation
+provides a lower bound on worst-case error of a whole trace, with
+no p-value, noise model or assumption of independent frames. The
+number of blocks is not replication. Distinguish the failure of this
+class from localization of any memory in a sensory neuron.
