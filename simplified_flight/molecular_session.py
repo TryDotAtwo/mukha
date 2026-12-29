@@ -219,9 +219,11 @@ def apply_mark_probe(circuit,policy):
         raise ValueError('expected a restored local contact state')
     owner=circuit.local
     before=owner.summary()
+    from .recall_release import expression_probe
+    sensitivity=expression_probe(owner.state,owner.group,owner.params,owner.coeff,circuit.tick)
     if policy=='erase':
         owner.state[:,2].fill(0.)
-    return dict(operation=policy,at_tick=circuit.tick,before=before,
+    return dict(operation=policy,at_tick=circuit.tick,before=before,expression=sensitivity,
                 changed_marks=before['positive_marks'] if policy=='erase' else 0)
 
 
