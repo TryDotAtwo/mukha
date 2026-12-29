@@ -22,7 +22,12 @@ now distinguishes direction coverage from acquisition.
 show opposite posture dependence in the extensor and one accessory
 flexor. The current drive lacks a left knee input and the two
 accessory actuators. Both primary flexor channels lack an assignment
-in the nerve-filtered map.
+in the [nerve-filtered map](simplified_flight/motor_transfer.md).
+[GFC4 and the ten primary candidates](remote_work/flight_vertical_20261226/FAST_FLEXOR.md)
+do not identify a unique fast flexor.
+The [bilateral angle readout](remote_work/flight_vertical_20261226/BRK_POSTURE.md#can-the-physical-cockpit-supply-the-same-postures)
+preserves the physical trajectory but neither of its two angle conventions
+reaches the experimental flexed range within the nominal joint limits.
 
 [Visual access to the learning contacts](remote_work/flight_vertical_20261226/VISUAL_CONTACT_ACCESS.md) · [Two recorded histories and controls](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/2dc1a8c7f4fdc31fea01475308b97838d28dff93/flight/visual-access-20261229)
 

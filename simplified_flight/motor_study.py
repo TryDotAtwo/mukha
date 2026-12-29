@@ -167,13 +167,17 @@ def summarize(events,observations=(),study=None,*,stop=None):
                 diagnostic['sign_from_evidence']=sign
         eligible.append(dict(context=context,unknown_gain=gain_unknown,unknown_survival=survival_unknown,
                              isolated_contrast=contrast,recorded_contrast=window,protocol_choice=decision))
+    covered_events=not any(s['unresolved'] for s in stats.values())
+    covered_muscles=not lo.support.missing
     return dict(source=ARCHIVE,graph=GRAPH_ID,scope='candidate nerve map, archived spikes only',
                 assignments=stats,active_assigned=dict(active),
                 two_sided_right_pitch_targets=eligible,
                 calibration='check effector identity, sham and isolated event with silent decay',
                 falsification='independent two-event trace with measured interval and same load',
                 unique_excitation_on_recorded_prefix=not any(s['first_divergence'] for s in stats.values()),
-                complete_coverage=not any(s['unresolved'] for s in stats.values()),
+                motor_projection=lo.coverage,
+                complete_event_coverage=covered_events,complete_muscle_coverage=covered_muscles,
+                complete_coverage=covered_events and covered_muscles,
                 biological_validation=False)
 
 

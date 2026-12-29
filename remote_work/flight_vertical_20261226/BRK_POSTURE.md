@@ -88,3 +88,43 @@ to a different joint. No response was converted into force.
 
 Run `python -m simplified_flight.brk_posture SOURCE_FIG4.xlsx INPUTS`
 with the original workbook and staged graph.
+
+## Can the physical cockpit supply the same postures?
+
+[Compiled hinge analysis](../../simplified_flight/knee_geometry.py) ·
+[Trajectories and extrema](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/31b260658ff9092942456b1a3299017e76f87120/flight/knee-geometry-20261229)
+
+The molecular command records the angle at the tibia origin from the
+femur origin to the first tarsus origin on both sides. The appended
+`left_opening_rad` array uses the same post-step ticks as `body[:,1]`
+on the right. The left joint coordinate is distinct and increases
+with flexion. The pose readout is available before the next sensory
+step. It does not inject any current.
+
+For unit proximal and distal directions p, v at q₀ and hinge n, write
+A = (p·n)(v·n), B = p·v − A and C = p·(n×v).
+The cosine of the opening at q₀+u is A + B cos(u) + C sin(u).
+With a hinge through the landmark and fixed distal origin in tibial
+coordinates, evaluating the endpoints and all atan2(C,B)+kπ in
+range gives the complete nominal interval. Projecting onto the
+hinge plane removes A and divides the rest by hypot(B,C).
+
+Both sides give **41.45–154.13°** in space and **40.80–156.72°**
+in the hinge plane. Either convention includes 123–147° and excludes
+10–27° within the specified joint range. The physical limits are soft.
+The [muscle imaging preparation](https://doi.org/10.1038/s41586-024-07854-7)
+does not provide a calibrated view of the clamped leg with these
+landmarks. Its approximate ranges cannot be transferred directly.
+The numerical gap is conditional on the observation convention.
+Do not relabel the nearest limit or change a joint stop to pass the test.
+
+Run `python -m simplified_flight.knee_geometry INPUTS CONTINUOUS`
+with the [finite-exposure continuation](FINITE_EXPOSURE.md).
+During ticks 1200–1250 the left opening stayed at 118.376–118.378°.
+Maximum discrepancy from the analytic angle on either side was
+4.45 × 10⁻¹⁶ rad or less. All 50 saved post-step observations
+(six existing fields) agreed bytewise and the final body state
+matched under zero muscle excitation. This reuses the recorded
+physical interval only. The next quantitative clamped-posture
+comparison needs calibrated joint landmarks from the experiment
+or independent measurements in an overlapping range.

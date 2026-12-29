@@ -91,9 +91,8 @@ def common_decay(channels, observed, count):
                         bounds[k][1]=right
         if _root_below(bounds[k][1],bounds[k][0]):
             raise ValueError('no common survival for all measured tails on this muscle')
-    used=set(channels.values())
-    return [(_root_bounds(x)[0],_root_bounds(y)[1]) if k in used else (0.,0.)
-            for k,(x,y) in enumerate(bounds)]
+    # With no assigned source there is no evidence for *any* decay.
+    return [(_root_bounds(x)[0],_root_bounds(y)[1]) for x,y in bounds]
 
 
 def quotient(numerator,denominator):
@@ -113,14 +112,25 @@ class Support:
     survival: tuple
     observations: tuple
 
+    @property
+    def missing(self):
+        used={k for _,k in self.channels}
+        return tuple(k for k in range(len(self.survival)) if k not in used)
+
     def endpoint(self,which):
         if which not in ('lower','upper','identified'):
             raise ValueError('request a specific conditional endpoint')
+        missing=self.missing
+        if which=='identified' and missing:
+            raise ValueError(f'unidentified motor transfer, no assigned source at {missing}')
         if which=='identified' and any(lo!=hi for lo,hi in self.gains+self.survival):
             raise ValueError('unidentified motor transfer, request conditional bounds or supply data')
         k=int(which=='upper')
         return (which,self.channels,tuple(v[k] for v in self.gains),
-                tuple(v[k] for v in self.survival),self.observations)
+                # A disconnected actuator at rest stays at zero. Keep its
+                # historical no-op binding in both diagnostic endpoints.
+                tuple(v[k] if i not in missing else 0. for i,v in enumerate(self.survival)),
+                self.observations)
 
 
 def constrain(groups,muscles,rows=()):

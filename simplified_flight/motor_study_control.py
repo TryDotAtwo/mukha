@@ -36,6 +36,24 @@ def run():
              preparation='synthetic',load='fixed',instrument='exact',source='fixture',
              identity_evidence='by construction',initial_excitation=0,events=[1,0],
              at_event=[1/2]*2,next_tick=[1/4]*2)
+    # Give perfect calibration to *every mapped unit*. Empty muscle
+    # assignments must still be visible, even on an all-silent history.
+    all_assigned=[dict(row,body_id=i,muscle=MUSCLES[j]) for i,j in low.support.channels]
+    if low.support.missing:
+        try:
+            resolve_transfer('identified',all_assigned)
+        except ValueError as e:
+            if not all(m in str(e) for m in low.coverage['without_source']):
+                raise
+        else:
+            raise AssertionError('an empty muscle assignment appeared calibrated')
+        from .motor_study import summarize
+        s=summarize({'silent':{}},all_assigned)
+        if s['complete_coverage'] or not s['complete_event_coverage'] or s['complete_muscle_coverage']:
+            raise AssertionError('silent history concealed a disconnected channel')
+        print('UNASSIGNED',low.coverage['without_source'],len(all_assigned),'assigned units calibrated')
+    else:
+        resolve_transfer('identified',all_assigned)
     # Dyadic values make the algebra exact. The second event is held out.
     for mode in ('lower','upper'):
         model=resolve_transfer(mode,[row])

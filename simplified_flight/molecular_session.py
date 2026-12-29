@@ -316,6 +316,7 @@ def run(args):
     total_spikes=photons=dark=0
     report=dict(context=context,eye_execution=executor,start=first,induction=induction,
                 local_start=c.local.summary() if c.local is not None else None,monitor_ids=c.topology.ids[c.monitor].tolist(),
+                motor_projection=rig.pilot.decoder.coverage,
                 motor_ids=list(rig.pilot.decoder.bodies),receptor_ids=c.topology.ids[eye.rows].tolist(),
                 full_receptor_trace=detailed,segments=stream,
                 openings=dict(right='body[:,1]',left='left_opening_rad',

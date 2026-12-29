@@ -193,6 +193,8 @@ def run(args):
     arm=args.condition.split('-',1)[0]
     c=sim.pilot.circuit
     info=dict(context=context,start_tick=c.tick)
+    if isinstance(sim.pilot,ForelegPilot):
+        info['motor_projection']=sim.pilot.decoder.coverage
     c.plan_delivery(args.end,folder=args.inputs)
     if args.cut is not None:
         if not c.tick<args.cut<args.end: raise ValueError('cut outside session')

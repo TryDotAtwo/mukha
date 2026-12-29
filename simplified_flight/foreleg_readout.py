@@ -76,8 +76,23 @@ class ForelegDecoder:
         if len(self.channels)!=sum(map(len,self.groups)) or not self.channels:
             raise ValueError('empty or duplicate foreleg assignment')
         self.levels = (0.,)*len(MUSCLES)
+        self.coverage = {
+            'scope':scope,
+            'assigned':dict(zip(MUSCLES,self.groups,strict=True)),
+            'without_source':tuple(m for m,g in zip(MUSCLES,self.groups,strict=True) if not g),
+            'excluded_label_matches':{
+                m:tuple(b for b in self.bodies if b not in self.channels and
+                        target(rows[b],'label')==m)
+                for m in MUSCLES
+            },
+            'unassigned_bodies':tuple(b for b in self.bodies if b not in self.channels),
+            'meaning':'candidate projection only, zero drive on disconnected channels'
+        }
 
         self.support=constrain(self.groups,MUSCLES,observations)
+        if drive=='identified' and self.support.missing:
+            raise ValueError('unidentified motor transfer, missing assignments for '+
+                             ', '.join(self.coverage['without_source']))
         if drive=='archived_twitch':
             if self.support.observations:
                 raise ValueError('archived dynamics cannot consume calibration rows')
@@ -140,6 +155,7 @@ class ForelegPilot(ResidentPilot):
         d = self.decoder
         if (not isinstance(state,ForelegCheckpoint) or (state.scope,state.groups)!=(d.scope,d.groups)
                 or state.binding!=d.binding or len(state.levels)!=len(MUSCLES) or state.levels[:2]!=state.parent.activation
+                or any(state.levels[i] for i in d.support.missing)
                 or not all(0<=a<=1 for a in state.levels)):
             raise ValueError('different motor projection or invalid muscle state')
         super().restore(state.parent)

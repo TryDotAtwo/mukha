@@ -2,12 +2,24 @@
 
 The pitch command explicitly selects an archived torque replay, a lower
 or upper candidate excitation, or a point-valued identified transfer.
-The last choice fails at setup when observations leave a range. The
+The last choice fails at setup when observations leave a range or
+any requested muscle has no assigned motor unit. The
 endpoints bind the unit IDs, per-muscle survival, individual gains and
 sources into the snapshot. They bound excitation for fixed spike trains.
 They cannot bound a subsequent contact angle or the closed sensory loop.
 The physical path uses mirrored muscles and held activation. The nerve
 map is a candidate restriction. Unassigned events are reported.
+
+A silent archive can have complete event coverage with incomplete
+muscle coverage. `motor_projection` lists source IDs, empty muscles,
+unassigned bodies and additional label-only matches excluded by this
+projection. For an empty assignment every survival in [0,1] is
+unobserved. Both conditional simulations retain the historical
+disconnected zero drive from rest. A restored nonzero level on such
+a channel is inconsistent. The zero drive establishes no upper bound
+for a missing axon or a muscle absent from the model. Even when all
+modeled muscles have sources, completeness of the biological map is
+a separate question.
 
 ## Timing criterion
 
