@@ -50,8 +50,11 @@ def anatomy(graph):
              internal_edges=int(inside[pre].sum()),contacts=int(w[edges].sum()))
 
 
-def simulate(a,mode,row,times,assembly,thermal,external):
-    full=thermal and external
+def simulate(a,mode,row,times,assembly,thermal,external,*,vp2='network'):
+    if vp2 not in ('network','isolated','first'):
+        raise ValueError('unrecognized diagnostic')
+    full=thermal and external and vp2=='network'
+    first_wave=None
     feedback=LocalFeedback(assembly,a.u) if mode=='spatial' else None
     cells=a.cells[~a.apl[a.cells]] if feedback else a.cells
     aff,kicks=AristaTonicProbe(a.ids,allocation='per_arista').project(
@@ -78,6 +81,10 @@ def simulate(a,mode,row,times,assembly,thermal,external):
         if feedback is not None:
             feedback.advance(t,arrived,inbox)
         fired=advance(t,arrived,a.offsets,a.dst,a.weight[mode],cells,v,g,ready,inbox)
+        if vp2!='network':
+            # The inbox has entered g but has yet to be used at a threshold.
+            # Keep the same physical stimulus, clock and spike/reset dynamics.
+            g[aff]=0.
         if thermal:
             # Physical stimulation is added after threshold; newly fired
             # cells are already in reset in this version of the point step.
@@ -97,14 +104,20 @@ def simulate(a,mode,row,times,assembly,thermal,external):
         firsts[fired]=np.minimum(firsts[fired],t)
         for j in report_indices.intersection(fired):
             observed[int(a.ids[j])].append(t)
-        queue[t%DELAY]=np.sort(np.concatenate((boundary,fired))) if external else fired
+        forward=fired
+        if vp2=='first' and first_wave is not None:
+            forward=fired[~np.isin(fired,aff)]
+        elif vp2!='network' and first_wave is None and set(aff).intersection(fired):
+            first_wave=t
+        queue[t%DELAY]=np.sort(np.concatenate((boundary,forward))) if external else forward
     stats={}
     for role,ix in sorted(a.groups.items()):
         t=int(firsts[ix].min())
         stats[role]=dict(cells=len(ix),active=int(np.sum(counts[ix]>0)),
                     spikes=int(counts[ix].sum()),first_tick=t if t<len(times) else None,
                     first_bodies=a.ids[ix[firsts[ix]==t]].tolist() if t<len(times) else [])
-    return dict(thermal=thermal,recorded_exterior=external,
+    detail={} if vp2=='network' else dict(VP2_rule=vp2,first_VP2_emission=first_wave)
+    return dict(thermal=thermal,recorded_exterior=external,**detail,
                 first_difference=first,symmetric_event_difference=diff,
                 spike_count=int(counts.sum()),VP2_and_PPL101=observed,
                 PPL101_voltage_samples_matched=len(teachers)*len(times) if full else None,
