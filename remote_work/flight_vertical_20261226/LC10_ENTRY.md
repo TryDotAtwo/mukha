@@ -71,3 +71,45 @@ is increasing in its prior voltage and point current. No LC10a
 cell has a graded output here, so the rest of the system sees no
 change before that first spike. If the bound is breached, the
 recorded history no longer proves anything about later feedback.
+
+## Result on the two recorded trajectories
+
+[Per-cell results](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/edfcff92c06f1bde0823192171adfad452e30302/flight/lc10-graded-20261229) ·
+[Implementation at the experiment revision](https://github.com/TryDotAtwo/mukha/blob/d5b7133cef3a98f9b53ab4f0ee70b6bef8a1f986/simplified_flight/lc10_graded.py)
+
+All 6,106 retained internal cells had the correct empty spike history.
+An empty raster is a weak check. The continuous voltage of Pm4 body
+19437, selected from the available monitors by contact count, also
+matched for 3,500/3,500 ticks per pose. The 275 LC10a voltage histories
+are reconstructed. No LC10a voltage channel was independently archived.
+
+| Maximum depolarization at the threshold test | −12° | +12° |
+|---|---:|---:|
+| Original input | 0.679 mV | 0.642 mV |
+| All negative point input removed at LC10a | 1.613 mV | 1.480 mV |
+| Graded input only at LC10a | 1.613 mV | 1.480 mV |
+| Threshold above rest | 7 mV | 7 mV |
+
+Both alternatives have the same maximum at body 25088. This does
+not equate their other responses. Since every upper trajectory
+remains below threshold, **any attenuation of the direct inhibitory
+point arrivals into LC10a alone** preserves zero spikes in this
+350 ms window at both poses. This result includes feedback under
+unchanged starting state, other inputs and random draws. It does
+not apply to interventions on graded ancestors or to longer trials.
+
+The [male LC10a observations](https://doi.org/10.1038/s41586-024-08255-6)
+use visual objects with specified angular sizes and speeds. Calcium
+responses to these objects do not provide a cockpit voltage threshold.
+Before changing transmission, separate contrast delivery and graded
+release in a matched receptive field. No removal of inhibition or
+change to the ordinary flight profile follows from this replay.
+
+Run on the same worker with the bound graph directory, the existing
+sustained ZIP under `optic` and the source table fetched by
+`reference.t4_current_limit.get(5)`.
+
+```sh
+python -m simplified_flight.lc10_entry resources optic lc10_entry.json
+python -m simplified_flight.lc10_graded resources optic lc10_graded.json
+```

@@ -90,7 +90,13 @@ four DNa02 records over the stated reversal range. Transferring a
 published VNC conductance table leaves all ten primary flexor
 candidates below threshold even with only excitatory input.
 This is conditional on the archived input trains. The
-[acute AOTU assay](remote_work/flight_vertical_20261226/AOTU_CURRENT.md) addresses intrinsic response separately.
+[acute AOTU assay](remote_work/flight_vertical_20261226/AOTU_CURRENT.md) finds a faster initial response
+to negative current in both cell types than the pure 20 ms passive
+prediction, with remaining access and spike-detection uncertainty.
+For both archived poses even removing all direct inhibitory point
+arrivals to [LC10a](remote_work/flight_vertical_20261226/LC10_ENTRY.md)
+leaves every cell below threshold. The highest depolarization is
+1.613 mV against 7 mV required in this profile.
 
 The [internal temperature pathway](remote_work/flight_vertical_20261226/INTERNAL_HEAT.md)
 has four AC candidates and 253 anatomical contacts onto LPN.

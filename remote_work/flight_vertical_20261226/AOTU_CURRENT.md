@@ -105,3 +105,95 @@ The bound follows by induction for the chronologically ordered bins.
 Report it for each sweep, and separately in the command-free pre-step
 baseline, in each step interior and in the displaced control. Do not
 use one of these counts to re-tune the refractory time or the detector.
+
+## Measurements
+
+[Derived records on HF](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/2659530bdab87c85675988da1223282f213af38c/flight/aotu-current-20261229) ·
+[Code at measurement](https://github.com/TryDotAtwo/mukha/tree/08a6619ff6a42a29f2805acfc110d3f4fe24996c/simplified_flight)
+
+The two MD5-matched acute archives contain 20 dated subjects each.
+Use the [authors' column convention](https://github.com/wilson-lab/CollieWilson/blob/65d72773121ffe148b56b8ba4f594a7a51c51789/Data_Analysis_Code/pipelines/pipeline_iinj_acute.m)
+for P1 off/on, with a single condition interpreted as on. Retain
+all walking states. Two constant columns per archive supply no step.
+161 AOTU019 commands lack a complete uncontaminated comparison.
+The retained 5,839 and 3,990 command-control pairs are repeated trials.
+
+| Cell, command | P1 off/on animals | Early ΔV off/on (mV) | Late ΔV off/on (mV) | Δ rate off/on (Hz) |
+|---|---:|---:|---:|---:|
+| AOTU019 −75 pA | 14/14 | −11.868 / −11.639 | −11.676 / −11.063 | −7.440 / −13.072 |
+| AOTU019 +100 pA | 14/20 | 13.754 / 13.915 | 13.707 / 14.095 | 33.062 / 35.295 |
+| AOTU025 −20 pA | 18/18 | −11.076 / −10.980 | −11.484 / −11.293 | −3.224 / −3.320 |
+| AOTU025 +20 pA | 8/8 | 9.554 / 9.590 | 9.835 / 9.751 | 10.876 / 13.300 |
+| AOTU025 +30 pA | 1/1 | 21.530 / 22.752 | 25.062 / 22.347 | 38.551 / 35.591 |
+| AOTU025 +40 pA | 10/12 | 20.382 / 20.466 | 21.340 / 21.354 | 40.850 / 42.797 |
+
+Means first within subject. P1, dose and cell populations are
+separate. The +30 pA subject also contributes to +20 pA.
+The rate is the stored smoothed rate with baseline and sham removed.
+An apparent difference between columns can reflect the sample. For
+example the within-subject +100 pA P1 effect on rate is −0.371 ±
+0.656 Hz (SEM, n=14) even though the displayed difference is positive.
+
+All 14 and 18 negative-current subject averages at **each** P1 state
+are more negative at the early sample than predicted by the 20 ms
+rise to their late plateau, allowing either endpoint of the onset
+interval. For the three-block offset-invariant residual the results
+in mV are as follows. Error bars are across-subject SEM.
+
+| Cell | P1 | All steps | No detected peaks in early blocks |
+|---|---|---:|---:|
+| AOTU019 | off | 0.278 ± 0.068 | 0.224 ± 0.072 |
+| AOTU019 | on  | 0.264 ± 0.054 | 0.499 ± 0.163 |
+| AOTU025 | off | 0.267 ± 0.059 | 0.062 ± 0.056 |
+| AOTU025 | on  | 0.286 ± 0.061 | 0.159 ± 0.132 |
+
+A constant series term alone does not explain the observed AOTU019
+mean. AOTU025 depends more on event conditioning. A control without
+spikes is still an active preparation. No resting conductance or
+replacement biological time constant follows from these data.
+
+### Detector versus neural refractory period
+
+All 22,204,200 AOTU019 and 18,620,133 AOTU025 stored rate samples
+in active columns pass the integer count check. AOTU025 needs at
+least 36,727 omissions among 498,638 peaks to meet 46-sample spacing,
+even with arbitrary event timing within each bin. This affects
+394 of 399 sweeps. Pre-step epochs alone need 2,335 omissions among
+30,628 peaks across 20 animals. Across-boundary restrictions can
+only strengthen these lower bounds.
+
+All 439 AOTU019 sweeps initially admit the spacing at bin resolution.
+Because every nonempty bin contains one peak, the drop-out interval
+contains at most two old peaks. The minimum gap between successive
+age weights exceeds twice the rounding allowance plus twice the
+maximum expired weight. [Sample timing](../../simplified_flight/aotu_timing.py)
+is then unique conditional on this kernel. Reconstructing the rate
+by forward accumulation, including finite expiry, gives a maximum
+absolute error of 5.41×10⁻¹³ Hz or less. Three inter-peak intervals
+among 612,249 peaks in two sweeps are shorter than 46 raw samples,
+with a minimum of 44 (2.20 ms).
+
+The [detector code](https://github.com/wilson-lab/CollieWilson/blob/65d72773121ffe148b56b8ba4f594a7a51c51789/Data_Acquisition_Code/support%20scripts/convolveSpikeRate_input.m)
+uses different minimum prominence (5 versus 2) and nominal peak
+separation (30 versus 0.2 raw samples) for AOTU019 and the other
+branch at 20 kHz. Recovered detections cannot establish one peak
+per action potential. The timing conflicts rule out an exact
+interpretation of this stream as model spikes. To reassign intrinsic
+properties, obtain raw waveform and access compensation with an
+independent spike label at the same current and background.
+
+### Reproduction
+
+Place the two official acute ZIPs in `optic` as `AOTU019_iinj.zip`
+and `AOTU025_iinj.zip`, with the original bytes unchanged. The
+decoder uses h5py and the timing check uses scipy.
+
+```sh
+for cell in AOTU019 AOTU025
+do
+    python -m simplified_flight.aotu_electrical optic . "$cell"
+    python -m simplified_flight.aotu_kinetics optic . "$cell"
+done
+python -m simplified_flight.aotu_response_summary .
+python -m simplified_flight.aotu_timing optic . AOTU019
+```
