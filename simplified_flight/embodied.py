@@ -33,6 +33,7 @@ class Observation:
     right_knee_rad: float | None = None
     right_knee_opening_rad: float | None = None
     pitch_contact_normal_force_model_units: PitchContactForces | None = None
+    left_knee_opening_rad: float | None = None
 
 
 @dataclass(frozen=True)
@@ -190,6 +191,7 @@ class EmbodiedFlight:
                 observation = Observation(self.eyes, body.left_knee_rad, body.neck_rad, temperature_c,
                                           right_knee_rad=body.right_knee_rad,
                                           right_knee_opening_rad=body.right_knee_opening_rad,
+                                          left_knee_opening_rad=getattr(body, "left_knee_opening_rad", None),
                                           pitch_contact_normal_force_model_units=getattr(
                                               body, "pitch_contact_normal_force_model_units", None))
                 motors = self.pilot.advance(self.neural_start_tick + body.tick, observation, induction=induction)

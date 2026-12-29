@@ -39,6 +39,7 @@ _RIGHT_PROBES = ("joint_RFCoxa_roll", "joint_RFCoxa_yaw", "joint_RFCoxa_pitch")
 _RIGHT_KNEE = "joint_RFTibia_pitch"
 _RIGHT_KNEE_MOTORS = ("cockpit_right_tibia_extensor", "cockpit_right_tibia_flexor")
 RIGHT_KNEE_PASSIVE_CENTERING_STIFFNESS = 0.16
+_LEFT_KNEE_LANDMARKS = ("LFFemur", "LFTibia", "LFTarsus1")
 _RIGHT_KNEE_LANDMARKS = ("RFFemur", "RFTibia", "RFTarsus1")
 _PAIRS = (
     ("foreleg_throttle_contact", "LFTarsus5_geom", "throttle_pad"),
@@ -134,6 +135,7 @@ class CockpitState:
     right_knee_opening_rad: float | None = None
     # Current front and rear pitch faces, one compressive normal force per contact.
     pitch_contact_normal_force_model_units: PitchContactForces | None = None
+    left_knee_opening_rad: float | None = None
 
 
 @dataclass(frozen=True)
@@ -589,6 +591,9 @@ class Cockpit:
         self._neck_addresses = tuple(self._qpos_address(name) for name in _NECK_JOINTS)
         self._knee_address = self._qpos_address("joint_LFTibia_pitch")
         self._right_knee_address = self._qpos_address(_RIGHT_KNEE)
+        # Both readings use identical anatomical landmarks. No sensory drive here.
+        self._left_knee_landmarks = ([self._id(mj.mjtObj.mjOBJ_BODY, name) for name in _LEFT_KNEE_LANDMARKS]
+                                     if right_knee_sensing else None)
         self._right_knee_landmarks = ([self._id(mj.mjtObj.mjOBJ_BODY, name) for name in _RIGHT_KNEE_LANDMARKS]
                                       if right_knee_sensing else None)
         self._body_ids = tuple(self._id(mj.mjtObj.mjOBJ_BODY, name) for name in ("Thorax", "Head", "LEye", "REye"))
@@ -691,17 +696,19 @@ class Cockpit:
                                      for angle in (yaw, pitch, roll)))
         thorax, head, left_eye, right_eye = (self._pose(data.xpos[i], data.xmat[i]) for i in self._body_ids)
         geoms = tuple(self._geom(data, name, kind, i) for name, kind, i in self._control_geoms)
-        opening = None
+        opening = left_opening = None
         if self._right_knee_landmarks is not None:
             femur, tibia, tarsus = data.xpos[self._right_knee_landmarks]
             proximal, distal = femur - tibia, tarsus - tibia
             opening = knee_opening(proximal,distal)
+            femur, tibia, tarsus = data.xpos[self._left_knee_landmarks]
+            left_opening = knee_opening(femur - tibia, tarsus - tibia)
         return CockpitState(
             self._tick, float(data.time), throttle, (yaw, pitch, roll), controls,
             float(data.qpos[self._knee_address]), tuple(float(data.qpos[i]) for i in self._neck_addresses),
             thorax, head, left_eye, right_eye, geoms, self._contacts(self._count_contacts(data)),
             self._contacts(self._last_counts), float(data.qpos[self._right_knee_address]), opening,
-            self._pitch_contact_forces(data),
+            self._pitch_contact_forces(data), left_opening,
         )
 
     def step(self, motors: MotorActivation, effective_gravity_mm_s2: float | Vec3 = 0.0) -> CockpitState:

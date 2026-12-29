@@ -2,8 +2,8 @@
 
 ## Prespecified observation
 
-[Sapkal et al.](https://doi.org/10.1038/s41586-024-07854-7) provide a
-left foreleg assay in intact adults. The reported direction is public.
+[Sapkal et al.](https://doi.org/10.1038/s41586-024-07854-7) provide an
+immobilized adult preparation with only the left foreleg retained. The reported direction is public.
 The quantitative comparison is set after checking worksheet headers
 and the [authors' analysis](https://github.com/bidaye-lab/Sapkal_et_al_2024/tree/9393c33bc573000a4446cfc7ae1eb41885773aab/Figure4/Muscle-Imaging/scripts).
 No pilot trajectory is used to set the measurement.

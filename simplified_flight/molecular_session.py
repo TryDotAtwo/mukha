@@ -227,6 +227,19 @@ def apply_mark_probe(circuit,policy):
                 changed_marks=before['positive_marks'] if policy=='erase' else 0)
 
 
+def body_sample(row):
+    """Post-step readouts. The pilot sees a new opening on the next step only."""
+    front,rear=(sum(face) for face in row.pitch_contact_normal_force_model_units)
+    return (row.tick,row.right_knee_opening_rad,row.controls.pitch,row.controls.throttle,
+            front,rear,row.left_knee_opening_rad)
+
+
+def body_trace(samples):
+    # Retain the six-column layout of the published passive trajectory.
+    values=np.asarray(samples,dtype=np.float64)
+    return dict(body=values[:,:-1],left_opening_rad=values[:,-1])
+
+
 def run(args):
     start=perf_counter_ns()
     probe=getattr(args,'probe_gamma1_mark',None)
@@ -305,6 +318,8 @@ def run(args):
                 local_start=c.local.summary() if c.local is not None else None,monitor_ids=c.topology.ids[c.monitor].tolist(),
                 motor_ids=list(rig.pilot.decoder.bodies),receptor_ids=c.topology.ids[eye.rows].tolist(),
                 full_receptor_trace=detailed,segments=stream,
+                openings=dict(right='body[:,1]',left='left_opening_rad',
+                              time='post-step body[:,0]',unit='rad',landmarks='femur/tibia/tarsus1'),
                 body_fields=['tick','opening_rad','pitch','throttle','front','rear'],
                 vehicle_fields=['step','applied_pitch','pitch_rad','velocity','temperature_c'],
                 setup_ns=perf_counter_ns()-start)
@@ -325,8 +340,7 @@ def run(args):
     def record(row):
         if row.tick!=c.tick or rig.pilot._vision_inputs is not rig.eyes.photon_packet:
             raise ValueError('wrong sensory packet or body clock')
-        front,rear=(sum(face) for face in row.pitch_contact_normal_force_model_units)
-        body.append((row.tick,row.right_knee_opening_rad,row.controls.pitch,row.controls.throttle,front,rear))
+        body.append(body_sample(row))
         if detailed:
             receptor.append(c.v[eye.rows])
             if record_density:density.append(eye.point_density)
@@ -367,7 +381,7 @@ def run(args):
         before=perf_counter_ns()
         target=args.output/f'ticks-{t}-{stop}.npz'
         trace=dict(events=np.asarray(c.journal,np.int64).reshape(-1,2),
-                   volts=np.asarray(c.volts),body=np.asarray(body),vehicle=np.asarray(vehicle))
+                   volts=np.asarray(c.volts),vehicle=np.asarray(vehicle),**body_trace(body))
         if not all(np.isfinite(a).all() for a in trace.values()):
             raise ArithmeticError('invalid physical or neural observation')
         if detailed:
