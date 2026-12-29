@@ -1,10 +1,6 @@
 name: Check the active current and cross-executor continuation on both APL arbors
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/retinal-slope.yml'
-      - 'simplified_flight/retinal_slope_check.py'
 permissions:
   contents: read
 jobs:

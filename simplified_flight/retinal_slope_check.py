@@ -79,13 +79,22 @@ def check():
     data={k:np.concatenate(v) for k,v in data.items()}
     event=data['events']
     failure=q['first_failure_tick']
+    mismatch={}
     with np.load(ROOT/'partial.npz',allow_pickle=False) as partial:
         for field in ('events','volts','body','vehicle'):
             a,b=partial[field],data[field]
             if field=='events': b=b[b[:,0]<failure]
             else:b=b[:len(a)]
-            if a.shape!=b.shape or a.dtype!=b.dtype or a.tobytes()!=b.tobytes():
-                raise ValueError(('earlier difference',field))
+            if a.shape!=b.shape or a.dtype!=b.dtype:
+                raise ValueError(('earlier schema',field,a.dtype,a.shape,b.dtype,b.shape))
+            if a.tobytes()!=b.tobytes():
+                raw=np.frombuffer(a.tobytes(),np.uint8)!=np.frombuffer(b.tobytes(),np.uint8)
+                i,j=map(int,np.unravel_index(int(np.flatnonzero(raw)[0])//a.dtype.itemsize,a.shape))
+                mismatch[field]=dict(row=i,column=j,old=a[i,j].item(),new=b[i,j].item(),
+                     old_clock=a[i,0].item(),new_clock=b[i,0].item(),rows=len(a),
+                     different_numbers=int(np.count_nonzero(a!=b)),max_abs=np.abs(a-b).max(axis=0).tolist())
+                print('PRIOR_DIFFERENCE',field,mismatch[field],flush=True)
+    if set(mismatch)&{'events','volts'}:raise ArithmeticError('earlier neural disagreement')
     root=Path('resources')
     anat,_,_,_=staged(root)
     spec,labels,lock=chemistry(anat,root)
@@ -146,7 +155,7 @@ def check():
         active_checkpoint_receptors=int(np.count_nonzero(active.g[rows])),
         nonzero_drive_samples=int(np.count_nonzero(data['retinal_density_uA_cm2'])),
         first_arrival=failure,arrivals=sources,membrane=measurements,
-        matched_before_abort=True,passive_exact=True,trace_fields=suffix,terminal_fields=fields,
+        matched_before_abort=not mismatch,prior_difference=mismatch,passive_exact=True,trace_fields=suffix,terminal_fields=fields,
         point_at_restart=sum(map(len,active.pending)),
         local_at_restart=int(np.count_nonzero(active.local[1])),
         arbors_at_restart=[int(np.count_nonzero(f[2])) for f in active.apl],
@@ -158,6 +167,8 @@ def check():
                result['local_at_restart'],*result['arbors_at_restart']):raise ValueError('inactive split')
     Path('slope.json').write_text(json.dumps(result,indent=2,allow_nan=False))
     print('SLOPE',json.dumps(result,allow_nan=False))
+    if mismatch:
+        raise ArithmeticError('separate prior branch comparison failed. Internal restart and current measurements retained')
 
 
 if __name__=='__main__':
