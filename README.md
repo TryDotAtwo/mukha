@@ -50,6 +50,12 @@ The [bilateral angle readout](remote_work/flight_vertical_20261226/BRK_POSTURE.m
 preserves the physical trajectory but neither of its two angle conventions
 reaches the experimental flexed range within the nominal joint limits.
 
+The [right T1 claw order test](remote_work/flight_vertical_20261226/CLAW_HISTORY.md)
+finds that two cascaded positive low-pass stages after a monotone
+angle transducer cannot describe 36 of 40 exported cluster and order
+traces exactly. It leaves room for tracking and optical error and
+for other dynamics. None of the traces calibrates a spike gain.
+
 [Visual access to the learning contacts](remote_work/flight_vertical_20261226/VISUAL_CONTACT_ACCESS.md) · [Two recorded histories and controls](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/2dc1a8c7f4fdc31fea01475308b97838d28dff93/flight/visual-access-20261229)
 
 Five of 206 KCγ-d fired in both untrained pitch records. The first

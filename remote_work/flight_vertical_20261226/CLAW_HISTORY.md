@@ -151,3 +151,70 @@ provides a lower bound on worst-case error of a whole trace, with
 no p-value, noise model or assumption of independent frames. The
 number of blocks is not replication. Distinguish the failure of this
 class from localization of any memory in a sensory neuron.
+## Results on the source recordings
+
+[Printed ordinates](../../simplified_flight/claw_figure.py) ·
+[Tracked histories](../../simplified_flight/claw_history.py) ·
+[Order witnesses](../../simplified_flight/claw_order.py) ·
+[Processed data, per-fly windows and error frontiers](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/7ddf0047f22d92811eda27ad927899372f969f7b/flight/claw-history-20261229)
+
+The [vector PDF](https://faculty.washington.edu/tuthill/docs/mamiya_2018.pdf#page=9)
+gives 29 shared printed vertices in flexion and 28 in extension.
+Where the line thicknesses resolve both signs, all 25 and 24
+respectively put E opposite to active minus opposite in D.
+Only 24 and 23 vertices agree with the *magnitude* after sign
+reversal within the vertical stroke allowance. These are geometric
+intervals, separate from SEM. D and E could use different sets of
+flies at some angles, and the caption does not give algebraic operand
+order. No sign or ordinate from E is applied to the recordings.
+
+The inset covers 5.168 frame widths. Recovered motor transitions are
+24 or 25 frames apart. The sampled start and terminal positions do
+not both supply a full hold after a measured transition. The eight
+complete interior stops give common interpolation coverage 45–150°.
+The preferred-side grid includes 45–85° for flexion, 95–150° for
+extension, with the same ten flies throughout. The stop mean instead
+uses all pairs that are on the preferred side by their two measured
+angles. Each row below has ten local fly labels.
+
+| First motion | Preferred | Mean Δ by stops | Mean Δ on grid | Positive on grid | One stage excluded | Two stages excluded |
+|---|---|---:|---:|---:|---:|---:|
+| Flex | Flex | 0.11334 | 0.11306 | 10 | 10 | 9 |
+| Flex | Extend | 0.21520 | 0.16137 | 9 | 10 | 9 |
+| Extend | Flex | 0.15758 | 0.12599 | 10 | 9 | 8 |
+| Extend | Extend | 0.10458 | 0.10559 | 10 | 10 | 10 |
+
+All forty stop means are positive. The same sign counts and the
+same within-row exclusions persist at the two shifted readouts.
+Forty means describe two clusters and two orders. They are not
+forty independent animals. Mean differences are fractions of the
+measured peak. The grid uses full common coverage and excludes
+terminal holds, so the numbers need not reproduce the printed lines.
+
+At exact recorded angles the maximum two-stage lower error bound
+per row ranges from 0.0026 to 0.0815 of peak among the 36 rows
+with an exclusion. For example the third fly in the extension-first series,
+extension cluster, gives a joint witness up to about 0.7594° angular
+uncertainty per sample and below about 0.05517 of peak optical error.
+Each point on the reported frontier corresponds to one choice of
+the three blocks, so marginal maxima must not be combined.
+The joint instrumental error and the latent state between samples
+are unknown. Each row may average repeated trials, so a nonlinear
+operation on a mean trajectory can also differ from the mean of the
+trial responses. A failure on these exported series is not an
+animal-level rejection of a specific molecular mechanism.
+
+In particular the result limits the use of a simple rectified opening
+plus a calcium kernel to explain the population signals. It does not
+exclude the separate central dynamics already present after an input
+to 913052, establish which input it receives, or locate a new state
+in the receptor, tendon or synapse. No current enters the flight
+session from these tables. For a measurement model that includes
+a separate state, use a different motion protocol to test transfer
+before any sensory or motor deployment.
+
+```sh
+python -m simplified_flight.claw_figure mamiya_2018.pdf claw_figure.json
+python -m simplified_flight.claw_history Mamiya2018Data.zip claw_history.json
+python -m simplified_flight.claw_order Mamiya2018Data.zip claw_history.json claw_order.json
+```
