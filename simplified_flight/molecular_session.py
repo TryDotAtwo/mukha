@@ -167,6 +167,10 @@ def setup(args):
     thermal=AristaTonicProbe(a.ids,allocation='per_arista')
     pilot=ForelegPilot(circuit,a.ids,None,thermal=thermal,scope='nerve',right_knee=knee,
                        drive=args.motor_transfer,observations=observations)
+    # Report the actual afferent and chemical support. This diagnostic
+    # does not enter the checkpoint or the physical control loop.
+    from .internal_heat import coverage
+    pilot.thermal_scope=coverage(a,circuit.units,thermal,topology=top)
     body=prepare_passive_pitch_start(xml,MANIFEST,args.tilt,spring_reference_rad=0.,
                    right_knee_model='mirrored_muscles',muscle_step='held',
                    t1_passive=getattr(args,'t1_passive','source'))
@@ -316,7 +320,7 @@ def run(args):
     total_spikes=photons=dark=0
     report=dict(context=context,eye_execution=executor,start=first,induction=induction,
                 local_start=c.local.summary() if c.local is not None else None,monitor_ids=c.topology.ids[c.monitor].tolist(),
-                motor_projection=rig.pilot.decoder.coverage,
+                motor_projection=rig.pilot.decoder.coverage,thermal_projection=rig.pilot.thermal_scope,
                 motor_ids=list(rig.pilot.decoder.bodies),receptor_ids=c.topology.ids[eye.rows].tolist(),
                 full_receptor_trace=detailed,segments=stream,
                 openings=dict(right='body[:,1]',left='left_opening_rad',
