@@ -177,3 +177,49 @@ snapshot continuation on the modified path. The two marginal medians
 define a sensitivity case only. No animal is known to have that pair.
 A changed effect would make the earlier mechanical conclusion conditional
 on the passive law. An unchanged effect would not validate that law.
+
+## Fixed mount outcome
+
+[Physical law](../../simplified_flight/t1_spring.py) ·
+[Runner](../../simplified_flight/t1_passive_replay.py) ·
+[Summary](../../reports/t1_passive_replay.json) ·
+[Traces](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/35b700069b4d6d1816d23c2e7f656d0b851849e7/flight/knee-20261229)
+
+The molecular pitch command accepts `--t1-passive published-median`.
+The omitted option retains the source law. The former turns off only
+the passive bias of the two monoarticular muscles and uses the negative
+hinge derivative of K(ψ−ψ₀)²/2. It uses ψ₀ = 47.697° and K = 0.97403
+model torque units per radian. The additional analytical moment is
+calculated and cleared on each mechanical evaluation. Other active
+and passive parameters remain fixed. Placement used the same original
+author pose before the change of law at the start of bench settlement.
+
+| Start | Applied change with original bias | With reference spring | Loaded samples, front/rear, original → reference |
+|---|---:|---:|---|
+| +12° | +0.94594 | 0 | 174/0 → 0/0 |
+| −12° | +0.42563 | 0 | 34/22 → 0/0 |
+
+The reference knee opens from approximately 132° to over 150° but
+never loads the fork during either 350 ms replay. The applied trajectory
+is identical to its silent control. Absolute initial commands are
+−0.06652 and −0.06898. The stick already moves without motor activity.
+This result calls the mechanical interface into question under one
+physiology-based alternative. It says nothing about an identified animal.
+
+The landmark-based and hinge-based reference moments differ by less
+than 1.05 × 10⁻¹⁶ model units at the two starts. Both models have
+identical instrument and active actuator parameters. The reference
+rejects the original checkpoint. Continuation of the reference on the
+positive tilt from tick 1950 matched both recorded arrays byte for byte.
+
+```sh
+python -m simplified_flight.t1_passive_replay pitch-muscle.zip resources held-comparison
+```
+
+Before considering a different mounting convention, inspect all
+settlement samples, starting at insertion. For each face use its
+rotating local coordinates to distinguish crossing the outer plane,
+leaving the transverse footprint and penetration. Test the actual mesh
+vertices against the solid pad, preserving force and contact distance.
+The final command must match the beginning of the archived replay.
+This locates the loss without choosing a mounting offset by trial.

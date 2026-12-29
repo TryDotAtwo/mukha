@@ -1,0 +1,226 @@
+{
+  "archive": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/pitch-muscle-20261229/pitch-muscle.zip",
+    "6cd25d12a7ee7af081788def12fb289be3124a640a2fecf9af498944beba74a7"
+  ],
+  "engine": "3.14.0",
+  "live_neural": false,
+  "held": true,
+  "physiology_validated": false,
+  "cases": {
+    "plus_linked": {
+      "tilt": 12,
+      "ticks": 3500,
+      "first_excitation_tick": 1903,
+      "source": {
+        "model": "e21fe38e569c04dde7994e223a8f63c7f2272d8c3cf760f6f68bd9b012da11a8",
+        "silent": {
+          "opening_range_deg": [
+            117.98147429153666,
+            118.09022134662592
+          ],
+          "peak_forces": [
+            0.18084897778615433,
+            0.0
+          ],
+          "loaded_samples": [
+            36,
+            0
+          ],
+          "pitch_range": [
+            0.03781926536529802,
+            0.05583239672001362
+          ],
+          "first_command": 0.04201282930011947,
+          "final_pitch_deg": 12.080100878168453
+        },
+        "recorded": {
+          "opening_range_deg": [
+            117.98147429153666,
+            154.23253934320073
+          ],
+          "peak_forces": [
+            0.9257631858821129,
+            0.0
+          ],
+          "loaded_samples": [
+            174,
+            0
+          ],
+          "pitch_range": [
+            0.04163181577428721,
+            1.0
+          ],
+          "first_command": 0.04201282930011947,
+          "final_pitch_deg": 12.29645544743976
+        },
+        "extreme_applied_delta": 0.9459428643713074,
+        "first_changed_step": 40,
+        "same_start": true
+      },
+      "stationary_check": {
+        "psi_deg": 47.728641562942435,
+        "landmark_moment": -0.0005220996572691916,
+        "hinge_moment": -0.0005220996572690873,
+        "absolute_error": 1.0430024899310553e-16
+      },
+      "published-median": {
+        "model": "ad9c15de6989c99d13c18889f059bfeb01c2c1dea883758c6cc0db96a4608b6e",
+        "silent": {
+          "opening_range_deg": [
+            132.27135812967975,
+            132.27713688647418
+          ],
+          "peak_forces": [
+            0.0,
+            0.0
+          ],
+          "loaded_samples": [
+            0,
+            0
+          ],
+          "pitch_range": [
+            -0.06652187784818549,
+            0.008658188332435184
+          ],
+          "first_command": -0.06652187784818549,
+          "final_pitch_deg": 11.951897064083493
+        },
+        "restart_equal": true,
+        "recorded": {
+          "opening_range_deg": [
+            132.27135812967975,
+            150.74281546389602
+          ],
+          "peak_forces": [
+            0.0,
+            0.0
+          ],
+          "loaded_samples": [
+            0,
+            0
+          ],
+          "pitch_range": [
+            -0.06652187784818549,
+            0.008658188332435184
+          ],
+          "first_command": -0.06652187784818549,
+          "final_pitch_deg": 11.951897064083493
+        },
+        "extreme_applied_delta": 0.0,
+        "first_changed_step": null,
+        "same_start": true
+      }
+    },
+    "minus_linked": {
+      "tilt": -12,
+      "ticks": 3500,
+      "first_excitation_tick": 1309,
+      "source": {
+        "model": "e21fe38e569c04dde7994e223a8f63c7f2272d8c3cf760f6f68bd9b012da11a8",
+        "silent": {
+          "opening_range_deg": [
+            117.87499673545364,
+            117.97343182908106
+          ],
+          "peak_forces": [
+            0.0,
+            0.14528032099678523
+          ],
+          "loaded_samples": [
+            0,
+            47
+          ],
+          "pitch_range": [
+            -0.042463616006422476,
+            -0.0217277911191816
+          ],
+          "first_command": -0.0217277911191816,
+          "final_pitch_deg": -12.055892111910811
+        },
+        "recorded": {
+          "opening_range_deg": [
+            117.90744221908002,
+            153.65341848015157
+          ],
+          "peak_forces": [
+            0.6362030514114851,
+            0.14528032099678523
+          ],
+          "loaded_samples": [
+            34,
+            22
+          ],
+          "pitch_range": [
+            -0.04194576149900671,
+            0.3915984467795073
+          ],
+          "first_command": -0.0217277911191816,
+          "final_pitch_deg": -11.868209777503974
+        },
+        "extreme_applied_delta": 0.42563012529320615,
+        "first_changed_step": 29,
+        "same_start": true
+      },
+      "stationary_check": {
+        "psi_deg": 47.75739130802236,
+        "landmark_moment": -0.0009940875678437163,
+        "hinge_moment": -0.0009940875678436116,
+        "absolute_error": 1.0473392986209973e-16
+      },
+      "published-median": {
+        "model": "ad9c15de6989c99d13c18889f059bfeb01c2c1dea883758c6cc0db96a4608b6e",
+        "silent": {
+          "opening_range_deg": [
+            132.24259051471978,
+            132.24573176610647
+          ],
+          "peak_forces": [
+            0.0,
+            0.0
+          ],
+          "loaded_samples": [
+            0,
+            0
+          ],
+          "pitch_range": [
+            -0.06897573552696641,
+            0.008952511771025136
+          ],
+          "first_command": -0.06897573552696641,
+          "final_pitch_deg": -12.050103457981095
+        },
+        "recorded": {
+          "opening_range_deg": [
+            132.24259051471978,
+            150.06174224786236
+          ],
+          "peak_forces": [
+            0.0,
+            0.0
+          ],
+          "loaded_samples": [
+            0,
+            0
+          ],
+          "pitch_range": [
+            -0.06897573552696641,
+            0.008952511771025136
+          ],
+          "first_command": -0.06897573552696641,
+          "final_pitch_deg": -12.050103457981095
+        },
+        "extreme_applied_delta": 0.0,
+        "first_changed_step": null,
+        "same_start": true
+      }
+    }
+  },
+  "reference_binding": [
+    "right-t1-forward-marginal-medians-v1",
+    "82a6e72adb90e7f1c433d96da9685c1d382a581b26eb0ba065aaa57e8a1a54e8",
+    0.8324668481482926,
+    0.9740282517223994,
+    0.6981317007977318
+  ]
+}
