@@ -12,6 +12,12 @@ the biological and causal checks.
 
 ## Physiological inference
 
+[Continuous vision on the physical pitch bench](remote_work/flight_vertical_20261226/AMBIENT_LIVE_RESULT.md) · [Data](https://github.com/TryDotAtwo/mukha/releases/tag/visual-sustained-20261229)
+
+Both poses recruited the same extensor at different times. The error grew
+at negative pitch and decreased slightly at positive pitch compared with
+motor-off. Learning was disabled.
+
 [Delayed motor events and two T5 tests](remote_work/flight_vertical_20261226/RECTIFICATION_RESULT.md) · [Data](https://github.com/TryDotAtwo/mukha/releases/tag/visual-response-20261228)
 
 A recorded 40 ms retinal pulse changed right extensor timing on a common diagnostic background. Only one pose changed the applied stick command and its error worsened. The calculation ends with a retinal clamp. Learning and sustained control remain open.

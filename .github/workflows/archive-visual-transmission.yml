@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column, cable, rectify]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column, cable, rectify, sustained]
         default: transmission
   push:
     branches: [main]
@@ -38,6 +38,7 @@ on:
       - 'remote_work/flight_vertical_20261226/column_manifest.json'
       - 'remote_work/flight_vertical_20261226/cable_manifest.json'
       - 'remote_work/flight_vertical_20261226/rectify_manifest.json'
+      - 'remote_work/flight_vertical_20261226/sustained_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -142,7 +143,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/rectify_manifest.json'; then
             DATASET=rectify
           fi
-          if [[ "$DATASET" == rectify ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/sustained_manifest.json'; then
+            DATASET=sustained
+          fi
+          if [[ "$DATASET" == sustained ]]; then
+            echo 'ZIP_NAME=visual-sustained.zip' >> "$GITHUB_ENV"
+            echo 'TAG=visual-sustained-20261229' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=sustained_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Continuous vision and physical pitch response' >> "$GITHUB_ENV"
+            echo 'NOTES=Two 350 ms histories with continuous molecular vision, ambient sensory drive and physical contact. No training. [Scope and observations](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/AMBIENT_LIVE_RESULT.md).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == rectify ]]; then
             echo 'ZIP_NAME=visual-response.zip' >> "$GITHUB_ENV"
             echo 'TAG=visual-response-20261228' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
@@ -407,6 +418,11 @@ jobs:
         run: |
           python -m pip install --quiet matplotlib==3.10.0
           python remote_work/flight_vertical_20261226/plot_rectify.py "$ZIP_NAME"
+      - name: Plot sustained observations from the frozen package
+        if: env.MANIFEST == 'sustained_manifest.json'
+        run: |
+          python -m pip install --quiet matplotlib==3.10.0
+          python remote_work/flight_vertical_20261226/plot_sustained.py "$ZIP_NAME"
       - name: Publish generated data on GitHub and read back the public asset
         env:
           GH_TOKEN: ${{ github.token }}

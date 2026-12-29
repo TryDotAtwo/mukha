@@ -1,0 +1,43 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "point_model": "ccfacd83f1f2ea30fa7cb3e1ad7c1d13a979b5b134240d4657b51d29bf5fdf0d",
+  "vision": "1fee458dbbbdad009836d6df223920d8ab1ec13cdbc5fd66f11ce0796f04c248",
+  "purpose": "Two 350 ms observations of continuous stochastic vision with ambient VP2 input on the physical pitch bench. No induction. No spatial APL. Not a learning result.",
+  "prefix": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/visual-columns-20261227/visual-columns.zip",
+    "eee8e8b3a3048213e241291301d0068b24bffe530da88f05d57c03aa958096c5"
+  ],
+  "pulse_and_motor_off": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/visual-response-20261228/visual-response.zip",
+    "497aa9f46cc780cba87682dc14436fea6eded72434835c5d0c7f87f755ce4724"
+  ],
+  "attribution": "Generated model outputs only. See THIRD_PARTY.md in TryDotAtwo/mukha for source terms and anatomy.",
+  "members": {
+    "ambient-live-plus": [
+      "live.json",
+      "live.npz"
+    ],
+    "ambient-live-minus": [
+      "live.json",
+      "live.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "ambient-live-plus",
+      "id": 18098092672,
+      "job": 162116012049,
+      "commit": "41ab7d288b2858091ffcb99201b36f04d1b501ca",
+      "run": 52408988792,
+      "digest": "sha256:3c4ce2bb271bcc7ae4ecfd6d054cec84301b2bbfa0463f66b85ff887534c732c"
+    },
+    {
+      "name": "ambient-live-minus",
+      "id": 18095784993,
+      "job": 162116011621,
+      "commit": "41ab7d288b2858091ffcb99201b36f04d1b501ca",
+      "run": 52408988792,
+      "digest": "sha256:89c6b5b0f0d98291d5fa9660e7e454ae43bc53b856c28e2ada0cc5316037a961"
+    }
+  ]
+}
