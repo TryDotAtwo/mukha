@@ -72,3 +72,29 @@ EL separately. Keep identities if supplied. Without identifiers do
 not infer a paired covariance or assign independent units to frames.
 No fitting of gamma1 dynamics, transfer to heat or flight, or conversion
 of calcium into synaptic release.
+
+## Limits and source layout
+
+[Run 52446200887](https://github.com/TryDotAtwo/mukha/actions/runs/52446200887) ·
+[calculation](../../simplified_flight/paired_response.py) ·
+[bounds](../../reports/paired_response.json) · [worksheet layout](../../reports/odor_layout.json)
+
+With a 40 ms resource time, even arbitrary stationary multipliers
+give a PPR change below +0.0055%, versus the reported +91.4% mean.
+Allowing arbitrary passive exponential lifetimes with the other profile
+parameters fixed gives the conditional upper bound 0.016056 on A(R−1).
+The lower bound from the rounded summary under matching is 0.34218.
+The paper reports a separate reference trace and averages. Treat the
+second comparison as conditional until individual response and reference
+sweeps and their aggregation are known. A stationary scaling on its own
+already fails under the specified linear readout. This outcome favors
+measuring the two-pulse response, recruitment and observation model
+before attempting any fit to memory duration.
+
+The source workbook contains marginal observations and no fly IDs.
+Use the worksheet values unchanged. For the additional question of
+specificity uncertainty, report the range of standard errors of the
+difference in odor contrasts if columns within each training condition
+represent the same flies in arbitrary order and the arms are independent.
+The rearrangement inequality gives the bounds by pairing same and reversed
+ranks, respectively. These are conditional sampling summaries.

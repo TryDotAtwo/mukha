@@ -1,0 +1,152 @@
+{
+  "source_commit": "06b33b6aac49ce154e4f55e262108f338549525b",
+  "run": 52445587386,
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "circuit": "d77483a419e7c55d43c6db2b29dab786fefdd4bedc4f7b638e2d95f74ea55621",
+  "profile": {
+    "profile": "artificial-gamma1-signed-v1",
+    "pair_sha256": "6c44c2afb80f581afe6b4f36dbf6cc6fe34a70fdff983ec097ef41c0548713e0",
+    "pairs": 1692,
+    "contacts": 23336,
+    "partial_pairs": 1062,
+    "step_s": 0.0001,
+    "delay_ticks": 18,
+    "targets": [
+      10704,
+      11402
+    ],
+    "teachers": [
+      11327,
+      11900
+    ],
+    "parameters": [
+      [
+        0.02,
+        0.03,
+        0.2,
+        0.04,
+        0.4,
+        10,
+        0.01
+      ],
+      [
+        0.02,
+        0.03,
+        0.2,
+        0.04,
+        0.4,
+        10,
+        0.01
+      ]
+    ]
+  },
+  "cut": 1150,
+  "end": 1350,
+  "split_point": 861,
+  "split_local": 138,
+  "split_marks": 567,
+  "terminal_bytes_equal_fields": 96,
+  "trace_bytes_equal_fields": [
+    4,
+    4
+  ],
+  "exact_passive_decay": true,
+  "changed_marks": 1155,
+  "terminal_release_changes": 157,
+  "branches": [
+    {
+      "induction": true,
+      "targets": [
+        {
+          "body": 10704,
+          "spikes": [
+            1129,
+            1170,
+            1203,
+            1240,
+            1279,
+            1318
+          ],
+          "active_mixed_arrivals": 161,
+          "voltage_exact": true
+        },
+        {
+          "body": 11402,
+          "spikes": [
+            1064,
+            1098,
+            1140,
+            1171,
+            1202,
+            1236,
+            1277,
+            1311,
+            1348
+          ],
+          "active_mixed_arrivals": 361,
+          "voltage_exact": true
+        }
+      ],
+      "pairs_with_pre": 1155
+    },
+    {
+      "induction": false,
+      "targets": [
+        {
+          "body": 10704,
+          "spikes": [
+            1129,
+            1170,
+            1203,
+            1240,
+            1279,
+            1317
+          ],
+          "active_mixed_arrivals": 161,
+          "voltage_exact": true
+        },
+        {
+          "body": 11402,
+          "spikes": [
+            1064,
+            1098,
+            1140,
+            1171,
+            1202,
+            1236,
+            1277,
+            1311,
+            1347
+          ],
+          "active_mixed_arrivals": 361,
+          "voltage_exact": true
+        }
+      ],
+      "pairs_with_pre": 1155
+    }
+  ],
+  "photons": 163867,
+  "spikes": 15529,
+  "applied_heat": false,
+  "physiology_validated": false,
+  "cost": [
+    {
+      "step_ns": 60963301585,
+      "total_ns": 97004313334,
+      "rss_kib": 2462184,
+      "execution": "batch"
+    },
+    {
+      "step_ns": 40935373781,
+      "total_ns": 63697393785,
+      "rss_kib": 2433584,
+      "execution": "reference"
+    },
+    {
+      "step_ns": 41498221158,
+      "total_ns": 64290505319,
+      "rss_kib": 2440068,
+      "execution": "reference"
+    }
+  ]
+}

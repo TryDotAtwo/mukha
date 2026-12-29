@@ -1,0 +1,82 @@
+{
+  "source_commit": "bcd149c740f9cca85c2c4d8b9cb9f938e6d44543",
+  "run": 52446200887,
+  "source": "https://doi.org/10.1113/JP285745",
+  "protocol": "Fig 2C-D gamma KC to MBON-gamma1pedc",
+  "paired_interval_s": 0.4,
+  "set_period_s": 60,
+  "between_trials_s": 10,
+  "earliest_observation_s": 150,
+  "window_min": [
+    3,
+    4
+  ],
+  "published": {
+    "n": 6,
+    "first_depression_pct": "54.7",
+    "first_sem_pct": "8.5",
+    "ppr_increase_pct": "91.4",
+    "ppr_sem_pct": "16.6",
+    "resolution_pct": "0.1"
+  },
+  "observed_A_times_R_minus_one_lower": 0.34217999999999993,
+  "matched_product_requires_same_readout_units": true,
+  "assumptions": [
+    "one identical presynaptic event per probe per recruited unit",
+    "no intervening release, no new induction after pairing",
+    "nonnegative additive EPSCs proportional to release, resolved pulses",
+    "baseline unmarked, same recruitment and operator at both pulses"
+  ],
+  "claims": [
+    "stationary multiplicative memory across each minute set",
+    "free lifetime only for matched first/second readouts"
+  ],
+  "fitted": false,
+  "physiology_validated": false,
+  "groups": [
+    {
+      "group": [
+        0.02,
+        0.03,
+        0.2,
+        0.04,
+        0.4,
+        10,
+        0.01
+      ],
+      "resource_recovery_s": 0.04,
+      "stationary_ratio_upper": 1.0000549966911785,
+      "pinned_ratio_upper": 1.0000549966911785,
+      "free_mark_tau": {
+        "slope_per_s": 201000,
+        "split_z": 16,
+        "absolute_normalized_change_upper": 0.01600001066667378,
+        "matched_A_times_R_minus_one_upper": 0.016055887305497438,
+        "conditional_separation": true
+      },
+      "stationary_cannot_reach_reported_mean": true
+    },
+    {
+      "group": [
+        0.02,
+        0.03,
+        0.2,
+        0.04,
+        0.4,
+        10,
+        0.01
+      ],
+      "resource_recovery_s": 0.04,
+      "stationary_ratio_upper": 1.0000549966911785,
+      "pinned_ratio_upper": 1.0000549966911785,
+      "free_mark_tau": {
+        "slope_per_s": 201000,
+        "split_z": 16,
+        "absolute_normalized_change_upper": 0.01600001066667378,
+        "matched_A_times_R_minus_one_upper": 0.016055887305497438,
+        "conditional_separation": true
+      },
+      "stationary_cannot_reach_reported_mean": true
+    }
+  ]
+}

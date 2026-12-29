@@ -32,3 +32,29 @@ scalar recurrence with pinned coefficients and direct delay indices.
 Compare terminal state and queued releases for each emitting selected
 pair, all observed target voltages and target spike times. There is
 no external score or behavioral criterion in this check.
+
+## First nonempty split
+
+[Run 52445587386](https://github.com/TryDotAtwo/mukha/actions/runs/52445587386) ·
+[readouts](../../reports/gamma_session.json) · [command](../../simplified_flight/pitch_session.py)
+
+The full 167,216-object graph (25,587,572 pairs, 766,586 graded
+ownership records) produced 15,529 spikes and absorbed 163,867 photons
+over 135 ms. Of the 1,692 local pairs, 1,062 were partial. The split at
+tick 1150 held 861 pending point events, 138 nonzero delayed releases
+and 567 positive marks. All 96 terminal fields and four fields in each
+of the two subsequent trace files matched byte for byte in a fresh
+process. The continuous invocation selected batch retinal execution.
+The two short continuations selected the scalar reference.
+
+Disabling induction produced exactly 200 multiplications by passive
+decay. Continued induction changed 1,155 marks and 157 terminal release
+slots compared with this branch. A direct incoming-row replay from each
+arm's actual events matched all recorded MBON voltages and spike times,
+including 161 and 361 active mixed arrivals. The separate row calculation
+uses the same scalar local law with archived coefficients. At body 10704
+the last spike fell at 1318 versus 1317 and at body 11402 at 1348 versus
+1347, induction versus inference. Counts did not change. These are effects
+of leaving the switch on at ambient temperature. The acquired state
+before branching was common. There was no action-dependent teaching,
+retention test or calibrated motor output.

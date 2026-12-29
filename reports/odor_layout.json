@@ -1,0 +1,92 @@
+{
+  "source_commit": "bcd149c740f9cca85c2c4d8b9cb9f938e6d44543",
+  "run": 52446200887,
+  "source": "https://cdn.elifesciences.org/articles/79107/elife-79107-fig3-data1-v2.xlsx",
+  "sha256": "2651df56e1042b435cf6b403dd94ac01ed27237ea0b1e782cc96f0ffa5abc31a",
+  "sheets": {
+    "Control_MCH_CS+_(No Pre)": {
+      "dim": "A1:H17",
+      "labels": {
+        "MCH": [
+          "A1"
+        ],
+        "OCT": [
+          "C1"
+        ],
+        "PA": [
+          "E1"
+        ],
+        "EL": [
+          "G1"
+        ],
+        "Backwards": [
+          "A2",
+          "C2",
+          "E2",
+          "G2"
+        ],
+        "Forward": [
+          "B2",
+          "D2",
+          "F2",
+          "H2"
+        ],
+        "DATA WAS MULTIPLIED BY 100 TO PRESENT DATA AS %ΔF/Fo": [
+          "A17"
+        ]
+      },
+      "numeric": {
+        "A": 10,
+        "B": 10,
+        "C": 10,
+        "D": 10,
+        "E": 10,
+        "F": 10,
+        "G": 10,
+        "H": 10
+      }
+    },
+    "Rac1N17_MCH_CS+_(No Pre)": {
+      "dim": "A1:H17",
+      "labels": {
+        "MCH": [
+          "A1"
+        ],
+        "OCT": [
+          "C1"
+        ],
+        "PA": [
+          "E1"
+        ],
+        "EL": [
+          "G1"
+        ],
+        "Backwards": [
+          "A2",
+          "C2",
+          "E2",
+          "G2"
+        ],
+        "Forward": [
+          "B2",
+          "D2",
+          "F2",
+          "H2"
+        ],
+        "DATA WAS MULTIPLIED BY 100 TO PRESENT DATA AS %ΔF/Fo": [
+          "A17"
+        ]
+      },
+      "numeric": {
+        "A": 11,
+        "B": 10,
+        "C": 11,
+        "D": 10,
+        "E": 11,
+        "F": 10,
+        "G": 11,
+        "H": 10
+      }
+    }
+  }
+}
