@@ -186,3 +186,42 @@ alone. Keep all other events fixed. If the intact response crosses
 the measurement scale, report the schedule and first contributing
 time. A failure would leave other schedules open. No firing frequency
 or force scale is to be chosen to match the target.
+
+### Shared schedule result
+
+[LivePoint corridor](../../simplified_flight/flexor_common_ramp.py) ·
+[Tick records and paired cuts](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/af985202eb845bfc17d8b3962102bdd1ba51c725/flight/flexor-common-20261229)
+
+The 13 source trains in this stress test each contain 29 simultaneous
+population volleys. No extra input is applied to a relay or motor
+neuron. The isolated projection uses the same incoming point update,
+threshold, refractory reset and delay as the ordinary runtime.
+It includes the published direct and one-intermediate rows for the
+one eligible primary target. It omits longer and recurrent paths.
+
+| Input to 810098 | Max ΔV within the command (mV) | First departure from intact (tick) |
+|---|---:|---:|
+| Both paths | 2.568 | – |
+| Cut 904286 output to 810098 | 1.135 | 94 |
+| Cut direct sensory input to 810098 | 1.433 | 20 |
+
+The relay fired at 75, 167, 259, 351, 443, 535 and 627 in all three
+arms. No other retained relay fired. The changes in the cuts start
+exactly 19 ticks after the first relevant emission. The target did
+not spike. All maxima are at the last observed tick 666. There is
+no conclusion about the time or size of a later peak.
+
+This establishes a realizable **model voltage scale** for a common
+pulse history. Intact voltage exceeds the drawn fast mean and both
+cuts fall below its reading interval. The maximal common train is
+imposed even on afferents whose preferred direction is unknown.
+Neither real coactivation at this frequency, fast-unit identity,
+nor muscle force follows. The next deciding measurement is whether
+right T1 SNpp39 inputs fire sufficiently together during the same
+passive movement to recruit IN21A022. Concurrent sensory, relay and
+muscle-unit recordings would also separate tonic recruitment from
+a response starting at rest.
+
+```sh
+python -m simplified_flight.flexor_common_ramp passive_recruitment.json flexor_relays.json flexor_common.json
+```

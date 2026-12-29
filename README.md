@@ -25,6 +25,11 @@ accessory actuators. Both primary flexor channels lack an assignment
 in the [nerve-filtered map](simplified_flight/motor_transfer.md).
 [GFC4 and the ten primary candidates](remote_work/flight_vertical_20261226/FAST_FLEXOR.md)
 do not identify a unique fast flexor.
+In an isolated [test of right knee feedback](remote_work/flight_vertical_20261226/PASSIVE_RECRUITMENT.md)
+an imposed synchronous train produced 2.568 mV in primary flexor
+candidate 810098. Cutting IN21A022 output left 1.135 mV. The direct
+sensor alone could not recruit any of its 23 linked relays from rest.
+The physiological input timing is unknown.
 The [bilateral angle readout](remote_work/flight_vertical_20261226/BRK_POSTURE.md#can-the-physical-cockpit-supply-the-same-postures)
 preserves the physical trajectory but neither of its two angle conventions
 reaches the experimental flexed range within the nominal joint limits.
