@@ -10,6 +10,28 @@ with their respective sources.
 Research implementation in progress. The [current goal and acceptance criteria](WORK_PLAN.md#current-goal-for-the-simplified-simulator) cover visual pitch learning, ten-second recall and autonomous flight. A successful landing cannot substitute for passing
 the biological and causal checks.
 
+## Status of the embodied loop
+
+The [ordinary session](simplified_flight/pitch_session.py) can restore
+the full network and molecular eyes, turn off induction and separately
+[keep or erase the previous γ1 mark](remote_work/flight_vertical_20261226/MARK_CONTROL.md).
+In a 20 ms passive continuation, erasure shifted an MBON spike by
+0.1 ms and subsequently affected 137 cells. All 135 recorded foreleg
+motor candidates had identical voltage histories. The motor drive was
+held at its zero lower bound. This was a sham exposure, **not acquired
+pitch control**. [Archived result](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/625f50380708c431341755a2e721c9b8febec93c/flight/mark-probe-20261229).
+
+Two limitations preclude interpreting this signal as reinforcement or
+ten-second retention. The modeled [ambient teaching bursts](remote_work/flight_vertical_20261226/TEACHER_BACKGROUND.md)
+exceed the concentration of peaks in the comparison cohort. Their
+recruitment depends on [unmeasured antennal spike timing](remote_work/flight_vertical_20261226/ANTENNA_AMBIENT.md).
+The [current contact law](remote_work/flight_vertical_20261226/LOCAL_EXPRESSION.md) loses its
+direct release contrast before the delayed test. Independent
+[KC to MBON recordings](remote_work/flight_vertical_20261226/MBON11_OBSERVATIONS.md) and
+[spike to muscle calibration](remote_work/flight_vertical_20261226/FLEXOR_PROBE.md)
+remain necessary. The [spatial APL and retinal current test](remote_work/flight_vertical_20261226/RETINAL_SLOPE.md)
+covers a different profile from this passive read.
+
 ## Physiological inference
 
 [Motor projection and the exit nerve check](remote_work/flight_vertical_20261226/FORELEG_CENSUS.md) · [Motor events and controls](https://github.com/TryDotAtwo/mukha/releases/tag/pitch-foreleg-20261229)

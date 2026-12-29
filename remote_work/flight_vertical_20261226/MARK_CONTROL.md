@@ -86,3 +86,37 @@ identifies sensitivity of that row to direct feedback. A shift persisting
 with the same MBON timing requires other inputs on that recording.
 The intervention is conditional on those histories. It cannot identify
 a closed-loop response after removal of the connection.
+
+## Conditional feedback result
+
+[Executable exchange](../../simplified_flight/gamma_mark_feedback.py) ·
+[All four histories per target](../../reports/gamma_mark_feedback.json)
+
+Both intact PPL rows reconstructed every voltage and spike, covering
+5,400 voltage samples across the two cells and two histories.
+The traces contain 135 monitored foreleg candidates, eight of which
+fired in this window. None of their voltages differed.
+
+The changed MBON11 source 11402 has 66 contacts onto 11327 and 65
+onto 11900. In this point hypothesis they all carry the same
+−0.275 mV coefficient per contact. Source 10704 has the same
+train in both branches.
+
+* On 11327, exchanging just the MBON trains changes incoming activity
+  at ticks 1294/1295 and 1327/1329. The 1274 and 1311 spikes leave
+  this cell refractory until 1296 and 1333, respectively. All four
+  arrivals are discarded. The final changed emissions arrive outside
+  the recording. No direct voltage change is possible on either of
+  the two fixed backgrounds. Other presynaptic changes shift the final
+  PPL spike from 1346 to 1347 with either MBON history.
+* On 11900, the preceding spike was at 1271. This cell is already
+  receptive at 1294. Swapping only MBON trains shifts voltage at 1295
+  by up to 0.08827 mV over the comparison. Other inputs first change
+  voltage at 1339. Neither exchange changes a threshold decision.
+
+This identifies a return path through **other presynaptic events** for
+the changed 11327 spike in this session. It does not identify a local
+dopamine concentration. The teacher signal can depend on the earlier
+mark even with new induction disabled. The command
+`python -m simplified_flight.gamma_mark_feedback` uses the same
+extracted folders and graph as the readout comparison.

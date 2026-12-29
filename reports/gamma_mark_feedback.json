@@ -1,0 +1,281 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "cut": 1150,
+  "end": 1350,
+  "delay_ticks": 18,
+  "teachers": {
+    "11327": {
+      "direct": {
+        "10704": {
+          "contacts": 41,
+          "unit": -0.275,
+          "kind": "MBON11"
+        },
+        "11402": {
+          "contacts": 66,
+          "unit": -0.275,
+          "kind": "MBON11"
+        }
+      },
+      "verified_voltages": 2700,
+      "spike_ticks": {
+        "keep_keep": [
+          1152,
+          1196,
+          1232,
+          1274,
+          1311,
+          1346
+        ],
+        "erase_erase": [
+          1152,
+          1196,
+          1232,
+          1274,
+          1311,
+          1347
+        ],
+        "keep_erase": [
+          1152,
+          1196,
+          1232,
+          1274,
+          1311,
+          1346
+        ],
+        "erase_keep": [
+          1152,
+          1196,
+          1232,
+          1274,
+          1311,
+          1347
+        ]
+      },
+      "actual": {
+        "input": {
+          "first": 1294,
+          "changed_ticks": 19,
+          "max_abs": 18.699999999999996
+        },
+        "voltage_mv": {
+          "first": 1339,
+          "changed_ticks": 8,
+          "max_abs": 6.952401168375481
+        },
+        "first_spike": 1346
+      },
+      "direct_only": {
+        "keep": {
+          "input": {
+            "first": 1294,
+            "changed_ticks": 4,
+            "max_abs": 18.15
+          },
+          "voltage_mv": {
+            "first": null,
+            "changed_ticks": 0,
+            "max_abs": 0.0
+          },
+          "first_spike": null
+        },
+        "erase": {
+          "input": {
+            "first": 1294,
+            "changed_ticks": 4,
+            "max_abs": 18.15
+          },
+          "voltage_mv": {
+            "first": null,
+            "changed_ticks": 0,
+            "max_abs": 0.0
+          },
+          "first_spike": null
+        }
+      },
+      "other_only": {
+        "keep": {
+          "input": {
+            "first": 1319,
+            "changed_ticks": 16,
+            "max_abs": 5.5
+          },
+          "voltage_mv": {
+            "first": 1339,
+            "changed_ticks": 8,
+            "max_abs": 6.952401168375481
+          },
+          "first_spike": 1346
+        },
+        "erase": {
+          "input": {
+            "first": 1319,
+            "changed_ticks": 16,
+            "max_abs": 5.5
+          },
+          "voltage_mv": {
+            "first": 1339,
+            "changed_ticks": 8,
+            "max_abs": 6.952401168375481
+          },
+          "first_spike": 1346
+        }
+      }
+    },
+    "11900": {
+      "direct": {
+        "10704": {
+          "contacts": 33,
+          "unit": -0.275,
+          "kind": "MBON11"
+        },
+        "11402": {
+          "contacts": 65,
+          "unit": -0.275,
+          "kind": "MBON11"
+        }
+      },
+      "verified_voltages": 2700,
+      "spike_ticks": {
+        "keep_keep": [
+          1150,
+          1194,
+          1231,
+          1271,
+          1309,
+          1344
+        ],
+        "erase_erase": [
+          1150,
+          1194,
+          1231,
+          1271,
+          1309,
+          1344
+        ],
+        "keep_erase": [
+          1150,
+          1194,
+          1231,
+          1271,
+          1309,
+          1344
+        ],
+        "erase_keep": [
+          1150,
+          1194,
+          1231,
+          1271,
+          1309,
+          1344
+        ]
+      },
+      "actual": {
+        "input": {
+          "first": 1294,
+          "changed_ticks": 19,
+          "max_abs": 18.7
+        },
+        "voltage_mv": {
+          "first": 1295,
+          "changed_ticks": 19,
+          "max_abs": 0.08938325231948596
+        },
+        "first_spike": null
+      },
+      "direct_only": {
+        "keep": {
+          "input": {
+            "first": 1294,
+            "changed_ticks": 4,
+            "max_abs": 17.874999999999996
+          },
+          "voltage_mv": {
+            "first": 1295,
+            "changed_ticks": 14,
+            "max_abs": 0.08826559340364781
+          },
+          "first_spike": null
+        },
+        "erase": {
+          "input": {
+            "first": 1294,
+            "changed_ticks": 4,
+            "max_abs": 17.875
+          },
+          "voltage_mv": {
+            "first": 1295,
+            "changed_ticks": 14,
+            "max_abs": 0.08826559340364781
+          },
+          "first_spike": null
+        }
+      },
+      "other_only": {
+        "keep": {
+          "input": {
+            "first": 1319,
+            "changed_ticks": 16,
+            "max_abs": 8.525
+          },
+          "voltage_mv": {
+            "first": 1339,
+            "changed_ticks": 5,
+            "max_abs": 0.08938325231948596
+          },
+          "first_spike": null
+        },
+        "erase": {
+          "input": {
+            "first": 1319,
+            "changed_ticks": 16,
+            "max_abs": 8.525
+          },
+          "voltage_mv": {
+            "first": 1339,
+            "changed_ticks": 5,
+            "max_abs": 0.08938325231948596
+          },
+          "first_spike": null
+        }
+      }
+    }
+  },
+  "monitored": 140,
+  "voltage_changed": {
+    "10704": {
+      "first": 1193,
+      "changed_ticks": 65,
+      "max_abs": 0.1928455772905764
+    },
+    "11327": {
+      "first": 1339,
+      "changed_ticks": 8,
+      "max_abs": 6.952401168375481
+    },
+    "11402": {
+      "first": 1169,
+      "changed_ticks": 65,
+      "max_abs": 6.990027244666145
+    },
+    "11900": {
+      "first": 1295,
+      "changed_ticks": 19,
+      "max_abs": 0.08938325231948596
+    }
+  },
+  "foreleg_monitored": 135,
+  "changed_motor_voltages": [],
+  "active_foreleg": [
+    800061,
+    801079,
+    801173,
+    801824,
+    802072,
+    803237,
+    803412,
+    804465
+  ],
+  "conditional": true,
+  "physiology_validated": false
+}
