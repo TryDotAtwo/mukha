@@ -13,8 +13,6 @@ import numpy as np
 from numba import njit
 
 from remote_work.hige_order_20261106.male_cns_artificial_profile_20261122 import SWC
-from .retinal_vertical import GRAPH_ID,published
-from .t5_ct1_contacts import Source,confident
 
 
 def skeleton(body):
@@ -118,6 +116,8 @@ def project(coords,parent,xyz,lo,hi,link):
 
 
 def main():
+    from .retinal_vertical import GRAPH_ID,published
+    from .t5_ct1_contacts import Source,confident
     root=Path('resources')
     root.mkdir(exist_ok=True)
     a,_,_,_=published(root)

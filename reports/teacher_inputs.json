@@ -1,0 +1,255 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "dt_ms": 0.1,
+  "heat": false,
+  "intervention": "frozen point afferents, spatial APL in clip range",
+  "results": {
+    "point": {
+      "ticks": 1350,
+      "switch": 1150,
+      "counts": {
+        "10704": {
+          "spikes": 6,
+          "five_s_minimum_mean_Hz": 1.2,
+          "already_exceeds_empirical_max": false
+        },
+        "11402": {
+          "spikes": 9,
+          "five_s_minimum_mean_Hz": 1.8,
+          "already_exceeds_empirical_max": false
+        },
+        "11327": {
+          "spikes": 8,
+          "five_s_minimum_mean_Hz": 1.6,
+          "already_exceeds_empirical_max": false
+        },
+        "11900": {
+          "spikes": 8,
+          "five_s_minimum_mean_Hz": 1.6,
+          "already_exceeds_empirical_max": false
+        }
+      },
+      "inputs": {
+        "11327": {
+          "full_contacts_by_family": {
+            "other": 6134,
+            "APL": 49,
+            "KCab": 4273,
+            "KCg": 7540,
+            "KCa'b'": 33
+          },
+          "point_signed_jump_sums_before_refractory_mV": {
+            "positive": {
+              "other": 91.30000000000003,
+              "KCg": 2915.55,
+              "KCab": 773.5749999999981,
+              "KCa'b'": 0.55
+            },
+            "negative": {
+              "APL": -180.39999999999998,
+              "other": -478.775
+            }
+          },
+          "APL_spatial_signed_jump_minimum_per_tick_mV": 0.0,
+          "exact_or_refractory_checks": 1350,
+          "voltage_ticks_enclosed": 1350,
+          "observed_count": 8,
+          "first_spike": 1069,
+          "count_outer_bounds": {
+            "unaltered": [
+              8,
+              8
+            ],
+            "remove_ab": [
+              7,
+              7
+            ],
+            "remove_gamma": [
+              2,
+              2
+            ],
+            "remove_KC": [
+              0,
+              0
+            ],
+            "only_positive_KC_and_APL": [
+              8,
+              8
+            ]
+          }
+        },
+        "11900": {
+          "full_contacts_by_family": {
+            "other": 8816,
+            "APL": 58,
+            "KCab": 4531,
+            "KCg": 7679,
+            "KCa'b'": 12
+          },
+          "point_signed_jump_sums_before_refractory_mV": {
+            "positive": {
+              "KCg": 3062.9499999999985,
+              "KCab": 772.199999999998,
+              "other": 177.1000000000001
+            },
+            "negative": {
+              "APL": -208.44999999999996,
+              "other": -579.425
+            }
+          },
+          "APL_spatial_signed_jump_minimum_per_tick_mV": 0.0,
+          "exact_or_refractory_checks": 1350,
+          "voltage_ticks_enclosed": 1350,
+          "observed_count": 8,
+          "first_spike": 1067,
+          "count_outer_bounds": {
+            "unaltered": [
+              8,
+              8
+            ],
+            "remove_ab": [
+              7,
+              7
+            ],
+            "remove_gamma": [
+              2,
+              2
+            ],
+            "remove_KC": [
+              0,
+              0
+            ],
+            "only_positive_KC_and_APL": [
+              8,
+              8
+            ]
+          }
+        }
+      }
+    },
+    "spatial": {
+      "ticks": 1350,
+      "switch": 1150,
+      "counts": {
+        "10704": {
+          "spikes": 8,
+          "five_s_minimum_mean_Hz": 1.6,
+          "already_exceeds_empirical_max": false
+        },
+        "11402": {
+          "spikes": 12,
+          "five_s_minimum_mean_Hz": 2.4,
+          "already_exceeds_empirical_max": false
+        },
+        "11327": {
+          "spikes": 11,
+          "five_s_minimum_mean_Hz": 2.2,
+          "already_exceeds_empirical_max": false
+        },
+        "11900": {
+          "spikes": 11,
+          "five_s_minimum_mean_Hz": 2.2,
+          "already_exceeds_empirical_max": false
+        }
+      },
+      "inputs": {
+        "11327": {
+          "full_contacts_by_family": {
+            "other": 6134,
+            "APL": 49,
+            "KCab": 4273,
+            "KCg": 7540,
+            "KCa'b'": 33
+          },
+          "point_signed_jump_sums_before_refractory_mV": {
+            "positive": {
+              "other": 401.7749999999997,
+              "KCg": 8304.725000000013,
+              "KCab": 3395.4250000000534,
+              "KCa'b'": 34.37499999999997
+            },
+            "negative": {
+              "other": -751.0249999999994
+            }
+          },
+          "APL_spatial_signed_jump_minimum_per_tick_mV": -0.26682287719147213,
+          "exact_or_refractory_checks": 243,
+          "voltage_ticks_enclosed": 1350,
+          "observed_count": 11,
+          "first_spike": 1032,
+          "count_outer_bounds": {
+            "unaltered": [
+              10,
+              11
+            ],
+            "remove_ab": [
+              10,
+              10
+            ],
+            "remove_gamma": [
+              7,
+              7
+            ],
+            "remove_KC": [
+              0,
+              0
+            ],
+            "only_positive_KC_and_APL": [
+              10,
+              11
+            ]
+          }
+        },
+        "11900": {
+          "full_contacts_by_family": {
+            "other": 8816,
+            "APL": 58,
+            "KCab": 4531,
+            "KCg": 7679,
+            "KCa'b'": 12
+          },
+          "point_signed_jump_sums_before_refractory_mV": {
+            "positive": {
+              "KCg": 8518.949999999997,
+              "KCab": 3505.700000000046,
+              "other": 386.3749999999997,
+              "KCa'b'": 12.375000000000009
+            },
+            "negative": {
+              "other": -860.4749999999998
+            }
+          },
+          "APL_spatial_signed_jump_minimum_per_tick_mV": -0.3158311607572527,
+          "exact_or_refractory_checks": 245,
+          "voltage_ticks_enclosed": 1350,
+          "observed_count": 11,
+          "first_spike": 1031,
+          "count_outer_bounds": {
+            "unaltered": [
+              10,
+              11
+            ],
+            "remove_ab": [
+              10,
+              10
+            ],
+            "remove_gamma": [
+              7,
+              7
+            ],
+            "remove_KC": [
+              0,
+              0
+            ],
+            "only_positive_KC_and_APL": [
+              10,
+              11
+            ]
+          }
+        }
+      }
+    }
+  },
+  "closed_loop_intervention": false,
+  "biological_validation": false
+}

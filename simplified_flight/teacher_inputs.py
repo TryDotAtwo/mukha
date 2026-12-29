@@ -94,7 +94,7 @@ def records(root,manifest):
     return {'point':point_record,'spatial':spatial}
 
 
-def anatomy(zip_path, teachers):
+def layout(zip_path):
     params=json.loads(Path('reports/malecns_sign_diagnostic.json').read_text())['spec']
     with ZipFile(zip_path) as z:
         def raw(name):
@@ -117,6 +117,13 @@ def anatomy(zip_path, teachers):
     nt=dict(zip(tx['body'].to_pylist(),tx['consensus_nt'].to_pylist(),strict=True))
     signed=dict(params['shared_assumptions'],unclear=0)
     kinds=nodes['type'].to_pylist()
+    units=np.array([params['weight_mv_per_contact']*signed[nt.get(int(a)) or 'missing_annotation']
+                    for a in ids],dtype=np.float64)
+    return ids,ptr,src,w,kinds,units
+
+
+def anatomy(zip_path, teachers):
+    ids,ptr,src,w,kinds,units=layout(zip_path)
     if {int(b) for b,k in zip(ids,kinds) if k=='PPL101'}!=set(teachers):
         raise ValueError('incorrect teacher selection')
     for b in teachers:
@@ -124,8 +131,7 @@ def anatomy(zip_path, teachers):
         edges={}
         for i in range(ptr[j],ptr[j+1]):
             a=int(ids[src[i]])
-            label=nt.get(a) or 'missing_annotation'
-            unit=params['weight_mv_per_contact']*signed[label]
+            unit=units[src[i]]
             name=kinds[src[i]] or 'untyped'
             edges[a]=(int(w[i]),float(unit),name)
         yield b,edges

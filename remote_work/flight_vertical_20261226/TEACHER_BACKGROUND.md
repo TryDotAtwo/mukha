@@ -52,3 +52,56 @@ under different olfactory states. Compare count intervals. A disjoint
 reduction for both cells singles out a group for further checks. This
 is an intervention in the readout at fixed traffic. It does not predict
 network compensation, local DA, or the change in a learned action.
+
+## Result
+
+[Baseline](../../reports/teacher_baseline.json) · [two-row replay](../../reports/teacher_inputs.json)
+· [source](../../simplified_flight/teacher_inputs.py). Mean over flies after
+averaging the two pretraining periods was 18.64 Hz for PPL1-γ1pedc and
+36.86 Hz for MBON-γ1pedc. The highest single-column values were 27 and
+65.8 Hz (135 and 329 spikes per 5 s on the reported scale). Even 68 PPL
+spikes accumulated during 350 ms only force a five-second mean of at least
+13.6 Hz. This lower bound is inconclusive and cannot justify stationarity.
+
+| APL | PPL101 | Observed | Unaltered | Remove αβ | Remove γ | Remove all KC | Only positive KC and APL |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Point | 11327 | 8 | 8 | 7 | 2 | 0 | 8 |
+| Point | 11900 | 8 | 8 | 7 | 2 | 0 | 8 |
+| Spatial | 11327 | 11 | 10–11 | 10 | 7 | 0 | 10–11 |
+| Spatial | 11900 | 11 | 10–11 | 10 | 7 | 0 | 10–11 |
+
+Columns after Observed are outer count bounds for fixed presynaptic
+histories. All 2,700 point voltage samples and events were reproduced.
+For the two spatial recordings, each teacher has direct APL input (49 and
+58 contacts). The 2,700 voltage samples and events are compatible with
+the corresponding interval updates, conditional on the preceding
+recorded voltage and spike. This is a necessary consistency check only.
+
+For count bounds the recursion begins at rest. At each candidate last
+reset, advance the nonfiring voltage and trace intervals with nonnegative
+coefficients. The active input is the actual point sum with each signed
+spatial APL contribution bounded before adding point events. Allow a
+reset whenever the upper voltage exceeds threshold. Continue the
+nonfiring branch only while its lower voltage does not exceed threshold.
+At a reset the trace vanishes, and arrivals during the refractory period
+are lost. For the next eligible tick only the extreme prior spike counts
+are needed, since input histories are fixed or relaxed independently.
+This can include unattainable histories, but cannot exclude an admissible one.
+
+Both direct γ interventions reduce the count even against the most
+permissive spatial bounds. The smaller αβ effect need not be separated
+from the spatial interval. This motivates checking recurrent γ recruitment
+with the upstream boundary held fixed, before trying any new gain. No
+upstream circuit was modified in this calculation.
+
+Reproduction from the repository root requires the pinned Huang workbooks,
+`graph.zip` from [the original release](https://github.com/TryDotAtwo/mukha/releases/download/data-2026-09-27/mukha-data-derived.zip),
+and the three flight ZIPs stored under `stash/flight/` as listed in the
+[archive inputs](../../tools/publish/local_session_20261229.json).
+The first command also works without the directory by reading the public
+spreadsheets directly.
+
+```sh
+python -m simplified_flight.teacher_baseline /path/to/workbooks > baseline.json
+python -m simplified_flight.teacher_inputs stash graph.zip baseline.json
+```
