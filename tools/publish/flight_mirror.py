@@ -19,7 +19,9 @@ from zipfile import ZipFile, ZipInfo
 
 ROOT = Path("stash")
 PUBLIC = "https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/resolve/"
-HF_NAME = "flight/20261229/figures-and-diagnostics.zip"
+HF_NAME = os.environ.get("HF_BUNDLE", "flight/20261229/figures-and-diagnostics.zip")
+if not (HF_NAME.startswith("flight/") and HF_NAME.endswith(".zip") and ".." not in HF_NAME.split("/")):
+    raise ValueError("expected a relative flight output path")
 
 
 def digest(path, git=False):
