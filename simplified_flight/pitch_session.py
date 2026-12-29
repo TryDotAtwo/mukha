@@ -161,6 +161,9 @@ def segment(sim,arm,stop,monitor,path):
 
 
 def run(args):
+    if (getattr(args,'exposure_plan',None) is not None or getattr(args,'fork_sham',False)
+            or args.condition.startswith('scheduled-')) and args.vision!='molecular':
+        raise ValueError('a finite exposure requires the molecular pitch command')
     if getattr(args,'t1_passive','source')!='source' and args.vision!='molecular':
         raise ValueError('use the held molecular cockpit for the passive T1 sensitivity')
     if getattr(args,'probe_gamma1_mark',None) is not None and args.vision!='molecular':
@@ -223,6 +226,10 @@ if __name__=='__main__':
                    help='Right T1 law. published-median retains the old mount. published-continuous also uses the spring before assembly.')
     p.add_argument('--probe-gamma1-mark',choices=('keep','erase'),
                    help='One readout intervention after restore. Keep all pending releases, resource and other state.')
+    p.add_argument('--exposure-plan',type=Path,
+                   help='Finite physical input and induction window for scheduled-* conditions')
+    p.add_argument('--fork-sham',action='store_true',
+                   help='Start this exposure on an unmodified sham snapshot exactly at its first tick')
     p.add_argument('--induction-until',type=int,
                    help='Exclusive absolute tick at a vehicle boundary. The induction switch is independent of saving.')
     p.add_argument('--knee-input',type=Path,help='Explicit diagnostic RightKneeInput, uncalibrated')

@@ -131,7 +131,7 @@ def setup(args):
     if args.knee_input is not None:
         knee=RightKneeInput(**json.loads(args.knee_input.read_text()))
     arm,mode=args.condition.split('-',1)
-    if arm not in ('sham','warm'):
+    if arm not in ('sham','warm','scheduled'):
         raise ValueError('unknown thermal input')
     root=args.inputs
     root.mkdir(exist_ok=True,parents=True)
@@ -228,16 +228,40 @@ def apply_mark_probe(circuit,policy):
 def run(args):
     start=perf_counter_ns()
     probe=getattr(args,'probe_gamma1_mark',None)
+    planned=getattr(args,'exposure_plan',None)
+    fork=getattr(args,'fork_sham',False)
+    arm,mode=args.condition.split('-',1)
+    if ((arm=='scheduled')!=(planned is not None) or
+            fork and (planned is None or args.restore is None)):
+        raise ValueError('scheduled input needs a plan, and a sham fork requires an explicit parent')
     if probe is not None and (args.restore is None or args.artificial_gamma1!='inference'
-            or args.condition.split('-',1)[0]!='sham' or getattr(args,'induction_until',None) is not None):
+            or arm not in ('sham','scheduled') or getattr(args,'induction_until',None) is not None):
         raise ValueError('use an inference restore with no new induction or heating for the mark control')
+    exposure=None
+    if planned is not None:
+        from .molecular_exposure import load_exposure
+        if (getattr(args,'artificial_gamma1',None) not in ('inference','induction')
+                or getattr(args,'induction_until',None) is not None):
+            raise ValueError('the exposure plan owns the induction window of the gamma1 profile')
+        exposure=load_exposure(planned,round(PitchBench.dt/DT_S))
     rig,context,arm=setup(args)
-    if args.restore is not None:
+    if exposure is not None:
+        if rig.neural_ticks!=exposure.stride:
+            raise ValueError('incompatible exposure clock')
+        # A new branch may inherit one ordinary sham parent. No fallback
+        # to another condition, mount, graph, clock or historical schedule.
+        if fork:
+            resume(rig,dict(context,condition='sham-'+mode),args.restore)
+        context['heat']=dict(plan=exposure.program,ambient_c=BASE,warm_c=WARM,
+                             transfer='instantaneous-tonic-diagnostic')
+    if args.restore is not None and not fork:
         resume(rig,context,args.restore)
     c=rig.pilot.circuit
     eye=c.retina
     induction=getattr(args,'artificial_gamma1',None)=='induction'
     first=c.tick
+    if exposure is not None:
+        exposure.check_entry(first,args.artificial_gamma1,probe,fork)
     until=getattr(args,'induction_until',None)
     if until is not None and (not induction or until<0 or until%rig.neural_ticks):
         raise ValueError('induction ends at an absolute vehicle boundary in induction mode')
@@ -263,6 +287,8 @@ def run(args):
                    args.end if args.cut is None else args.cut)
     if until is not None and first<until<first_stop:
         first_stop=until
+    if exposure is not None:
+        first_stop=exposure.interval_end(first,first_stop)
     selection=EyePlan(eye,args.inputs,args.end-first,first_stop-first,reserve,args.retinal_execution)
     executor=eye.plan(first,selection.mode)
     executor['policy']=selection.details
@@ -286,7 +312,13 @@ def run(args):
         report['induction_until']=until
         report['induction']=induction and first<until
     thermal_tick=round(PARENT_S/DT_S)
-    if thermal_tick%rig.neural_ticks:
+    if exposure is not None:
+        report['induction']=exposure.writing(first)
+        report['fork_sham']=fork
+        report['vehicle_fields'].extend(('held_pitch_rad','heater_on','induction'))
+        if first>=exposure.stop:
+            report['passive_ticks_since_window']=first-exposure.stop
+    elif thermal_tick%rig.neural_ticks:
         raise ValueError('thermal onset inside physical step')
     def record(row):
         if row.tick!=c.tick or rig.pilot._vision_inputs is not rig.eyes.photon_packet:
@@ -304,16 +336,28 @@ def run(args):
             stop=args.cut
         if until is not None and t<until<stop:
             stop=until
-        writing=induction and (until is None or t<until)
+        if exposure is not None:
+            stop=exposure.interval_end(t,stop)
+            writing=exposure.writing(t)
+        else:
+            writing=induction and (until is None or t<until)
         start_step=perf_counter_ns()
         eye_begin=eye.elapsed_ns
         for _ in range((stop-t)//rig.neural_ticks):
-            temp=WARM if arm=='warm' and c.tick>=thermal_tick else BASE
+            if exposure is None:
+                temp=WARM if arm=='warm' and c.tick>=thermal_tick else BASE
+                apparatus=()
+            else:
+                hot=exposure.heater(c.tick,rig.plant)
+                # This tuple is recorded by the apparatus only. The pilot
+                # receives the peripheral temperature and induction flag.
+                apparatus=(rig.plant.pitch_rad,hot,writing)
+                temp=WARM if hot else BASE
             previous=rig.cockpit.observe().controls.pitch
             craft,last=rig.advance(induction=writing,temperature_c=temp,observe_body_step=record)
             if craft.applied[1]!=previous or c.tick!=last.tick:
                 raise ArithmeticError('open-loop control or stale physics')
-            vehicle.append((craft.tick,previous,rig.plant.pitch_rad,rig.plant.velocity,temp))
+            vehicle.append((craft.tick,previous,rig.plant.pitch_rad,rig.plant.velocity,temp,*apparatus))
         elapsed=perf_counter_ns()-start_step
         step_ns+=elapsed
         if c.tick!=stop or len(body)!=stop-t or len(eye.counts)!=stop-t or len(c.volts)!=stop-t:
