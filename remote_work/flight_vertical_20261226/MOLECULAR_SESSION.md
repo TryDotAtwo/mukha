@@ -41,3 +41,36 @@ setup and recording. Its peak resident memory reached 2,100,532 KiB.
 These measurements cover the first 25 ms, before later adaptation and
 spiking. The conditional computational priority is molecular processing
 while preserving the same ordered reaction and random streams.
+
+## Matched execution of the ordered eye
+
+[Paired execution](https://github.com/TryDotAtwo/mukha/actions/runs/52438966726) ·
+[Timings and discrepancies](../../simplified_flight/eye_timings.json) ·
+[Selector](https://github.com/TryDotAtwo/mukha/actions/runs/52439999101) · [Decisions](../../reports/eye_choice.json)
+
+The same public command accepts `--retinal-execution auto`, `reference`
+or `batch`. The batched path keeps each cell's own random streams,
+orders reactions within the cell, and waits for the complete retinal
+surface before feedback. On one four-lane worker, continuing the
+same archived tick 150 to 250 gave byte-identical arrays for both
+implementations on that host. This includes 94 final fields and six
+fields in each of the two windows, 12,181 photon absorptions and 477
+spontaneous proposals. There were no point spikes.
+
+In the last 50 ticks, retinal work took 4.104 s in the reference and
+0.552 s in batch. Complete stepping of that window took 4.891 and
+1.263 s. Neither ratio is a speedup claim for a complete episode.
+The cold processes used 44.498 and 56.753 s respectively, including
+unequal staging. The planner charges the observed staging imbalance.
+For the matched 28,318-class start it chose reference for 100 ticks
+and batch for 3,350 ticks. These were decisions only. Extrapolation
+uses the measured marginal retinal cost, with a single compatible
+observation and no information about variation across adaptation states.
+It did not request an extra timing trial.
+
+**Portability limit.** Both paths differed from the older recording on
+another runner in the same 18 terminal fields. The largest observed
+terminal voltage discrepancy was 7.11 × 10⁻¹⁵ mV. The knee opening
+differed by 4.44 × 10⁻¹⁶ rad on row 35 in the **second** trace
+[200,250). The archived continuation is not byte-exact across those
+hosts. Equality between implementations is a distinct same-host result.

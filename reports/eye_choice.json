@@ -1,0 +1,88 @@
+{
+  "run": "https://github.com/TryDotAtwo/mukha/actions/runs/52439999101",
+  "source_commit": "5ec4fe3c3aa3f62a7b69b81600df653c486882d5",
+  "decisions": [
+    {
+      "ticks": 100,
+      "actual": "reference",
+      "calibration_host": "reference",
+      "details": {
+        "requested": "auto",
+        "decisions": [
+          {
+            "action": "reference",
+            "next_observation": null,
+            "support": 1,
+            "risk": "44498321933",
+            "risk_after": "44498321933",
+            "perfect_information": "0",
+            "reason": "no supported observation lowers expected cost"
+          }
+        ],
+        "workload": {
+          "architecture": "x86_64",
+          "lanes": 4,
+          "python": [
+            3,
+            11
+          ],
+          "numpy": "2.1.3",
+          "numba": "0.61.2",
+          "cells": 3012,
+          "sites": 30000,
+          "white_rate": 10000,
+          "dt_s": 0.0001,
+          "law": "ordered-ssa-strict-l2-v1"
+        },
+        "free_bytes": 12243492864,
+        "reserve_bytes": 9638400,
+        "initial_classes": 28318,
+        "origins": [
+          "https://github.com/TryDotAtwo/mukha/actions/runs/52438966726"
+        ],
+        "selection_ns": 592312
+      }
+    },
+    {
+      "ticks": 3350,
+      "actual": "batch",
+      "calibration_host": "batch",
+      "details": {
+        "requested": "auto",
+        "decisions": [
+          {
+            "action": "batch",
+            "next_observation": null,
+            "support": 1,
+            "risk": "92614129714",
+            "risk_after": "92614129714",
+            "perfect_information": "0",
+            "reason": "no supported observation lowers expected cost"
+          }
+        ],
+        "workload": {
+          "architecture": "x86_64",
+          "lanes": 4,
+          "python": [
+            3,
+            11
+          ],
+          "numpy": "2.1.3",
+          "numba": "0.61.2",
+          "cells": 3012,
+          "sites": 30000,
+          "white_rate": 10000,
+          "dt_s": 0.0001,
+          "law": "ordered-ssa-strict-l2-v1"
+        },
+        "free_bytes": 12243492864,
+        "reserve_bytes": 19276800,
+        "initial_classes": 28318,
+        "origins": [
+          "https://github.com/TryDotAtwo/mukha/actions/runs/52438966726"
+        ],
+        "selection_ns": 369194
+      }
+    }
+  ]
+}

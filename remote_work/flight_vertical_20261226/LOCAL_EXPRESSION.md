@@ -53,3 +53,39 @@ intermediate choices. A disagreement alone proves no acquisition.
 The small bracket concerns a reference starting with full resource, as
 in the quiet delay control. In an active delay the common resource level
 may differ. An actual paired trajectory would need its own operating point.
+
+## Result on both complete 25 °C records
+
+[Run](https://github.com/TryDotAtwo/mukha/actions/runs/52440956308) · [Measured spikes and bounds](../../reports/gamma1_expression.json) ·
+[Replay](../../simplified_flight/local_expression.py)
+
+The 1,692 edges contain 23,336 selected contacts. The two output bodies
+are **MBON11**. The earlier MBON01 timing summary concerns a different cell
+class. The static replay of each MBON11 matched its complete recorded
+spike train. These bodies have no saved voltage monitor. Times are
+absolute ticks at 0.1 ms. Column 1 is the first difference due to
+depletion alone, column 2 the first additional difference due to induction.
+
+| Pose | MBON11 | Teacher | Static / depletion / induction spikes | 1 | 2 |
+|---|---|---|---|---:|---:|
+| +12° | 10704 | 11900 | 69 / 60 / 28 | 1239 | 1319 |
+| +12° | 11402 | 11327 | 76 / 71 / 59 | 1139 | 1276 |
+| −12° | 10704 | 11900 | 69 / 60 / 32 | 1242 | 1365 |
+| −12° | 11402 | 11327 | 77 / 71 / 60 | 1140 | 1275 |
+
+Each PPL101 fired 68 times during 350 ms at ambient temperature in
+each pose. The artificial rule changes output with no punishment.
+A comparison to static contacts would conflate resource use with
+induction. A comparison to depletion alone still does not identify
+the component due to a heater schedule.
+
+After at least 99,999 passive updates, M = 40,200 and 49 complete
+mark time constants give a conservative real-valued difference below
+1.079 × 10⁻¹⁶ normalized release, even allowing different initial
+resources. The ±10⁻¹² envelope at the fully recovered operating point
+preserved all four complete spike trains. The smallest tested threshold
+margin was 0.0006387999 mV. The [0,1] positive control changed all
+four trains. Thus this conditional readout has resolving power but
+provides no support for local retention at the 10 s test.
+Independent long-lived KC→MBON physiology and the local dopamine input
+remain necessary. This result says nothing about storage in other cells.
