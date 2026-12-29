@@ -123,3 +123,57 @@ universal. A spring based on the two marginal medians is an illustrative
 case, not an observed animal. A discrepancy between passive moments at
 the same pose says nothing by itself about net muscle torque, normal
 force, or the outcome of a trajectory after changing the physics.
+
+### Loaded poses
+
+[Loaded samples](../../reports/t1_loaded.json) ·
+[Sampling and force conventions](../../simplified_flight/t1_loaded.py)
+
+| Start | Drive | Face | Loaded samples | Opening at peak normal force | Model passive nN m | Reference spring nN m |
+|---:|---|---|---:|---:|---:|---:|
+| +12° | silent | front | 40 | 118.1° | −0.000042 | 0.242 |
+| +12° | archived | front | 112 | 118.3° | −0.000331 | 0.238 |
+| −12° | silent | rear | 33 | 117.8° | 0.000307 | 0.247 |
+| −12° | archived | front | 34 | 120.9° | −0.002268 | 0.193 |
+| −12° | archived | rear | 20 | 117.8° | 0.000309 | 0.247 |
+
+Moments are positive toward greater opening. For the forward-vector
+convention, the sign of the marginal-median spring opposes the original
+model at each front peak. Yet **both signs remain possible** in the outer
+box at every sampled pose. The original histories were generated with
+the historical integration algorithm. This comparison uses only static
+landmarks and contact locations from those histories. With the alternate
+angle convention every sampled pose lies outside the specified spring
+domain. The next observation for a sign decision is the zero-load rest
+angle of the same knee. It determines which side of neutral each pose
+is on, independently of positive stiffness.
+
+```sh
+python -m simplified_flight.t1_loaded pitch-muscle.zip resources
+```
+
+## Conditional change of the physical law
+
+At the same mounted instrument positions, replace only the two right
+tibial muscles' passive biases by the total elastic moment of the
+published marginal-median spring, using the forward-vector definition.
+Keep their active force law and the existing velocity dependence, inertia
+and damping. The spring must derive from local potential energy, with no
+access to tilt, desired commands, task progress or contact outcomes.
+Use it during the existing bench settlement and the entire subsequent
+episode. Keep the old default and require an explicit profile for the
+sensitivity. A snapshot belongs to its own law. Stop at the first angle
+outside ±40° around the specified rest angle. Never move the instrument
+to compensate for the changed posture.
+
+Compare the two existing mirrored poses with the held integrator, silent
+and with the unchanged recorded extensor excitation. Replay is conditional
+on the historical inputs. This is a mechanical test without new neural
+simulation. Measure pre-drive pitch command, contact and applied change
+relative to the silent branch under each law. Verify that the commanded
+drive affects the lever through contact, or that no such effect can
+be measured. Check the moment in the actual mounted model, then a
+snapshot continuation on the modified path. The two marginal medians
+define a sensitivity case only. No animal is known to have that pair.
+A changed effect would make the earlier mechanical conclusion conditional
+on the passive law. An unchanged effect would not validate that law.

@@ -1,0 +1,446 @@
+{
+  "archive": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/pitch-muscle-20261229/pitch-muscle.zip",
+    "6cd25d12a7ee7af081788def12fb289be3124a640a2fecf9af498944beba74a7"
+  ],
+  "passive_probe": "44d1dde2e41cacc5cb3913101d839c8cd00e3ab72484e01df33aee475a722234",
+  "poses": {
+    "plus_linked_silent": {
+      "pose": 12,
+      "faces": {
+        "front": {
+          "samples": 40,
+          "observations": {
+            "first": {
+              "tick": 249,
+              "force": 0.05024888569177352,
+              "opening_deg": 118.12015386769725,
+              "model_nNm": -9.841891213935806e-05,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.24111115553040902,
+                "interval_nNm": [
+                  -0.12486979620366183,
+                  0.8982397042427661
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "peak": {
+              "tick": 2711,
+              "force": 0.1707499847279708,
+              "opening_deg": 118.07412310872225,
+              "model_nNm": -4.204415958566675e-05,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.24189367843298415,
+                "interval_nNm": [
+                  -0.12361539065292919,
+                  0.8994941097934988
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "low": {
+              "tick": 3491,
+              "force": 0.14049057757364225,
+              "opening_deg": 118.00039310157034,
+              "model_nNm": 4.9742801323046125e-05,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.2431470885545666,
+                "interval_nNm": [
+                  -0.12160614004993289,
+                  0.901503360396495
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "high": {
+              "tick": 1937,
+              "force": 0.14094598477120496,
+              "opening_deg": 118.18865707801687,
+              "model_nNm": -0.00018099806838514542,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.2399466009549755,
+                "interval_nNm": [
+                  -0.12673660894326041,
+                  0.8963728915031676
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            }
+          }
+        },
+        "rear": {
+          "samples": 0
+        }
+      }
+    },
+    "plus_linked_recorded": {
+      "pose": 12,
+      "faces": {
+        "front": {
+          "samples": 112,
+          "observations": {
+            "first": {
+              "tick": 249,
+              "force": 0.05024888569177352,
+              "opening_deg": 118.12015386769725,
+              "model_nNm": -9.841891213935806e-05,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.24111115553040902,
+                "interval_nNm": [
+                  -0.12486979620366183,
+                  0.8982397042427661
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "peak": {
+              "tick": 1910,
+              "force": 1.2429994965555247,
+              "opening_deg": 118.31699116307766,
+              "model_nNm": -0.00033147735896974417,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.23776492150894213,
+                "interval_nNm": [
+                  -0.13023390058548273,
+                  0.8928755998609452
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "low": {
+              "tick": 249,
+              "force": 0.05024888569177352,
+              "opening_deg": 118.12015386769725,
+              "model_nNm": -9.841891213935806e-05,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.24111115553040902,
+                "interval_nNm": [
+                  -0.12486979620366183,
+                  0.8982397042427661
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "high": {
+              "tick": 2009,
+              "force": 0.36259892332020355,
+              "opening_deg": 124.54633072165099,
+              "model_nNm": -0.0028972462079003836,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.13186614901319554,
+                "interval_nNm": [
+                  -0.29999252055339315,
+                  0.7231169798930347
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            }
+          }
+        },
+        "rear": {
+          "samples": 0
+        }
+      }
+    },
+    "minus_linked_silent": {
+      "pose": -12,
+      "faces": {
+        "front": {
+          "samples": 0
+        },
+        "rear": {
+          "samples": 33,
+          "observations": {
+            "first": {
+              "tick": 767,
+              "force": 0.002725685442999523,
+              "opening_deg": 117.79753338821206,
+              "model_nNm": 0.0003117965905572948,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.24659570368165734,
+                "interval_nNm": [
+                  -0.11607791596405975,
+                  0.9070315844823682
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "peak": {
+              "tick": 2078,
+              "force": 0.13862898074650004,
+              "opening_deg": 117.8014161304678,
+              "model_nNm": 0.0003066492643696238,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.24652969706330977,
+                "interval_nNm": [
+                  -0.11618372637314534,
+                  0.9069257740732826
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "low": {
+              "tick": 2938,
+              "force": 0.04628241865723417,
+              "opening_deg": 117.78436160818546,
+              "model_nNm": 0.00032929674406961595,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.2468196239421095,
+                "interval_nNm": [
+                  -0.11571896568067724,
+                  0.9073905347657507
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "high": {
+              "tick": 2078,
+              "force": 0.13862898074650004,
+              "opening_deg": 117.8014161304678,
+              "model_nNm": 0.0003066492643696238,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.24652969706330977,
+                "interval_nNm": [
+                  -0.11618372637314534,
+                  0.9069257740732826
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "minus_linked_recorded": {
+      "pose": -12,
+      "faces": {
+        "front": {
+          "samples": 34,
+          "observations": {
+            "first": {
+              "tick": 1354,
+              "force": 0.5678499341171296,
+              "opening_deg": 120.17871203500697,
+              "model_nNm": -0.0019197620443228472,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.20611566668614392,
+                "interval_nNm": [
+                  -0.18096851908114805,
+                  0.8421409813652798
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "peak": {
+              "tick": 1364,
+              "force": 0.6419880309242657,
+              "opening_deg": 120.93855515194761,
+              "model_nNm": -0.002267593991513153,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.19319833369815295,
+                "interval_nNm": [
+                  -0.2016753560918923,
+                  0.8214341443545355
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "low": {
+              "tick": 1354,
+              "force": 0.5678499341171296,
+              "opening_deg": 120.17871203500697,
+              "model_nNm": -0.0019197620443228472,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.20611566668614392,
+                "interval_nNm": [
+                  -0.18096851908114805,
+                  0.8421409813652798
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "high": {
+              "tick": 1387,
+              "force": 0.37375413633637666,
+              "opening_deg": 122.71160377402613,
+              "model_nNm": -0.0026117300372172263,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.16305650712281813,
+                "interval_nNm": [
+                  -0.2499935260021851,
+                  0.7731159744442427
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            }
+          }
+        },
+        "rear": {
+          "samples": 20,
+          "observations": {
+            "first": {
+              "tick": 767,
+              "force": 0.002725685442999523,
+              "opening_deg": 117.79753338821206,
+              "model_nNm": 0.0003117965905572948,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.24659570368165734,
+                "interval_nNm": [
+                  -0.11607791596405975,
+                  0.9070315844823682
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "peak": {
+              "tick": 800,
+              "force": 0.12053371279699387,
+              "opening_deg": 117.79984101037549,
+              "model_nNm": 0.00030873676950878107,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.24655647410487908,
+                "interval_nNm": [
+                  -0.11614080204535096,
+                  0.906968698401077
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "low": {
+              "tick": 774,
+              "force": 0.04384484307175511,
+              "opening_deg": 117.79728123395745,
+              "model_nNm": 0.0003121310480520384,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.24659999030398572,
+                "interval_nNm": [
+                  -0.11607104439157936,
+                  0.9070384560548486
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            },
+            "high": {
+              "tick": 810,
+              "force": 0.04193310306318424,
+              "opening_deg": 117.8005772458512,
+              "model_nNm": 0.0003077609317723471,
+              "forward": {
+                "full_domain": true,
+                "table_median_nNm": 0.24654395810179194,
+                "interval_nNm": [
+                  -0.11616086553958713,
+                  0.9069486349068409
+                ]
+              },
+              "opening": {
+                "full_domain": false,
+                "table_median_nNm": null,
+                "interval_nNm": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "torque_coordinate": "opening",
+  "static_only": true,
+  "flight_recomputed": false
+}
