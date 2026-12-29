@@ -18,6 +18,7 @@ from .ambient_live import (APERTURE_DEG,FLUX,SEED,MICROVILLI,LI_V,E_SYN,LiveEye,
     LivePoint,chemistry,assign,published,GRAPH_ID,AristaTonicProbe,PPL,BASE,
     EmbodiedFlight,PitchBench,source_body)
 from .cockpit import DT_S
+from .l2_receptor_return import ReturnEye
 from .foreleg_readout import ForelegPilot
 from .pitch_session import resolve_transfer
 from .pitch_snapshot import read,save
@@ -30,11 +31,68 @@ from .signed_heat_pulse import PARENT_S,WARM
 
 class TimedEye(LiveEye):
     elapsed_ns=0
+    group=None
+
+    def plan(self,tick,execution):
+        self._time(tick)
+        start=perf_counter_ns()
+        if execution=='batch':
+            from .receptor_batch import ReceptorBatch
+            self.group=ReceptorBatch(self.cells,self.dark,self.vision.sites,self.origin+tick)
+        elif execution not in ('reference','auto'):
+            raise ValueError('unknown molecular executor')
+        return dict(execution='batch' if self.group else 'reference',requested=execution,
+                    workers=self.group.workers if self.group else 1,
+                    bind_ns=perf_counter_ns()-start)
+
+    def _time(self,tick):
+        if self.group is None:
+            return super()._time(tick)
+        if not self.group.clean or self.group.tick!=self.origin+tick:
+            raise ValueError('receptor and graph clocks disagree')
+
+    def _reference(self,cells,dark):
+        if self.group is not None and cells is self.cells:
+            return self.group.v
+        return super()._reference(cells,dark)
+
+    def _step_cells(self,t,light,g):
+        if self.group is None:
+            return super()._step_cells(t,light,g)
+        counts=self.group.step(self.origin+t,light,g,self.reversal,self.proposals)
+        self.counts.append(counts)
 
     def advance(self,t,light,v):
         start=perf_counter_ns()
-        super().advance(t,light,v)
+        if self.group is None:
+            super().advance(t,light,v)
+        else:
+            # Same L2 sample, phototransduction, voltage installation and
+            # channel update. Sparse diagnostic marks were recorded in step.
+            ReturnEye.advance(self,t,light,v)
         self.elapsed_ns+=perf_counter_ns()-start
+
+    def class_count(self):
+        if self.group is not None:
+            return int(self.group.sizes.sum())
+        return sum(cell.n for cell in self.cells)
+
+    def checkpoint(self,tick):
+        if self.group is not None:
+            self.group.export()
+        return super().checkpoint(tick)
+
+    def restore(self,tick,saved,v):
+        grouped=self.group is not None
+        super().restore(tick,saved,v)
+        if grouped:
+            self.close()
+            self.plan(tick,'batch')
+
+    def close(self):
+        if self.group is not None:
+            self.group.close()
+            self.group=None
 
 
 def setup(args):
@@ -120,13 +178,14 @@ def run(args):
     # The dense receptor recording, if requested, coexists with its
     # contiguous write buffer for at most one exposure.
     reserve=window*len(eye.rows)*np.dtype(np.int64).itemsize*(4 if detailed else 1)
+    executor=eye.plan(first,args.retinal_execution)
     c.plan_delivery(args.end,folder=args.inputs,reserve=reserve,record_ticks=window)
     body=[]
     vehicle=[]
     receptor=[]
     stream=[]
     total_spikes=photons=dark=0
-    report=dict(context=context,start=first,monitor_ids=c.topology.ids[c.monitor].tolist(),
+    report=dict(context=context,eye_execution=executor,start=first,monitor_ids=c.topology.ids[c.monitor].tolist(),
                 motor_ids=list(rig.pilot.decoder.bodies),receptor_ids=c.topology.ids[eye.rows].tolist(),
                 full_receptor_trace=detailed,segments=stream,
                 body_fields=['tick','opening_rad','pitch','throttle','front','rear'],
@@ -180,7 +239,7 @@ def run(args):
         del trace
         stream.append(dict(start=t,end=stop,path=target.name,photons=n_photons,
                            dark_proposals=len(eye.proposals),spikes=len(c.journal),
-                           classes=sum(cell.n for cell in eye.cells),step_ns=elapsed,
+                           classes=eye.class_count(),step_ns=elapsed,
                            retina_ns=eye.elapsed_ns-eye_begin))
         c.journal.clear()
         c.volts.clear()
@@ -193,6 +252,7 @@ def run(args):
                  context,rig.checkpoint())
         write_ns+=perf_counter_ns()-before
         print('OPTICAL_SEGMENT',json.dumps(stream[-1],allow_nan=False),flush=True)
+    eye.close()
     report.update(end=c.tick,photons=photons,dark_proposals=dark,spikes=total_spikes,
                   delivery=c.delivery.report(),step_ns=step_ns,retina_ns=eye.elapsed_ns,
                   trace_and_save_ns=write_ns,total_ns=perf_counter_ns()-start,

@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/molecular-session.yml'
       - 'simplified_flight/molecular_session.py'
+      - 'simplified_flight/receptor_batch.py'
+      - 'simplified_flight/eye_execution_check.py'
       - 'simplified_flight/pitch_snapshot.py'
 permissions:
   contents: read
@@ -19,7 +21,13 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --quiet numpy==2.1.3 pyarrow==19.0.1 mujoco==3.14.0 scipy==1.15.3 Pillow==11.3.0 numba==0.61.2 openpyxl==3.1.5 rdata
+      - name: Compare against archived photons, terminal state and the next exposure
+        if: github.event_name == 'push'
+        env:
+          OPENBLAS_NUM_THREADS: 1
+        run: python -u -m simplified_flight.eye_execution_check
       - name: Hold one exposure across a clean-process restore and then refresh the camera
+        if: github.event_name == 'workflow_dispatch'
         env:
           OPENBLAS_NUM_THREADS: 1
         run: |
@@ -58,6 +66,7 @@ jobs:
         with:
           name: molecular-session
           path: |
+            paired-eye.json
             continuous/
             resumed/session.json
           if-no-files-found: warn
