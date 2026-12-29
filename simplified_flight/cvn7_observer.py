@@ -63,15 +63,24 @@ def panel(ds,key):
         values=[row[j].y for row in trials if j<len(row)]
         errors.append(abs(statistics.fmean(values)-point.y)/px)
         widths.append(len(values))
+    # One printed gray path can end early. Check the complete portion
+    # against the printed mean and keep the tail unfilled.
+    if any(p.x!=means[j].x for row in trials for j,p in enumerate(row)):
+        raise ValueError('different time coordinates')
+    count=min(map(len,trials))
     pre=integrate(trace,trace[0][0],0)
     out={}
     for duration in [EARLY_MS,STIM_MS]:
         m=integrate(trace,0,duration)
         v=pre['deg']*1000/pre['coverage_ms']
-        out[str(int(duration))]=dict(**m,constant_prevelocity_subtracted_deg=m['deg']-v*m['coverage_ms']/1000)
+        complete=[integrate(convert(row),0,duration)['deg'] for row in trials
+                  if row[-1].x>=on+duration*(off-on)/STIM_MS]
+        out[str(int(duration))]=dict(**m,constant_prevelocity_subtracted_deg=m['deg']-v*m['coverage_ms']/1000,
+            fully_drawn_trials=len(complete),fully_drawn_mean_deg=statistics.fmean(complete))
     return dict(trials=n,points=len(means),minimum_visible_trials=min(widths),
         grid_start_ms=trace[0][0],grid_end_ms=trace[-1][0],
         axis_y_tick_residual_deg_s=max(abs((y0-y)/px-r) for y,r in zip(y_ticks,(200,100,0,-100))),
+        full_visibility_end_ms=trace[count-1][0],full_visibility_error_deg_s=max(errors[:count]),
         visible_mean_disagreement_deg_s=max(errors),pre_mean_deg_s=1000*pre['deg']/pre['coverage_ms'],
         response=out,peak_deg_s=max(v for t,v in trace if t>=0),trough_deg_s=min(v for t,v in trace if t>=0))
 
