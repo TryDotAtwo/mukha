@@ -168,3 +168,38 @@ python -m simplified_flight.gamma_background_inverse /path/to/huang
 The input folder contains Figure3.zip and workbooks 8, 15 and 16
 from the original publication. The archived derived files are
 gamma/paired.json and gamma/inverse.json.
+
+## Transfer check in another assay
+
+Freeze the above [2,5) and [5,10) second windows and the first-five-second
+alternative. The metadata in [Figure2.zip](https://zenodo.org/records/10998457)
+and the [Extended Data 3](https://pmc-oa-opendata.s3.amazonaws.com/PMC11525173.1/41586_2024_7819_MOESM13_ESM.xlsx)
+and [4](https://pmc-oa-opendata.s3.amazonaws.com/PMC11525173.1/41586_2024_7819_MOESM14_ESM.xlsx)
+workbooks show two matching panels of five single-odour responses per
+cell type. For untrained PPL101 use the first block of sheet Panel d–h
+in workbook 13. For MBON11 use the first block of Panel g in workbook 14.
+The answer values in these panels have not been used to select either
+window. The orange/blue conditioning results remain separate.
+
+Use filename tags BEN_H, OCT, BEN_L, EtA and VIN in table order
+(3% benzaldehyde, 1% octanol, 0.3% benzaldehyde, 1% ethyl acetate,
+apple cider vinegar). Match flies by ID only. For each panel and
+window report absolute differences, counts failing to reproduce the
+table at its 1/15 Hz resolution, and first mismatches. Do not adjust
+pairing or windows in response to disagreements. Only if all rates
+match on that resolution does the response rule transfer to that panel.
+File identities do not prove independent animals across publications
+or panels. The test concerns transfer of the observable to an untrained
+odour protocol, not validation of a simulator or learning mechanism.
+
+A second question is whether large unreinforced teacher bursts could
+be **ordinary even in these voltage records**, if the earlier comparison
+was limited to background. Use all twelve 10 s shock records (Panel ad,
+PPL1-v1) and all 60 untrained odour records per cell type (Panel c).
+For each fly take the maximum over all contiguous intervals of the
+same length as the 350 ms sham trajectory, and repeat with one extra
+recorded frame. Using the entire recording makes this an upper bound for
+any fixed window after any event. Reuse the recorded bilateral counts
+in [the earlier comparison](TEACHER_BACKGROUND.md). Do not infer local
+dopamine concentrations, align an unrecorded stimulation clock, equate
+heat to shock or convert the sample maximum to a physiological ceiling.
