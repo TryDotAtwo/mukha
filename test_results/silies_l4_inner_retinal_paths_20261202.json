@@ -1,0 +1,65 @@
+{
+  "schema": "mukha.silies-inner-receptor-paths.v1",
+  "scope": "Structural contacts only, no drive or kinetics inferred.",
+  "graph_sha256": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "observed_L4_count": 102,
+  "observation_receipt_sha256": "84ae7c69af966c5e5b83a670123baf0bbbc992066da856d83db6bbe22481fd34",
+  "candidate_route_receipt_sha256": "f43d158e5cd75603f1fb5ea21de24bb003d0cb7273ce2bf4062d783b0d32e88c",
+  "example_layout": [
+    "receptor_body",
+    "L3_body",
+    "L4_body",
+    "first_csr_edge",
+    "first_contacts",
+    "second_csr_edge",
+    "second_contacts"
+  ],
+  "by_source": {
+    "R7": {
+      "annotated_sources": 1300,
+      "direct_pairs": 4,
+      "direct_contacts": 6,
+      "paths_via_L3": 129,
+      "L4_reached_via_L3": 102,
+      "paths_with_installed_L3_to_L4_second_leg": 120,
+      "L4_reached_via_installed_L3_to_L4_second_leg": 102,
+      "example": [
+        160146,
+        80773,
+        60717,
+        13774901,
+        7,
+        11623454,
+        8
+      ]
+    },
+    "R8": {
+      "annotated_sources": 1329,
+      "direct_pairs": 2,
+      "direct_contacts": 3,
+      "paths_via_L3": 126,
+      "L4_reached_via_L3": 98,
+      "paths_with_installed_L3_to_L4_second_leg": 118,
+      "L4_reached_via_installed_L3_to_L4_second_leg": 98,
+      "example": [
+        331954,
+        161808,
+        88394,
+        18256310,
+        5,
+        14457669,
+        5
+      ]
+    },
+    "ambiguous_R7R8": {
+      "annotated_sources": 85,
+      "direct_pairs": 0,
+      "direct_contacts": 0,
+      "paths_via_L3": 0,
+      "L4_reached_via_L3": 0,
+      "paths_with_installed_L3_to_L4_second_leg": 0,
+      "L4_reached_via_installed_L3_to_L4_second_leg": 0,
+      "example": null
+    }
+  }
+}

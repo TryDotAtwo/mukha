@@ -1,0 +1,81 @@
+{
+  "schema": "mukha.silies-egress-scope.v1",
+  "scope": "Anatomical CSR owner census for candidate L3-L4 profile. No simulated intervention.",
+  "graph_sha256": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "inputs": {
+    "nodes.feather": "48c7e4acadf9619d83f08b31bb2062b7a9f0a5fa86429ff968aea066ced57f3f",
+    "apl_mapping": "ff39736df46580ca41a81a8c5590d8920f730ff783b4ffa076a9fc44e9bf6a4b",
+    "local_partition": "6c44c2afb80f581afe6b4f36dbf6cc6fe34a70fdff983ec097ef41c0548713e0",
+    "retina_lamina_tm_t5_paths": "c6c61d3447a5945729446cdc89d5237585f683fd71f5d01bd1c1131b52ae405f",
+    "candidate_l3_l4_result": "f43d158e5cd75603f1fb5ea21de24bb003d0cb7273ce2bf4062d783b0d32e88c",
+    "ort_l1_csv": "bbccbccc6cfe565852ac637351a7b159ca072961c470effb925067d63267ead1",
+    "ort_l2_csv": "672e890cf2a4f7bd74b994860dc57870f9812244ccb33b9b0db440ab9988a89f"
+  },
+  "families": {
+    "R1-R6": {
+      "annotated_bodies": 3377,
+      "projectable_bodies": 3132,
+      "total": {
+        "pairs": 14838,
+        "contacts": 249164
+      },
+      "point": {
+        "pairs": 6560,
+        "contacts": 27518
+      },
+      "ort": {
+        "pairs": 8278,
+        "contacts": 221646
+      },
+      "tm_t5": {
+        "pairs": 0,
+        "contacts": 0
+      },
+      "l3_l4": {
+        "pairs": 0,
+        "contacts": 0
+      },
+      "apl": {
+        "pairs": 0,
+        "contacts": 0
+      },
+      "local": {
+        "pairs": 0,
+        "contacts": 0
+      }
+    },
+    "L2": {
+      "annotated_bodies": 1779,
+      "total": {
+        "pairs": 72717,
+        "contacts": 1249025
+      },
+      "point": {
+        "pairs": 68497,
+        "contacts": 1090668
+      },
+      "ort": {
+        "pairs": 0,
+        "contacts": 0
+      },
+      "tm_t5": {
+        "pairs": 4220,
+        "contacts": 158357
+      },
+      "l3_l4": {
+        "pairs": 0,
+        "contacts": 0
+      },
+      "apl": {
+        "pairs": 0,
+        "contacts": 0
+      },
+      "local": {
+        "pairs": 0,
+        "contacts": 0
+      }
+    }
+  },
+  "method": "Map exact annotated presynaptic type into original incoming CSR source columns, then intersect edge IDs with each explicit route owner and subtract their disjoint union to find ordinary point edges.",
+  "independent_aggregate_recount": true
+}

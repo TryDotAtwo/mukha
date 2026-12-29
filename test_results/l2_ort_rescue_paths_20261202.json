@@ -1,0 +1,719 @@
+{
+  "schema": "mukha.l2-ort-rescue-anatomy.v1",
+  "graph_sha256": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "graph_files": {
+    "nodes.feather": "48c7e4acadf9619d83f08b31bb2062b7a9f0a5fa86429ff968aea066ced57f3f",
+    "indices.npy": "d24a26b19f088719ade13220f4b6d5d269633a49f20456c2a4a37942d0a72e0b",
+    "indptr.npy": "e8a40f6043b5fac9d7dc8f9746c2b770672eca3f3bea37b4d8a33935752820fe",
+    "synapse_counts.npy": "578f95e75aa4c86600429a05a59d43d9fa9ece67b592f97c938e1d8523f46ba1"
+  },
+  "ort_l2_pairs_sha256": "672e890cf2a4f7bd74b994860dc57870f9812244ccb33b9b0db440ab9988a89f",
+  "flash_result_sha256": "6dbb5c6582e9541aaf40526a1bf7a529209564aabe57c40c3f7fbdb3031b6d92",
+  "flash_traces_sha256": "ae6fb10fa6428a0c3013ebe3af0f32f53ab4050fcb20dec959a8588493b26b4c",
+  "program_sha256": "4a5cea53fefd613753130907a3594407488f5a6220013c7b3a43bcfb8c046b04",
+  "projector_identity": "b2e66c1239c1e02d7557b16e19dafbee6a1be9fbbc5e8303a0b34b5608277f49",
+  "drive_floor_mv": 1e-12,
+  "drive_r16_count": 1783,
+  "rescued_l2_count": 434,
+  "target_l2_count": 173,
+  "target_l2_bodies": [
+    18852,
+    19527,
+    19839,
+    20221,
+    20655,
+    21791,
+    21950,
+    21994,
+    22074,
+    22160,
+    22245,
+    22539,
+    22542,
+    22702,
+    22724,
+    22775,
+    22817,
+    22820,
+    22821,
+    22830,
+    22845,
+    22921,
+    22980,
+    23078,
+    23084,
+    23110,
+    23146,
+    23225,
+    23253,
+    23268,
+    23272,
+    23306,
+    23335,
+    23348,
+    23390,
+    23455,
+    23466,
+    23580,
+    23635,
+    23641,
+    23669,
+    23803,
+    23824,
+    23912,
+    23974,
+    24007,
+    24085,
+    24089,
+    24106,
+    24108,
+    24113,
+    24201,
+    24236,
+    24240,
+    24368,
+    24421,
+    24431,
+    24462,
+    24487,
+    24501,
+    24547,
+    24767,
+    24827,
+    25033,
+    25040,
+    25130,
+    25241,
+    25280,
+    25341,
+    25408,
+    25515,
+    25545,
+    25606,
+    25950,
+    25986,
+    26022,
+    26030,
+    26157,
+    26447,
+    26500,
+    26506,
+    26623,
+    26664,
+    26734,
+    26735,
+    26840,
+    26847,
+    26857,
+    26904,
+    26919,
+    27156,
+    27230,
+    27275,
+    27313,
+    27354,
+    27563,
+    27573,
+    27590,
+    27650,
+    27653,
+    27674,
+    27699,
+    27793,
+    27892,
+    27959,
+    28060,
+    28277,
+    28601,
+    28629,
+    28695,
+    28748,
+    28766,
+    28926,
+    28974,
+    28985,
+    29133,
+    29189,
+    29281,
+    29381,
+    29472,
+    29530,
+    29564,
+    29714,
+    29814,
+    29871,
+    30001,
+    30040,
+    30180,
+    30200,
+    30251,
+    30268,
+    30321,
+    30417,
+    30548,
+    30673,
+    30683,
+    30779,
+    30879,
+    30956,
+    31025,
+    31228,
+    31288,
+    31373,
+    31400,
+    31423,
+    31520,
+    31617,
+    31691,
+    31773,
+    31864,
+    31939,
+    32089,
+    32132,
+    32147,
+    32184,
+    32408,
+    33100,
+    33112,
+    33383,
+    33682,
+    33758,
+    33803,
+    33980,
+    34041,
+    34244,
+    34749,
+    34919,
+    36238,
+    37335,
+    37930,
+    39242,
+    373497,
+    529926
+  ],
+  "partner_families": {
+    "Dm6": {
+      "all_return_edges": {
+        "partners": 23,
+        "target_l2": 173,
+        "return_pairs": 556,
+        "return_contacts": 4169
+      },
+      "direct_l2_partner_l2": {
+        "partners": 23,
+        "target_l2": 173,
+        "return_pairs": 556,
+        "return_contacts": 4169
+      },
+      "same_body_loop": {
+        "partners": 23,
+        "target_l2": 173,
+        "return_pairs": 556,
+        "return_contacts": 4169
+      },
+      "other_body_return": {
+        "partners": 23,
+        "target_l2": 173,
+        "return_pairs": 556,
+        "return_contacts": 4169
+      },
+      "via_l2_l1_partner_l2": {
+        "partners": 2,
+        "target_l2": 71,
+        "return_pairs": 83,
+        "return_contacts": 718
+      },
+      "union_direct_and_via_l1": {
+        "partners": 23,
+        "target_l2": 173,
+        "return_pairs": 556,
+        "return_contacts": 4169
+      },
+      "witness_pre_post_csr_edge_contacts": [
+        [
+          197334,
+          17529,
+          3913900,
+          35
+        ],
+        [
+          17529,
+          12099,
+          1766065,
+          35
+        ],
+        [
+          12099,
+          18852,
+          4326858,
+          14
+        ]
+      ]
+    },
+    "Dm15": {
+      "all_return_edges": {
+        "partners": 135,
+        "target_l2": 173,
+        "return_pairs": 933,
+        "return_contacts": 4670
+      },
+      "direct_l2_partner_l2": {
+        "partners": 130,
+        "target_l2": 173,
+        "return_pairs": 928,
+        "return_contacts": 4664
+      },
+      "same_body_loop": {
+        "partners": 128,
+        "target_l2": 173,
+        "return_pairs": 760,
+        "return_contacts": 4368
+      },
+      "other_body_return": {
+        "partners": 119,
+        "target_l2": 173,
+        "return_pairs": 916,
+        "return_contacts": 4628
+      },
+      "via_l2_l1_partner_l2": {
+        "partners": 0,
+        "target_l2": 0,
+        "return_pairs": 0,
+        "return_contacts": 0
+      },
+      "union_direct_and_via_l1": {
+        "partners": 130,
+        "target_l2": 173,
+        "return_pairs": 928,
+        "return_contacts": 4664
+      },
+      "witness_pre_post_csr_edge_contacts": [
+        [
+          197334,
+          17529,
+          3913900,
+          35
+        ],
+        [
+          17529,
+          59041,
+          11425664,
+          10
+        ],
+        [
+          59041,
+          18852,
+          4326872,
+          4
+        ]
+      ]
+    },
+    "Dm17": {
+      "all_return_edges": {
+        "partners": 4,
+        "target_l2": 173,
+        "return_pairs": 330,
+        "return_contacts": 2054
+      },
+      "direct_l2_partner_l2": {
+        "partners": 4,
+        "target_l2": 173,
+        "return_pairs": 330,
+        "return_contacts": 2054
+      },
+      "same_body_loop": {
+        "partners": 4,
+        "target_l2": 173,
+        "return_pairs": 327,
+        "return_contacts": 2046
+      },
+      "other_body_return": {
+        "partners": 4,
+        "target_l2": 173,
+        "return_pairs": 330,
+        "return_contacts": 2054
+      },
+      "via_l2_l1_partner_l2": {
+        "partners": 0,
+        "target_l2": 0,
+        "return_pairs": 0,
+        "return_contacts": 0
+      },
+      "union_direct_and_via_l1": {
+        "partners": 4,
+        "target_l2": 173,
+        "return_pairs": 330,
+        "return_contacts": 2054
+      },
+      "witness_pre_post_csr_edge_contacts": [
+        [
+          197334,
+          17529,
+          3913900,
+          35
+        ],
+        [
+          17529,
+          10845,
+          916334,
+          11
+        ],
+        [
+          10845,
+          18852,
+          4326856,
+          4
+        ]
+      ]
+    },
+    "Dm19": {
+      "all_return_edges": {
+        "partners": 15,
+        "target_l2": 173,
+        "return_pairs": 568,
+        "return_contacts": 1025
+      },
+      "direct_l2_partner_l2": {
+        "partners": 15,
+        "target_l2": 173,
+        "return_pairs": 568,
+        "return_contacts": 1025
+      },
+      "same_body_loop": {
+        "partners": 15,
+        "target_l2": 173,
+        "return_pairs": 568,
+        "return_contacts": 1025
+      },
+      "other_body_return": {
+        "partners": 15,
+        "target_l2": 173,
+        "return_pairs": 568,
+        "return_contacts": 1025
+      },
+      "via_l2_l1_partner_l2": {
+        "partners": 0,
+        "target_l2": 0,
+        "return_pairs": 0,
+        "return_contacts": 0
+      },
+      "union_direct_and_via_l1": {
+        "partners": 15,
+        "target_l2": 173,
+        "return_pairs": 568,
+        "return_contacts": 1025
+      },
+      "witness_pre_post_csr_edge_contacts": [
+        [
+          197334,
+          17529,
+          3913900,
+          35
+        ],
+        [
+          17529,
+          12047,
+          1741313,
+          13
+        ],
+        [
+          12047,
+          18852,
+          4326857,
+          2
+        ]
+      ]
+    },
+    "Dm1": {
+      "all_return_edges": {
+        "partners": 24,
+        "target_l2": 173,
+        "return_pairs": 389,
+        "return_contacts": 3809
+      },
+      "direct_l2_partner_l2": {
+        "partners": 20,
+        "target_l2": 173,
+        "return_pairs": 374,
+        "return_contacts": 3685
+      },
+      "same_body_loop": {
+        "partners": 20,
+        "target_l2": 58,
+        "return_pairs": 64,
+        "return_contacts": 813
+      },
+      "other_body_return": {
+        "partners": 20,
+        "target_l2": 173,
+        "return_pairs": 373,
+        "return_contacts": 3674
+      },
+      "via_l2_l1_partner_l2": {
+        "partners": 13,
+        "target_l2": 162,
+        "return_pairs": 282,
+        "return_contacts": 2808
+      },
+      "union_direct_and_via_l1": {
+        "partners": 20,
+        "target_l2": 173,
+        "return_pairs": 374,
+        "return_contacts": 3685
+      },
+      "witness_pre_post_csr_edge_contacts": [
+        [
+          131068,
+          27343,
+          6516117,
+          39
+        ],
+        [
+          27343,
+          25330,
+          6082765,
+          1
+        ],
+        [
+          25330,
+          18852,
+          4326863,
+          15
+        ]
+      ]
+    },
+    "C2": {
+      "all_return_edges": {
+        "partners": 176,
+        "target_l2": 173,
+        "return_pairs": 192,
+        "return_contacts": 4455
+      },
+      "direct_l2_partner_l2": {
+        "partners": 22,
+        "target_l2": 22,
+        "return_pairs": 22,
+        "return_contacts": 592
+      },
+      "same_body_loop": {
+        "partners": 22,
+        "target_l2": 22,
+        "return_pairs": 22,
+        "return_contacts": 592
+      },
+      "other_body_return": {
+        "partners": 0,
+        "target_l2": 0,
+        "return_pairs": 0,
+        "return_contacts": 0
+      },
+      "via_l2_l1_partner_l2": {
+        "partners": 154,
+        "target_l2": 154,
+        "return_pairs": 169,
+        "return_contacts": 3939
+      },
+      "union_direct_and_via_l1": {
+        "partners": 155,
+        "target_l2": 155,
+        "return_pairs": 170,
+        "return_contacts": 3960
+      },
+      "witness_pre_post_csr_edge_contacts": [
+        [
+          250935,
+          21950,
+          5217947,
+          21
+        ],
+        [
+          21950,
+          80705,
+          13766579,
+          1
+        ],
+        [
+          80705,
+          21950,
+          5217943,
+          29
+        ]
+      ]
+    },
+    "C3": {
+      "all_return_edges": {
+        "partners": 184,
+        "target_l2": 173,
+        "return_pairs": 223,
+        "return_contacts": 13207
+      },
+      "direct_l2_partner_l2": {
+        "partners": 172,
+        "target_l2": 167,
+        "return_pairs": 206,
+        "return_contacts": 12712
+      },
+      "same_body_loop": {
+        "partners": 168,
+        "target_l2": 167,
+        "return_pairs": 169,
+        "return_contacts": 12641
+      },
+      "other_body_return": {
+        "partners": 33,
+        "target_l2": 37,
+        "return_pairs": 40,
+        "return_contacts": 227
+      },
+      "via_l2_l1_partner_l2": {
+        "partners": 152,
+        "target_l2": 150,
+        "return_pairs": 187,
+        "return_contacts": 11332
+      },
+      "union_direct_and_via_l1": {
+        "partners": 176,
+        "target_l2": 171,
+        "return_pairs": 214,
+        "return_contacts": 13043
+      },
+      "witness_pre_post_csr_edge_contacts": [
+        [
+          118538,
+          18852,
+          4326880,
+          30
+        ],
+        [
+          18852,
+          52830,
+          10622181,
+          1
+        ],
+        [
+          52830,
+          18852,
+          4326870,
+          86
+        ]
+      ]
+    },
+    "L4": {
+      "all_return_edges": {
+        "partners": 239,
+        "target_l2": 173,
+        "return_pairs": 514,
+        "return_contacts": 3883
+      },
+      "direct_l2_partner_l2": {
+        "partners": 239,
+        "target_l2": 173,
+        "return_pairs": 514,
+        "return_contacts": 3883
+      },
+      "same_body_loop": {
+        "partners": 238,
+        "target_l2": 172,
+        "return_pairs": 512,
+        "return_contacts": 3881
+      },
+      "other_body_return": {
+        "partners": 201,
+        "target_l2": 172,
+        "return_pairs": 476,
+        "return_contacts": 3622
+      },
+      "via_l2_l1_partner_l2": {
+        "partners": 52,
+        "target_l2": 90,
+        "return_pairs": 126,
+        "return_contacts": 981
+      },
+      "union_direct_and_via_l1": {
+        "partners": 239,
+        "target_l2": 173,
+        "return_pairs": 514,
+        "return_contacts": 3883
+      },
+      "witness_pre_post_csr_edge_contacts": [
+        [
+          118538,
+          18852,
+          4326880,
+          30
+        ],
+        [
+          18852,
+          76281,
+          13341035,
+          9
+        ],
+        [
+          76281,
+          18852,
+          4326875,
+          6
+        ]
+      ]
+    },
+    "Lai": {
+      "all_return_edges": {
+        "partners": 9,
+        "target_l2": 12,
+        "return_pairs": 20,
+        "return_contacts": 164
+      },
+      "direct_l2_partner_l2": {
+        "partners": 6,
+        "target_l2": 11,
+        "return_pairs": 16,
+        "return_contacts": 137
+      },
+      "same_body_loop": {
+        "partners": 6,
+        "target_l2": 9,
+        "return_pairs": 12,
+        "return_contacts": 114
+      },
+      "other_body_return": {
+        "partners": 6,
+        "target_l2": 11,
+        "return_pairs": 15,
+        "return_contacts": 125
+      },
+      "via_l2_l1_partner_l2": {
+        "partners": 5,
+        "target_l2": 10,
+        "return_pairs": 13,
+        "return_contacts": 111
+      },
+      "union_direct_and_via_l1": {
+        "partners": 7,
+        "target_l2": 11,
+        "return_pairs": 17,
+        "return_contacts": 144
+      },
+      "witness_pre_post_csr_edge_contacts": [
+        [
+          131077,
+          19839,
+          4622715,
+          57
+        ],
+        [
+          19839,
+          71031,
+          12798624,
+          1
+        ],
+        [
+          71031,
+          19839,
+          4622707,
+          12
+        ]
+      ]
+    }
+  },
+  "scope": "Conditional chemical reachability with only pinned R1-R6 to L2 input; no simulated efficacy or receptor sign"
+}
