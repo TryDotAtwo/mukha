@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
 
+from .motor_transfer import constrain, excitation
 from .cockpit import MotorActivation, PROXIMAL_NAMES
 from .resident_pilot import MUSCLE_DECAY, SPIKE_ACTIVATION, MOTOR_BODIES, ResidentPilot, compact_indices
 
@@ -65,8 +66,8 @@ def target(row, scope):
 
 
 class ForelegDecoder:
-    """The existing saturating twitch is a shared engineering hypothesis."""
-    def __init__(self, rows, scope):
+    """Conditional endpoints or an explicit replay of the old engineering drive."""
+    def __init__(self, rows, scope, *, drive, observations=()):
         self.scope = scope
         self.bodies = tuple(sorted(rows))
         self.groups = tuple(tuple(b for b in self.bodies if target(rows[b],scope)==m)
@@ -76,14 +77,20 @@ class ForelegDecoder:
             raise ValueError('empty or duplicate foreleg assignment')
         self.levels = (0.,)*len(MUSCLES)
 
+        self.support=constrain(self.groups,MUSCLES,observations)
+        if drive=='archived_twitch':
+            if self.support.observations:
+                raise ValueError('archived dynamics cannot consume calibration rows')
+            self.binding=(drive,self.support.channels,(SPIKE_ACTIVATION,)*len(self.channels),
+                          (MUSCLE_DECAY,)*len(MUSCLES),())
+        else:
+            self.binding=self.support.endpoint(drive)
+        _,pairs,values,self.survival,_=self.binding
+        self.gains={b:v for (b,k),v in zip(pairs,values,strict=True)}
+
     def step(self, emitted):
-        values = [a*MUSCLE_DECAY for a in self.levels]
-        for b in emitted:
-            k = self.channels.get(int(b))
-            if k is not None:
-                values[k] += (1.-values[k])*SPIKE_ACTIVATION
-        self.levels = tuple(values)
-        re,rf,le,lf = values[:4]
+        self.levels=excitation(self.levels,emitted,self.channels,self.gains,self.survival)
+        re,rf,le,lf = self.levels[:4]
         return MotorActivation(rf_tibia_extensor=re,rf_tibia_flexor=rf,
                                lf_tibia_extensor=le,lf_tibia_flexor=lf,proximal=self.levels[4:])
 
@@ -94,6 +101,7 @@ class ForelegCheckpoint:
     scope: str
     groups: tuple
     levels: tuple
+    binding: tuple
 
     @property
     def tick(self):
@@ -106,9 +114,9 @@ class ForelegCheckpoint:
 
 class ForelegPilot(ResidentPilot):
     """Use the resident sensory path, observing all foreleg units regardless of assignment."""
-    def __init__(self, circuit, body_ids, projector, *, thermal, scope, right_knee=None):
+    def __init__(self, circuit, body_ids, projector, *, thermal, scope, drive, observations=(), right_knee=None):
         rows = inventory()
-        self.decoder = ForelegDecoder(rows,scope)
+        self.decoder = ForelegDecoder(rows,scope,drive=drive,observations=observations)
         ids = self.decoder.bodies
         if not all(int(body_ids[int(rows[b]['graph_index'])])==b for b in ids):
             raise ValueError('motor inventory does not match graph order')
@@ -126,12 +134,12 @@ class ForelegPilot(ResidentPilot):
 
     def checkpoint(self):
         d = self.decoder
-        return ForelegCheckpoint(super().checkpoint(),d.scope,d.groups,d.levels)
+        return ForelegCheckpoint(super().checkpoint(),d.scope,d.groups,d.levels,d.binding)
 
     def restore(self, state):
         d = self.decoder
         if (not isinstance(state,ForelegCheckpoint) or (state.scope,state.groups)!=(d.scope,d.groups)
-                or len(state.levels)!=len(MUSCLES) or state.levels[:2]!=state.parent.activation
+                or state.binding!=d.binding or len(state.levels)!=len(MUSCLES) or state.levels[:2]!=state.parent.activation
                 or not all(0<=a<=1 for a in state.levels)):
             raise ValueError('different motor projection or invalid muscle state')
         super().restore(state.parent)

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import numpy as np
 
+from .foreleg_readout import ForelegCheckpoint
 from .cockpit import CockpitSnapshot
 from .bilateral_tibia import BilateralState
 from .embodied import EyeFrame, FlightSnapshot
@@ -12,7 +13,7 @@ from .live_signed_point import PointState,SpatialPointState
 from .resident_pilot import PilotSnapshot, RightKneeInput
 
 
-TYPES={t.__name__:t for t in (FlightSnapshot,EyeFrame,CockpitSnapshot,BilateralState,PilotSnapshot,
+TYPES={t.__name__:t for t in (FlightSnapshot,EyeFrame,CockpitSnapshot,BilateralState,PilotSnapshot,ForelegCheckpoint,
                                 PointState,SpatialPointState,OrtCheckpoint,RightKneeInput)}
 FORMAT='pitch-loop-v1'
 

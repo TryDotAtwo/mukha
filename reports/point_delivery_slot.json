@@ -1,0 +1,75 @@
+{
+  "commit": "92d9eeeedd62e442ad171abed29dfae3c4905c2a",
+  "actions_run": 52430600527,
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "slot": 633,
+  "frontier": 2,
+  "active_edges": 1911,
+  "target": 15194,
+  "contributions": [
+    -1.6500000000000001,
+    -0.55
+  ],
+  "current": -2.2,
+  "timing": {
+    "source": "ambient-live-minus",
+    "context": "24f5825d62e533d9343478a0166ff7db0c5cd99ef6e83dfe2b9d235addc41ee8",
+    "prep": 206233423,
+    "pull": 28053406,
+    "push": 1106542,
+    "first_scan": 28053406,
+    "active": 2774,
+    "duration": 3500,
+    "instrument": 132836
+  },
+  "compiled_prefix_ns": 409145428,
+  "paid_outgoing_call_ns": 207472801,
+  "paid_auto_call_ns": 893327,
+  "memory_bytes": [
+    307719732,
+    103019156
+  ],
+  "estimates": {
+    "single_slot": {
+      "best": "incoming",
+      "expected_active_time_ns": 28053406,
+      "probe": null
+    },
+    "same_duration": {
+      "best": "outgoing",
+      "expected_active_time_ns": 3261101228.673143,
+      "probe": null
+    }
+  },
+  "decisions": {
+    "context": "24f5825d62e533d9343478a0166ff7db0c5cd99ef6e83dfe2b9d235addc41ee8",
+    "choices": [
+      {
+        "tick": 18,
+        "action": "outgoing",
+        "reason": "reference without compatible paired observations",
+        "measure": false,
+        "observations": 0,
+        "free_bytes": 11176529920,
+        "planned_end": 19,
+        "no_test_ns": null,
+        "with_test_ns": null
+      },
+      {
+        "tick": 18,
+        "action": "outgoing",
+        "reason": "no supported observation lowers expected cost",
+        "measure": false,
+        "observations": 1,
+        "free_bytes": null,
+        "planned_end": 19,
+        "no_test_ns": 1106542,
+        "with_test_ns": 1106542
+      }
+    ],
+    "build_ns": 206233423,
+    "selection_including_build_ns": 206446868
+  },
+  "current_and_queues_byte_equal": true,
+  "scope": "one controlled slot with point projection"
+}

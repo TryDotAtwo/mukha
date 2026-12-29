@@ -53,3 +53,20 @@ An independent weighted sum checks arrival multiplicity. Measure the
 common prefix, transpose, planner and required calls separately. One
 collision-selected observation is a sensitivity calculation, not a
 transferable runtime prior or evidence about a sustained flight.
+
+## Result
+
+[One live slot](https://github.com/TryDotAtwo/mukha/actions/runs/52430600527)
+used the full published shape. Two emitters reached 1,911 outgoing
+edges. At body 15194, −1.65 and −0.55 combined to −2.2. Currents,
+spikes and queues matched after switching routing and restoring state.
+See the [recorded result](../reports/point_delivery_slot.json).
+
+The cold reference paid 206.2 ms to build the outgoing index. The
+incoming and warm outgoing observations were 28.05 and 1.11 ms.
+The measured context already had the index on the subsequent automatic
+call. Its choice was outgoing. A prospective cost calculation without
+that index prefers incoming for this single slot and outgoing if the
+same timing and duty persist across the original duration. The second
+calculation extrapolates one deliberately selected collision. Neither
+calculation is a new measurement of the entire trajectory.

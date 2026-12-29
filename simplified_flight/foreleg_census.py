@@ -119,7 +119,7 @@ def run():
             seen[projection] = s
             mech.restore(initial)
             circuit = Journal(a,end,events)
-            pilot = ForelegPilot(circuit,a.ids,SilentProjection(),thermal=None,scope=s)
+            pilot = ForelegPilot(circuit,a.ids,SilentProjection(),thermal=None,scope=s,drive="archived_twitch")
             circuit.bind(pilot.observe)
             sim = EmbodiedFlight(PitchBench(math.radians(angle)),mech,pilot,(5.,3.))
             steps, rem = divmod(end,sim.neural_ticks)

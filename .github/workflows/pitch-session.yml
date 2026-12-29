@@ -1,8 +1,6 @@
 name: Restore a physical pitch session
 on:
   workflow_dispatch:
-  push:
-    paths: ['.github/workflows/pitch-session.yml']
 permissions:
   contents: read
 jobs:
@@ -18,9 +16,9 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install --quiet numpy==2.1.3 pyarrow==19.0.1 mujoco==3.14.0 scipy==1.15.3 Pillow==11.3.0 numba==0.61.2
       - name: Save an active state and continue on the original loop
-        run: python -u -m simplified_flight.pitch_session --inputs resources --condition warm-per_cell --tilt -12 --cut 1750 --end 3500 --output trial
+        run: python -u -m simplified_flight.pitch_session --motor-transfer archived_torque --inputs resources --condition warm-per_cell --tilt -12 --cut 1750 --end 3500 --output trial
       - name: Resume in another interpreter
-        run: python -u -m simplified_flight.pitch_session --inputs resources --reuse --condition warm-per_cell --tilt -12 --restore trial/checkpoint.npz --end 3500 --output restored
+        run: python -u -m simplified_flight.pitch_session --motor-transfer archived_torque --inputs resources --reuse --condition warm-per_cell --tilt -12 --restore trial/checkpoint.npz --end 3500 --output restored
       - name: Compare the physical observation and every final field
         run: |
           python - <<'PY'

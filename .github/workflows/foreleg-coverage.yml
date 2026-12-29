@@ -5,12 +5,6 @@ on:
       census_only:
         type: boolean
         default: false
-  push:
-    paths:
-      - '.github/workflows/foreleg-coverage.yml'
-      - 'simplified_flight/foreleg_census.py'
-      - 'simplified_flight/foreleg_nerve.py'
-      - 'simplified_flight/foreleg_readout.py'
 permissions:
   contents: read
 jobs:

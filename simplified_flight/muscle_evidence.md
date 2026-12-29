@@ -28,3 +28,23 @@ length and zero velocity separately from the passive component.
 Check continuation from the excited state. These controls cannot
 measure an elementary twitch in an animal or determine which motor
 neuron supplies a given muscle.
+
+## Result at the actuator
+
+[The run](https://github.com/TryDotAtwo/mukha/actions/runs/52429061531)
+confirmed the overshoot. The same legacy command 0.35 at the XML minimum
+0.0001 produced 0.6996901 with Euler and 0.2598042 under held input.
+The latter agreed with an independent solution of the engine RHS to
+6.9e-12. Two half steps and restoration from the active state reproduced
+the held result. The [numeric observations](../reports/foreleg_activation_integration.json)
+show the extension actuator's active force changing from −212.39 to
+−78.86 in model units at this pose. This difference alone precludes
+reusing the old numerical force as a biological calibration.
+
+[FlyMimic](https://arxiv.org/html/2509.06426v1#S3.SS4) supplies continuous
+control and muscle dynamics. The [Azevedo measurements](https://elifesciences.org/articles/56754#fig4)
+are flexor responses at a mechanical probe. The [probe dynamics](https://elifesciences.org/articles/56754#fig1s2)
+obey F = m x'' + c x' + k x at fixed base, with k = 0.2234 N/m.
+This cannot be substituted for the [other apparatus](https://github.com/tony-azevedo/FlyLearning/blob/144bb56fbba3a40521b332646930a808ff3d44c8/mapd/kinematics.py#L27-L32)
+at 0.0829 N/m. Force in a tendon further requires the line of action,
+moment arm, load and the contribution of the other muscles.
