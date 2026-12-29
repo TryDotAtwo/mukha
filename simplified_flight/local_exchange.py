@@ -6,6 +6,9 @@ two archived sensory histories. Neither arm learned when recorded.
 from collections import defaultdict
 from io import BytesIO
 import json
+from hashlib import sha256
+from .thermal_access import NONREFRACTORY_ID
+from .live_signed_point import LivePoint, A, B, C, REST, RESET, THRESHOLD
 from pathlib import Path
 
 import numpy as np
@@ -33,13 +36,20 @@ def schedules(spec, unit, variant, top):
             if not np.array_equal(data['effective_point_mv_per_contact'], unit):
                 raise ValueError('different point chemistry')
             old = {float(k):data[k + '_events'] for k in meta['episodes'] if k != 'blind'}
+    # The archived publisher (ab526d3) binds its exception and clock
+    # inside the circuit, before explicit context fields were introduced.
+    owners = LivePoint(top, unit, ()).owners
+    config = (GRAPH_ID,A,B,C,REST,RESET,THRESHOLD,REFRACTORY,DT_MS,DELAY,
+              NONREFRACTORY_ID,tuple(o.config_sha256 for o,_ in owners))
+    digest = sha256(repr(config).encode('utf8'))
+    digest.update(unit.astype('<f8',copy=False))
     with read_archive(EXCHANGE) as z:
         for name in sorted(k for k in z.namelist() if k.endswith('/exchange.json')):
             info = json.loads(z.read(name))
             c = info['context']
             if (c['graph'] != GRAPH_ID or c['condition'] != 'sham-' + variant or c['occluded']
-                    or c['dt_s'] != meta['dt_s'] or c['point_refractory_ticks'] != REFRACTORY
-                    or c['point_refractory_exceptions'] or info['mode'] != 'induction-off'
+                    or c['dt_s'] != meta['dt_s'] or c['circuit'] != digest.hexdigest()
+                    or c['mode'] != 'induction-off' or info['mode'] != 'induction-off'
                     or info['yoke_follows_own_threshold'] is not None):
                 raise ValueError('different exchange context')
             cmds = info['commands']
@@ -166,6 +176,8 @@ def main():
     coeff = [list(map(float,r)) for r in coeff]
     a, _, paths, _ = published(root)
     roles = partition(a)
+    if NONREFRACTORY_ID in roles:
+        raise ValueError('target lacks standard refractory period')
     fetch(CLOCK,LABELS,root)
     spec, original, labels, lock = conditional(root,a,root)
     variant = 'no_current'  # only archived exchange with distinct, equal-dose schedules
@@ -176,7 +188,7 @@ def main():
     if any(dest.intersection(map(int, ix)) for op in top.operators for ix in op[:2]):
         raise ValueError('non-point target')
     report = dict(graph=GRAPH_ID, mask_sha256=PAIRS_SHA, sources=[SIGNS,EXCHANGE],
-                  dt_s=h, point_delay=DELAY, chemistry=variant, parameters=groups,
+                  legacy_refractory_exception=NONREFRACTORY_ID, dt_s=h, point_delay=DELAY, chemistry=variant, parameters=groups,
                   scope='conditional local replay only, historical point vision and recorded movement',
                   release_columns=['original induction vs depletion','teacher swap vs original induction'],
                   mark_columns=['original induction','teacher swap','absolute contrast'],
