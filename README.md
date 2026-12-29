@@ -12,6 +12,18 @@ the biological and causal checks.
 
 ## Status of the embodied loop
 
+The current [γ1 release law](remote_work/flight_vertical_20261226/LOCAL_EXPRESSION.md#can-m-still-change-release-after-ten-seconds)
+cannot distinguish retention from erasure of the mark at ten seconds
+under nearest-rounded binary64. Prior effects on the network remain
+possible. [Probe scoring](simplified_flight/learning_evidence.md#interpreting-the-recorded-controls)
+now distinguishes direction coverage from acquisition.
+
+[Left foreleg measurements](remote_work/flight_vertical_20261226/BRK_POSTURE.md)
+show opposite posture dependence in the extensor and one accessory
+flexor. The current drive lacks a left knee input and the two
+accessory actuators. Both primary flexor channels lack an assignment
+in the nerve-filtered map.
+
 [Visual access to the learning contacts](remote_work/flight_vertical_20261226/VISUAL_CONTACT_ACCESS.md) · [Two recorded histories and controls](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/2dc1a8c7f4fdc31fea01475308b97838d28dff93/flight/visual-access-20261229)
 
 Five of 206 KCγ-d fired in both untrained pitch records. The first

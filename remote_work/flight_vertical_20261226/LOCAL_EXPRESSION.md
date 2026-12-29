@@ -89,3 +89,48 @@ four trains. Thus this conditional readout has resolving power but
 provides no support for local retention at the 10 s test.
 Independent long-lived KC→MBON physiology and the local dopamine input
 remain necessary. This result says nothing about storage in other cells.
+
+## Can m still change release after ten seconds?
+
+[Executable bound](../../simplified_flight/recall_release.py) ·
+[Live emission](../../simplified_flight/live_gamma1.py) ·
+[Results](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/342f3ba206bc0b7c8099b5ced2484b55f3c3e84f/flight/recall-expressibility-20261229)
+
+Erase only m at recall from a common state, preserving resources,
+queued releases, other cells and random streams. An intervention
+at delay onset can change activity during the delay, a separate test.
+
+Use the stored binary64 coefficients. For a positive recurrence
+y′ ≤ a y + b from zero, verify a cap ≥ up(up(cap × a) + b), with up
+taking the next float towards +∞. Apply this successively to x, c
+and m with binary spikes, drive ≤ up(gain / step) and outward
+bounds on the positive exposure terms. Geometric sums suggest caps.
+The verified inequalities certify every history of the prescribed
+local dynamics including recurrent spikes. Both groups give
+x ≤ 200.500417, c ≤ 100.000001 and m ≤ 39999.992.
+
+Enclose the decay upward at every update. Even reserving one for
+the initial boundary, 99,999 updates give m ≤ 7.719e−18. For z ≥ 0,
+1 − z ≤ exp(−z) ≤ 1. Half the gap to the binary64 predecessor of
+one is 2⁻⁵⁴ ≈ 5.551e−17. From 96,054 passive updates on, the
+exponential rounds to exactly one under rounding to nearest.
+The [glibc 2.36 branch](https://github.com/bminor/glibc/blob/release/2.36/master/sysdeps/ieee754/dbl-64/e_exp.c#L96-L102)
+also yields one at these small inputs in default rounding. The CPU
+emitter returned identical releases and resources at the upper
+endpoint. A positive control with m = 1 changed both groups' normalized
+release by 0.631937 on the next event. This does not certify arbitrary
+fast-math, CUDA, or foreign checkpoints.
+
+Without further induction, m stays below the bound. Equal inputs
+yield identical releases and resource updates. With common randomness
+and identical other state, the two continuations cannot separate
+through this use of m. A full late-fork run on this profile would
+supply no additional evidence for that mechanism.
+
+Use `python -m simplified_flight.recall_release`. On a molecular
+`--probe-gamma1-mark keep|erase` restore the command also checks
+the counterfactual next emission on copies. At [pulse end](FINITE_EXPOSURE.md)
+(tick 1200), 770 of 1,692 such individual emissions changed, maximum
+absolute difference 0.044522. Neither intervention changed the 101
+pending releases or the non-mark state at the cut. The early effect
+includes ambient activity. No test spikes were delivered to the fly.
