@@ -132,3 +132,39 @@ identify an excitation waveform and a force scale. Preserve uncertainty
 in the alternative anatomical interpretations until individual axons are
 identified. Separately resolve why the passive throttle is already on a
 stop before using it in a full mission.
+
+## Transfer is only partially identified
+
+[Candidate implementation](../../simplified_flight/motor_transfer.md) ·
+[Independent input and cost selection](../../simplified_flight/motor_study.py) ·
+[Observed histories and algebraic result](../../reports/foreleg_identification.json) ·
+[Run](https://github.com/TryDotAtwo/mukha/actions/runs/52432425956)
+
+The nerve constraint assigns 15 of 138 and 15 of 147 events. The right
+tibial extensor candidate 815678 is the only assigned right unit present
+in both histories. Its [fast or slow identity remains unresolved](../../reports/published_fanc_manc_ti_extensor_audit.json).
+There is no paired biological measurement or priced cohort in these
+histories. The program recommends no purchased screen. The earlier
+fixed twitch is an archived diagnostic.
+
+The two triples are (1308, 1539, 3319) and (1902, 2553, 2827).
+For any fixed positive gain g ≤ 1 in the first-order saturating model,
+the sign of the difference in integrated normalized excitation, plus
+minus minus, reverses once with survival. Divide out the common factor
+g² d^231 / (1−d). With q = 1−g, the remaining polynomial is
+
+    1 − d^43 − d^420 − q d^694 + d^1549 + q d^1780.
+
+All crossover times lie between 21.53246 and 23.56186 ms. Faster
+decays favor plus, slower decays favor minus. This uses the silent
+continuation through the entire tail. At the original finite endpoint
+T the correction to each integral is −d u(T)/(1−d). Compare those
+terms if measuring only inside the recording. This result precedes
+the actuator floor, force-length dependence and contact.
+
+Under equal absolute readout errors a measurement of isolated excitation
+at tick 225 (22.5 ms) after a measured initial amplitude gives the
+largest separation of these boundary ratios, 0.35172 vs 0.38484.
+This describes which observation could resolve a sign, subject to an
+independently identified right T1 unit, known timing, load and observer.
+The recorded peak alone is insufficient. Biological uncertainty remains.

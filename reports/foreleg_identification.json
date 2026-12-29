@@ -1,0 +1,249 @@
+{
+  "source_commit": "1c8692bf199d3f5daa5c7b00413e9c6484a51d8c",
+  "run": 52432425956,
+  "source": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/pitch-foreleg-20261229/pitch-foreleg.zip",
+    "03b34383a2cf0d927ca35ddec2f2a8a1835e23af1bb0e0524b95dc020319fcca"
+  ],
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "scope": "candidate nerve map, archived spikes only",
+  "assignments": {
+    "minus": {
+      "assigned": 15,
+      "unresolved": 123,
+      "unresolved_by_id": {
+        "800061": 18,
+        "801079": 18,
+        "801173": 13,
+        "801469": 1,
+        "801824": 16,
+        "802072": 14,
+        "802361": 4,
+        "803237": 7,
+        "803412": 15,
+        "804465": 5,
+        "804941": 1,
+        "805598": 1,
+        "811652": 2,
+        "817347": 3,
+        "838321": 5
+      },
+      "first_divergence": {
+        "RFTibia_extensor_93932": {
+          "first_tick": 1308,
+          "excitation": [
+            0,
+            1
+          ]
+        },
+        "LFTibia_extensor_93932": {
+          "first_tick": 1461,
+          "excitation": [
+            0,
+            1
+          ]
+        },
+        "LFC_pleural_remotor_and_abductor": {
+          "first_tick": 1704,
+          "excitation": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "plus": {
+      "assigned": 15,
+      "unresolved": 132,
+      "unresolved_by_id": {
+        "800061": 22,
+        "801079": 17,
+        "801173": 15,
+        "801824": 17,
+        "802072": 19,
+        "802361": 2,
+        "802552": 1,
+        "803237": 7,
+        "803412": 13,
+        "804465": 6,
+        "804866": 1,
+        "804941": 1,
+        "811652": 2,
+        "817347": 3,
+        "838321": 5,
+        "924716": 1
+      },
+      "first_divergence": {
+        "LFTibia_extensor_93932": {
+          "first_tick": 1630,
+          "excitation": [
+            0,
+            1
+          ]
+        },
+        "LFC_pleural_remotor_and_abductor": {
+          "first_tick": 1634,
+          "excitation": [
+            0,
+            1
+          ]
+        },
+        "RFTibia_extensor_93932": {
+          "first_tick": 1902,
+          "excitation": [
+            0,
+            1
+          ]
+        },
+        "RFC_pleural_remotor_and_abductor": {
+          "first_tick": 3007,
+          "excitation": [
+            0,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "active_assigned": {
+    "800636": {
+      "minus": [
+        1461,
+        1698,
+        2323,
+        2553,
+        2715,
+        2952,
+        3426
+      ],
+      "plus": [
+        1630,
+        1875,
+        2222,
+        2393,
+        2545,
+        2792,
+        2911,
+        3027,
+        3328
+      ]
+    },
+    "802509": {
+      "minus": [
+        1704,
+        1990,
+        2303,
+        2575,
+        3266
+      ],
+      "plus": [
+        1634,
+        2788
+      ]
+    },
+    "803314": {
+      "plus": [
+        3007
+      ]
+    },
+    "815678": {
+      "minus": [
+        1308,
+        1539,
+        3319
+      ],
+      "plus": [
+        1902,
+        2553,
+        2827
+      ]
+    }
+  },
+  "two_sided_right_pitch_targets": [
+    {
+      "context": {
+        "body_id": 815678,
+        "muscle": "RFTibia_extensor_93932",
+        "dt_s": 0.0001,
+        "protocol": "rest-isolated-pulse-and-tail",
+        "observable": "normalized_excitation",
+        "load": null,
+        "instrument": null,
+        "cost_unit": null
+      },
+      "unknown_gain": true,
+      "unknown_survival": true,
+      "isolated_contrast": {
+        "certified": true,
+        "sign_fast": 1,
+        "sign_slow": -1,
+        "polynomial": [
+          [
+            231,
+            0,
+            1
+          ],
+          [
+            274,
+            0,
+            -1
+          ],
+          [
+            651,
+            0,
+            -1
+          ],
+          [
+            925,
+            1,
+            -1
+          ],
+          [
+            1780,
+            0,
+            1
+          ],
+          [
+            2011,
+            1,
+            1
+          ]
+        ],
+        "survival_fast": [
+          0.995366616623905,
+          0.9953666166239051
+        ],
+        "survival_slow": [
+          0.9957648451832425,
+          0.9957648451832426
+        ],
+        "crossover_tau_s": [
+          0.021532462007835478,
+          0.02356185234972342
+        ],
+        "optional_single_tail": {
+          "delay_ticks": 225,
+          "fast_ratio": 0.3517150588485805,
+          "slow_ratio": 0.3848377702140825,
+          "separation": 0.03312271136550199
+        },
+        "scope": "normalized excitation, fixed events, zero future spikes, full tail before actuator clamp",
+        "sign_from_evidence": null
+      },
+      "protocol_choice": {
+        "action": null,
+        "next_observation": null,
+        "support": 0,
+        "risk": null,
+        "risk_after": null,
+        "perfect_information": null,
+        "reason": "outside observed support"
+      }
+    }
+  ],
+  "calibration": "check effector identity, sham and isolated event with silent decay",
+  "falsification": "independent two-event trace with measured interval and same load",
+  "unique_excitation_on_recorded_prefix": false,
+  "complete_coverage": false,
+  "biological_validation": false
+}
