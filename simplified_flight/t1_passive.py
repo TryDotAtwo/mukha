@@ -71,7 +71,21 @@ def compare(source,root):
                  right_knee_model='mirrored_muscles',stick_contact=False,muscle_step='held')
     m=rig.model
     d=mj.MjData(m)
-    mj.mj_resetDataKeyframe(m,d,m.key('default-pose').id)
+    # The cockpit deletes the XML keyframes when it inserts its joints.
+    # Read the mirrored source key before that edit and join by name.
+    import xml.etree.ElementTree as ET
+    from .mirrored_foreleg import bilateral
+    from .cockpit import _source_assets
+    xml=root/'flymimic/assets/models'/XML
+    tree=ET.fromstring(xml.read_bytes())
+    assets=_source_assets(xml,tree,MANIFEST)
+    bilateral(tree)
+    author=mj.MjModel.from_xml_string(ET.tostring(tree,encoding='unicode'),assets)
+    saved=mj.MjData(author)
+    mj.mj_resetDataKeyframe(author,saved,author.key('default-pose').id)
+    for j in range(author.njnt):
+        name=author.joint(j).name
+        d.joint(name).qpos[:]=saved.joint(j).qpos
     m.opt.gravity.fill(0.)
     d.qvel.fill(0.)
     d.ctrl.fill(0.)
