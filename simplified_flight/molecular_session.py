@@ -168,7 +168,8 @@ def setup(args):
     pilot=ForelegPilot(circuit,a.ids,None,thermal=thermal,scope='nerve',right_knee=knee,
                        drive=args.motor_transfer,observations=observations)
     body=prepare_passive_pitch_start(xml,MANIFEST,args.tilt,spring_reference_rad=0.,
-                   right_knee_model='mirrored_muscles',muscle_step='held')
+                   right_knee_model='mirrored_muscles',muscle_step='held',
+                   t1_passive=getattr(args,'t1_passive','source'))
     rig=EmbodiedFlight(PitchBench(math.radians(args.tilt)),body,pilot,(5.,3.),
                        eye_origin='eye_mass',facet_sensor=camera)
     context=dict(graph=GRAPH_ID,pairs=int(len(a.weights)),size=len(a.ids),graded=top.owned,
@@ -179,6 +180,8 @@ def setup(args):
         muscle=json.loads(json.dumps(decoder.binding)),held=True,unassigned=[b for b in decoder.bodies
               if b not in decoder.channels],knee_hypothesis=asdict(knee) if knee else None,
         load_receptors=False,physiology_validated=False)
+    if body.t1_spring is not None:
+        context['t1_spring']=list(body.t1_spring.binding)
     if circuit.feedback is not None:
         from .apl_cable import MAPPING
         context['apl']=dict(projection_sha256=MAPPING,profile='early-local-apl-v1',

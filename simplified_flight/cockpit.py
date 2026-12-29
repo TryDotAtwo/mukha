@@ -422,6 +422,7 @@ class Cockpit:
         throttle_axis: str = "longitudinal",
         right_knee_model: str = "torque",
         muscle_step: str = "native",
+        t1_passive: str = "source",
     ):
         if dt_s != DT_S:
             raise ValueError(f"cockpit clock must be {DT_S} seconds per tick")
@@ -431,6 +432,8 @@ class Cockpit:
             raise ValueError("unknown muscle integration mode")
         self.muscle_step = muscle_step
         self.mirrored = right_knee_model == "mirrored_muscles"
+        if t1_passive not in ("source","published-median") or (t1_passive!="source" and not self.mirrored):
+            raise ValueError("the T1 reference requires mirrored muscles")
         if self.mirrored and (not right_knee_actuation or right_knee_passive_centering
                               or right_knee_spring_reference_rad or left_knee_return_offset_rad):
             raise ValueError("mirrored muscles require the pitch fork without extra knee springs")
@@ -518,9 +521,15 @@ class Cockpit:
         digest.update(xml.encode("utf-8"))
         for name, contents in sorted(assets.items()):
             digest.update(name.encode("utf-8") + b"\0" + hashlib.sha256(contents).digest())
-        self.model_identity = digest.hexdigest()
-
         self.model = mj.MjModel.from_xml_string(xml, assets)
+        self.t1_spring = None
+        if t1_passive=="published-median":
+            # Mount the unchanged cockpit first. Apply the alternative
+            # law during the physical settling interval and throughout use.
+            from .t1_spring import CohortSpring
+            self.t1_spring = CohortSpring(self.model)
+            digest.update(repr(self.t1_spring.binding).encode("ascii"))
+        self.model_identity = digest.hexdigest()
         self._data = mj.MjData(self.model)
         self._held = HeldMuscles(self.model) if muscle_step == "held" else None
         self._view = mj.MjData(self.model)
@@ -569,8 +578,17 @@ class Cockpit:
         self._pitch_contact_faces = ({pair: face for face, pair in enumerate(self._pair_ids[1:])}
                                      if pitch_contact_force_sensing else None)
         self._contact_wrench = np.empty(6, dtype=np.float64) if pitch_contact_force_sensing else None
-        mj.mj_forward(self.model, self._data)
+        self._forward(self._data)
         self._check_dynamics(self._data)
+
+    def _forward(self,data):
+        if self.t1_spring is not None:
+            self.t1_spring.install(data)
+        try:
+            mj.mj_forward(self.model,data)
+        finally:
+            if self.t1_spring is not None:
+                self.t1_spring.clear(data)
 
     def _id(self, kind, name: str) -> int:
         return _object_id(self.model, kind, name)
@@ -635,7 +653,7 @@ class Cockpit:
         """Coordinates and contact geometry at the current tick, in scratch data."""
         mj.mj_getState(self.model, self._data, self._view_buffer, self._state_spec)
         mj.mj_setState(self.model, self._view, self._view_buffer, self._state_spec)
-        mj.mj_forward(self.model, self._view)
+        self._forward(self._view)
         return self._view
 
     def observe(self) -> CockpitState:
@@ -698,10 +716,16 @@ class Cockpit:
             self._data.ctrl[list(self._right_muscles)] = (
                 np.maximum(muscles[2:], _MUSCLE_REST) if self.mirrored else muscles[2:])
         self._data.ctrl[list(self._neck + self._right_probes)] = signed
-        if self._held is None:
-            mj.mj_step(self.model, self._data)
-        else:
-            self._held.step(self._data)
+        if self.t1_spring is not None:
+            self.t1_spring.install(self._data)
+        try:
+            if self._held is None:
+                mj.mj_step(self.model, self._data)
+            else:
+                self._held.step(self._data)
+        finally:
+            if self.t1_spring is not None:
+                self.t1_spring.clear(self._data)
         self._check_dynamics(self._data)
         self._tick += 1
         self._last_counts = self._count_contacts(self._data)

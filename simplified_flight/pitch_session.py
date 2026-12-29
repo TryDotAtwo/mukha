@@ -161,6 +161,8 @@ def segment(sim,arm,stop,monitor,path):
 
 
 def run(args):
+    if getattr(args,'t1_passive','source')!='source' and args.vision!='molecular':
+        raise ValueError('use the held molecular cockpit for the passive T1 sensitivity')
     if getattr(args,'probe_gamma1_mark',None) is not None and args.vision!='molecular':
         raise ValueError('a local mark probe requires molecular vision')
     if getattr(args,'induction_until',None) is not None and getattr(args,'artificial_gamma1',None)!='induction':
@@ -217,6 +219,8 @@ if __name__=='__main__':
     p.add_argument('--vision',choices=('point','molecular'),default='point')
     p.add_argument('--artificial-gamma1',choices=('inference','induction'),
                    help='Experimental local release law. Both modes retain passive dynamics and queued releases.')
+    p.add_argument('--t1-passive',choices=('source','published-median'),default='source',
+                   help='Right T1 elastic response only. The cohort sensitivity is not an identified individual.')
     p.add_argument('--probe-gamma1-mark',choices=('keep','erase'),
                    help='One readout intervention after restore. Keep all pending releases, resource and other state.')
     p.add_argument('--induction-until',type=int,

@@ -13,6 +13,8 @@ import sys
 PAPER='82a6e72adb90e7f1c433d96da9685c1d382a581b26eb0ba065aaa57e8a1a54e8'
 SOURCE='https://pmc-oa-opendata.s3.amazonaws.com/PMC12324252.2/PMC12324252.2.pdf'
 TABLE_MNM_PER_DEG=1.7e-8
+# Extent about rest described in the Discussion of the measured spring.
+EXTENT_DEG=40.
 # NeuroMechFly base units of g, mm, s. 1 model torque unit in N m.
 TORQUE_SI=1.e-3*(1.e-3)**2
 # Nominal extra mass, tibia and tarsus lengths in Table 2 (micrometres).

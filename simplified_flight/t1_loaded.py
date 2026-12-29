@@ -10,10 +10,7 @@ from zipfile import ZipFile
 import numpy as np
 
 from .foreleg_census import MECHANICAL
-from .t1_passive import angle_probe
-
-# Reported extent on either side of the rest position, manuscript Discussion.
-EXTENT_DEG=40.
+from .t1_passive import angle_probe,EXTENT_DEG
 
 
 def spring(theta,source):
