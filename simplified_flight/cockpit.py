@@ -408,11 +408,15 @@ class Cockpit:
         throttle_damping: str = "stock",
         throttle_axis: str = "longitudinal",
         right_knee_model: str = "torque",
+        muscle_step: str = "native",
     ):
         if dt_s != DT_S:
             raise ValueError(f"cockpit clock must be {DT_S} seconds per tick")
         if right_knee_model not in ("torque", "mirrored_muscles"):
             raise ValueError("unknown right foreleg model")
+        if muscle_step not in ("native","held"):
+            raise ValueError("unknown muscle integration mode")
+        self.muscle_step = muscle_step
         self.mirrored = right_knee_model == "mirrored_muscles"
         if self.mirrored and (not right_knee_actuation or right_knee_passive_centering
                               or right_knee_spring_reference_rad or left_knee_return_offset_rad):
@@ -462,8 +466,14 @@ class Cockpit:
         mj.mj_resetDataKeyframe(author, relaxed, pose_key)
         author.opt.gravity[:] = (0.0, 0.0, rest_gravity_mm_s2)
         relaxed.ctrl.fill(_MUSCLE_REST)
-        for _ in range(relax_ticks):
-            mj.mj_step(author, relaxed)
+        if muscle_step == "held":
+            from .held_muscles import HeldMuscles
+            settle = HeldMuscles(author).step
+            for _ in range(relax_ticks):
+                settle(relaxed)
+        else:
+            for _ in range(relax_ticks):
+                mj.mj_step(author, relaxed)
         self._check_dynamics(relaxed)
         mj.mj_forward(author, relaxed)
 
@@ -488,6 +498,8 @@ class Cockpit:
                                       mirrored=self.mirrored)
         xml = ET.tostring(root, encoding="unicode")
         digest = hashlib.sha256(b"flymimic-passive-cockpit-v1\0")
+        if muscle_step == "held":
+            digest.update(b"held-muscles-v1\0")
         digest.update(mj.__version__.encode("ascii") + b"\0")
         digest.update(np.asarray(config, dtype="<f8").tobytes())
         digest.update(xml.encode("utf-8"))
@@ -497,6 +509,7 @@ class Cockpit:
 
         self.model = mj.MjModel.from_xml_string(xml, assets)
         self._data = mj.MjData(self.model)
+        self._held = HeldMuscles(self.model) if muscle_step == "held" else None
         self._view = mj.MjData(self.model)
         self._state_spec = mj.mjtState.mjSTATE_INTEGRATION
         self._state_size = mj.mj_stateSize(self.model, self._state_spec)
@@ -672,7 +685,10 @@ class Cockpit:
             self._data.ctrl[list(self._right_muscles)] = (
                 np.maximum(muscles[2:], _MUSCLE_REST) if self.mirrored else muscles[2:])
         self._data.ctrl[list(self._neck + self._right_probes)] = signed
-        mj.mj_step(self.model, self._data)
+        if self._held is None:
+            mj.mj_step(self.model, self._data)
+        else:
+            self._held.step(self._data)
         self._check_dynamics(self._data)
         self._tick += 1
         self._last_counts = self._count_contacts(self._data)
