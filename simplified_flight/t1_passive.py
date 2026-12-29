@@ -58,15 +58,13 @@ def figure(path):
                 moment_10deg_Nm_if_Nm=10*TABLE_MNM_PER_DEG)
 
 
-def compare(source,root):
+def angle_probe(root):
     import mujoco as mj
     import numpy as np
     from scipy.optimize import brentq
-    from .cockpit import _MUSCLE_REST,_RIGHT_KNEE,_RIGHT_KNEE_LANDMARKS,knee_opening
+    from .cockpit import _RIGHT_KNEE,_RIGHT_KNEE_LANDMARKS,knee_opening
     from .registered_gaze import MANIFEST,XML
     from .passive_pitch_contact_check import _cockpit
-    if source['sha256']!=PAPER:
-        raise ValueError('source identity')
     rig=_cockpit(root/'flymimic/assets/models'/XML,MANIFEST,0.,
                  right_knee_model='mirrored_muscles',stick_contact=False,muscle_step='held')
     m=rig.model
@@ -125,6 +123,18 @@ def compare(source,root):
                muscle_force_uN={m.actuator(int(i)).name:float(d.actuator_force[i])
                                 for i in rig._right_muscles})
 
+    return read,dict(body=rig.model_identity,mujoco=mj.__version__,
+        torque_unit_Nm=TORQUE_SI,hinge_range=limits,forward_angles_deg=angles,
+        hinge_stiffness=float(m.jnt_stiffness[ji]),body_mass_g={
+            n:float(m.body_mass[i]) for n,i in zip(_RIGHT_KNEE_LANDMARKS,landmarks)})
+
+
+def compare(source,root):
+    from scipy.optimize import brentq
+    from .cockpit import _MUSCLE_REST
+    if source['sha256']!=PAPER:
+        raise ValueError('source identity')
+    read,model=angle_probe(root)
     def condition(flip,act):
         angle=source['angle_deg']
         k=source['stiffness_mNm_per_deg']
@@ -156,11 +166,8 @@ def compare(source,root):
         res['stroke_corners']=checks
         return res
     results=[condition(flip,act) for flip in (False,True) for act in (0.,_MUSCLE_REST)]
-    return dict(measurement=source,body=rig.model_identity,mujoco=mj.__version__,
-        torque_unit_Nm=TORQUE_SI,hinge_range=limits,forward_angles_deg=angles,
-        hinge_stiffness=float(m.jnt_stiffness[ji]),body_mass_g={
-            n:float(m.body_mass[i]) for n,i in zip(_RIGHT_KNEE_LANDMARKS,landmarks)},
-        observations=results,active_force_inferred=False,physiology_validated=False)
+    return dict(measurement=source,**model,observations=results,
+                active_force_inferred=False,physiology_validated=False)
 
 
 if __name__=='__main__':
