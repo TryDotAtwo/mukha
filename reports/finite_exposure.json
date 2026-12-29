@@ -1,0 +1,104 @@
+{
+  "pulse_contrast": {
+    "pulse_only": [
+      [
+        1188,
+        339719
+      ]
+    ],
+    "sham_only": [
+      [
+        1189,
+        339719
+      ]
+    ],
+    "sources": {
+      "339719": "TRN_VP2"
+    },
+    "pairs": 1692,
+    "changed_inputs": 0,
+    "local_state_equal_by_recurrence": true,
+    "first_possible_point_arrival": 1206,
+    "induction_end_exclusive": 1200
+  },
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "profile": "artificial-gamma1-signed-v1",
+  "program": {
+    "schema": "molecular-exposure-v1",
+    "arm": "pulse",
+    "first_tick": 1150,
+    "stop_tick": 1200
+  },
+  "cut": 1200,
+  "end": 1250,
+  "terminal_byte_equal_fields": 96,
+  "passive_trace_byte_equal_fields": 4,
+  "positive_additions": 770,
+  "positive_marks_at_cut": 770,
+  "point_pending": 777,
+  "release_pending": 101,
+  "passive_marks_exact": true,
+  "thermal_inputs": [
+    30,
+    25
+  ],
+  "vp2_ids": [
+    70171,
+    339719,
+    514687,
+    514688,
+    555319,
+    360278126,
+    558712154
+  ],
+  "replayed_sham_cut_mV": [
+    -48.91207838091676,
+    -52,
+    -46.85573872128365,
+    -50.92492752239216,
+    -49.55939934716558,
+    -48.28870981331187,
+    -47.09979457985266
+  ],
+  "measured_warm_cut_mV": [
+    -48.673166438400706,
+    -52,
+    -46.61682677876758,
+    -50.77448156516245,
+    -49.492029577669655,
+    -48.17070492087964,
+    -46.98178968742041
+  ],
+  "measured_ambient_end_mV": [
+    -52,
+    -49.64221929147914,
+    -50.99649549870217,
+    -47.572500359503444,
+    -52,
+    -47.595353801968685,
+    -52
+  ],
+  "delta_mV": [
+    0.2389119425160544,
+    0,
+    0.23891194251606862,
+    0.15044595722970655,
+    0.06736976949592588,
+    0.118004892432225,
+    0.11800489243225343
+  ],
+  "step_wall_ns": [
+    39892535428,
+    26252949892
+  ],
+  "setup_wall_ns": [
+    37876435527,
+    36983027965
+  ],
+  "total_wall_ns": [
+    84383510474,
+    66398653195
+  ],
+  "training_demonstrated": false,
+  "tissue_temperature_validated": false
+}

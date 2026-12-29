@@ -63,3 +63,60 @@ angle, heater flag and actual induction flag. These columns never
 enter motor decoding. The physiological transfer, donor matching,
 held-out starts, acquired control and retention still require separate
 evidence.
+
+## Result on the full graph
+
+[Analysis code](../../simplified_flight/finite_exposure_check.py) ·
+[All measurements](../../reports/finite_exposure.json) ·
+[Archived states and traces](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/eba7c67d9b566f29fbd7ca395bce3fd352053105/flight/finite-input-20261229)
+
+The [scheduled command](https://github.com/TryDotAtwo/mukha/tree/c3497496b61b7845cacb60b90d1906c6f8d63a14)
+started at 1150 from the ordinary sham branch of the
+[existing session](GAMMA_SESSION.md). The graph has 167,216 bodies,
+25,587,572 retained pairs and 766,586 graded replacements. This arm
+uses point APL, molecular vision and the lower bound on muscle
+excitation. The input was 30 °C for [1150,1200), then 25 °C for
+[1200,1250), with new induction off for the second interval. A separate
+inference process restored tick 1200, with 777 point events and 101
+nonzero local releases pending. All 96 fields at tick 1250 and all
+four arrays over the second interval agreed in dtype, shape and bytes.
+The 770 positive marks matched the iterated passive decay exactly.
+The runs took 84.38 and 66.40 s total on the remote CPU, including
+37.88 and 36.98 s setup. No long CPU rollout was attempted.
+
+**None of the 770 positive induction increments can be attributed to the
+pulse in this check.** At the cut, six of seven VP2 voltages differed from
+the reconstructed ambient comparison, by up to 0.23891 mV. The seven
+reconstructed pulse rows match the measured terminal voltage, trace and
+readiness at both boundaries. The only change in the entire emitted spike
+record during induction is the spike of left TRN_VP2 339719 at 1188
+instead of 1189. Its first possible point arrival is 1206. The changed
+cell is neither a selected presynaptic cell nor a teacher. All 1,692
+pairs have identical input histories, starting states and induction
+flags. Their deterministic local states therefore coincide by induction,
+without a new control run. Equal aggregate mark counts alone would not
+prove this. The two initial states after the temperature pulse do differ
+elsewhere, including delayed spikes. Later activity is not a test of
+memory acquired through this pulse. No duration is inferred for training.
+
+Use `origin/induce` from the earlier archive, with the original graph
+and FlyMimic assets already present in resources. Use the archived
+`pulse.json` or construct it from the absolute parent time and one
+vehicle interval. New outputs need fresh folders.
+
+```sh
+python -m simplified_flight.pitch_session --vision molecular --condition scheduled-no_current \
+  --inputs resources --reuse --motor-transfer lower --tilt 12 --exposure-plan finite/pulse.json \
+  --fork-sham --restore origin/induce/checkpoint.npz --artificial-gamma1 induction \
+  --cut 1200 --end 1250 --output finite/continuous
+python -m simplified_flight.pitch_session --vision molecular --condition scheduled-no_current \
+  --inputs resources --reuse --motor-transfer lower --tilt 12 --exposure-plan finite/pulse.json \
+  --restore finite/continuous/checkpoint.npz --artificial-gamma1 inference \
+  --end 1250 --output finite/restored
+python -m simplified_flight.finite_exposure_check finite origin/induce resources
+```
+
+The archive stores each identical NPZ once. When reproducing the
+comparison from the archive supply the identical paths listed in
+`identical.json` as hard links. The comparison before publication used
+the two files created by the two independent processes.

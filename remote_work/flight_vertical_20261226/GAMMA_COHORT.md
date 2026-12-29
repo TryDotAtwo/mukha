@@ -203,3 +203,33 @@ any fixed window after any event. Reuse the recorded bilateral counts
 in [the earlier comparison](TEACHER_BACKGROUND.md). Do not infer local
 dopamine concentrations, align an unrecorded stimulation clock, equate
 heat to shock or convert the sample maximum to a physiological ceiling.
+
+### The response rule does not transfer unchanged
+
+[Reader](../../simplified_flight/gamma_observer_transfer.py) ·
+[Errors and all maxima](../../reports/gamma_observer_transfer.json) ·
+[Archive](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/eba7c67d9b566f29fbd7ca395bce3fd352053105/flight/finite-input-20261229)
+
+| Panel | Disagreements, 3 s / 5 s baseline | Mean absolute error, 3 s / 5 s (Hz) | Largest number of detected peaks in 350 ms |
+|---|---:|---:|---:|
+| PPL101, odour | 59/60, 59/60 | 0.503 / 1.442 | 27 |
+| MBON11, odour | 58/60, 60/60 | 0.751 / 1.389 | 41 |
+| PPL101, shock | outside this response comparison | — | 32 |
+
+These numbers compare rates after rounding both to the Fig. 3 grid
+of 1/15 Hz for the disagreement counts only. The other workbooks do
+not in general use this grid. For example, the MBON first 3% BEN
+response is 21.78582 Hz and cannot be expressed as a difference of
+whole counts over three and five seconds. Keep the two protocols
+distinct. No search for a different window or smoothing rule was made.
+
+The 351 ms sensitivity gives exactly the same maxima. The two earlier
+unreinforced pitch simulations had 68 spikes in each model PPL101 and
+69–77 in each MBON11 over 350 ms. Those counts exceed even the maxima
+over untrained odour and three-shock trials. The raw observations are
+detected peaks. The preparations, sensory input and detection losses
+could differ. No maximum is asserted for a living fly.
+
+```sh
+python -m simplified_flight.gamma_observer_transfer /path/to/huang
+```

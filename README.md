@@ -12,6 +12,17 @@ the biological and causal checks.
 
 ## Status of the embodied loop
 
+[Finite exposure and passive continuation](remote_work/flight_vertical_20261226/FINITE_EXPOSURE.md) · [States and measured events](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/eba7c67d9b566f29fbd7ca395bce3fd352053105/flight/finite-input-20261229)
+
+The molecular pitch command can close an external heating and induction
+window while continuing the same physical state. A 5 ms pulse advanced
+one sensory spike by 0.1 ms. The change could arrive only after the
+window. All 1,692 selected pairs had the same input as in the sham.
+A fresh inference process reproduced the following 5 ms byte for byte.
+[The independent recording comparison](remote_work/flight_vertical_20261226/GAMMA_COHORT.md#the-response-rule-does-not-transfer-unchanged)
+shows that the unheated model PPL burst exceeded the largest equal-length
+window even in the shock records.
+
 The [ordinary session](simplified_flight/pitch_session.py) can restore
 the full network and molecular eyes, turn off induction and separately
 [keep or erase the previous γ1 mark](remote_work/flight_vertical_20261226/MARK_CONTROL.md).

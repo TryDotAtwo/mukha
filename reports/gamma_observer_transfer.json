@@ -1,0 +1,199 @@
+{
+  "archive": "b9f4a50f45041c7165b4bcd416673750ef55cd664edc0df96ed4d6a60a927409",
+  "panels": {
+    "PPL101": {
+      "sheet": "Panel d–h",
+      "workbook": "2015d50a215c02e84d1336711cb3a1f17e0da6a8c9db133d81f06252d9da1be5",
+      "matched": 60,
+      "odor_all_times": {
+        "350": {
+          "max_by_fly": {
+            "Fly01": 10,
+            "Fly02": 12,
+            "Fly03": 9,
+            "Fly04": 27,
+            "Fly05": 22,
+            "Fly06": 24,
+            "Fly07": 27,
+            "Fly08": 20,
+            "Fly09": 21,
+            "Fly10": 24,
+            "Fly11": 25,
+            "Fly12": 25
+          },
+          "max_count": 27,
+          "reached_by_recorded_flies": {
+            "68": 0
+          }
+        },
+        "351": {
+          "max_by_fly": {
+            "Fly01": 10,
+            "Fly02": 12,
+            "Fly03": 9,
+            "Fly04": 27,
+            "Fly05": 22,
+            "Fly06": 24,
+            "Fly07": 27,
+            "Fly08": 20,
+            "Fly09": 21,
+            "Fly10": 24,
+            "Fly11": 25,
+            "Fly12": 25
+          },
+          "max_count": 27,
+          "reached_by_recorded_flies": {
+            "68": 0
+          }
+        }
+      },
+      "test": {
+        "3": {
+          "max_abs_error_Hz": 1.6601043715300292,
+          "mae_Hz": 0.5026397947631499,
+          "disagreements": 59,
+          "first": [
+            "Fly01",
+            "BEN_H",
+            2.2666666666666675,
+            2.2145120130964
+          ],
+          "all_agree": false
+        },
+        "5": {
+          "max_abs_error_Hz": 5.214016452034599,
+          "mae_Hz": 1.4420863441692804,
+          "disagreements": 59,
+          "first": [
+            "Fly01",
+            "BEN_H",
+            3.200000000000001,
+            2.2145120130964
+          ],
+          "all_agree": false
+        }
+      },
+      "shock_all_times": {
+        "350": {
+          "max_by_fly": {
+            "Fly01": 18,
+            "Fly02": 28,
+            "Fly03": 19,
+            "Fly04": 22,
+            "Fly05": 17,
+            "Fly06": 31,
+            "Fly07": 30,
+            "Fly08": 25,
+            "Fly09": 22,
+            "Fly10": 32,
+            "Fly11": 28,
+            "Fly12": 32
+          },
+          "max_count": 32,
+          "reached_by_recorded_flies": {
+            "68": 0
+          }
+        },
+        "351": {
+          "max_by_fly": {
+            "Fly01": 18,
+            "Fly02": 28,
+            "Fly03": 19,
+            "Fly04": 22,
+            "Fly05": 17,
+            "Fly06": 31,
+            "Fly07": 30,
+            "Fly08": 25,
+            "Fly09": 22,
+            "Fly10": 32,
+            "Fly11": 28,
+            "Fly12": 32
+          },
+          "max_count": 32,
+          "reached_by_recorded_flies": {
+            "68": 0
+          }
+        }
+      }
+    },
+    "MBON11": {
+      "sheet": "Panel g",
+      "workbook": "f6a80e3eff80a2731c7b45c7c36bb200bc42127440eaf1390ec9a39454e31862",
+      "matched": 60,
+      "odor_all_times": {
+        "350": {
+          "max_by_fly": {
+            "Fly01": 41,
+            "Fly02": 21,
+            "Fly03": 23,
+            "Fly04": 28,
+            "Fly05": 25,
+            "Fly06": 26,
+            "Fly07": 36,
+            "Fly08": 22,
+            "Fly09": 24,
+            "Fly10": 29,
+            "Fly11": 27,
+            "Fly12": 37
+          },
+          "max_count": 41,
+          "reached_by_recorded_flies": {
+            "69": 0,
+            "76": 0,
+            "77": 0
+          }
+        },
+        "351": {
+          "max_by_fly": {
+            "Fly01": 41,
+            "Fly02": 21,
+            "Fly03": 23,
+            "Fly04": 28,
+            "Fly05": 25,
+            "Fly06": 26,
+            "Fly07": 36,
+            "Fly08": 22,
+            "Fly09": 24,
+            "Fly10": 29,
+            "Fly11": 27,
+            "Fly12": 37
+          },
+          "max_count": 41,
+          "reached_by_recorded_flies": {
+            "69": 0,
+            "76": 0,
+            "77": 0
+          }
+        }
+      },
+      "test": {
+        "3": {
+          "max_abs_error_Hz": 2.912813846079729,
+          "mae_Hz": 0.7508997383921424,
+          "disagreements": 58,
+          "first": [
+            "Fly01",
+            "BEN_H",
+            20.26666666666667,
+            21.7858168794469
+          ],
+          "all_agree": false
+        },
+        "5": {
+          "max_abs_error_Hz": 3.791422867661904,
+          "mae_Hz": 1.3891531263927683,
+          "disagreements": 60,
+          "first": [
+            "Fly01",
+            "BEN_H",
+            20.200000000000003,
+            21.7858168794469
+          ],
+          "all_agree": false
+        }
+      }
+    }
+  },
+  "assay_matches_cockpit": false,
+  "fit": false
+}
