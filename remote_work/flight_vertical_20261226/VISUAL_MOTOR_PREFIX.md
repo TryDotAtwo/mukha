@@ -50,3 +50,48 @@ test is inconclusive. The test concerns direct changes to these
 contacts with a common initial neural, eye and body state. It cannot
 exclude other plasticity, earlier feedback from an already changed
 state or subsequent decisions.
+
+## Shared-prefix result
+
+The deadline is tick 1308, body 815678. The two first-difference
+histories here start from rest, last 3,500 ticks at 0.1 ms and have
+unit release. These six readers match the original experiment. The
+shortest anatomical route from each output to any reader has three
+edges, hence at least 54 ticks. The following are earliest MBON11
+differences. A dash means both trains were preserved for the full window.
+
+| Allowed changes | −12° | +12° |
+|---|---:|---:|
+| KCγ-d and KCαβ-p from entry | 1129 | 2262 |
+| Same 233 sources from first group difference at 1220 | — | 2262 |
+| All 1,692 sources from entry | 1064 | 1064 |
+| Same 1,692 from first group difference at 1059 | 1098 | 1098 |
+
+Only five cells of the visual group emit in either case. Even changing
+all 233 selected transmissions after their first presynaptic difference
+cannot explain the first motor difference at either pose. For +12°
+the conclusion holds even from entry. For −12° an earlier stored change
+remains unresolved. The same method cannot exclude effects from the
+whole γ1 partition.
+
+## Can an earlier change travel through the rest of the network?
+
+At −12° KCγ-d body 117936 fired at tick 1049. Before the first spike
+of MBON11 body 10704 at 1129, this was the only active changeable input
+in the visual group. It covers 14 of 17 contacts. A change in output
+timing could arrive at another target before 1308. Check whether
+an altered motor train is possible before investing in longer episodes.
+
+Bound the actual recurrent pathways within this prefix. Starting from
+the active selected rows, propagate possible spike differences forward
+through the original directed edges, allowing every sign-consistent
+combination of uncertain arrivals. Retain the actual threshold rule,
+reset and the possibility of a missed arrival during refractoriness.
+A delivery can affect a point threshold only on a later tick. Allow
+graded and external cells to change from the first possibly altered
+delivery to them. Treat them conservatively as possible sources at
+every subsequent tick. Focus on cells with enough time to reach any
+of the six readers. If the outer set still reaches a reader, the bound
+is inconclusive. Otherwise no such release rule could change the first
+motor event with these initial conditions. This proof would concern
+the original molecular-eye and point-APL runtime only.
