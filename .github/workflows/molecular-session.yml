@@ -67,6 +67,16 @@ jobs:
           name: molecular-session
           path: |
             paired-eye.json
+            batch/session.json
+            reference/session.json
             continuous/
             resumed/session.json
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: executor-mismatch
+          path: |
+            batch/
+            reference/
+          if-no-files-found: ignore
