@@ -18,6 +18,12 @@ under nearest-rounded binary64. Prior effects on the network remain
 possible. [Probe scoring](simplified_flight/learning_evidence.md#interpreting-the-recorded-controls)
 now distinguishes direction coverage from acquisition.
 
+A [published DA and NO model](remote_work/flight_vertical_20261226/GAMMA_TIME_TRANSFER.md)
+keeps an effect but permits at most a 6.92% loss of linear charge for
+one second of effective overlap. Hige et al. observed a 90% loss after
+a one-second odor pairing. The effective overlap and applicability
+of the linear readout are unknown. No behavioral choice model drives flight.
+
 [Left foreleg measurements](remote_work/flight_vertical_20261226/BRK_POSTURE.md)
 show opposite posture dependence in the extensor and one accessory
 flexor. The current drive lacks a left knee input and the two
