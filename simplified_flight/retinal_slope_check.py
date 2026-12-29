@@ -42,7 +42,8 @@ def lift():
         or c.tick>failure['first_failure_tick'] or not ctx['spatial_apl'] or c.local is None):
         raise ValueError('expected the active guarded prefix')
     new=projected_identity(c.identity,SLOPE_PROFILE)
-    pilot=replace(state.pilot,circuit=replace(c,identity=new))
+    resident=replace(state.pilot.parent,circuit=replace(c,identity=new))
+    pilot=replace(state.pilot,parent=resident)
     save(ROOT/'lifted.npz',dict(ctx,circuit=new,retinal_current=list(SLOPE_PROFILE)),replace(state,pilot=pilot))
     step=ctx['vehicle_ticks']
     cut=(1+(failure['first_failure_tick']+1)//step)*step
