@@ -7,9 +7,7 @@ by this process enter compiled code. Neither is accepted from a file.
 from concurrent.futures import ThreadPoolExecutor
 from ctypes import cast, c_void_p
 from heapq import heapify, heappop, heappush
-from pathlib import Path
 import math
-import os
 
 import numpy as np
 from numba import njit, types
@@ -22,18 +20,7 @@ from reference.packed_receptor import _advance
 from reference.strict_membrane import CompiledReceptor, _integrate
 from reference.absorbed_photons import G_TRP_PS
 from .thermal_escape_replay import REST
-
-
-def available_lanes():
-    n=len(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else os.cpu_count() or 1
-    # Bound CPU workers by the container quota as well as the cpuset.
-    root=Path('/sys/fs/cgroup')
-    if (root/'cpu.max').is_file():
-        quota,period=(root/'cpu.max').read_text().split()
-        if quota!='max':
-            n=min(n,(int(quota)+int(period)-1)//int(period))
-    return n
-
+from .eye_plan import available_lanes
 
 # One private NumPy MT19937 per cell. Its native interface supplies exactly
 # the same double draw as Generator.random(). Never share an RNG across

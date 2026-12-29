@@ -178,7 +178,12 @@ def run(args):
     # The dense receptor recording, if requested, coexists with its
     # contiguous write buffer for at most one exposure.
     reserve=window*len(eye.rows)*np.dtype(np.int64).itemsize*(4 if detailed else 1)
-    executor=eye.plan(first,args.retinal_execution)
+    from .eye_plan import EyePlan
+    first_stop=min(args.end,(first//rig.eye_ticks+1)*rig.eye_ticks,
+                   args.end if args.cut is None else args.cut)
+    selection=EyePlan(eye,args.inputs,args.end-first,first_stop-first,reserve,args.retinal_execution)
+    executor=eye.plan(first,selection.mode)
+    executor['policy']=selection.details
     c.plan_delivery(args.end,folder=args.inputs,reserve=reserve,record_ticks=window)
     body=[]
     vehicle=[]
@@ -241,6 +246,10 @@ def run(args):
                            dark_proposals=len(eye.proposals),spikes=len(c.journal),
                            classes=eye.class_count(),step_ns=elapsed,
                            retina_ns=eye.elapsed_ns-eye_begin))
+        if selection.pending:
+            mode=selection.observed(stream[-1]['retina_ns'])
+            if mode!=executor['execution']:
+                executor['switch']=dict(tick=stop,**eye.plan(stop,mode))
         c.journal.clear()
         c.volts.clear()
         body.clear()
