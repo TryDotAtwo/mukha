@@ -105,3 +105,34 @@ spreadsheets directly.
 python -m simplified_flight.teacher_baseline /path/to/workbooks > baseline.json
 python -m simplified_flight.teacher_inputs stash graph.zip baseline.json
 ```
+
+## Matched durations from the released spike times
+
+The count-equivalent comparison above did not reject a five-second
+baseline. We then located the individual peak indices in
+[Figure3.zip](https://zenodo.org/records/10998457), folders
+`Panel e/Imaging1-Pre/PPL1-v1` and `Panel f/Imaging1-Pre/MBON-v1`.
+The 48 first-five-second counts reproduce every corresponding cell of
+the Excel sheets, including the MBON peak at MATLAB index 5000. This
+resolves the boundary convention before looking at the short-window
+counts.
+
+For **each** fly take the largest number of spikes in any contiguous
+135 or 350 ms window entirely in either five-second baseline. Keep
+each odor separate before the within-fly maximum. Use half-open
+intervals and the recorded 1 ms sampling. Also allow one additional
+frame at the right edge as a conservative sensitivity to quantization.
+The comparison uses the largest of the 12 fly maxima per cell class.
+Report the number of flies reaching the model count. A window is not
+an independent animal. An exceedance rules out this modeled segment
+as an exact replay of those observed peaks in an interval of equal
+duration, subject to spike detection. It does not rule out unrecorded
+flies, other stimuli, or different preparation and adaptation.
+
+An early quiet part of the illuminated-cockpit recording can hide a
+short train. For each 135 ms train containing at least two spikes,
+also compare the span from its first to last peak with the shortest
+span of the **same number** of consecutive recorded peaks in a single
+baseline. Report ties and the one-frame allowance. These are
+descriptive concentration tests, not fitted thresholds, cell-specific
+calibration or estimates of population probabilities.
