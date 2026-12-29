@@ -28,7 +28,12 @@ def _counterpart(source):
     for e in copy.iter():
         for field in ('name', 'mesh', 'tendon', 'site'):
             if field in e.attrib:
-                e.set(field, _side(e.get(field)))
+                name = e.get(field)
+                # Landmark sites on the source limb have unsided names.
+                if e.tag == 'site' and field == 'name' and 'LF' not in name:
+                    e.set(field, 'RF_'+name)
+                else:
+                    e.set(field, _side(name))
         _reflect(e, 'pos', (1,-1,1))
         # For a reflection S and an axial vector w, w' = det(S) S w.
         # Rotations transform by S R S, including inertia-frame orientations.
