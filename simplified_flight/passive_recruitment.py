@@ -20,7 +20,7 @@ from .thermal_escape_replay import A,B,C,REFRACTORY,DT_MS,DELAY
 from .vs_visual_population import Anatomy,GRAPH_ID
 
 
-def spaced_impulse_supremum():
+def spaced_impulse_supremum(d=REFRACTORY+1):
     """Ideal recurrence with the runtime's binary64 coefficients as rationals.
 
     A−B>0. The first difference of the impulse changes sign at most once.
@@ -35,10 +35,20 @@ def spaced_impulse_supremum():
     a,b,c=map(Fraction,(A,B,C))
     if not 0<b<a<1 or c<=0:
         raise ValueError('need a positive unimodal passive kernel')
-    d=REFRACTORY+1
-    heights=[c/(a-b)*(a**j/(1-a**d)-b**j/(1-b**d)) for j in range(1,d+1)]
-    best=max(heights)
-    return best,1+heights.index(best)
+    # The packed sum has the same two-exponential form. Its forward
+    # difference changes from positive to nonpositive at most once.
+    if d<=0:
+        raise ValueError('positive emission spacing required')
+    u=1/(1-a**d)
+    v=1/(1-b**d)
+    l,r=1,d
+    while l<r:
+        m=(l+r)//2
+        if v*(1-b)*b**m>u*(1-a)*a**m:
+            l=m+1
+        else:
+            r=m
+    return c/(a-b)*(a**l*u-b**l*v),l
 
 
 def ceil64(x):
