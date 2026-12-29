@@ -78,3 +78,50 @@ needs a matched response of an identified sensory neuron.
 The forecast for 740 fly-frames used only ramp fluorescence and angle
 measurements. Its SHA-256 before opening the swing fluorescence was
 `4ac37b67618039c5600a7415093a36d22fc506975a874c11e5fbbff5da8563b2`.
+
+## Transfer result
+
+[Prediction](../../simplified_flight/claw_swing_predict.py) ·
+[Held protocol scoring](../../simplified_flight/claw_swing_score.py) ·
+[Forecast and per-fly losses](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/2e74dd1d3bc4c6829d420bf5909bc6efe10a88ee/flight/claw-swing-20261229)
+
+Training uses 20 fly-order records. The two final missing angles in
+one trial are omitted for both clusters. The calibrated history poles
+are 0.997708 in extension and 0.993819 in flexion per recorded frame.
+Both improve ramp fits, from 0.422 to 0.399 and 0.218 to 0.200
+mean squared error respectively. Their long apparent time scales
+can also absorb systematic differences among recordings.
+
+The prespecified test fails. The history model beats the static and
+polynomial controls in the primary comparison but loses to the
+constant even after omitting any single fly. Label inversion over the
+whole record helps both models for every swing fly. Under that
+optimistic assignment their small difference is sensitive to removing
+a fly. Populations and timing must remain separate questions.
+
+| MSE in exported ΔF/F | History | Static | Polynomial | Constant |
+|---|---:|---:|---:|---:|
+| Two-cluster mean | 0.15230 | 0.18713 | 0.50609 | 0.07312 |
+| Fixed labels | 2.60931 | 2.36327 | | |
+| Better whole-trace assignment | 0.36612 | 0.36160 | | |
+
+All 20 [stateful](../../simplified_flight/claw_calcium.py) optical
+sequences resumed byte for byte at the steepest preferred motion.
+These are states at the recording cadence. No conversion to a
+peripheral current or a simulated axon identity has been made.
+
+## Diagnostic after opening swing
+
+The error of the per-fly time means alone accounts for 0.12240 of
+0.15230. The [fluorescence methods on p. e4](https://faculty.washington.edu/tuthill/docs/mamiya_2018.pdf#page=20)
+define the trial reference using its lowest mean over ten frames.
+One normalization across distinct stimulus protocols is suspect.
+Check the reference of each archived row, allowing for averaging
+after trial processing. Re-express each *predicted* branch relative
+to its own lowest mean of 1 + y over ten frames. Apply this only
+after finishing the trace. Recheck the aggregate and full-trace
+losses independently. For a separate best-case error bound, allow
+a different positive constant multiplier on 1 + y for each branch
+and fly. Use the scalar projection and allow either permutation.
+This bound uses the test responses, so it cannot be a predictive score.
+The original transfer verdict stands regardless of either result.
