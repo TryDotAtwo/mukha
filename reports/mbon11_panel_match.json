@@ -1,0 +1,162 @@
+{
+  "source_pdf_sha256": "eff815149cf7ab1440ecf59b5b55cb323f40170798500a5c7629859c7a90e5d6",
+  "page": 3,
+  "panels": {
+    "1g/Control": {
+      "printed_left_right": [
+        "OCT",
+        "MCH"
+      ],
+      "workbook_labels": [
+        "OCT",
+        "MCH"
+      ],
+      "n_pairs": 10,
+      "page_dot_radius_pt": 1.150482177734375,
+      "page_x_midpoint_pt": 290.8699951171875,
+      "minimum_required_pt": {
+        "table_order": 0.42668696014311536,
+        "reverse_table_order": 32.6098247940356
+      },
+      "columns_compatible_with_printed_panel": [
+        "OCT",
+        "MCH"
+      ]
+    },
+    "1g/KC>rab3KD": {
+      "printed_left_right": [
+        "OCT",
+        "MCH"
+      ],
+      "workbook_labels": [
+        "OCT",
+        "MCH"
+      ],
+      "n_pairs": 9,
+      "page_dot_radius_pt": 1.150482177734375,
+      "page_x_midpoint_pt": 316.66650390625,
+      "minimum_required_pt": {
+        "table_order": 0.3768139096905543,
+        "reverse_table_order": 11.306598921999921
+      },
+      "columns_compatible_with_printed_panel": [
+        "OCT",
+        "MCH"
+      ]
+    },
+    "1h/Control": {
+      "printed_left_right": [
+        "MCH",
+        "OCT"
+      ],
+      "workbook_labels": [
+        "OCT",
+        "MCH"
+      ],
+      "n_pairs": 9,
+      "page_dot_radius_pt": 1.151519775390625,
+      "page_x_midpoint_pt": 388.35650634765625,
+      "minimum_required_pt": {
+        "table_order": 0.20472308652108495,
+        "reverse_table_order": 14.139693403627916
+      },
+      "columns_compatible_with_printed_panel": [
+        "MCH",
+        "OCT"
+      ]
+    },
+    "1h/KC>rab3KD": {
+      "printed_left_right": [
+        "MCH",
+        "OCT"
+      ],
+      "workbook_labels": [
+        "OCT",
+        "MCH"
+      ],
+      "n_pairs": 14,
+      "page_dot_radius_pt": 1.151519775390625,
+      "page_x_midpoint_pt": 414.13600158691406,
+      "minimum_required_pt": {
+        "table_order": 0.20194121343160987,
+        "reverse_table_order": 8.271847656978025
+      },
+      "columns_compatible_with_printed_panel": [
+        "MCH",
+        "OCT"
+      ]
+    }
+  },
+  "figure_order_sensitivity_only": {
+    "MCH": {
+      "Control": {
+        "mean": 4.668558915333334,
+        "leave_one_fly_range": [
+          3.8676985066666667,
+          5.181301366666666
+        ]
+      },
+      "KC>rab3KD": {
+        "mean": 0.6479953958333333,
+        "leave_one_fly_range": [
+          -0.10156309666666667,
+          2.1896970033333334
+        ]
+      },
+      "interaction": {
+        "mean": 4.0205635195,
+        "leave_one_fly_range": [
+          2.478861912,
+          4.770122012
+        ]
+      }
+    },
+    "OCT": {
+      "Control": {
+        "mean": 2.010359618730159,
+        "leave_one_fly_range": [
+          0.6898739692857143,
+          2.996416471111111
+        ]
+      },
+      "KC>rab3KD": {
+        "mean": -0.025195627976190477,
+        "leave_one_fly_range": [
+          -0.4269677557792208,
+          0.5616052872435897
+        ]
+      },
+      "interaction": {
+        "mean": 2.035555246706349,
+        "leave_one_fly_range": [
+          0.7150695972619048,
+          3.0216120990873017
+        ]
+      }
+    },
+    "MCH+OCT": {
+      "Control": {
+        "mean": 3.3394592670317462,
+        "leave_one_fly_range": [
+          2.679216442309524,
+          3.8324876932222223
+        ]
+      },
+      "KC>rab3KD": {
+        "mean": 0.31139988392857143,
+        "leave_one_fly_range": [
+          -0.06337936232142857,
+          1.0822506876785714
+        ]
+      },
+      "interaction": {
+        "mean": 3.028059383103175,
+        "leave_one_fly_range": [
+          2.2572085793531746,
+          3.521087809293651
+        ]
+      }
+    }
+  },
+  "true_protocol_labels_resolved": false
+}

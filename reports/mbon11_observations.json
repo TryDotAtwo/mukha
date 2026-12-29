@@ -1,0 +1,322 @@
+{
+  "sources": {
+    "puff": [
+      "PMC13624267.1/41467_2026_76608_MOESM4_ESM.xlsx",
+      "ba730b0dd46cb0e44dadef284076f7c85f52ead2d3c94086f5a294df328b0d38"
+    ],
+    "conditioning": [
+      "PMC13870268.1/41467_2026_79886_MOESM3_ESM.xlsx",
+      "36cf44eec911a54a9b00e6d90cbd47d8058f72d28d198dda15594183e989dabe"
+    ]
+  },
+  "puff": {
+    "firing": {
+      "unit": "Hz",
+      "n_flies": 5,
+      "currents_pA": [
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105
+      ],
+      "post_minus_pre_per_current": [
+        -6.0006,
+        -4.666,
+        -4.0,
+        -6.668,
+        -6.0,
+        -6.002,
+        -5.334,
+        -5.334,
+        -8.666,
+        -8.664,
+        -7.334,
+        -8.664,
+        -10.0,
+        -8.67
+      ],
+      "mean_pre": 38.33342857142857,
+      "mean_post": 31.4761,
+      "mean_delta": -6.857328571428571,
+      "delta_paired_sem_range": [
+        2.5121031301542165,
+        8.749088158832349
+      ],
+      "flies_in_mean_direction_range": [
+        2.0,
+        4.0
+      ],
+      "every_current_in_mean_direction": true
+    },
+    "latency": {
+      "unit": "s (inferred from scale, plotted in ms)",
+      "n_flies": 5,
+      "currents_pA": [
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105
+      ],
+      "post_minus_pre_per_current": [
+        0.02488,
+        0.01116,
+        0.00758,
+        0.00932,
+        0.0078,
+        0.00764,
+        0.00574,
+        0.00618,
+        0.00824,
+        0.00848,
+        0.0055,
+        0.00476,
+        0.00562,
+        0.0042
+      ],
+      "mean_pre": 0.023915714285714287,
+      "mean_post": 0.03228,
+      "mean_delta": 0.008364285714285715,
+      "delta_paired_sem_range": [
+        0.001169737455280335,
+        0.0059115107361548
+      ],
+      "flies_in_mean_direction_range": [
+        3.0,
+        5.0
+      ],
+      "every_current_in_mean_direction": true
+    },
+    "afterhyperpolarization": {
+      "unit": "mV",
+      "n_flies": 5,
+      "currents_pA": [
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105
+      ],
+      "post_minus_pre_per_current": [
+        -2.67,
+        -2.556,
+        -2.488,
+        -2.876,
+        -2.692,
+        -2.656,
+        -2.734,
+        -2.49,
+        -2.846,
+        -3.38,
+        -3.094,
+        -3.414,
+        -3.01,
+        -2.782
+      ],
+      "mean_pre": -36.368,
+      "mean_post": -39.20285714285714,
+      "mean_delta": -2.834857142857143,
+      "delta_paired_sem_range": [
+        0.6838185625811953,
+        2.6524941035538148
+      ],
+      "flies_in_mean_direction_range": [
+        3.0,
+        5.0
+      ],
+      "every_current_in_mean_direction": true
+    }
+  },
+  "conditioning": {
+    "unit": "reported GCaMP6m peak, arbitrary units",
+    "strata": {
+      "1g/Control": {
+        "assigned_CS_plus": "MCH",
+        "shock": true,
+        "n_flies": 10,
+        "mean_CS_minus": 9.226614869,
+        "mean_CS_plus": 4.689330577,
+        "contrast": 4.537284292,
+        "sem": 1.1055534108666925,
+        "positive": 9
+      },
+      "1g/KC>rab3KD": {
+        "assigned_CS_plus": "MCH",
+        "shock": true,
+        "n_flies": 9,
+        "mean_CS_minus": 7.807688751111111,
+        "mean_CS_plus": 6.508274207777778,
+        "contrast": 1.2994145433333333,
+        "sem": 0.9414042096380042,
+        "positive": 6
+      },
+      "1h/Control": {
+        "assigned_CS_plus": "OCT",
+        "shock": true,
+        "n_flies": 9,
+        "mean_CS_minus": 10.225100327777778,
+        "mean_CS_plus": 14.242731032222222,
+        "contrast": -4.017630704444445,
+        "sem": 1.6033208832711232,
+        "positive": 1
+      },
+      "1h/KC>rab3KD": {
+        "assigned_CS_plus": "OCT",
+        "shock": true,
+        "n_flies": 14,
+        "mean_CS_minus": 14.852510880714286,
+        "mean_CS_plus": 14.017118778571428,
+        "contrast": 0.8353921021428572,
+        "sem": 0.9490725011994672,
+        "positive": 6
+      },
+      "S2a/Control": {
+        "assigned_CS_plus": "MCH",
+        "shock": false,
+        "n_flies": 6,
+        "mean_CS_minus": 5.188373198333333,
+        "mean_CS_plus": 5.319647821666667,
+        "contrast": -0.13127462333333334,
+        "sem": 0.4984670056657107,
+        "positive": 2
+      },
+      "S2a/KC>rab3KD": {
+        "assigned_CS_plus": "MCH",
+        "shock": false,
+        "n_flies": 8,
+        "mean_CS_minus": 8.19553148375,
+        "mean_CS_plus": 7.54411233625,
+        "contrast": 0.6514191475,
+        "sem": 1.7602109250064004,
+        "positive": 4
+      },
+      "S2b/Control": {
+        "assigned_CS_plus": "OCT",
+        "shock": false,
+        "n_flies": 7,
+        "mean_CS_minus": 10.57332885857143,
+        "mean_CS_plus": 8.566057772857143,
+        "contrast": 2.0072710857142857,
+        "sem": 1.109080295053144,
+        "positive": 6
+      },
+      "S2b/KC>rab3KD": {
+        "assigned_CS_plus": "OCT",
+        "shock": false,
+        "n_flies": 12,
+        "mean_CS_minus": 5.902833395,
+        "mean_CS_plus": 6.713029869166666,
+        "contrast": -0.8101964741666666,
+        "sem": 0.6751994538461054,
+        "positive": 4
+      }
+    },
+    "trained_minus_mock": {
+      "MCH": {
+        "Control": {
+          "mean": 4.668558915333334,
+          "leave_one_fly_range": [
+            3.8676985066666667,
+            5.181301366666666
+          ]
+        },
+        "KC>rab3KD": {
+          "mean": 0.6479953958333333,
+          "leave_one_fly_range": [
+            -0.10156309666666667,
+            2.1896970033333334
+          ]
+        },
+        "interaction": {
+          "mean": 4.0205635195,
+          "leave_one_fly_range": [
+            2.478861912,
+            4.770122012
+          ]
+        }
+      },
+      "OCT": {
+        "Control": {
+          "mean": -6.02490179015873,
+          "leave_one_fly_range": [
+            -6.8151050119642855,
+            -4.704416140714286
+          ]
+        },
+        "KC>rab3KD": {
+          "mean": 1.6455885763095237,
+          "leave_one_fly_range": [
+            1.0587876610897435,
+            2.013310143051948
+          ]
+        },
+        "interaction": {
+          "mean": -7.670490366468254,
+          "leave_one_fly_range": [
+            -8.46069358827381,
+            -6.350004717023809
+          ]
+        }
+      },
+      "MCH+OCT": {
+        "Control": {
+          "mean": -0.6781714374126984,
+          "leave_one_fly_range": [
+            -1.0786016417460318,
+            -0.01792861269047619
+          ]
+        },
+        "KC>rab3KD": {
+          "mean": 1.1467919860714286,
+          "leave_one_fly_range": [
+            0.7720127398214286,
+            1.9176427898214286
+          ]
+        },
+        "interaction": {
+          "mean": -1.824963423484127,
+          "leave_one_fly_range": [
+            -2.595814227234127,
+            -1.1647205987619047
+          ]
+        }
+      }
+    },
+    "both_control_assignments_positive": false,
+    "both_interactions_positive": false
+  },
+  "profile_prediction_identical_clamp_no_KC": {
+    "firing_delta_Hz": 0
+  },
+  "inferred_per_spike_DA": null,
+  "inferred_per_contact_gain": null,
+  "accepted_flight_learning": false
+}
