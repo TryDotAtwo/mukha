@@ -35,3 +35,43 @@ load which exceeds both observed discrepancies in magnitude, with
 negative readings in all three calculations. Report shear and duration
 separately. This is a numerical consistency criterion, not a measured
 biological limit. The movements use fixed commands and accelerations.
+
+## Load observed
+
+[Run](https://github.com/TryDotAtwo/mukha/actions/runs/52442992774) · [All phases and both methods](../../reports/grip_loads.json)
+
+All 16 archived intervals have both signs. No included sample had an
+active travel stop. The first step of each interval is omitted.
+Each entry below is the minimum axial reaction on the slider inferred
+from the corresponding recorded positions in model force units.
+
+| Assignment | Waiting | Display | Dark | No new left events |
+|---|---:|---:|---:|---:|
+| no_current | -0.366737 | -0.033613 | -0.027105 | -0.057128 |
+| per_cell | -0.373655 | -0.024505 | -0.029429 | -0.052158 |
+| unclear_excitatory | -0.212796 | -0.172869 | -0.091852 | -0.059246 |
+| unclear_inhibitory | -0.346572 | -0.052554 | -0.052554 | -0.056322 |
+
+On the new mechanical replay of no_current, before the cue the peak
+pull was 0.366737, peak push 2.486097 and peak transverse force 3.950380.
+Force pulled the slider for 2,198 of 19,999 evaluated intervals,
+up to 22.6 ms continuously. After the cue the peak pull was 0.027117
+and peak shear 0.773340. Pull occurred in 153 of 3,499 intervals.
+The disagreement between signed projection and slider generalized
+constraint force never exceeded 2.23 × 10⁻¹⁶. The recovered and
+measured axial reactions on this same trajectory differed by at most
+5.43 × 10⁻¹².
+
+The new replay **did not reproduce the archived trajectory exactly**.
+Maximum absolute slider deviations were 0.001237 mm before and
+0.000997 mm after the cue, rounded upwards. The extraction method is
+checked on the new trajectory. The new shear and force timings do not
+belong to the earlier archive. Both approaches give the same exclusion.
+
+A single flat, near-side pad providing compressive normal force and
+in-plane friction cannot produce the recorded axial loading. A two-sided
+mechanical fixture or an actual adhesive contact would have different
+boundary conditions. The original [tarsal chain](https://github.com/gizemozd/FlyMimic/blob/9ea1131626cd76f7203b74076ef8f0e9cab30bef/flymimic/assets/models/best_combined_cvt3.xml#L222-L247)
+does not have active tarsal joints. A permanent attachment supplies
+no evidence of grasp acquisition. No force threshold, motor gain or
+contact parameter has been fitted to this result.

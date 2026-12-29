@@ -1,0 +1,237 @@
+{
+  "source_commit": "e076d876e5d72ab6c99cfa89f0bfc2b85ca0545f",
+  "run": "https://github.com/TryDotAtwo/mukha/actions/runs/52442992774",
+  "archive": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/pad-controls-20261226/pad-controls.zip",
+    "228637b04752f70bca7cefdad8a2101a7db22188301e7c421d290ed094a5488e"
+  ],
+  "dt_s": 0.0001,
+  "mass": 0.001,
+  "k": 0.5,
+  "c": 0.044721359549995794,
+  "reference_mm": 0,
+  "travel_mm": [
+    -0.05,
+    0.3
+  ],
+  "solver": "3.14.0",
+  "units": "MuJoCo model force and seconds",
+  "inverse": {
+    "no_current": {
+      "wait": {
+        "sample_count": 19999,
+        "min_axial": -0.36673707214793216,
+        "min_tick": 2188,
+        "max_axial": 2.4860970703361245,
+        "max_tick": 1704,
+        "stop_excluded": 0,
+        "negative_impulse": 0.010587906345756359,
+        "positive_impulse": 0.2069353081294302
+      },
+      "display": {
+        "sample_count": 3499,
+        "min_axial": -0.033612735112674375,
+        "min_tick": 23332,
+        "max_axial": 0.33876884268445606,
+        "max_tick": 23198,
+        "stop_excluded": 0,
+        "negative_impulse": 0.00013843884235874705,
+        "positive_impulse": 0.03531238161182336
+      },
+      "dark": {
+        "sample_count": 3499,
+        "min_axial": -0.027105425082936604,
+        "min_tick": 21258,
+        "max_axial": 0.34530244712345404,
+        "max_tick": 21555,
+        "stop_excluded": 0,
+        "negative_impulse": 0.00007474421827129432,
+        "positive_impulse": 0.035380107742796235
+      },
+      "no_more_left_events": {
+        "sample_count": 3499,
+        "min_axial": -0.057127603711942906,
+        "min_tick": 22981,
+        "max_axial": 0.2891304453906329,
+        "max_tick": 21348,
+        "stop_excluded": 0,
+        "negative_impulse": 0.0034791847987767654,
+        "positive_impulse": 0.022618127846895725
+      }
+    },
+    "per_cell": {
+      "wait": {
+        "sample_count": 19999,
+        "min_axial": -0.37365492218332896,
+        "min_tick": 2382,
+        "max_axial": 2.4795531670900126,
+        "max_tick": 1740,
+        "stop_excluded": 0,
+        "negative_impulse": 0.008051587932325611,
+        "positive_impulse": 0.20330810610575897
+      },
+      "display": {
+        "sample_count": 3499,
+        "min_axial": -0.024505121836776333,
+        "min_tick": 23098,
+        "max_axial": 0.31350851478149666,
+        "max_tick": 22681,
+        "stop_excluded": 0,
+        "negative_impulse": 0.00009480373731142411,
+        "positive_impulse": 0.0353421995970126
+      },
+      "dark": {
+        "sample_count": 3499,
+        "min_axial": -0.029429387997236253,
+        "min_tick": 22435,
+        "max_axial": 0.3449042257979613,
+        "max_tick": 20950,
+        "stop_excluded": 0,
+        "negative_impulse": 0.00008352271450878716,
+        "positive_impulse": 0.03516208166526302
+      },
+      "no_more_left_events": {
+        "sample_count": 3499,
+        "min_axial": -0.05215811490454332,
+        "min_tick": 23461,
+        "max_axial": 0.2966754422752408,
+        "max_tick": 20804,
+        "stop_excluded": 0,
+        "negative_impulse": 0.003100700463593242,
+        "positive_impulse": 0.023718593157543273
+      }
+    },
+    "unclear_excitatory": {
+      "wait": {
+        "sample_count": 19999,
+        "min_axial": -0.21279605951343308,
+        "min_tick": 7123,
+        "max_axial": 2.482599696073741,
+        "max_tick": 2186,
+        "stop_excluded": 0,
+        "negative_impulse": 0.022890548277995436,
+        "positive_impulse": 0.18149690321126966
+      },
+      "display": {
+        "sample_count": 3499,
+        "min_axial": -0.17286906365369942,
+        "min_tick": 22229,
+        "max_axial": 1.7666611289653757,
+        "max_tick": 21317,
+        "stop_excluded": 0,
+        "negative_impulse": 0.0038130969559465435,
+        "positive_impulse": 0.03595338296255746
+      },
+      "dark": {
+        "sample_count": 3499,
+        "min_axial": -0.09185225928824087,
+        "min_tick": 21770,
+        "max_axial": 1.7665391888470898,
+        "max_tick": 21318,
+        "stop_excluded": 0,
+        "negative_impulse": 0.0038286384221312875,
+        "positive_impulse": 0.036412540784043136
+      },
+      "no_more_left_events": {
+        "sample_count": 3499,
+        "min_axial": -0.05924569461584155,
+        "min_tick": 23173,
+        "max_axial": 0.23177032625119154,
+        "max_tick": 20290,
+        "stop_excluded": 0,
+        "negative_impulse": 0.00809420235989987,
+        "positive_impulse": 0.014193234043913129
+      }
+    },
+    "unclear_inhibitory": {
+      "wait": {
+        "sample_count": 19999,
+        "min_axial": -0.34657224135396575,
+        "min_tick": 2418,
+        "max_axial": 2.6550667302325244,
+        "max_tick": 1796,
+        "stop_excluded": 0,
+        "negative_impulse": 0.011456714593837606,
+        "positive_impulse": 0.20164886015757022
+      },
+      "display": {
+        "sample_count": 3499,
+        "min_axial": -0.05255368840156646,
+        "min_tick": 21803,
+        "max_axial": 0.6270331137426396,
+        "max_tick": 21333,
+        "stop_excluded": 0,
+        "negative_impulse": 0.0005944339843130512,
+        "positive_impulse": 0.03584320791510139
+      },
+      "dark": {
+        "sample_count": 3499,
+        "min_axial": -0.052553688401566226,
+        "min_tick": 21803,
+        "max_axial": 0.6270331137426396,
+        "max_tick": 21333,
+        "stop_excluded": 0,
+        "negative_impulse": 0.000646465533817228,
+        "positive_impulse": 0.0350180133588275
+      },
+      "no_more_left_events": {
+        "sample_count": 3499,
+        "min_axial": -0.05632179159956839,
+        "min_tick": 21885,
+        "max_axial": 0.29683268604267427,
+        "max_tick": 20332,
+        "stop_excluded": 0,
+        "negative_impulse": 0.0044786513769307324,
+        "positive_impulse": 0.020255002757040216
+      }
+    }
+  },
+  "measured": {
+    "wait": {
+      "sample_count": 19999,
+      "min_axial": -0.36673707212957174,
+      "min_tick": 2188,
+      "max_axial": 2.4860970703892287,
+      "max_tick": 1704,
+      "stop_excluded": 0,
+      "negative_impulse": 0.010578847146291597,
+      "positive_impulse": 0.20685270660617094,
+      "max_position_error_mm": 0.0012363977236697632,
+      "max_inverse_disagreement": 5.426770144367765e-12,
+      "max_projection_disagreement": 2.220446049250313e-16,
+      "pull_ticks": 2198,
+      "longest_pull_s": 0.022600000000000002,
+      "force_at_most_negative": [
+        -0.36673707212957174,
+        0.21390209250641193,
+        -0.32954229623018205
+      ],
+      "peak_shear": 3.9503795103802433,
+      "peak_norm": 4.6675664879495775,
+      "absent_unilateral_solution": true
+    },
+    "display": {
+      "sample_count": 3499,
+      "min_axial": -0.027116663183592387,
+      "min_tick": 22765,
+      "max_axial": 0.351706951461164,
+      "max_tick": 22922,
+      "stop_excluded": 0,
+      "negative_impulse": 0.00010867420541369408,
+      "positive_impulse": 0.03530491269630142,
+      "max_position_error_mm": 0.0009966531574728266,
+      "max_inverse_disagreement": 2.7080004905144506e-12,
+      "max_projection_disagreement": 5.551115123125783e-17,
+      "pull_ticks": 153,
+      "longest_pull_s": 0.0012000000000000001,
+      "force_at_most_negative": [
+        -0.027116663183592387,
+        -0.08308955696177867,
+        0.1994854810793651
+      ],
+      "peak_shear": 0.7733401455753244,
+      "peak_norm": 0.8378229538533842,
+      "absent_unilateral_solution": true
+    }
+  }
+}
