@@ -1,0 +1,4619 @@
+{
+  "scope": "Doringer et al. Fig. 8B2 yellow-light vs-DAN cohort, within-fly behavioral reanalysis",
+  "source": {
+    "article": "10.7554/eLife.112880.1",
+    "archive": "10.5281/zenodo.21822309",
+    "archive_member_prefix": "/Figure 8/B_JoyStick/TH_C_AD;TH_D_DBD/Yellow/",
+    "archive_size": 6661897080,
+    "archive_transferred": 4367425,
+    "archive_byte_ranges": [
+      [
+        6661897058,
+        6661897079
+      ],
+      [
+        6661897038,
+        6661897057
+      ],
+      [
+        6661896982,
+        6661897037
+      ],
+      [
+        6661478126,
+        6661896981
+      ],
+      [
+        6475986263,
+        6475986292
+      ],
+      [
+        6475986293,
+        6475986460
+      ],
+      [
+        6475986461,
+        6475986492
+      ],
+      [
+        6475986493,
+        6475987235
+      ],
+      [
+        6470634937,
+        6470634966
+      ],
+      [
+        6470634967,
+        6470635136
+      ],
+      [
+        6470635137,
+        6470635168
+      ],
+      [
+        6470635169,
+        6470639405
+      ],
+      [
+        6470639422,
+        6474582450
+      ]
+    ],
+    "group_file": "yellow_results.txt",
+    "groups_sha256": "54a68d13db86e1930be0f59ef7b1269e129aa73b819cdcd85c8a1387768f1191",
+    "analysis_source_file": "THCADTHCDBD_Yellow.R",
+    "analysis_source_sha256": "e7e298d08d2580729179944c50ca95c9b4dafd595dd6bec9aed380b1974e3149",
+    "raw_session_counts_from_group_file": {
+      "Gr28bd;TrpA1": 20,
+      "vs-DAN": 21,
+      "Gr28bd;TrpA1(Co)": 18
+    }
+  },
+  "timing": "First post sample 10801, after eight training epochs of 1200 samples as assigned by author code and file header. During training controller PI and reconstructed R PI use opposite sign conventions; sign-aligned epoch agreement checks phase indexing. Primary windows from recorded timestamp in milliseconds. Nominal 20 Hz sensitivity computed separately. No independent photodiode channel.",
+  "exposure": "A thresholded position-derived estimate within scheduled training epochs. Actual optical pulse delivery not recorded in raw position data. M/M_S are verbatim software mode labels without documented routing in this archive.",
+  "controls": "No matched vs-DAN minus ATR latent condition in yellow_results.txt. Other two named groups are heat-sensory genotype. Prior within-fly dark position is the available comparator.",
+  "inference_limit": "This estimates early dark target-side posture after an optogenetic population intervention. No DA recording, motor cell recording, dose-matched yoke, localization to PPM2 or any motor synapse, or native thermal conditioning inference.",
+  "summaries": {
+    "uninterpretable_mode_or_side": [
+      {
+        "file": "TH_C_D_03_21_3.dat",
+        "platform": 2,
+        "sha256": "814c5bde763f7e2295a3681e7c632caf5fad7fb71d5dcbb6ea3a501a17515cd6",
+        "skip_reason": "No fixed source-tagged training stimulation side",
+        "side_labels": [
+          "left",
+          "left",
+          "left",
+          "right",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left"
+        ],
+        "mode_labels": [
+          "Te",
+          "M_S",
+          "M_S",
+          "M_S",
+          "M_S",
+          "M_S",
+          "M_S",
+          "M_S",
+          "M_S",
+          "Te"
+        ]
+      }
+    ],
+    "author_full_trace_qc": {
+      "n_flies": 51,
+      "n_sessions": 21,
+      "side_counts": {
+        "right": 27,
+        "left": 24
+      },
+      "mode_counts": {
+        "M": 15,
+        "M_S": 36
+      },
+      "exposure_median_s_proxy_only": 253.924,
+      "median_full_minute_author_pi_pre_and_post": [
+        -0.06999999999999995,
+        0.0741049125728559
+      ],
+      "training_pi_controller_vs_author_convention": {
+        "median_abs_direct_error": 0.848812778226478,
+        "median_abs_error_after_flipping_controller_sign": 0.0020378850957534778
+      },
+      "elapsed_to_first_post_sample_s_minmax": [
+        541.929,
+        675.419
+      ],
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_mean": -0.1202947265862867,
+          "post_mean": -0.08936665180855721,
+          "post_minus_pre_mean": 0.03092807477772947,
+          "session_bootstrap_95pct": [
+            -0.28358088612553123,
+            0.3469740217034893
+          ]
+        },
+        "10_to_20_s": {
+          "pre_mean": -0.008252728467609266,
+          "post_mean": -0.041361490958629475,
+          "post_minus_pre_mean": -0.033108762491020204,
+          "session_bootstrap_95pct": [
+            -0.3077155741980673,
+            0.2263987651946123
+          ]
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_mean": -0.1247058823529412,
+          "post_mean": -0.06950980392156862,
+          "post_minus_pre_mean": 0.05519607843137255,
+          "session_bootstrap_95pct": [
+            -0.2119811320754717,
+            0.31930474489795907
+          ]
+        },
+        "10_to_20_s": {
+          "pre_mean": -0.028627450980392172,
+          "post_mean": -0.0827450980392157,
+          "post_minus_pre_mean": -0.054117647058823506,
+          "session_bootstrap_95pct": [
+            -0.3135717654986523,
+            0.20009678882438311
+          ]
+        }
+      }
+    },
+    "pre_and_training_only_qc": {
+      "n_flies": 51,
+      "n_sessions": 21,
+      "side_counts": {
+        "right": 27,
+        "left": 24
+      },
+      "mode_counts": {
+        "M": 15,
+        "M_S": 36
+      },
+      "exposure_median_s_proxy_only": 253.924,
+      "median_full_minute_author_pi_pre_and_post": [
+        -0.06999999999999995,
+        0.0741049125728559
+      ],
+      "training_pi_controller_vs_author_convention": {
+        "median_abs_direct_error": 0.848812778226478,
+        "median_abs_error_after_flipping_controller_sign": 0.0020378850957534778
+      },
+      "elapsed_to_first_post_sample_s_minmax": [
+        541.929,
+        675.419
+      ],
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_mean": -0.1202947265862867,
+          "post_mean": -0.08936665180855721,
+          "post_minus_pre_mean": 0.03092807477772947,
+          "session_bootstrap_95pct": [
+            -0.28358088612553123,
+            0.3469740217034893
+          ]
+        },
+        "10_to_20_s": {
+          "pre_mean": -0.008252728467609266,
+          "post_mean": -0.041361490958629475,
+          "post_minus_pre_mean": -0.033108762491020204,
+          "session_bootstrap_95pct": [
+            -0.3077155741980673,
+            0.2263987651946123
+          ]
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_mean": -0.1247058823529412,
+          "post_mean": -0.06950980392156862,
+          "post_minus_pre_mean": 0.05519607843137255,
+          "session_bootstrap_95pct": [
+            -0.2119811320754717,
+            0.31930474489795907
+          ]
+        },
+        "10_to_20_s": {
+          "pre_mean": -0.028627450980392172,
+          "post_mean": -0.0827450980392157,
+          "post_minus_pre_mean": -0.054117647058823506,
+          "session_bootstrap_95pct": [
+            -0.3135717654986523,
+            0.20009678882438311
+          ]
+        }
+      }
+    },
+    "by_mode_author_qc": {
+      "M": {
+        "n_flies": 15,
+        "n_sessions": 15,
+        "side_counts": {
+          "right": 12,
+          "left": 3
+        },
+        "mode_counts": {
+          "M": 15
+        },
+        "exposure_median_s_proxy_only": 260.541,
+        "median_full_minute_author_pi_pre_and_post": [
+          0.21666666666666656,
+          0.09575353871773529
+        ],
+        "training_pi_controller_vs_author_convention": {
+          "median_abs_direct_error": 0.5964182292256454,
+          "median_abs_error_after_flipping_controller_sign": 0.0019990452539550008
+        },
+        "elapsed_to_first_post_sample_s_minmax": [
+          541.929,
+          675.419
+        ],
+        "measured_clock": {
+          "0_to_10_s": {
+            "pre_mean": 0.1798385093167702,
+            "post_mean": -0.15911116115167032,
+            "post_minus_pre_mean": -0.33894967046844043,
+            "session_bootstrap_95pct": [
+              -0.9984137694078522,
+              0.3535188195116361
+            ]
+          },
+          "10_to_20_s": {
+            "pre_mean": 0.2924963732540756,
+            "post_mean": -0.11928176077072733,
+            "post_minus_pre_mean": -0.41177813402480296,
+            "session_bootstrap_95pct": [
+              -0.985668271867077,
+              0.1959876727068278
+            ]
+          }
+        },
+        "nominal_20hz": {
+          "0_to_10_s": {
+            "pre_mean": 0.038000000000000006,
+            "post_mean": -0.15966666666666665,
+            "post_minus_pre_mean": -0.19766666666666668,
+            "session_bootstrap_95pct": [
+              -0.8056833333333333,
+              0.43369999999999953
+            ]
+          },
+          "10_to_20_s": {
+            "pre_mean": 0.31566666666666665,
+            "post_mean": -0.12966666666666665,
+            "post_minus_pre_mean": -0.4453333333333334,
+            "session_bootstrap_95pct": [
+              -1.0273416666666668,
+              0.16669999999999952
+            ]
+          }
+        }
+      },
+      "M_S": {
+        "n_flies": 36,
+        "n_sessions": 21,
+        "side_counts": {
+          "right": 15,
+          "left": 21
+        },
+        "mode_counts": {
+          "M_S": 36
+        },
+        "exposure_median_s_proxy_only": 248.71050000000002,
+        "median_full_minute_author_pi_pre_and_post": [
+          -0.11833333333333335,
+          -0.014987510407993343
+        ],
+        "training_pi_controller_vs_author_convention": {
+          "median_abs_direct_error": 0.9362773910491258,
+          "median_abs_error_after_flipping_controller_sign": 0.0020975409242299237
+        },
+        "elapsed_to_first_post_sample_s_minmax": [
+          541.929,
+          675.419
+        ],
+        "measured_clock": {
+          "0_to_10_s": {
+            "pre_mean": -0.2453502415458937,
+            "post_mean": -0.060306439582260084,
+            "post_minus_pre_mean": 0.18504380196363368,
+            "session_bootstrap_95pct": [
+              -0.18993677759638922,
+              0.553712146606223
+            ]
+          },
+          "10_to_20_s": {
+            "pre_mean": -0.13356485418497796,
+            "post_mean": -0.008894711870255348,
+            "post_minus_pre_mean": 0.12467014231472266,
+            "session_bootstrap_95pct": [
+              -0.2211381490255439,
+              0.4518028180520813
+            ]
+          }
+        },
+        "nominal_20hz": {
+          "0_to_10_s": {
+            "pre_mean": -0.19250000000000003,
+            "post_mean": -0.03194444444444444,
+            "post_minus_pre_mean": 0.16055555555555553,
+            "session_bootstrap_95pct": [
+              -0.16371949958643509,
+              0.4706710526315787
+            ]
+          },
+          "10_to_20_s": {
+            "pre_mean": -0.1720833333333333,
+            "post_mean": -0.06319444444444443,
+            "post_minus_pre_mean": 0.10888888888888888,
+            "session_bootstrap_95pct": [
+              -0.24069863505747124,
+              0.4455666666666665
+            ]
+          }
+        }
+      }
+    }
+  },
+  "diagnostic_platform_rows": [
+    {
+      "file": "TH_C_D_03_21_1.dat",
+      "platform": 1,
+      "sha256": "138de09b71df8b12fc91c9da3bf4e7731c14667e867848bde56df86b2a887233",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 5,
+      "author_full_minute_pi": [
+        0.7916666666666667,
+        -0.7285595337218984,
+        0.25562031640299754,
+        -0.4937552039966694,
+        -0.5836802664446294,
+        0.4071606994171524,
+        -0.14071606994171526,
+        -0.05412156536219814,
+        -0.4171523730224813,
+        -0.29725228975853457
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.7316667,
+        -0.26,
+        0.4966667,
+        0.5816666,
+        -0.4066667,
+        0.1383333,
+        0.05333333,
+        0.415,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 234.343,
+      "elapsed_to_first_post_sample_s": 675.049,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": -1.0,
+          "post_minus_pre": -2.0
+        },
+        "10_to_20_s": {
+          "pre_n": 158,
+          "post_n": 161,
+          "pre": 0.9746835443037974,
+          "post": -1.0,
+          "post_minus_pre": -1.9746835443037973
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.96,
+          "post": -1.0,
+          "post_minus_pre": -1.96
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.98,
+          "post": -0.92,
+          "post_minus_pre": -1.9
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_21_1.dat",
+      "platform": 2,
+      "sha256": "138de09b71df8b12fc91c9da3bf4e7731c14667e867848bde56df86b2a887233",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 77,
+      "author_full_minute_pi": [
+        -0.2783333333333333,
+        -0.4487926727726894,
+        -0.35720233139050794,
+        -0.6286427976686095,
+        0.28726061615320564,
+        0.43547044129891765,
+        0.7435470441298917,
+        0.34054954204829313,
+        -0.8168193172356369,
+        0.20233139050791005
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.4466667,
+        0.3566667,
+        0.6266667,
+        -0.2866667,
+        -0.435,
+        -0.7433333,
+        -0.3383333,
+        0.8133333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 283.313,
+      "elapsed_to_first_post_sample_s": 675.049,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -0.9254658385093167,
+          "post": -1.0,
+          "post_minus_pre": -0.07453416149068326
+        },
+        "10_to_20_s": {
+          "pre_n": 158,
+          "post_n": 161,
+          "pre": 0.7531645569620253,
+          "post": -0.6521739130434783,
+          "post_minus_pre": -1.4053384700055036
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.445,
+          "post": -0.72,
+          "post_minus_pre": -1.165
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_21_1.dat",
+      "platform": 3,
+      "sha256": "138de09b71df8b12fc91c9da3bf4e7731c14667e867848bde56df86b2a887233",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 14,
+      "author_full_minute_pi": [
+        -0.9966666666666667,
+        -0.761865112406328,
+        -0.03746877601998333,
+        -0.6602830974188176,
+        0.2922564529558702,
+        -0.3372189841798501,
+        -0.585345545378851,
+        -0.6969192339716903,
+        -0.3072439633638634,
+        -0.8218151540383014
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.7616667,
+        0.03666667,
+        0.66,
+        -0.295,
+        0.3366667,
+        0.5883333,
+        0.695,
+        0.2983333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 183.62,
+      "elapsed_to_first_post_sample_s": 675.049,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -0.9875776397515528,
+          "post": -1.0,
+          "post_minus_pre": -0.012422360248447228
+        },
+        "10_to_20_s": {
+          "pre_n": 158,
+          "post_n": 161,
+          "pre": -0.9873417721518988,
+          "post": -1.0,
+          "post_minus_pre": -0.012658227848101222
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.98,
+          "post": -1.0,
+          "post_minus_pre": -0.020000000000000018
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_21_2.dat",
+      "platform": 1,
+      "sha256": "57f20c856670edf418a5e149bdcc5ccf69264b1153f6ebef86977ff405036a66",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": false,
+      "pre_and_training_only_qc_included": false,
+      "first_training_switches": 564,
+      "author_full_minute_pi": [
+        -0.6033333333333333,
+        -0.5137385512073273,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.485,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 18.253,
+      "elapsed_to_first_post_sample_s": 673.507,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_21_2.dat",
+      "platform": 2,
+      "sha256": "57f20c856670edf418a5e149bdcc5ccf69264b1153f6ebef86977ff405036a66",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 14,
+      "author_full_minute_pi": [
+        -0.7116666666666667,
+        -0.9134054954204829,
+        -0.6869275603663614,
+        -1.0,
+        -0.9700249791840133,
+        -0.8984179850124896,
+        -0.8334721065778518,
+        -0.855120732722731,
+        -0.7835137385512073,
+        -0.7002497918401331
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.91,
+        0.6833333,
+        1.0,
+        0.97,
+        0.8966666,
+        0.8316666,
+        0.8533334,
+        0.78,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 39.758,
+      "elapsed_to_first_post_sample_s": 673.507,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 160,
+          "pre": -0.36875,
+          "post": -1.0,
+          "post_minus_pre": -0.63125
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.37,
+          "post": -1.0,
+          "post_minus_pre": -0.63
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_21_2.dat",
+      "platform": 3,
+      "sha256": "57f20c856670edf418a5e149bdcc5ccf69264b1153f6ebef86977ff405036a66",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": false,
+      "pre_and_training_only_qc_included": false,
+      "first_training_switches": 20,
+      "author_full_minute_pi": [
+        -1.0,
+        -0.723563696919234,
+        -0.7935054121565362,
+        -0.5403830141548709,
+        -0.9134054954204829,
+        -0.6003330557868443,
+        -0.5736885928393005,
+        -0.9666944213155704,
+        -0.7751873438800999,
+        -0.6203164029975021
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.7233334,
+        0.7916667,
+        0.5416667,
+        0.9166667,
+        0.5983334,
+        0.5766667,
+        0.9666666,
+        0.775,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 78.474,
+      "elapsed_to_first_post_sample_s": 673.507,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -1.0,
+          "post": -0.8633540372670807,
+          "post_minus_pre": 0.1366459627329193
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -0.89,
+          "post_minus_pre": 0.10999999999999999
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_21_3.dat",
+      "platform": 1,
+      "sha256": "814c5bde763f7e2295a3681e7c632caf5fad7fb71d5dcbb6ea3a501a17515cd6",
+      "side": "left",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 31,
+      "author_full_minute_pi": [
+        0.21666666666666656,
+        -0.06910907577019154,
+        0.40549542048293086,
+        0.305578684429642,
+        0.7635303913405496,
+        0.35886761032472947,
+        0.43380516236469613,
+        0.7218984179850125,
+        -0.47543713572023316,
+        -0.11573688592839304
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.07333333,
+        -0.4083333,
+        -0.305,
+        -0.7616667,
+        -0.3566667,
+        -0.4333333,
+        -0.7183333,
+        0.4783333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 391.448,
+      "elapsed_to_first_post_sample_s": 674.531,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 160,
+          "pre": 0.425,
+          "post": -1.0,
+          "post_minus_pre": -1.425
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": -0.4375,
+          "post_minus_pre": -1.4375
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.27,
+          "post": -1.0,
+          "post_minus_pre": -0.73
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": -0.52,
+          "post_minus_pre": -1.52
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_21_3.dat",
+      "platform": 2,
+      "sha256": "814c5bde763f7e2295a3681e7c632caf5fad7fb71d5dcbb6ea3a501a17515cd6",
+      "skip_reason": "No fixed source-tagged training stimulation side",
+      "side_labels": [
+        "left",
+        "left",
+        "left",
+        "right",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left"
+      ],
+      "mode_labels": [
+        "Te",
+        "M_S",
+        "M_S",
+        "M_S",
+        "M_S",
+        "M_S",
+        "M_S",
+        "M_S",
+        "M_S",
+        "Te"
+      ]
+    },
+    {
+      "file": "TH_C_D_03_21_3.dat",
+      "platform": 3,
+      "sha256": "814c5bde763f7e2295a3681e7c632caf5fad7fb71d5dcbb6ea3a501a17515cd6",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 15,
+      "author_full_minute_pi": [
+        0.8266666666666667,
+        -0.8834304746044963,
+        -0.9450457951706911,
+        -0.8451290591174021,
+        -0.8018318068276437,
+        -0.8817651956702748,
+        -0.8417985012489592,
+        -0.4471273938384679,
+        -0.5020815986677769,
+        0.5520399666944213
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.8866667,
+        0.945,
+        0.845,
+        0.8,
+        0.8866667,
+        0.84,
+        0.45,
+        0.505,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 69.308,
+      "elapsed_to_first_post_sample_s": 674.531,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": -0.25,
+          "post_minus_pre": -1.25
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 0.3875,
+          "post_minus_pre": -0.6125
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": -0.05,
+          "post_minus_pre": -1.05
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 0.28,
+          "post_minus_pre": -0.72
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_22_4.dat",
+      "platform": 1,
+      "sha256": "70d131b79bf0e5ec2e46354c5cb9c13529e7d556095a4461b89fe9f0fdecf4c9",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 23,
+      "author_full_minute_pi": [
+        0.9766666666666666,
+        -0.7385512073272273,
+        -0.8584512905911741,
+        -0.5370524562864281,
+        -0.8617818484596169,
+        0.20899250624479593,
+        -0.8268109908409659,
+        -0.7385512073272273,
+        -0.720233139050791,
+        0.09575353871773529
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.74,
+        0.855,
+        0.5333334,
+        0.865,
+        -0.215,
+        0.825,
+        0.7316667,
+        0.7133333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 88.157,
+      "elapsed_to_first_post_sample_s": 541.929,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 199,
+          "pre": 0.99,
+          "post": 0.8693467336683417,
+          "post_minus_pre": -0.1206532663316583
+        },
+        "10_to_20_s": {
+          "pre_n": 198,
+          "post_n": 199,
+          "pre": 0.8434343434343434,
+          "post": 0.949748743718593,
+          "post_minus_pre": 0.10631440028424954
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.99,
+          "post": 0.87,
+          "post_minus_pre": -0.12
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.845,
+          "post": 0.95,
+          "post_minus_pre": 0.10499999999999998
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_22_4.dat",
+      "platform": 2,
+      "sha256": "70d131b79bf0e5ec2e46354c5cb9c13529e7d556095a4461b89fe9f0fdecf4c9",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": false,
+      "pre_and_training_only_qc_included": false,
+      "first_training_switches": 61,
+      "author_full_minute_pi": [
+        -0.3866666666666667,
+        -0.6819317235636969,
+        -0.9766860949208993,
+        -0.7651956702747711,
+        -0.8684429641965029,
+        -0.9683597002497918,
+        -1.0,
+        -0.9933388842631141,
+        -0.9567027477102414,
+        -0.9900083263946711
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.6783333,
+        0.9766667,
+        0.7633333,
+        0.8633333,
+        0.965,
+        1.0,
+        0.9883333,
+        0.9516667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 23.675,
+      "elapsed_to_first_post_sample_s": 541.929,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 199,
+          "pre": 0.555,
+          "post": -1.0,
+          "post_minus_pre": -1.5550000000000002
+        },
+        "10_to_20_s": {
+          "pre_n": 198,
+          "post_n": 199,
+          "pre": 0.98989898989899,
+          "post": -1.0,
+          "post_minus_pre": -1.98989898989899
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.535,
+          "post": -1.0,
+          "post_minus_pre": -1.5350000000000001
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.99,
+          "post": -1.0,
+          "post_minus_pre": -1.99
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_22_4.dat",
+      "platform": 3,
+      "sha256": "70d131b79bf0e5ec2e46354c5cb9c13529e7d556095a4461b89fe9f0fdecf4c9",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 9,
+      "author_full_minute_pi": [
+        0.7066666666666668,
+        0.5137385512073271,
+        -0.0974188176519567,
+        0.47377185678601164,
+        0.017485428809325576,
+        0.4487926727726894,
+        0.30391340549542045,
+        0.18068276436303088,
+        -0.039134054954204855,
+        0.8967527060782681
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.51,
+        0.09666666,
+        -0.4716667,
+        -0.02,
+        -0.4483333,
+        -0.3016667,
+        -0.1816667,
+        0.04,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 295.122,
+      "elapsed_to_first_post_sample_s": 541.929,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 199,
+          "pre": 0.19,
+          "post": 0.7989949748743719,
+          "post_minus_pre": 0.6089949748743719
+        },
+        "10_to_20_s": {
+          "pre_n": 198,
+          "post_n": 199,
+          "pre": 0.045454545454545456,
+          "post": 1.0,
+          "post_minus_pre": 0.9545454545454546
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.21,
+          "post": 0.8,
+          "post_minus_pre": 0.5900000000000001
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.035,
+          "post": 1.0,
+          "post_minus_pre": 0.965
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_22_5.dat",
+      "platform": 1,
+      "sha256": "c62e376be747ddd138debc72b72f0d42eefcd33aa64d35d15980b65c0f1a0105",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 36,
+      "author_full_minute_pi": [
+        0.34333333333333327,
+        0.4238134887593672,
+        0.49708576186511233,
+        0.014154870940882525,
+        0.12406328059950034,
+        0.042464612822647796,
+        -0.25728559533721895,
+        0.2989175686927561,
+        -0.2206494587843464,
+        -0.10407993338884258
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.4233333,
+        -0.5,
+        -0.01333333,
+        -0.1283333,
+        -0.04333333,
+        0.2516667,
+        -0.2983333,
+        0.2166667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 268.291,
+      "elapsed_to_first_post_sample_s": 541.968,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 199,
+          "pre": -0.83,
+          "post": -1.0,
+          "post_minus_pre": -0.17000000000000004
+        },
+        "10_to_20_s": {
+          "pre_n": 198,
+          "post_n": 200,
+          "pre": 0.43434343434343436,
+          "post": -0.75,
+          "post_minus_pre": -1.1843434343434343
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.82,
+          "post": -1.0,
+          "post_minus_pre": -0.18000000000000005
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.42,
+          "post": -0.74,
+          "post_minus_pre": -1.16
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_22_5.dat",
+      "platform": 2,
+      "sha256": "c62e376be747ddd138debc72b72f0d42eefcd33aa64d35d15980b65c0f1a0105",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 23,
+      "author_full_minute_pi": [
+        -0.5766666666666667,
+        -0.7585345545378851,
+        -0.8717735220649458,
+        -0.7951706910907577,
+        -0.8767693588676103,
+        -0.07243963363863448,
+        0.0741049125728559,
+        -0.4304746044962531,
+        -0.3855120732722731,
+        -0.42214820982514567
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.7566667,
+        0.875,
+        0.795,
+        0.8766667,
+        0.07,
+        -0.08,
+        0.4316667,
+        0.38,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 117.041,
+      "elapsed_to_first_post_sample_s": 541.968,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 199,
+          "pre": -1.0,
+          "post": 0.15577889447236182,
+          "post_minus_pre": 1.1557788944723617
+        },
+        "10_to_20_s": {
+          "pre_n": 198,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -0.21,
+          "post_minus_pre": 0.79
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": 0.15,
+          "post_minus_pre": 1.15
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -0.2,
+          "post_minus_pre": 0.8
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_22_5.dat",
+      "platform": 3,
+      "sha256": "c62e376be747ddd138debc72b72f0d42eefcd33aa64d35d15980b65c0f1a0105",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 53,
+      "author_full_minute_pi": [
+        -0.5900000000000001,
+        -0.6336386344712739,
+        -0.4704412989175687,
+        -0.8334721065778518,
+        -0.42880932556203166,
+        -0.6736053288925895,
+        -0.771856786011657,
+        -0.7868442964196503,
+        -0.5387177352206495,
+        0.18734388009991676
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.6366667,
+        0.4733333,
+        0.8366666,
+        0.4283333,
+        0.675,
+        0.7716666,
+        0.7883334,
+        0.5383334,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 86.187,
+      "elapsed_to_first_post_sample_s": 541.968,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 199,
+          "pre": -0.415,
+          "post": -0.04522613065326633,
+          "post_minus_pre": 0.3697738693467336
+        },
+        "10_to_20_s": {
+          "pre_n": 198,
+          "post_n": 200,
+          "pre": 0.37373737373737376,
+          "post": -0.275,
+          "post_minus_pre": -0.6487373737373738
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.415,
+          "post": -0.05,
+          "post_minus_pre": 0.365
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.36,
+          "post": -0.275,
+          "post_minus_pre": -0.635
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_22_6.dat",
+      "platform": 1,
+      "sha256": "e4aeed8fc71e732e851da44da666962f3fee1c039a31b7a72e624a0db9cc5ad2",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": false,
+      "pre_and_training_only_qc_included": false,
+      "first_training_switches": 3,
+      "author_full_minute_pi": [
+        -0.9216666666666666,
+        -0.6985845129059117,
+        -0.9333888426311407,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -0.95503746877602,
+        -1.0,
+        -1.0
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.6966667,
+        0.9366667,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9516667,
+        1.0,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 14.83,
+      "elapsed_to_first_post_sample_s": 673.855,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_22_6.dat",
+      "platform": 2,
+      "sha256": "e4aeed8fc71e732e851da44da666962f3fee1c039a31b7a72e624a0db9cc5ad2",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 41,
+      "author_full_minute_pi": [
+        -0.7666666666666666,
+        -0.7069109075770191,
+        -1.0,
+        -0.3155703580349709,
+        1.0,
+        0.8767693588676104,
+        -0.24396336386344708,
+        -0.8950874271440467,
+        -0.11906744379683598,
+        1.0
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.71,
+        1.0,
+        0.3133333,
+        -1.0,
+        -0.875,
+        0.21,
+        0.8916667,
+        0.1116667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 247.08,
+      "elapsed_to_first_post_sample_s": 673.855,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -0.9937888198757764,
+          "post": 1.0,
+          "post_minus_pre": 1.9937888198757765
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 0.660377358490566,
+          "post": 1.0,
+          "post_minus_pre": 0.339622641509434
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": 1.0,
+          "post_minus_pre": 2.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.325,
+          "post": 1.0,
+          "post_minus_pre": 0.675
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_22_6.dat",
+      "platform": 3,
+      "sha256": "e4aeed8fc71e732e851da44da666962f3fee1c039a31b7a72e624a0db9cc5ad2",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 45,
+      "author_full_minute_pi": [
+        0.3999999999999999,
+        -0.2522897585345545,
+        -0.05412156536219814,
+        -0.7668609492089925,
+        -0.5203996669442131,
+        -0.32056619483763527,
+        -0.6536219816819318,
+        -0.47543713572023316,
+        -0.8368026644462947,
+        0.7152373022481266
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.25,
+        0.05166667,
+        0.7683333,
+        0.52,
+        0.3183333,
+        0.6566667,
+        0.4733333,
+        0.8333333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 154.273,
+      "elapsed_to_first_post_sample_s": 673.855,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 0.6832298136645962,
+          "post": 0.3625,
+          "post_minus_pre": -0.32072981366459624
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 0.006289308176100629,
+          "post": 0.6375,
+          "post_minus_pre": 0.6312106918238993
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.295,
+          "post": 0.4,
+          "post_minus_pre": 0.10500000000000004
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.21,
+          "post": 0.79,
+          "post_minus_pre": 0.5800000000000001
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_23_7.dat",
+      "platform": 1,
+      "sha256": "88f2e8a1e54e151dc78babfe16e6d741a7159a061d1e72b79b8a34c0d84f4b1d",
+      "side": "left",
+      "training_mode_label": "M",
+      "author_qc_included": false,
+      "pre_and_training_only_qc_included": false,
+      "first_training_switches": 0,
+      "author_full_minute_pi": [
+        -0.65,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 0.0,
+      "elapsed_to_first_post_sample_s": 672.54,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 159,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_23_7.dat",
+      "platform": 2,
+      "sha256": "88f2e8a1e54e151dc78babfe16e6d741a7159a061d1e72b79b8a34c0d84f4b1d",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 14,
+      "author_full_minute_pi": [
+        -0.09333333333333338,
+        -0.7568692756036637,
+        -0.7102414654454621,
+        -0.6486261448792673,
+        -0.585345545378851,
+        -0.9850124895920067,
+        -0.7485428809325563,
+        -0.24396336386344708,
+        -0.2223147377185679,
+        -0.9833472106577852
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.7566667,
+        0.71,
+        0.6483333,
+        0.585,
+        0.985,
+        0.7483333,
+        0.245,
+        0.225,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 115.961,
+      "elapsed_to_first_post_sample_s": 672.54,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 159,
+          "pre": 0.03125,
+          "post": -1.0,
+          "post_minus_pre": -1.03125
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 0.4276729559748428,
+          "post": -0.875,
+          "post_minus_pre": -1.3026729559748427
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.265,
+          "post": -0.9,
+          "post_minus_pre": -0.635
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.255,
+          "post": -1.0,
+          "post_minus_pre": -1.255
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_23_7.dat",
+      "platform": 3,
+      "sha256": "88f2e8a1e54e151dc78babfe16e6d741a7159a061d1e72b79b8a34c0d84f4b1d",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": false,
+      "pre_and_training_only_qc_included": false,
+      "first_training_switches": 0,
+      "author_full_minute_pi": [
+        0.09000000000000008,
+        1.0,
+        -0.8934221482098251,
+        -0.7335553705245629,
+        -0.958368026644463,
+        0.04412989175686932,
+        0.7568692756036637,
+        0.3855120732722732,
+        -0.5187343880099917,
+        -0.8867610324729392
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -1.0,
+        0.8966666,
+        0.7333333,
+        0.9583333,
+        -0.04666667,
+        -0.7516667,
+        -0.385,
+        0.5183333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 263.525,
+      "elapsed_to_first_post_sample_s": 672.54,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 159,
+          "pre": -0.25,
+          "post": -0.8364779874213837,
+          "post_minus_pre": -0.5864779874213837
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": -1.0,
+          "post_minus_pre": -2.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.28,
+          "post": -0.87,
+          "post_minus_pre": -1.15
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.72,
+          "post": -1.0,
+          "post_minus_pre": -1.72
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_23_8.dat",
+      "platform": 1,
+      "sha256": "3910f16a3d9184f040972a00fca1e995872155105e37353aac635c1e6135f169",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 6,
+      "author_full_minute_pi": [
+        0.7416666666666667,
+        0.3705245628642797,
+        0.29725228975853457,
+        0.851790174854288,
+        -0.09242298084929224,
+        0.5703580349708577,
+        -0.08409658617818483,
+        0.9500416319733556,
+        -0.007493755203996644,
+        0.8884263114071607
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.37,
+        -0.295,
+        -0.855,
+        0.095,
+        -0.575,
+        0.085,
+        -0.95,
+        0.008333334,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 406.747,
+      "elapsed_to_first_post_sample_s": 674.734,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 0.7875,
+          "post_minus_pre": -0.21250000000000002
+        },
+        "10_to_20_s": {
+          "pre_n": 158,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 0.3875,
+          "post_minus_pre": -0.6125
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 0.83,
+          "post_minus_pre": -0.17000000000000004
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 0.51,
+          "post_minus_pre": -0.49
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_23_8.dat",
+      "platform": 2,
+      "sha256": "3910f16a3d9184f040972a00fca1e995872155105e37353aac635c1e6135f169",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 45,
+      "author_full_minute_pi": [
+        -0.15833333333333333,
+        0.5187343880099917,
+        -0.3388842631140716,
+        0.4870940882597836,
+        0.35886761032472947,
+        0.19900083263946722,
+        0.668609492089925,
+        0.4787676935886762,
+        0.6103247293921732,
+        0.5087427144046628
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.5166667,
+        0.3366667,
+        -0.485,
+        -0.3616667,
+        -0.205,
+        -0.6716667,
+        -0.4766667,
+        -0.615,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 411.723,
+      "elapsed_to_first_post_sample_s": 674.734,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 158,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 1.0,
+          "post_minus_pre": 0.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.99,
+          "post": 1.0,
+          "post_minus_pre": 0.010000000000000009
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 1.0,
+          "post_minus_pre": 0.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_23_8.dat",
+      "platform": 3,
+      "sha256": "3910f16a3d9184f040972a00fca1e995872155105e37353aac635c1e6135f169",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 10,
+      "author_full_minute_pi": [
+        0.5133333333333334,
+        -0.06411323896752708,
+        0.623646960865945,
+        0.6253122398001665,
+        0.4487926727726894,
+        -0.23397169025811826,
+        0.18068276436303088,
+        0.41215653621981674,
+        0.1673605328892589,
+        0.7751873438801
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.065,
+        -0.625,
+        -0.625,
+        -0.4483333,
+        0.2366667,
+        -0.1833333,
+        -0.4116667,
+        -0.17,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 380.636,
+      "elapsed_to_first_post_sample_s": 674.734,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 0.1625,
+          "post_minus_pre": -0.8375
+        },
+        "10_to_20_s": {
+          "pre_n": 158,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 0.2125,
+          "post_minus_pre": -0.7875
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.98,
+          "post": -0.07,
+          "post_minus_pre": -1.05
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 0.77,
+          "post_minus_pre": -0.22999999999999998
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_23_9.dat",
+      "platform": 1,
+      "sha256": "e77217b52092f212da89b958a0bd8903b9dc3a7b4d7f247f629e91af641e4fa0",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": false,
+      "pre_and_training_only_qc_included": false,
+      "first_training_switches": 0,
+      "author_full_minute_pi": [
+        -0.15000000000000002,
+        1.0,
+        0.6136552872606162,
+        0.2739383846794339,
+        0.08409658617818483,
+        -0.007493755203996644,
+        0.7035803497085762,
+        0.9950041631973356,
+        0.9983347210657785,
+        -0.12239800166527892
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -1.0,
+        -0.6133333,
+        -0.2733333,
+        -0.08166666,
+        0.006666667,
+        -0.7083333,
+        -0.995,
+        -0.9983333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 474.848,
+      "elapsed_to_first_post_sample_s": 674.91,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 0.825,
+          "post_minus_pre": -0.17500000000000004
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 0.660377358490566,
+          "post": 0.85,
+          "post_minus_pre": 0.18962264150943398
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 0.86,
+          "post_minus_pre": -0.14
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.73,
+          "post": 0.88,
+          "post_minus_pre": 0.15000000000000002
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_23_9.dat",
+      "platform": 2,
+      "sha256": "e77217b52092f212da89b958a0bd8903b9dc3a7b4d7f247f629e91af641e4fa0",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 23,
+      "author_full_minute_pi": [
+        -0.06999999999999995,
+        0.07743547044129895,
+        0.6536219816819318,
+        0.5520399666944213,
+        -1.0,
+        -0.2456286427976686,
+        0.9050791007493755,
+        0.029142381348876034,
+        -0.3771856786011657,
+        -0.024146544546211457
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.075,
+        -0.6533333,
+        -0.55,
+        1.0,
+        0.245,
+        -0.9083334,
+        -0.02666667,
+        0.375,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 322.372,
+      "elapsed_to_first_post_sample_s": 674.91,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -0.018633540372670808,
+          "post": 0.1625,
+          "post_minus_pre": 0.18113354037267082
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.04,
+          "post": -0.07,
+          "post_minus_pre": -0.11000000000000001
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -0.64,
+          "post_minus_pre": 0.36
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_23_9.dat",
+      "platform": 3,
+      "sha256": "e77217b52092f212da89b958a0bd8903b9dc3a7b4d7f247f629e91af641e4fa0",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": false,
+      "pre_and_training_only_qc_included": false,
+      "first_training_switches": 52,
+      "author_full_minute_pi": [
+        1.0,
+        0.24396336386344708,
+        0.032472939217318864,
+        0.23563696919233967,
+        -0.6019983347210658,
+        0.41049125728559543,
+        -0.2622814321398834,
+        0.29725228975853457,
+        0.8251457119067445,
+        0.9933388842631141
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.2433333,
+        -0.03666667,
+        -0.2366667,
+        0.5966667,
+        -0.4133333,
+        0.2633333,
+        -0.3033333,
+        -0.825,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 344.144,
+      "elapsed_to_first_post_sample_s": 674.91,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 0.9875,
+          "post_minus_pre": -0.012499999999999956
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 0.9625,
+          "post_minus_pre": -0.03749999999999998
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 0.99,
+          "post_minus_pre": -0.010000000000000009
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 0.97,
+          "post_minus_pre": -0.030000000000000027
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_24_10.dat",
+      "platform": 1,
+      "sha256": "23d9d6ac1851da8add078a66fc0045bfa5880680138d84491861861a04a2788a",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 25,
+      "author_full_minute_pi": [
+        -0.54,
+        0.1040799333888427,
+        -0.4088259783513739,
+        -0.01248959200666111,
+        -0.9567027477102414,
+        0.05578684429641956,
+        -0.005828476269775229,
+        -0.21232306411323898,
+        0.21898417985012486,
+        0.1040799333888427
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.1016667,
+        0.4083333,
+        0.01166667,
+        0.9566666,
+        -0.05833333,
+        0.005,
+        0.21,
+        -0.2183333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 253.836,
+      "elapsed_to_first_post_sample_s": 674.002,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 0.639751552795031,
+          "post": 1.0,
+          "post_minus_pre": 0.36024844720496896
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 0.7610062893081762,
+          "post": 0.15,
+          "post_minus_pre": -0.6110062893081761
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.02,
+          "post": 1.0,
+          "post_minus_pre": 1.02
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.75,
+          "post": -0.48,
+          "post_minus_pre": -1.23
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_24_10.dat",
+      "platform": 2,
+      "sha256": "23d9d6ac1851da8add078a66fc0045bfa5880680138d84491861861a04a2788a",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 39,
+      "author_full_minute_pi": [
+        0.395,
+        -0.2706078268109908,
+        -0.41215653621981685,
+        -0.2706078268109908,
+        0.08076602830974178,
+        -0.6136552872606161,
+        -0.01915070774354699,
+        -0.298917568692756,
+        -0.14238134887593668,
+        0.6952539550374688
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.2716667,
+        0.42,
+        0.2716667,
+        -0.07666667,
+        0.6183333,
+        0.02166667,
+        0.2983333,
+        0.1466667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 226.319,
+      "elapsed_to_first_post_sample_s": 674.002,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": 1.0,
+          "post_minus_pre": 2.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 0.3836477987421384,
+          "post": 0.74375,
+          "post_minus_pre": 0.36010220125786163
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.55,
+          "post": 1.0,
+          "post_minus_pre": 1.55
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.1,
+          "post": -0.005,
+          "post_minus_pre": -0.10500000000000001
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_24_10.dat",
+      "platform": 3,
+      "sha256": "23d9d6ac1851da8add078a66fc0045bfa5880680138d84491861861a04a2788a",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 15,
+      "author_full_minute_pi": [
+        0.3466666666666667,
+        0.06411323896752696,
+        0.3938384679433806,
+        0.9084096586178185,
+        -0.22398001665278933,
+        0.25895087427144037,
+        0.4787676935886762,
+        0.18900915903413829,
+        0.32556203164029984,
+        0.19400499583680264
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.06166667,
+        -0.39,
+        -0.91,
+        0.2283333,
+        -0.2583333,
+        -0.4766667,
+        -0.185,
+        -0.3283333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 389.043,
+      "elapsed_to_first_post_sample_s": 674.002,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -0.8509316770186336,
+          "post": 1.0,
+          "post_minus_pre": 1.8509316770186337
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": 1.0,
+          "post_minus_pre": 2.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.08,
+          "post": 1.0,
+          "post_minus_pre": 1.08
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": 1.0,
+          "post_minus_pre": 2.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_24_11.dat",
+      "platform": 1,
+      "sha256": "69a11accfd2f6503272a06f6ae0580d8edac926a63781f6468c2f679ce909c1a",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": false,
+      "pre_and_training_only_qc_included": false,
+      "first_training_switches": 0,
+      "author_full_minute_pi": [
+        1.0,
+        1.0,
+        -0.47543713572023316,
+        0.4554537885095753,
+        0.7368859283930058,
+        0.23563696919233967,
+        -0.28059950041631976,
+        -0.41881765195670273,
+        0.9916736053288926,
+        0.9766860949208993
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -1.0,
+        0.4766667,
+        -0.4533333,
+        -0.7416667,
+        -0.2366667,
+        0.2833333,
+        0.4133333,
+        -0.9916667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 383.704,
+      "elapsed_to_first_post_sample_s": 674.409,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 0.91875,
+          "post_minus_pre": -0.08125000000000004
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": 1.0,
+          "post": 1.0,
+          "post_minus_pre": 0.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 0.935,
+          "post_minus_pre": -0.06499999999999995
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 1.0,
+          "post_minus_pre": 0.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_24_11.dat",
+      "platform": 2,
+      "sha256": "69a11accfd2f6503272a06f6ae0580d8edac926a63781f6468c2f679ce909c1a",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 4,
+      "author_full_minute_pi": [
+        -0.19333333333333336,
+        -0.9134054954204829,
+        -0.8018318068276437,
+        -0.8234804329725229,
+        -0.37552039966694417,
+        0.21731890091590333,
+        0.4771024146544547,
+        -0.04079933388842627,
+        0.019150707743547102,
+        -0.6752706078268109
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.9133334,
+        0.8016667,
+        0.825,
+        0.375,
+        -0.22,
+        -0.4733333,
+        0.045,
+        -0.01666667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 215.925,
+      "elapsed_to_first_post_sample_s": 674.409,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -0.8385093167701864,
+          "post": 0.3375,
+          "post_minus_pre": 1.1760093167701864
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -1.0,
+          "post": 0.09316770186335403,
+          "post_minus_pre": 1.093167701863354
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.24,
+          "post": 0.47,
+          "post_minus_pre": 0.71
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -0.52,
+          "post_minus_pre": 0.48
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_24_11.dat",
+      "platform": 3,
+      "sha256": "69a11accfd2f6503272a06f6ae0580d8edac926a63781f6468c2f679ce909c1a",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 24,
+      "author_full_minute_pi": [
+        -0.405,
+        -0.1207327227310575,
+        -0.6086594504579517,
+        -0.8151540383014155,
+        -0.1440466278101582,
+        -0.08576186511240635,
+        -0.347210657785179,
+        -0.6103247293921732,
+        -0.7119067443796836,
+        -0.6452955870108243
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.1233333,
+        0.61,
+        0.815,
+        0.1433333,
+        0.085,
+        0.345,
+        0.615,
+        0.7116666,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 170.566,
+      "elapsed_to_first_post_sample_s": 674.409,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.655,
+          "post": -1.0,
+          "post_minus_pre": -0.345
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_27_12.dat",
+      "platform": 1,
+      "sha256": "4d0242641a029526ffed30b097fa98ceab40ec4f20be82845d9dc98cd0e1f6f5",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 4,
+      "author_full_minute_pi": [
+        -0.6633333333333333,
+        -0.9900083263946711,
+        -0.948376353039134,
+        -0.5703580349708577,
+        -0.3388842631140716,
+        0.5154038301415487,
+        0.26394671107410494,
+        -0.7568692756036637,
+        -0.7768526228143214,
+        0.0741049125728559
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.99,
+        0.9466667,
+        0.5716667,
+        0.34,
+        -0.515,
+        -0.265,
+        0.755,
+        0.78,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 164.82,
+      "elapsed_to_first_post_sample_s": 674.773,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -0.610062893081761,
+          "post": -1.0,
+          "post_minus_pre": -0.389937106918239
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.69,
+          "post": -1.0,
+          "post_minus_pre": -0.31000000000000005
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_27_12.dat",
+      "platform": 2,
+      "sha256": "4d0242641a029526ffed30b097fa98ceab40ec4f20be82845d9dc98cd0e1f6f5",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 42,
+      "author_full_minute_pi": [
+        -0.32166666666666666,
+        -0.5020815986677769,
+        -0.7818484596169859,
+        -0.205661948376353,
+        0.6552872606161533,
+        0.945045795170691,
+        0.9300582847626977,
+        0.6985845129059118,
+        0.07243963363863437,
+        -0.14571190674437973
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.5066667,
+        0.78,
+        0.2133333,
+        -0.6533333,
+        -0.9466667,
+        -0.93,
+        -0.6933333,
+        -0.07,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 367.68,
+      "elapsed_to_first_post_sample_s": 674.773,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 0.15527950310559005,
+          "post": -0.3,
+          "post_minus_pre": -0.45527950310559007
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -0.8176100628930818,
+          "post": -0.19254658385093168,
+          "post_minus_pre": 0.6250634790421501
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.07,
+          "post": -0.04,
+          "post_minus_pre": 0.030000000000000006
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.855,
+          "post": -0.75,
+          "post_minus_pre": 0.10499999999999998
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_03_27_12.dat",
+      "platform": 3,
+      "sha256": "4d0242641a029526ffed30b097fa98ceab40ec4f20be82845d9dc98cd0e1f6f5",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 11,
+      "author_full_minute_pi": [
+        -0.6,
+        -0.5587010824313072,
+        -0.9417152373022482,
+        -0.205661948376353,
+        -0.44379683597002495,
+        -0.8368026644462947,
+        -0.26561199000832636,
+        -0.9600333055786844,
+        -0.8417985012489592,
+        0.37385512073272276
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.5616667,
+        0.9416667,
+        0.205,
+        0.4433333,
+        0.8416666,
+        0.265,
+        0.96,
+        0.8416666,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 110.31,
+      "elapsed_to_first_post_sample_s": 674.773,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -0.8867924528301887,
+          "post": 0.7763975155279503,
+          "post_minus_pre": 1.663189968358139
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -0.78,
+          "post_minus_pre": 0.21999999999999997
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.91,
+          "post": 1.0,
+          "post_minus_pre": 1.9100000000000001
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_06_20.dat",
+      "platform": 1,
+      "sha256": "3c31c51747539895996f0a6eecf75b7ce0faa8c35e4cbf442bf858b729dfed62",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": false,
+      "pre_and_training_only_qc_included": false,
+      "first_training_switches": 1,
+      "author_full_minute_pi": [
+        1.0,
+        0.9017485428809326,
+        -0.15070774354704408,
+        -0.6219816819317235,
+        -0.5886761032472939,
+        -0.9433805162364696,
+        0.440466278101582,
+        -0.6819317235636969,
+        1.0,
+        0.05245628642797673
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.9,
+        0.1483333,
+        0.625,
+        0.5866666,
+        0.9433333,
+        -0.4416667,
+        0.6783333,
+        -1.0,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 275.919,
+      "elapsed_to_first_post_sample_s": 674.657,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 159,
+          "pre": 1.0,
+          "post": 1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 1.0,
+          "post_minus_pre": 0.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 1.0,
+          "post_minus_pre": 0.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_06_20.dat",
+      "platform": 2,
+      "sha256": "3c31c51747539895996f0a6eecf75b7ce0faa8c35e4cbf442bf858b729dfed62",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 22,
+      "author_full_minute_pi": [
+        -0.5216666666666667,
+        0.03413821815154039,
+        0.7801831806827644,
+        -0.11740216486261446,
+        0.2373022481265612,
+        0.04579517069109085,
+        0.6219816819317237,
+        0.09408825978351376,
+        0.4604496253122399,
+        -0.029142381348875923
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.03166667,
+        -0.77,
+        0.1183333,
+        -0.235,
+        -0.04,
+        -0.6233333,
+        -0.08833333,
+        -0.4583333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 380.64,
+      "elapsed_to_first_post_sample_s": 674.657,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 159,
+          "pre": -0.69375,
+          "post": 0.8490566037735849,
+          "post_minus_pre": 1.542806603773585
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -0.7358490566037735,
+          "post": 0.7,
+          "post_minus_pre": 1.4358490566037734
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.755,
+          "post": 0.88,
+          "post_minus_pre": 1.635
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.79,
+          "post": 0.175,
+          "post_minus_pre": 0.9650000000000001
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_06_20.dat",
+      "platform": 3,
+      "sha256": "3c31c51747539895996f0a6eecf75b7ce0faa8c35e4cbf442bf858b729dfed62",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 13,
+      "author_full_minute_pi": [
+        0.2716666666666667,
+        -0.9317235636969192,
+        -0.035803497085761915,
+        0.6602830974188176,
+        0.2522897585345545,
+        0.4554537885095753,
+        0.09908409658617812,
+        0.030807660283097338,
+        0.1440466278101582,
+        -0.4704412989175687
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.9283333,
+        0.03833333,
+        -0.6633334,
+        -0.2516667,
+        -0.4533333,
+        -0.1033333,
+        -0.03333334,
+        -0.1466667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 325.156,
+      "elapsed_to_first_post_sample_s": 674.657,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 159,
+          "pre": -0.8375,
+          "post": -0.2138364779874214,
+          "post_minus_pre": 0.6236635220125786
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -0.949685534591195,
+          "post": -0.6125,
+          "post_minus_pre": 0.33718553459119494
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.33,
+          "post": -0.375,
+          "post_minus_pre": -0.044999999999999984
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.96,
+          "post": -0.68,
+          "post_minus_pre": 0.2799999999999999
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_13_21.dat",
+      "platform": 1,
+      "sha256": "cc3cea10a4e40fb4601d381787c0613a03ad5e61e4acf8dbf96951fff9ab4d52",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 15,
+      "author_full_minute_pi": [
+        -0.1466666666666666,
+        0.15736885928392996,
+        0.34221482098251466,
+        -0.17069109075770195,
+        -0.04746044962531226,
+        -0.34887593671940054,
+        0.35220649458784337,
+        0.16069941715237301,
+        0.2672772689425478,
+        0.8917568692756037
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.155,
+        -0.3466667,
+        0.1733333,
+        0.04666667,
+        0.3433333,
+        -0.3516667,
+        -0.16,
+        -0.2666667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 326.417,
+      "elapsed_to_first_post_sample_s": 674.366,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -0.9254658385093167,
+          "post": 1.0,
+          "post_minus_pre": 1.9254658385093166
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -0.2893081761006289,
+          "post": 1.0,
+          "post_minus_pre": 1.2893081761006289
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": 1.0,
+          "post_minus_pre": 2.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.375,
+          "post": 0.46,
+          "post_minus_pre": 0.835
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_13_21.dat",
+      "platform": 2,
+      "sha256": "cc3cea10a4e40fb4601d381787c0613a03ad5e61e4acf8dbf96951fff9ab4d52",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 30,
+      "author_full_minute_pi": [
+        0.5866666666666667,
+        -0.38051623646960864,
+        -0.8517901748542881,
+        0.35054121565362206,
+        0.2989175686927561,
+        -0.04912572855953368,
+        0.42048293089092414,
+        -0.14238134887593668,
+        -0.9900083263946711,
+        -0.5570358034970857
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.38,
+        0.85,
+        -0.35,
+        -0.295,
+        0.04666667,
+        -0.4133333,
+        0.145,
+        0.99,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 249.299,
+      "elapsed_to_first_post_sample_s": 674.366,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 0.7204968944099379,
+          "post": -0.4125,
+          "post_minus_pre": -1.132996894409938
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -0.32075471698113206,
+          "post": -0.9503105590062112,
+          "post_minus_pre": -0.6295558420250791
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.68,
+          "post": -0.49,
+          "post_minus_pre": -1.17
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.09,
+          "post": -0.97,
+          "post_minus_pre": -0.88
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_13_21.dat",
+      "platform": 3,
+      "sha256": "cc3cea10a4e40fb4601d381787c0613a03ad5e61e4acf8dbf96951fff9ab4d52",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 15,
+      "author_full_minute_pi": [
+        0.6733333333333333,
+        -0.5886761032472939,
+        -0.6935886761032473,
+        -0.6086594504579517,
+        -0.4088259783513739,
+        0.24229808492922555,
+        -0.29558701082431305,
+        0.8284762697751873,
+        0.3022481265611989,
+        0.2056619483763531
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.5916666,
+        0.6933333,
+        0.6083333,
+        0.4083333,
+        -0.245,
+        0.2966667,
+        -0.8316666,
+        -0.3116667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 253.924,
+      "elapsed_to_first_post_sample_s": 674.366,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 0.6894409937888198,
+          "post": -0.775,
+          "post_minus_pre": -1.4644409937888199
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": 0.8742138364779874,
+          "post": -1.0,
+          "post_minus_pre": -1.8742138364779874
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.53,
+          "post": -0.82,
+          "post_minus_pre": -1.35
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.9,
+          "post": -0.755,
+          "post_minus_pre": -1.655
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_13_22.dat",
+      "platform": 1,
+      "sha256": "6e57fa80546117350b413ac4ebca1d2dbcef8800b225368098abd3ad9f3264eb",
+      "side": "left",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 7,
+      "author_full_minute_pi": [
+        -0.15666666666666662,
+        -0.9317235636969192,
+        0.11906744379683598,
+        -0.8501248959200666,
+        -0.29392173189009163,
+        0.04912572855953368,
+        -0.3621981681931724,
+        -0.5420482930890924,
+        -0.958368026644463,
+        0.33388842631140725
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.93,
+        -0.1183333,
+        0.8533334,
+        0.2916667,
+        -0.04833333,
+        0.36,
+        0.545,
+        0.9583333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 158.377,
+      "elapsed_to_first_post_sample_s": 675.009,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": -1.0,
+          "post_minus_pre": -2.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -0.44654088050314467,
+          "post": -1.0,
+          "post_minus_pre": -0.5534591194968553
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.47,
+          "post": -1.0,
+          "post_minus_pre": -1.47
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.15,
+          "post": -0.97,
+          "post_minus_pre": -0.82
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_13_22.dat",
+      "platform": 2,
+      "sha256": "6e57fa80546117350b413ac4ebca1d2dbcef8800b225368098abd3ad9f3264eb",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 91,
+      "author_full_minute_pi": [
+        -0.033333333333333326,
+        -0.253955037468776,
+        0.2056619483763531,
+        0.5836802664446294,
+        0.6552872606161533,
+        -0.3705245628642798,
+        0.8051623646960866,
+        -0.10574521232306411,
+        0.6552872606161533,
+        -0.035803497085761915
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.2466667,
+        -0.2133333,
+        -0.5816666,
+        -0.6633334,
+        0.3683333,
+        -0.805,
+        0.1016667,
+        -0.6566667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 381.226,
+      "elapsed_to_first_post_sample_s": 675.009,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 160,
+          "pre": -0.8,
+          "post": 1.0,
+          "post_minus_pre": 1.8
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -0.5723270440251572,
+          "post": 0.95,
+          "post_minus_pre": 1.522327044025157
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.19,
+          "post": 0.96,
+          "post_minus_pre": 1.15
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.66,
+          "post": 0.93,
+          "post_minus_pre": 1.59
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_13_22.dat",
+      "platform": 3,
+      "sha256": "6e57fa80546117350b413ac4ebca1d2dbcef8800b225368098abd3ad9f3264eb",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 33,
+      "author_full_minute_pi": [
+        -0.42166666666666663,
+        0.31223980016652786,
+        -0.9467110741049126,
+        -0.761865112406328,
+        -0.19400499583680264,
+        -1.0,
+        -0.5054121565362197,
+        0.5487094088259783,
+        -0.9866777685262281,
+        -0.7119067443796836
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.3083333,
+        0.95,
+        0.7616667,
+        0.1933333,
+        1.0,
+        0.505,
+        -0.5433334,
+        0.9883333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 167.114,
+      "elapsed_to_first_post_sample_s": 675.009,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -0.32075471698113206,
+          "post": -1.0,
+          "post_minus_pre": -0.679245283018868
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -1.0,
+          "post_minus_pre": 0.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.46,
+          "post": -1.0,
+          "post_minus_pre": -0.54
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_14_23.dat",
+      "platform": 1,
+      "sha256": "1b1161681faf4e868c2d13da19b0f63968935319d3b1accfc618455b17498b75",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 21,
+      "author_full_minute_pi": [
+        -0.31333333333333335,
+        -0.8567860116569526,
+        -0.5770191507077436,
+        0.15403830141548713,
+        -0.01915070774354699,
+        0.12239800166527903,
+        0.1273938384679434,
+        0.13738551207327232,
+        -0.17235636969192336,
+        0.7868442964196503
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.8583333,
+        0.5766667,
+        -0.1566667,
+        0.02166667,
+        -0.1266667,
+        -0.1266667,
+        -0.1416667,
+        0.1733333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 259.122,
+      "elapsed_to_first_post_sample_s": 674.058,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -0.031055900621118012,
+          "post": 0.65,
+          "post_minus_pre": 0.681055900621118
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 0.5849056603773585,
+          "post": 0.675,
+          "post_minus_pre": 0.09009433962264157
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.6,
+          "post": 0.46,
+          "post_minus_pre": 1.06
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.64,
+          "post": 0.99,
+          "post_minus_pre": 0.35
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_14_23.dat",
+      "platform": 2,
+      "sha256": "1b1161681faf4e868c2d13da19b0f63968935319d3b1accfc618455b17498b75",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 17,
+      "author_full_minute_pi": [
+        0.605,
+        -0.8368026644462947,
+        -0.47377185678601164,
+        -0.768526228143214,
+        -0.5870108243130725,
+        -0.5120732722731057,
+        0.3372189841798501,
+        -0.22564529558701085,
+        -0.6019983347210658,
+        -0.15403830141548713
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.84,
+        0.4766667,
+        0.7716666,
+        0.5866666,
+        0.5133333,
+        -0.34,
+        0.2283333,
+        0.605,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 161.912,
+      "elapsed_to_first_post_sample_s": 674.058,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 0.7763975155279503,
+          "post": -0.2125,
+          "post_minus_pre": -0.9888975155279504
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 1.0,
+          "post": 0.8,
+          "post_minus_pre": -0.19999999999999996
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.78,
+          "post": 0.03,
+          "post_minus_pre": -0.75
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": 0.83,
+          "post_minus_pre": -0.17000000000000004
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_14_23.dat",
+      "platform": 3,
+      "sha256": "1b1161681faf4e868c2d13da19b0f63968935319d3b1accfc618455b17498b75",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 20,
+      "author_full_minute_pi": [
+        -0.8683333333333334,
+        0.08076602830974178,
+        0.20899250624479593,
+        -0.4088259783513739,
+        -0.5886761032472939,
+        -0.04746044962531226,
+        0.1973355537052457,
+        -0.16902581182348042,
+        0.08909242298084918,
+        -0.8701082431307244
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.07833333,
+        -0.21,
+        0.4116667,
+        0.5883333,
+        0.045,
+        -0.1966667,
+        0.1716667,
+        -0.09,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 275.376,
+      "elapsed_to_first_post_sample_s": 674.058,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -0.4125,
+          "post_minus_pre": 0.5875
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -0.006289308176100629,
+          "post": -0.725,
+          "post_minus_pre": -0.7187106918238994
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -0.32,
+          "post_minus_pre": 0.6799999999999999
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.21,
+          "post": -0.99,
+          "post_minus_pre": -0.78
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_19_24.dat",
+      "platform": 1,
+      "sha256": "1c2a560d36afb994bb6ee1378f036cc46ed961fffc1313aac4fbd6d1216b9f50",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 40,
+      "author_full_minute_pi": [
+        0.14666666666666672,
+        -0.6186511240632806,
+        -0.8184845961698585,
+        0.20732722731057462,
+        0.0507910074937552,
+        0.14238134887593668,
+        0.2373022481265612,
+        -0.029142381348875923,
+        -0.2206494587843464,
+        -0.029142381348875923
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.6166667,
+        0.8216667,
+        -0.2133333,
+        -0.04833333,
+        -0.145,
+        -0.2383333,
+        0.03,
+        0.2166667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 260.541,
+      "elapsed_to_first_post_sample_s": 675.024,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 159,
+          "pre": 1.0,
+          "post": -0.9622641509433962,
+          "post_minus_pre": -1.9622641509433962
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -0.3522012578616352,
+          "post": 0.3167701863354037,
+          "post_minus_pre": 0.6689714441970389
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.88,
+          "post": -0.97,
+          "post_minus_pre": -1.85
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.075,
+          "post": 0.82,
+          "post_minus_pre": 0.8949999999999999
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_19_24.dat",
+      "platform": 2,
+      "sha256": "1c2a560d36afb994bb6ee1378f036cc46ed961fffc1313aac4fbd6d1216b9f50",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 35,
+      "author_full_minute_pi": [
+        0.5583333333333333,
+        0.10907577019150705,
+        0.3705245628642797,
+        0.5120732722731058,
+        0.35054121565362206,
+        -0.0974188176519567,
+        -0.3838467943380516,
+        0.681931723563697,
+        -0.15570358034970855,
+        0.7868442964196503
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.1083333,
+        -0.3733333,
+        -0.5116667,
+        -0.35,
+        0.09,
+        0.3783333,
+        -0.6816667,
+        0.15,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 352.164,
+      "elapsed_to_first_post_sample_s": 675.024,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 159,
+          "pre": 0.9937888198757764,
+          "post": 1.0,
+          "post_minus_pre": 0.006211180124223614
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": 0.7861635220125787,
+          "post": 0.9875776397515528,
+          "post_minus_pre": 0.2014141177389741
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.725,
+          "post": 0.99,
+          "post_minus_pre": 0.265
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.83,
+          "post": 0.34,
+          "post_minus_pre": -0.48999999999999994
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_19_24.dat",
+      "platform": 3,
+      "sha256": "1c2a560d36afb994bb6ee1378f036cc46ed961fffc1313aac4fbd6d1216b9f50",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 51,
+      "author_full_minute_pi": [
+        0.40833333333333344,
+        -0.33388842631140714,
+        -0.4154870940882598,
+        0.9933388842631141,
+        0.5970024979184014,
+        -0.10907577019150705,
+        -0.5253955037468776,
+        -0.6169858451290591,
+        -0.1906744379683597,
+        -0.761865112406328
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.3383333,
+        0.4133333,
+        -0.9933333,
+        -0.595,
+        0.1116667,
+        0.5283333,
+        0.62,
+        0.1933333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 277.318,
+      "elapsed_to_first_post_sample_s": 675.024,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 159,
+          "pre": 1.0,
+          "post": -1.0,
+          "post_minus_pre": -2.0
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": 1.0,
+          "post": -1.0,
+          "post_minus_pre": -2.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": -1.0,
+          "post_minus_pre": -2.0
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": -1.0,
+          "post_minus_pre": -2.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_24_25.dat",
+      "platform": 1,
+      "sha256": "43627ced7b32c4260d3a269dbe2fff24e434094fd908031f18b5e915f5db31b4",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 13,
+      "author_full_minute_pi": [
+        0.33666666666666667,
+        0.06910907577019154,
+        0.17901748542880935,
+        -0.24895920066611155,
+        -0.5570358034970857,
+        -0.01915070774354699,
+        0.23896752706078273,
+        -0.23896752706078273,
+        0.3139050791007494,
+        -0.9833472106577852
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.06666667,
+        -0.18,
+        0.2483333,
+        0.555,
+        0.02,
+        -0.2383333,
+        0.2383333,
+        -0.315,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 289.937,
+      "elapsed_to_first_post_sample_s": 674.931,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 161,
+          "pre": 0.9125,
+          "post": -1.0,
+          "post_minus_pre": -1.9125
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": 0.949685534591195,
+          "post": -1.0,
+          "post_minus_pre": -1.949685534591195
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.93,
+          "post": -1.0,
+          "post_minus_pre": -1.9300000000000002
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.96,
+          "post": -1.0,
+          "post_minus_pre": -1.96
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_24_25.dat",
+      "platform": 2,
+      "sha256": "43627ced7b32c4260d3a269dbe2fff24e434094fd908031f18b5e915f5db31b4",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 33,
+      "author_full_minute_pi": [
+        -0.1433333333333333,
+        -0.6486261448792673,
+        -0.7252289758534555,
+        -0.9417152373022482,
+        -0.5087427144046628,
+        -0.9700249791840133,
+        0.2139883430474605,
+        1.0,
+        -0.07077435470441296,
+        0.6203164029975021
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.6416667,
+        0.7216667,
+        0.9416667,
+        0.505,
+        0.9683333,
+        -0.2166667,
+        -1.0,
+        0.06833334,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 200.506,
+      "elapsed_to_first_post_sample_s": 674.931,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 161,
+          "pre": -0.59375,
+          "post": 0.15527950310559005,
+          "post_minus_pre": 0.74902950310559
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -0.6540880503144654,
+          "post": 0.9875,
+          "post_minus_pre": 1.6415880503144655
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.875,
+          "post": 0.32,
+          "post_minus_pre": 1.195
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.455,
+          "post": 0.99,
+          "post_minus_pre": 1.445
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_24_25.dat",
+      "platform": 3,
+      "sha256": "43627ced7b32c4260d3a269dbe2fff24e434094fd908031f18b5e915f5db31b4",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 21,
+      "author_full_minute_pi": [
+        -0.9083333333333333,
+        0.4637801831806827,
+        0.35054121565362206,
+        -0.5437135720233139,
+        0.253955037468776,
+        -0.8334721065778518,
+        -0.11740216486261446,
+        -0.0974188176519567,
+        -0.8584512905911741,
+        -0.06577851790174849
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.465,
+        -0.3483333,
+        0.5466667,
+        -0.255,
+        0.8333333,
+        0.1166667,
+        0.09833334,
+        0.8583333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 248.122,
+      "elapsed_to_first_post_sample_s": 674.931,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 161,
+          "pre": -1.0,
+          "post": -0.6273291925465838,
+          "post_minus_pre": 0.3726708074534162
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": -0.675,
+          "post_minus_pre": 0.32499999999999996
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -0.46,
+          "post_minus_pre": 0.54
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": -0.54,
+          "post_minus_pre": 0.45999999999999996
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_27_26.dat",
+      "platform": 1,
+      "sha256": "3445ba3a79618ef03fd04b2ed5107faed2d29035bebf4dffc4f041580d416442",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 26,
+      "author_full_minute_pi": [
+        0.4183333333333332,
+        0.6719400499583681,
+        0.18900915903413829,
+        0.45378850957535377,
+        0.029142381348876034,
+        0.6702747710241466,
+        0.005828476269775118,
+        0.8917568692756037,
+        0.5403830141548709,
+        0.5270607826810991
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.6716667,
+        -0.1883333,
+        -0.4533333,
+        -0.03166667,
+        -0.6733333,
+        -0.005,
+        -0.8916667,
+        -0.54,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 429.429,
+      "elapsed_to_first_post_sample_s": 674.988,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 160,
+          "pre": -0.7875,
+          "post": 0.26875,
+          "post_minus_pre": 1.05625
+        },
+        "10_to_20_s": {
+          "pre_n": 160,
+          "post_n": 161,
+          "pre": -0.4625,
+          "post": -0.08074534161490683,
+          "post_minus_pre": 0.3817546583850932
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.03,
+          "post": 0.415,
+          "post_minus_pre": 0.44499999999999995
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.57,
+          "post": -0.045,
+          "post_minus_pre": 0.5249999999999999
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_27_26.dat",
+      "platform": 2,
+      "sha256": "3445ba3a79618ef03fd04b2ed5107faed2d29035bebf4dffc4f041580d416442",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 41,
+      "author_full_minute_pi": [
+        0.21999999999999997,
+        -0.6819317235636969,
+        -0.11407160699417151,
+        -0.017485428809325576,
+        0.14071606994171515,
+        -0.14238134887593668,
+        -0.07410491257285601,
+        0.1523730224812656,
+        0.7152373022481266,
+        0.5104079933388843
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.685,
+        0.1133333,
+        0.015,
+        -0.1383333,
+        0.14,
+        0.075,
+        -0.1516667,
+        -0.715,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 299.207,
+      "elapsed_to_first_post_sample_s": 674.988,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 160,
+          "pre": -0.5625,
+          "post": -0.9375,
+          "post_minus_pre": -0.375
+        },
+        "10_to_20_s": {
+          "pre_n": 160,
+          "post_n": 161,
+          "pre": 0.0375,
+          "post": -0.2422360248447205,
+          "post_minus_pre": -0.2797360248447205
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.07,
+          "post": -0.95,
+          "post_minus_pre": -0.8799999999999999
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.17,
+          "post": 0.4,
+          "post_minus_pre": 0.5700000000000001
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_27_26.dat",
+      "platform": 3,
+      "sha256": "3445ba3a79618ef03fd04b2ed5107faed2d29035bebf4dffc4f041580d416442",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 56,
+      "author_full_minute_pi": [
+        -0.4683333333333334,
+        -0.20899250624479604,
+        -0.37552039966694417,
+        -0.19733555370524558,
+        -0.4321398834304746,
+        0.4254787676935887,
+        -0.15570358034970855,
+        -0.4637801831806828,
+        0.2672772689425478,
+        0.7485428809325563
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.2083333,
+        0.375,
+        0.1983333,
+        0.4316667,
+        -0.425,
+        0.1583333,
+        0.4616667,
+        -0.2666667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 257.168,
+      "elapsed_to_first_post_sample_s": 674.988,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 160,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": 1.0,
+          "post_minus_pre": 2.0
+        },
+        "10_to_20_s": {
+          "pre_n": 160,
+          "post_n": 161,
+          "pre": -1.0,
+          "post": 1.0,
+          "post_minus_pre": 2.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.92,
+          "post": 1.0,
+          "post_minus_pre": 1.92
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": 1.0,
+          "post_minus_pre": 2.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_27_27.dat",
+      "platform": 1,
+      "sha256": "7e580546134d3f46bd09b504d8a1b95b7e2bfb78d3ecdb745fce5e2366c58cab",
+      "side": "right",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 31,
+      "author_full_minute_pi": [
+        0.405,
+        -0.42048293089092426,
+        0.09075770191507071,
+        0.29725228975853457,
+        -0.20233139050791005,
+        -0.014154870940882636,
+        -0.6586178184845961,
+        -0.13905079100749373,
+        0.7452123230641132,
+        0.21898417985012486
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.4166667,
+        -0.09333333,
+        -0.2983333,
+        0.205,
+        0.01333333,
+        0.6583334,
+        0.1366667,
+        -0.745,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 288.909,
+      "elapsed_to_first_post_sample_s": 675.419,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -1.0,
+          "post": 1.0,
+          "post_minus_pre": 2.0
+        },
+        "10_to_20_s": {
+          "pre_n": 158,
+          "post_n": 161,
+          "pre": -1.0,
+          "post": 1.0,
+          "post_minus_pre": 2.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.57,
+          "post": 1.0,
+          "post_minus_pre": 1.5699999999999998
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -1.0,
+          "post": 1.0,
+          "post_minus_pre": 2.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_27_27.dat",
+      "platform": 2,
+      "sha256": "7e580546134d3f46bd09b504d8a1b95b7e2bfb78d3ecdb745fce5e2366c58cab",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 46,
+      "author_full_minute_pi": [
+        -0.81,
+        -0.8617818484596169,
+        -0.9650291423813488,
+        -0.7285595337218984,
+        -0.9367194004995837,
+        -0.8701082431307244,
+        -0.6203164029975021,
+        -0.9783513738551207,
+        -0.86511240632806,
+        -0.3771856786011657
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.865,
+        0.965,
+        0.7333333,
+        0.94,
+        0.87,
+        0.6266667,
+        0.9783334,
+        0.865,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 43.969,
+      "elapsed_to_first_post_sample_s": 675.419,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -0.42857142857142855,
+          "post": -1.0,
+          "post_minus_pre": -0.5714285714285714
+        },
+        "10_to_20_s": {
+          "pre_n": 158,
+          "post_n": 161,
+          "pre": -0.759493670886076,
+          "post": -1.0,
+          "post_minus_pre": -0.240506329113924
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.64,
+          "post": -1.0,
+          "post_minus_pre": -0.36
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.71,
+          "post": -1.0,
+          "post_minus_pre": -0.29000000000000004
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_27_27.dat",
+      "platform": 3,
+      "sha256": "7e580546134d3f46bd09b504d8a1b95b7e2bfb78d3ecdb745fce5e2366c58cab",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 31,
+      "author_full_minute_pi": [
+        0.0016666666666667052,
+        -0.6419650291423813,
+        0.09741881765195681,
+        0.05911740216486261,
+        -0.3172356369691923,
+        -0.6386344712739385,
+        -0.7218984179850125,
+        -0.6586178184845961,
+        0.15403830141548713,
+        -0.005828476269775229
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.6416667,
+        -0.095,
+        -0.06,
+        0.3216667,
+        0.6383333,
+        0.7216667,
+        0.6566667,
+        -0.1516667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 200.041,
+      "elapsed_to_first_post_sample_s": 675.419,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 0.2857142857142857,
+          "post": 0.03125,
+          "post_minus_pre": -0.2544642857142857
+        },
+        "10_to_20_s": {
+          "pre_n": 158,
+          "post_n": 161,
+          "pre": -0.14556962025316456,
+          "post": -0.18633540372670807,
+          "post_minus_pre": -0.04076578347354351
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.535,
+          "post": 0.225,
+          "post_minus_pre": -0.31000000000000005
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.035,
+          "post": -0.735,
+          "post_minus_pre": -0.7
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_28_28.dat",
+      "platform": 1,
+      "sha256": "004b3ae6a68c8dac7a3f346930acd60c9d352bd28d2dd398108e1b73ec115062",
+      "side": "left",
+      "training_mode_label": "M",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 79,
+      "author_full_minute_pi": [
+        -0.28833333333333333,
+        -0.20399666944213157,
+        0.28059950041631976,
+        -0.039134054954204855,
+        -0.8234804329725229,
+        -0.9267277268942548,
+        -0.18068276436303077,
+        -0.25728559533721895,
+        0.5587010824313072,
+        -0.958368026644463
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.2183333,
+        -0.2833333,
+        0.045,
+        0.8283333,
+        0.9266667,
+        0.1816667,
+        0.255,
+        -0.5566667,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 240.385,
+      "elapsed_to_first_post_sample_s": 674.748,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": 0.30434782608695654,
+          "post": -1.0,
+          "post_minus_pre": -1.3043478260869565
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": 1.0,
+          "post": -1.0,
+          "post_minus_pre": -2.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.35,
+          "post": -1.0,
+          "post_minus_pre": -0.65
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 1.0,
+          "post": -1.0,
+          "post_minus_pre": -2.0
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_28_28.dat",
+      "platform": 2,
+      "sha256": "004b3ae6a68c8dac7a3f346930acd60c9d352bd28d2dd398108e1b73ec115062",
+      "side": "right",
+      "training_mode_label": "M_S",
+      "author_qc_included": true,
+      "pre_and_training_only_qc_included": true,
+      "first_training_switches": 27,
+      "author_full_minute_pi": [
+        0.5916666666666666,
+        0.34221482098251466,
+        0.7485428809325563,
+        0.5803497085761866,
+        0.6736053288925896,
+        0.5720233139050792,
+        0.31223980016652786,
+        0.44379683597002506,
+        0.4637801831806827,
+        0.6869275603663614
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        -0.345,
+        -0.7516667,
+        -0.58,
+        -0.6733333,
+        -0.5716667,
+        -0.3116667,
+        -0.4433333,
+        -0.465,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 454.608,
+      "elapsed_to_first_post_sample_s": 674.748,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -0.043478260869565216,
+          "post": 1.0,
+          "post_minus_pre": 1.0434782608695652
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": 1.0,
+          "post": 1.0,
+          "post_minus_pre": 0.0
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.27,
+          "post": 1.0,
+          "post_minus_pre": 1.27
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": 0.63,
+          "post": 1.0,
+          "post_minus_pre": 0.37
+        }
+      }
+    },
+    {
+      "file": "TH_C_D_04_28_28.dat",
+      "platform": 3,
+      "sha256": "004b3ae6a68c8dac7a3f346930acd60c9d352bd28d2dd398108e1b73ec115062",
+      "side": "left",
+      "training_mode_label": "M_S",
+      "author_qc_included": false,
+      "pre_and_training_only_qc_included": false,
+      "first_training_switches": 52,
+      "author_full_minute_pi": [
+        -0.4016666666666666,
+        -0.9567027477102414,
+        -0.9616985845129059,
+        -0.9500416319733556,
+        -0.9716902581182348,
+        -0.9666944213155704,
+        -0.9333888426311407,
+        -0.9450457951706911,
+        -0.9616985845129059,
+        -0.9950041631973355
+      ],
+      "controller_logged_full_minute_pi": [
+        1.0,
+        0.9566666,
+        0.9616666,
+        0.95,
+        0.9716667,
+        0.9683333,
+        0.935,
+        0.945,
+        0.9633333,
+        1.0
+      ],
+      "reconstructed_stimulated_side_during_training_s": 13.123,
+      "elapsed_to_first_post_sample_s": 674.748,
+      "measured_clock": {
+        "0_to_10_s": {
+          "pre_n": 161,
+          "post_n": 160,
+          "pre": -0.11801242236024845,
+          "post": -0.98125,
+          "post_minus_pre": -0.8632375776397515
+        },
+        "10_to_20_s": {
+          "pre_n": 159,
+          "post_n": 161,
+          "pre": -0.5094339622641509,
+          "post": -0.9875776397515528,
+          "post_minus_pre": -0.47814367748740183
+        }
+      },
+      "nominal_20hz": {
+        "0_to_10_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.13,
+          "post": -0.985,
+          "post_minus_pre": -0.855
+        },
+        "10_to_20_s": {
+          "pre_n": 200,
+          "post_n": 200,
+          "pre": -0.425,
+          "post": -0.99,
+          "post_minus_pre": -0.565
+        }
+      }
+    }
+  ]
+}

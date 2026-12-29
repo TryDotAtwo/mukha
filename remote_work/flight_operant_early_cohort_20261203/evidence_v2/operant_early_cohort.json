@@ -1,0 +1,3621 @@
+{
+  "schema": "mukha.berlin-wt-operant-early-cohort.v1",
+  "worker_sha256": "631d4f4994c2ef3580c98a91290e07b10e2c10c9cfe39058cecc95ab22007888",
+  "protocol": {
+    "window_ms_from_first_period_sample": [
+      10000,
+      40000
+    ],
+    "reference_period": 6,
+    "probe_period": 12,
+    "both_outcome_flags": 0,
+    "long_gap_threshold_ms_exclusive": 100,
+    "bootstrap_seed": 20261203,
+    "bootstrap_draws": 20000,
+    "nominal_sample_rate_hz": 60
+  },
+  "cohort_yaml": {
+    "url": "https://epub.uni-regensburg.de/54804/1/torquetest_twogroups.yml",
+    "expected_sha256": "27e25c27269fd4ec993cb18fc025c80a43ff646936ccddef903ddad91abf8d8b",
+    "actual_sha256": "27e25c27269fd4ec993cb18fc025c80a43ff646936ccddef903ddad91abf8d8b"
+  },
+  "expected_by_side": {
+    "left": 22,
+    "right": 21
+  },
+  "author_omissions": [
+    {
+      "filename": "wtb-18.xml",
+      "side": "left",
+      "comment": "large OM asymmetry before"
+    },
+    {
+      "filename": "wtb-25.xml",
+      "side": "left",
+      "comment": "strong pos. preference, hardly any heat, very asymmetric OM before"
+    },
+    {
+      "filename": "wtb-27.xml",
+      "side": "left",
+      "comment": "18-07: hot day, no learning, #large OM before asymmetry"
+    },
+    {
+      "filename": "wtb-31.xml",
+      "side": "left",
+      "comment": "extreme positive preference"
+    },
+    {
+      "filename": "wtb-33.xml",
+      "side": "left",
+      "comment": "many pauses #19-07: hot day, no learning"
+    },
+    {
+      "filename": "wtb-43.xml",
+      "side": "left",
+      "comment": "totally abnormal OM before, weird avoidance"
+    },
+    {
+      "filename": "wtb-47.xml",
+      "side": "left",
+      "comment": "totally weird OM behavior, pause during OM before, high OM asyymetry before"
+    },
+    {
+      "filename": "wtb-59.xml",
+      "side": "left",
+      "comment": "extreme positive preference"
+    },
+    {
+      "filename": "wtb-2.xml",
+      "side": "right",
+      "comment": "pauses during OM, large asymmetry during OM before"
+    },
+    {
+      "filename": "wtb-13.xml",
+      "side": "right",
+      "comment": "very strong positive preference, hardly any heat"
+    },
+    {
+      "filename": "wtb-17.xml",
+      "side": "right",
+      "comment": "high OM asymmetry before training"
+    },
+    {
+      "filename": "wtb-19.xml",
+      "side": "right",
+      "comment": "many pauses, also during OM after"
+    },
+    {
+      "filename": "wtb-20.xml",
+      "side": "right",
+      "comment": "no flight in OM after"
+    },
+    {
+      "filename": "wtb-24.xml",
+      "side": "right",
+      "comment": "OM not adjusted to symmetry"
+    },
+    {
+      "filename": "wtb-42.xml",
+      "side": "right",
+      "comment": "large OM asymmetry before"
+    },
+    {
+      "filename": "wtb-50.xml",
+      "side": "right",
+      "comment": "pause during OM before, many pauses during OM after, rather strong preference"
+    },
+    {
+      "filename": "wtb-56.xml",
+      "side": "right",
+      "comment": "too long pause in test"
+    },
+    {
+      "filename": "wtb-60.xml",
+      "side": "right",
+      "comment": "long pause in middle test? Pauses during last periods, no flight during OM after"
+    }
+  ],
+  "records": [
+    {
+      "filename": "wtb-1.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-1.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "32400ee545dc45f2e474b39bdbecadb2053668682d852879368cf5f352ed29f8",
+      "byte_count": 1515856,
+      "fly": "wtb-01",
+      "experiment_datetime": "2023-05-23T08:54:13",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 6955,
+          "punished_ms": 23045,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119980,
+          "next_period_start_ms": 239977,
+          "missing_bracketing_ms": 0,
+          "pi": -0.5363333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.5363333333333333,
+            -0.5363333333333333
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 24220,
+          "punished_ms": 5780,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239977,
+          "next_period_start_ms": 359973,
+          "missing_bracketing_ms": 0,
+          "pi": 0.6146666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.6146666666666667,
+            0.6146666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 28815,
+          "punished_ms": 1185,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959979,
+          "next_period_start_ms": 1079973,
+          "missing_bracketing_ms": 0,
+          "pi": 0.921,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.921,
+            0.921
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 0.30633333333333335,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.30633333333333335,
+        0.30633333333333335
+      ],
+      "baseline_delta_pi_5_to_6": 1.151
+    },
+    {
+      "filename": "wtb-3.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-3.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "fa2764da02b551818cda322fa3ee25b8a9422de2bc2cec4cd8d226c5a08e79ee",
+      "byte_count": 1561340,
+      "fly": "wtb-03",
+      "experiment_datetime": "2023-05-23T13:10:20",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 0,
+          "punished_ms": 30000,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119984,
+          "next_period_start_ms": 239980,
+          "missing_bracketing_ms": 0,
+          "pi": -1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 27654,
+          "punished_ms": 2346,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239980,
+          "next_period_start_ms": 359978,
+          "missing_bracketing_ms": 0,
+          "pi": 0.8436,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.8436,
+            0.8436
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 22242,
+          "punished_ms": 7758,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959979,
+          "next_period_start_ms": 1079976,
+          "missing_bracketing_ms": 0,
+          "pi": 0.4828,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.4828,
+            0.4828
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": -0.3608,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -0.3608,
+        -0.3608
+      ],
+      "baseline_delta_pi_5_to_6": 1.8436
+    },
+    {
+      "filename": "wtb-6.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-6.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "61b4c84c4dfe56be6534f505d1a2a053cc2a014f4df5744452e98bfd8cced211",
+      "byte_count": 1552749,
+      "fly": "wtb-06",
+      "experiment_datetime": "2023-05-24T09:20:17",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 17814,
+          "punished_ms": 12186,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119967,
+          "next_period_start_ms": 239963,
+          "missing_bracketing_ms": 0,
+          "pi": 0.1876,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.1876,
+            0.1876
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 13308,
+          "punished_ms": 16692,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239963,
+          "next_period_start_ms": 359965,
+          "missing_bracketing_ms": 0,
+          "pi": -0.1128,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.1128,
+            -0.1128
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 16517,
+          "punished_ms": 13483,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959969,
+          "next_period_start_ms": 1079961,
+          "missing_bracketing_ms": 0,
+          "pi": 0.10113333333333334,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.10113333333333334,
+            0.10113333333333334
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 0.21393333333333334,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.21393333333333334,
+        0.21393333333333334
+      ],
+      "baseline_delta_pi_5_to_6": -0.3004
+    },
+    {
+      "filename": "wtb-8.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-8.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "7a046296f474b9d7a18599175eafd7196706aff0b48c29604c6223648e04a0da",
+      "byte_count": 1547608,
+      "fly": "wtb-08",
+      "experiment_datetime": "2023-05-25T09:21:06",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 211,
+          "punished_ms": 29789,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119980,
+          "next_period_start_ms": 239985,
+          "missing_bracketing_ms": 0,
+          "pi": -0.9859333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.9859333333333333,
+            -0.9859333333333333
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239985,
+          "next_period_start_ms": 359980,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 4278,
+          "punished_ms": 25722,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959985,
+          "next_period_start_ms": 1079991,
+          "missing_bracketing_ms": 0,
+          "pi": -0.7148,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.7148,
+            -0.7148
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79744,
+        "time_ms": 1319976,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319960
+      },
+      "delta_pi": -1.7147999999999999,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -1.7147999999999999,
+        -1.7147999999999999
+      ],
+      "baseline_delta_pi_5_to_6": 1.9859333333333333
+    },
+    {
+      "filename": "wtb-9.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-9.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "453163eb0a85a4265a93856ad4f9796e7bb1d5d394854feac8916b6342df0301",
+      "byte_count": 1538149,
+      "fly": "wtb-09",
+      "experiment_datetime": "2023-05-26T10:06:17",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 11840,
+          "punished_ms": 18160,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119971,
+          "next_period_start_ms": 239973,
+          "missing_bracketing_ms": 0,
+          "pi": -0.21066666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.21066666666666667,
+            -0.21066666666666667
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 21106,
+          "punished_ms": 8894,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239973,
+          "next_period_start_ms": 359972,
+          "missing_bracketing_ms": 0,
+          "pi": 0.4070666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.4070666666666667,
+            0.4070666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 28781,
+          "punished_ms": 1219,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959977,
+          "next_period_start_ms": 1079981,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9187333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9187333333333333,
+            0.9187333333333333
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 0.5116666666666666,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.5116666666666666,
+        0.5116666666666666
+      ],
+      "baseline_delta_pi_5_to_6": 0.6177333333333334
+    },
+    {
+      "filename": "wtb-10.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-10.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "7c6eaf0322d334f92253014d273bc5e75451311c5e5058f3936c1b8b87689eb8",
+      "byte_count": 1556326,
+      "fly": "wtb-10",
+      "experiment_datetime": "2023-05-26T10:34:23",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 27446,
+          "punished_ms": 2554,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119979,
+          "next_period_start_ms": 239975,
+          "missing_bracketing_ms": 0,
+          "pi": 0.8297333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.8297333333333333,
+            0.8297333333333333
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 4597,
+          "punished_ms": 25403,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239975,
+          "next_period_start_ms": 359970,
+          "missing_bracketing_ms": 0,
+          "pi": -0.6935333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.6935333333333333,
+            -0.6935333333333333
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 1386,
+          "punished_ms": 28614,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959979,
+          "next_period_start_ms": 1079974,
+          "missing_bracketing_ms": 0,
+          "pi": -0.9076,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.9076,
+            -0.9076
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": -0.21406666666666663,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -0.21406666666666663,
+        -0.21406666666666663
+      ],
+      "baseline_delta_pi_5_to_6": -1.5232666666666668
+    },
+    {
+      "filename": "wtb-12.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-12.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "7c617f535a247263620aca99d5470931ff94245ede6dcc514059654a1348b074",
+      "byte_count": 1560738,
+      "fly": "wtb-12",
+      "experiment_datetime": "2023-05-26T12:43:13",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 20820,
+          "punished_ms": 9180,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119982,
+          "next_period_start_ms": 239979,
+          "missing_bracketing_ms": 0,
+          "pi": 0.388,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.388,
+            0.388
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 14002,
+          "punished_ms": 15998,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 38,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239979,
+          "next_period_start_ms": 359981,
+          "missing_bracketing_ms": 0,
+          "pi": -0.06653333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.06653333333333333,
+            -0.06653333333333333
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 21574,
+          "punished_ms": 8426,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959978,
+          "next_period_start_ms": 1079975,
+          "missing_bracketing_ms": 0,
+          "pi": 0.4382666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.4382666666666667,
+            0.4382666666666667
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319976,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319961
+      },
+      "delta_pi": 0.5048,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.5048,
+        0.5048
+      ],
+      "baseline_delta_pi_5_to_6": -0.45453333333333334
+    },
+    {
+      "filename": "wtb-14.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-14.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "a38d68c1d78ece6fd6bf056a2019fc27f10ae1d926eec43a0af0089214048e7b",
+      "byte_count": 1567009,
+      "fly": "wtb-14",
+      "experiment_datetime": "2023-05-26T13:40:36",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 2109,
+          "punished_ms": 27891,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 38,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119978,
+          "next_period_start_ms": 239976,
+          "missing_bracketing_ms": 0,
+          "pi": -0.8594,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.8594,
+            -0.8594
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 11281,
+          "punished_ms": 18719,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239976,
+          "next_period_start_ms": 359987,
+          "missing_bracketing_ms": 0,
+          "pi": -0.24793333333333334,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.24793333333333334,
+            -0.24793333333333334
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 7257,
+          "punished_ms": 22743,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959977,
+          "next_period_start_ms": 1079978,
+          "missing_bracketing_ms": 0,
+          "pi": -0.5162,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.5162,
+            -0.5162
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": -0.26826666666666665,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -0.26826666666666665,
+        -0.26826666666666665
+      ],
+      "baseline_delta_pi_5_to_6": 0.6114666666666667
+    },
+    {
+      "filename": "wtb-16.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-16.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "05532518b25f024e074631b03dae086e7e9b8e7f82d25344bf4e32eafd68aae4",
+      "byte_count": 1524027,
+      "fly": "wtb-16",
+      "experiment_datetime": "2023-05-31T10:36:47",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 27783,
+          "punished_ms": 2217,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119982,
+          "next_period_start_ms": 239974,
+          "missing_bracketing_ms": 0,
+          "pi": 0.8522,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.8522,
+            0.8522
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 29109,
+          "punished_ms": 891,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239974,
+          "next_period_start_ms": 359973,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9406,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9406,
+            0.9406
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 22489,
+          "punished_ms": 7511,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959975,
+          "next_period_start_ms": 1079973,
+          "missing_bracketing_ms": 0,
+          "pi": 0.4992666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.4992666666666667,
+            0.4992666666666667
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": -0.4413333333333333,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -0.4413333333333333,
+        -0.4413333333333333
+      ],
+      "baseline_delta_pi_5_to_6": 0.08840000000000003
+    },
+    {
+      "filename": "wtb-21.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-21.xml",
+      "side": "left",
+      "author_comment": "adjusted torque down in 1st period",
+      "sha256": "25eb499f7e02eed28546068dae2af49ca4172e3bb0ea0932c9b576bebb4590eb",
+      "byte_count": 1557401,
+      "fly": "wtb-21",
+      "experiment_datetime": "2023-07-11T09:36:38",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 25867,
+          "punished_ms": 4133,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119986,
+          "next_period_start_ms": 239984,
+          "missing_bracketing_ms": 0,
+          "pi": 0.7244666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.7244666666666667,
+            0.7244666666666667
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 13592,
+          "punished_ms": 16408,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239984,
+          "next_period_start_ms": 359987,
+          "missing_bracketing_ms": 0,
+          "pi": -0.09386666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.09386666666666667,
+            -0.09386666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 23552,
+          "punished_ms": 6448,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1815,
+          "period_start_ms": 959982,
+          "next_period_start_ms": 1079982,
+          "missing_bracketing_ms": 0,
+          "pi": 0.5701333333333334,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.5701333333333334,
+            0.5701333333333334
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319975,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319958
+      },
+      "delta_pi": 0.664,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.664,
+        0.664
+      ],
+      "baseline_delta_pi_5_to_6": -0.8183333333333334
+    },
+    {
+      "filename": "wtb-23.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-23.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "efb3b905c4d1c49c5d6422494258b8dfb3cf7864af74931bff1dfa2ec3ca763a",
+      "byte_count": 1541488,
+      "fly": "wtb-23",
+      "experiment_datetime": "2023-07-12T13:28:14",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 11433,
+          "punished_ms": 18567,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119983,
+          "next_period_start_ms": 239983,
+          "missing_bracketing_ms": 0,
+          "pi": -0.2378,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.2378,
+            -0.2378
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 13174,
+          "punished_ms": 16826,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239983,
+          "next_period_start_ms": 359979,
+          "missing_bracketing_ms": 0,
+          "pi": -0.12173333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.12173333333333333,
+            -0.12173333333333333
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 22634,
+          "punished_ms": 7366,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959974,
+          "next_period_start_ms": 1079971,
+          "missing_bracketing_ms": 0,
+          "pi": 0.5089333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.5089333333333333,
+            0.5089333333333333
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319970,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319954
+      },
+      "delta_pi": 0.6306666666666667,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.6306666666666667,
+        0.6306666666666667
+      ],
+      "baseline_delta_pi_5_to_6": 0.11606666666666668
+    },
+    {
+      "filename": "wtb-29.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-29.xml",
+      "side": "left",
+      "author_comment": "18-07: hot day, no learning",
+      "sha256": "5556ebbbd4774bf461107c4bb80a10ecfea056e111be62dc6dcd9f7641e1de84",
+      "byte_count": 1560125,
+      "fly": "wtb-29",
+      "experiment_datetime": "2023-07-18T11:35:11",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 10070,
+          "punished_ms": 19930,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119984,
+          "next_period_start_ms": 239984,
+          "missing_bracketing_ms": 0,
+          "pi": -0.32866666666666666,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.32866666666666666,
+            -0.32866666666666666
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 5111,
+          "punished_ms": 24889,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239984,
+          "next_period_start_ms": 359982,
+          "missing_bracketing_ms": 0,
+          "pi": -0.6592666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.6592666666666667,
+            -0.6592666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 1697,
+          "punished_ms": 28303,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959979,
+          "next_period_start_ms": 1079976,
+          "missing_bracketing_ms": 0,
+          "pi": -0.8868666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.8868666666666667,
+            -0.8868666666666667
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": -0.22760000000000002,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -0.22760000000000002,
+        -0.22760000000000002
+      ],
+      "baseline_delta_pi_5_to_6": -0.3306
+    },
+    {
+      "filename": "wtb-35.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-35.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "c7e035ba1a1128bb6f402c2618bc56bb51e43a0199e69ee9899606dabeffd263",
+      "byte_count": 1545416,
+      "fly": "wtb-35",
+      "experiment_datetime": "2023-07-21T10:26:15",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 30,
+          "punished_ms": 29970,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119978,
+          "next_period_start_ms": 239989,
+          "missing_bracketing_ms": 0,
+          "pi": -0.998,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.998,
+            -0.998
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 14213,
+          "punished_ms": 15787,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239989,
+          "next_period_start_ms": 359978,
+          "missing_bracketing_ms": 0,
+          "pi": -0.05246666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.05246666666666667,
+            -0.05246666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 17997,
+          "punished_ms": 12003,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959977,
+          "next_period_start_ms": 1079972,
+          "missing_bracketing_ms": 0,
+          "pi": 0.1998,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.1998,
+            0.1998
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 0.2522666666666667,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.2522666666666667,
+        0.2522666666666667
+      ],
+      "baseline_delta_pi_5_to_6": 0.9455333333333333
+    },
+    {
+      "filename": "wtb-37.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-37.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "d72ac665c66d7249743b36a10ccd1c092c57b0bcdb323c1b0b448037b5269697",
+      "byte_count": 1561489,
+      "fly": "wtb-37",
+      "experiment_datetime": "2023-07-26T12:45:01",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 51,
+          "punished_ms": 29949,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119986,
+          "next_period_start_ms": 239977,
+          "missing_bracketing_ms": 0,
+          "pi": -0.9966,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.9966,
+            -0.9966
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 17804,
+          "punished_ms": 12196,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239977,
+          "next_period_start_ms": 359981,
+          "missing_bracketing_ms": 0,
+          "pi": 0.18693333333333334,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.18693333333333334,
+            0.18693333333333334
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 0,
+          "punished_ms": 30000,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959985,
+          "next_period_start_ms": 1079990,
+          "missing_bracketing_ms": 0,
+          "pi": -1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -1.0,
+            -1.0
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": -1.1869333333333334,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -1.1869333333333334,
+        -1.1869333333333334
+      ],
+      "baseline_delta_pi_5_to_6": 1.1835333333333333
+    },
+    {
+      "filename": "wtb-39.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-39.xml",
+      "side": "left",
+      "author_comment": "poor avoidance",
+      "sha256": "3d2583da2aacee5be4d376a6c10d3b0cfaa386ae60e5784d5434347d8a94e445",
+      "byte_count": 1566445,
+      "fly": "wtb-39",
+      "experiment_datetime": "2023-07-27T12:08:19",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 28837,
+          "punished_ms": 1163,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119988,
+          "next_period_start_ms": 239990,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9224666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9224666666666667,
+            0.9224666666666667
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 24141,
+          "punished_ms": 5859,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1812,
+          "period_start_ms": 239990,
+          "next_period_start_ms": 360006,
+          "missing_bracketing_ms": 0,
+          "pi": 0.6094,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.6094,
+            0.6094
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 9687,
+          "punished_ms": 20313,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959987,
+          "next_period_start_ms": 1079991,
+          "missing_bracketing_ms": 0,
+          "pi": -0.3542,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.3542,
+            -0.3542
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": -0.9636,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -0.9636,
+        -0.9636
+      ],
+      "baseline_delta_pi_5_to_6": -0.3130666666666666
+    },
+    {
+      "filename": "wtb-41.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-41.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "514390d6740512519834e3697f320a63bcfd0b6a81784dfe7d67b12a24313116",
+      "byte_count": 1557987,
+      "fly": "wtb-41",
+      "experiment_datetime": "2023-07-28T12:05:56",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 19728,
+          "punished_ms": 10272,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119974,
+          "next_period_start_ms": 239971,
+          "missing_bracketing_ms": 0,
+          "pi": 0.3152,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.3152,
+            0.3152
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239971,
+          "next_period_start_ms": 359965,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 10586,
+          "punished_ms": 19414,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 38,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959964,
+          "next_period_start_ms": 1079977,
+          "missing_bracketing_ms": 0,
+          "pi": -0.2942666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.2942666666666667,
+            -0.2942666666666667
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": -1.2942666666666667,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -1.2942666666666667,
+        -1.2942666666666667
+      ],
+      "baseline_delta_pi_5_to_6": 0.6848000000000001
+    },
+    {
+      "filename": "wtb-45.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-45.xml",
+      "side": "left",
+      "author_comment": "pauses during OM before",
+      "sha256": "d83939fa62498cc385421927cae28a6bc860feb95d072601da93d47633b8cbf1",
+      "byte_count": 1541764,
+      "fly": "wtb-45",
+      "experiment_datetime": "2023-09-12T10:24:30",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119972,
+          "next_period_start_ms": 239973,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 2057,
+          "punished_ms": 27943,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239973,
+          "next_period_start_ms": 359973,
+          "missing_bracketing_ms": 0,
+          "pi": -0.8628666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.8628666666666667,
+            -0.8628666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 23931,
+          "punished_ms": 6069,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 38,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959997,
+          "next_period_start_ms": 1079985,
+          "missing_bracketing_ms": 0,
+          "pi": 0.5954,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.5954,
+            0.5954
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319976,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319961
+      },
+      "delta_pi": 1.4582666666666668,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.4582666666666668,
+        1.4582666666666668
+      ],
+      "baseline_delta_pi_5_to_6": -1.8628666666666667
+    },
+    {
+      "filename": "wtb-49.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-49.xml",
+      "side": "left",
+      "author_comment": "one pause in OM before",
+      "sha256": "d09d60c6b0b9938258559f058077ce7928dc2894d25e556246aae11bbec3babb",
+      "byte_count": 1546596,
+      "fly": "wtb-49",
+      "experiment_datetime": "2023-09-13T13:11:43",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 12075,
+          "punished_ms": 17925,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119984,
+          "next_period_start_ms": 239988,
+          "missing_bracketing_ms": 0,
+          "pi": -0.195,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.195,
+            -0.195
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 13355,
+          "punished_ms": 16645,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239988,
+          "next_period_start_ms": 359970,
+          "missing_bracketing_ms": 0,
+          "pi": -0.10966666666666666,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.10966666666666666,
+            -0.10966666666666666
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 27500,
+          "punished_ms": 2500,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959971,
+          "next_period_start_ms": 1079972,
+          "missing_bracketing_ms": 0,
+          "pi": 0.8333333333333334,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.8333333333333334,
+            0.8333333333333334
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319971,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319955
+      },
+      "delta_pi": 0.9430000000000001,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.9430000000000001,
+        0.9430000000000001
+      ],
+      "baseline_delta_pi_5_to_6": 0.08533333333333334
+    },
+    {
+      "filename": "wtb-51.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-51.xml",
+      "side": "left",
+      "author_comment": "pauses during OM after, high preference",
+      "sha256": "56be732dc52bb67153fcebbae4d75ad1b3d00554ac22ffcbd48a57b072ee62d3",
+      "byte_count": 1537487,
+      "fly": "wtb-51",
+      "experiment_datetime": "2023-09-13T14:26:40",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 25908,
+          "punished_ms": 4092,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 35,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119976,
+          "next_period_start_ms": 239983,
+          "missing_bracketing_ms": 0,
+          "pi": 0.7272,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.7272,
+            0.7272
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 27627,
+          "punished_ms": 2373,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239983,
+          "next_period_start_ms": 359972,
+          "missing_bracketing_ms": 0,
+          "pi": 0.8418,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.8418,
+            0.8418
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 29786,
+          "punished_ms": 214,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959969,
+          "next_period_start_ms": 1079975,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9857333333333334,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9857333333333334,
+            0.9857333333333334
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319969,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319954
+      },
+      "delta_pi": 0.14393333333333336,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.14393333333333336,
+        0.14393333333333336
+      ],
+      "baseline_delta_pi_5_to_6": 0.11460000000000004
+    },
+    {
+      "filename": "wtb-53.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-53.xml",
+      "side": "left",
+      "author_comment": "",
+      "sha256": "1b485539b146f29ca409cc9ae3f628fa67188ef05ac277a52890c9f7e90f6bf2",
+      "byte_count": 1551814,
+      "fly": "wtb-53",
+      "experiment_datetime": "2023-09-13T15:47:11",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 29347,
+          "punished_ms": 653,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1812,
+          "period_start_ms": 119987,
+          "next_period_start_ms": 239972,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9564666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9564666666666667,
+            0.9564666666666667
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 23217,
+          "punished_ms": 6783,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 38,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239972,
+          "next_period_start_ms": 359986,
+          "missing_bracketing_ms": 0,
+          "pi": 0.5478,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.5478,
+            0.5478
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 28806,
+          "punished_ms": 1194,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 38,
+          "n_contributing_intervals": 1812,
+          "period_start_ms": 959971,
+          "next_period_start_ms": 1079985,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9204,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9204,
+            0.9204
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 0.37260000000000004,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.37260000000000004,
+        0.37260000000000004
+      ],
+      "baseline_delta_pi_5_to_6": -0.40866666666666673
+    },
+    {
+      "filename": "wtb-55.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-55.xml",
+      "side": "left",
+      "author_comment": "strong positive preference, exclude?",
+      "sha256": "6e1e9dcbbd74de4fbacdba8da9ab4346230cea86f24ea995e8d9b14fa331a752",
+      "byte_count": 1550823,
+      "fly": "wtb-55",
+      "experiment_datetime": "2023-09-14T11:32:47",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 0,
+          "punished_ms": 30000,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119977,
+          "next_period_start_ms": 239987,
+          "missing_bracketing_ms": 0,
+          "pi": -1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 65,
+          "punished_ms": 29935,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239987,
+          "next_period_start_ms": 359980,
+          "missing_bracketing_ms": 0,
+          "pi": -0.9956666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.9956666666666667,
+            -0.9956666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959983,
+          "next_period_start_ms": 1079994,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319976,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319961
+      },
+      "delta_pi": 1.9956666666666667,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.9956666666666667,
+        1.9956666666666667
+      ],
+      "baseline_delta_pi_5_to_6": 0.0043333333333333
+    },
+    {
+      "filename": "wtb-57.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-57.xml",
+      "side": "left",
+      "author_comment": "slow OM before, many pauses",
+      "sha256": "212b6cf86130ce3db17f1640f7617baee3fb9284f5ddc6e15338a45214a98184",
+      "byte_count": 1543108,
+      "fly": "wtb-57",
+      "experiment_datetime": "2023-09-14T12:47:24",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 19997,
+          "punished_ms": 10003,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119993,
+          "next_period_start_ms": 240000,
+          "missing_bracketing_ms": 0,
+          "pi": 0.33313333333333334,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.33313333333333334,
+            0.33313333333333334
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 23504,
+          "punished_ms": 6496,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 240000,
+          "next_period_start_ms": 359989,
+          "missing_bracketing_ms": 0,
+          "pi": 0.5669333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.5669333333333333,
+            0.5669333333333333
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 28705,
+          "punished_ms": 1295,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959986,
+          "next_period_start_ms": 1079996,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9136666666666666,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9136666666666666,
+            0.9136666666666666
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 0.34673333333333334,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.34673333333333334,
+        0.34673333333333334
+      ],
+      "baseline_delta_pi_5_to_6": 0.23379999999999995
+    },
+    {
+      "filename": "wtb-0.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-0.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "dcae4ddcd44f440b613b91545888a77f4562391ce07e49ac3a69533bec1f29b7",
+      "byte_count": 1583109,
+      "fly": "wtb-00",
+      "experiment_datetime": "2023-05-23T08:24:56",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 20030,
+          "punished_ms": 9970,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119975,
+          "next_period_start_ms": 239984,
+          "missing_bracketing_ms": 0,
+          "pi": 0.3353333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.3353333333333333,
+            0.3353333333333333
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 0,
+          "punished_ms": 30000,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239984,
+          "next_period_start_ms": 359998,
+          "missing_bracketing_ms": 0,
+          "pi": -1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 27860,
+          "punished_ms": 2140,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959974,
+          "next_period_start_ms": 1079973,
+          "missing_bracketing_ms": 0,
+          "pi": 0.8573333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.8573333333333333,
+            0.8573333333333333
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 1.8573333333333333,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.8573333333333333,
+        1.8573333333333333
+      ],
+      "baseline_delta_pi_5_to_6": -1.3353333333333333
+    },
+    {
+      "filename": "wtb-4.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-4.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "5565b0f778b3bc5abb82f0dd8641c6266f8447ee76978e8bf9bc8ea6f2992416",
+      "byte_count": 1576695,
+      "fly": "wtb-04",
+      "experiment_datetime": "2023-05-23T13:38:26",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 6515,
+          "punished_ms": 23485,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1812,
+          "period_start_ms": 119987,
+          "next_period_start_ms": 239985,
+          "missing_bracketing_ms": 0,
+          "pi": -0.5656666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.5656666666666667,
+            -0.5656666666666667
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 1589,
+          "punished_ms": 28411,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239985,
+          "next_period_start_ms": 359984,
+          "missing_bracketing_ms": 0,
+          "pi": -0.8940666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.8940666666666667,
+            -0.8940666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 29759,
+          "punished_ms": 241,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959986,
+          "next_period_start_ms": 1079986,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9839333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9839333333333333,
+            0.9839333333333333
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 1.8780000000000001,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.8780000000000001,
+        1.8780000000000001
+      ],
+      "baseline_delta_pi_5_to_6": -0.3284
+    },
+    {
+      "filename": "wtb-5.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-5.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "6f6a6d5654a9f01116dfd8e727bc31146f6abb3853798430c7a4678ac074fe27",
+      "byte_count": 1570590,
+      "fly": "wtb-05",
+      "experiment_datetime": "2023-05-24T08:15:57",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 7982,
+          "punished_ms": 22018,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119993,
+          "next_period_start_ms": 239984,
+          "missing_bracketing_ms": 0,
+          "pi": -0.46786666666666665,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.46786666666666665,
+            -0.46786666666666665
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 15855,
+          "punished_ms": 14145,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239984,
+          "next_period_start_ms": 359985,
+          "missing_bracketing_ms": 0,
+          "pi": 0.057,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.057,
+            0.057
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 11172,
+          "punished_ms": 18828,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959981,
+          "next_period_start_ms": 1079988,
+          "missing_bracketing_ms": 0,
+          "pi": -0.2552,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.2552,
+            -0.2552
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79744,
+        "time_ms": 1319982,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319966
+      },
+      "delta_pi": -0.3122,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -0.3122,
+        -0.3122
+      ],
+      "baseline_delta_pi_5_to_6": 0.5248666666666667
+    },
+    {
+      "filename": "wtb-7.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-7.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "2d8c164cc1a8bb191506d0842e2c07a37722806a5bd1e48dbc22065fa7aef831",
+      "byte_count": 1571264,
+      "fly": "wtb-07",
+      "experiment_datetime": "2023-05-25T08:32:52",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 1038,
+          "punished_ms": 28962,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119980,
+          "next_period_start_ms": 239979,
+          "missing_bracketing_ms": 0,
+          "pi": -0.9308,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.9308,
+            -0.9308
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 19572,
+          "punished_ms": 10428,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239979,
+          "next_period_start_ms": 359973,
+          "missing_bracketing_ms": 0,
+          "pi": 0.3048,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.3048,
+            0.3048
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959971,
+          "next_period_start_ms": 1079979,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319973,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319957
+      },
+      "delta_pi": 0.6952,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.6952,
+        0.6952
+      ],
+      "baseline_delta_pi_5_to_6": 1.2356
+    },
+    {
+      "filename": "wtb-11.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-11.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "9e5a0626dcb430e8af2a07d59112cff2008ae4c27f3ac13f5ee50cf9807d0ef7",
+      "byte_count": 1564320,
+      "fly": "wtb-11",
+      "experiment_datetime": "2023-05-26T12:14:55",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 1801,
+          "punished_ms": 28199,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119989,
+          "next_period_start_ms": 239978,
+          "missing_bracketing_ms": 0,
+          "pi": -0.8799333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.8799333333333333,
+            -0.8799333333333333
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 15042,
+          "punished_ms": 14958,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239978,
+          "next_period_start_ms": 359980,
+          "missing_bracketing_ms": 0,
+          "pi": 0.0028,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.0028,
+            0.0028
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 7036,
+          "punished_ms": 22964,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959973,
+          "next_period_start_ms": 1079982,
+          "missing_bracketing_ms": 0,
+          "pi": -0.5309333333333334,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.5309333333333334,
+            -0.5309333333333334
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319973,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319958
+      },
+      "delta_pi": -0.5337333333333334,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -0.5337333333333334,
+        -0.5337333333333334
+      ],
+      "baseline_delta_pi_5_to_6": 0.8827333333333334
+    },
+    {
+      "filename": "wtb-15.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-15.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "7f70e2a1e6125f05ed05a245bd2c1f31971138bc174e4a157d36dcc66520424e",
+      "byte_count": 1577668,
+      "fly": "wtb-15",
+      "experiment_datetime": "2023-05-31T09:34:14",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 9337,
+          "punished_ms": 20663,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119978,
+          "next_period_start_ms": 239976,
+          "missing_bracketing_ms": 0,
+          "pi": -0.37753333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.37753333333333333,
+            -0.37753333333333333
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 11145,
+          "punished_ms": 18855,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239976,
+          "next_period_start_ms": 359967,
+          "missing_bracketing_ms": 0,
+          "pi": -0.257,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.257,
+            -0.257
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959998,
+          "next_period_start_ms": 1079976,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319968,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319952
+      },
+      "delta_pi": 1.2570000000000001,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.2570000000000001,
+        1.2570000000000001
+      ],
+      "baseline_delta_pi_5_to_6": 0.12053333333333333
+    },
+    {
+      "filename": "wtb-22.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-22.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "2fa5048f3c4e04b2d8f76b4c2a1732e68b2ee794caca9cf6b6febe0c78b167dc",
+      "byte_count": 1581363,
+      "fly": "wtb-22",
+      "experiment_datetime": "2023-07-12T12:40:38",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 23678,
+          "punished_ms": 6322,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119985,
+          "next_period_start_ms": 239990,
+          "missing_bracketing_ms": 0,
+          "pi": 0.5785333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.5785333333333333,
+            0.5785333333333333
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 19594,
+          "punished_ms": 10406,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239990,
+          "next_period_start_ms": 359989,
+          "missing_bracketing_ms": 0,
+          "pi": 0.3062666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.3062666666666667,
+            0.3062666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959985,
+          "next_period_start_ms": 1079975,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319978,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319962
+      },
+      "delta_pi": 0.6937333333333333,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.6937333333333333,
+        0.6937333333333333
+      ],
+      "baseline_delta_pi_5_to_6": -0.27226666666666666
+    },
+    {
+      "filename": "wtb-26.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-26.xml",
+      "side": "right",
+      "author_comment": "18-07: hot day, no learning",
+      "sha256": "77b76e086eaf62b800eee84cb4efbf6b3212a17d991943d80daf7f5cc8eba37b",
+      "byte_count": 1572857,
+      "fly": "wtb-26",
+      "experiment_datetime": "2023-07-18T09:24:16",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 23298,
+          "punished_ms": 6702,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119958,
+          "next_period_start_ms": 239966,
+          "missing_bracketing_ms": 0,
+          "pi": 0.5532,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.5532,
+            0.5532
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 10579,
+          "punished_ms": 19421,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239966,
+          "next_period_start_ms": 359959,
+          "missing_bracketing_ms": 0,
+          "pi": -0.29473333333333335,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.29473333333333335,
+            -0.29473333333333335
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959969,
+          "next_period_start_ms": 1079964,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 1.2947333333333333,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.2947333333333333,
+        1.2947333333333333
+      ],
+      "baseline_delta_pi_5_to_6": -0.8479333333333334
+    },
+    {
+      "filename": "wtb-28.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-28.xml",
+      "side": "right",
+      "author_comment": "18-07: hot day, no learning",
+      "sha256": "438317c779fc63a22a3d8ea1d9d2fc077438b594b9ee87d972b71a69bacf9f09",
+      "byte_count": 1574174,
+      "fly": "wtb-28",
+      "experiment_datetime": "2023-07-18T10:20:26",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 25578,
+          "punished_ms": 4422,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119989,
+          "next_period_start_ms": 239980,
+          "missing_bracketing_ms": 0,
+          "pi": 0.7052,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.7052,
+            0.7052
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 20615,
+          "punished_ms": 9385,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 38,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239980,
+          "next_period_start_ms": 359988,
+          "missing_bracketing_ms": 0,
+          "pi": 0.37433333333333335,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.37433333333333335,
+            0.37433333333333335
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 15438,
+          "punished_ms": 14562,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959984,
+          "next_period_start_ms": 1079990,
+          "missing_bracketing_ms": 0,
+          "pi": 0.0292,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.0292,
+            0.0292
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": -0.34513333333333335,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -0.34513333333333335,
+        -0.34513333333333335
+      ],
+      "baseline_delta_pi_5_to_6": -0.3308666666666667
+    },
+    {
+      "filename": "wtb-30.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-30.xml",
+      "side": "right",
+      "author_comment": "19-07: hot day, no learning",
+      "sha256": "a414db289bccc9005ac707c3dac656e6c42c255ac7d1d4cc5e1a694f5cc0f5ef",
+      "byte_count": 1550885,
+      "fly": "wtb-30",
+      "experiment_datetime": "2023-07-19T12:24:00",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 5812,
+          "punished_ms": 24188,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119973,
+          "next_period_start_ms": 239969,
+          "missing_bracketing_ms": 0,
+          "pi": -0.6125333333333334,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.6125333333333334,
+            -0.6125333333333334
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 7662,
+          "punished_ms": 22338,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239969,
+          "next_period_start_ms": 359973,
+          "missing_bracketing_ms": 0,
+          "pi": -0.4892,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.4892,
+            -0.4892
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 27037,
+          "punished_ms": 2963,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959975,
+          "next_period_start_ms": 1079970,
+          "missing_bracketing_ms": 0,
+          "pi": 0.8024666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.8024666666666667,
+            0.8024666666666667
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 1.2916666666666667,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.2916666666666667,
+        1.2916666666666667
+      ],
+      "baseline_delta_pi_5_to_6": 0.12333333333333335
+    },
+    {
+      "filename": "wtb-32.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-32.xml",
+      "side": "right",
+      "author_comment": "19-07: hot day, no learning",
+      "sha256": "2858d3d2e3c702db98b25d218837866a8bf2e437257ea30897ccc3b33ddc9053",
+      "byte_count": 1579921,
+      "fly": "wtb-32",
+      "experiment_datetime": "2023-07-19T13:42:05",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 8565,
+          "punished_ms": 21435,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119988,
+          "next_period_start_ms": 239979,
+          "missing_bracketing_ms": 0,
+          "pi": -0.429,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.429,
+            -0.429
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 0,
+          "punished_ms": 30000,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239979,
+          "next_period_start_ms": 359984,
+          "missing_bracketing_ms": 0,
+          "pi": -1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 29416,
+          "punished_ms": 584,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959989,
+          "next_period_start_ms": 1079979,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9610666666666666,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9610666666666666,
+            0.9610666666666666
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 1.9610666666666665,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.9610666666666665,
+        1.9610666666666665
+      ],
+      "baseline_delta_pi_5_to_6": -0.571
+    },
+    {
+      "filename": "wtb-34.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-34.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "769ee45271b8176a9c8b9bcff061cfb18272ad4e1707ab26efaeb31ee26ecb25",
+      "byte_count": 1581523,
+      "fly": "wtb-34",
+      "experiment_datetime": "2023-07-20T11:50:00",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 8496,
+          "punished_ms": 21504,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119986,
+          "next_period_start_ms": 239983,
+          "missing_bracketing_ms": 0,
+          "pi": -0.4336,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.4336,
+            -0.4336
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 3422,
+          "punished_ms": 26578,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1812,
+          "period_start_ms": 239983,
+          "next_period_start_ms": 359985,
+          "missing_bracketing_ms": 0,
+          "pi": -0.7718666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.7718666666666667,
+            -0.7718666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959986,
+          "next_period_start_ms": 1079985,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319985,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319970
+      },
+      "delta_pi": 1.7718666666666667,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.7718666666666667,
+        1.7718666666666667
+      ],
+      "baseline_delta_pi_5_to_6": -0.3382666666666667
+    },
+    {
+      "filename": "wtb-36.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-36.xml",
+      "side": "right",
+      "author_comment": "strong psoitive preference",
+      "sha256": "aff1029f75c52467a4fcd36bfe0129485718d9b003d6219fa4b92163e4dc4066",
+      "byte_count": 1591928,
+      "fly": "wtb-36",
+      "experiment_datetime": "2023-07-21T12:06:49",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 19483,
+          "punished_ms": 10517,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119973,
+          "next_period_start_ms": 239968,
+          "missing_bracketing_ms": 0,
+          "pi": 0.29886666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.29886666666666667,
+            0.29886666666666667
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 26495,
+          "punished_ms": 3505,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239968,
+          "next_period_start_ms": 359972,
+          "missing_bracketing_ms": 0,
+          "pi": 0.7663333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.7663333333333333,
+            0.7663333333333333
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 15620,
+          "punished_ms": 14380,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959976,
+          "next_period_start_ms": 1079970,
+          "missing_bracketing_ms": 0,
+          "pi": 0.04133333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.04133333333333333,
+            0.04133333333333333
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": -0.725,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -0.725,
+        -0.725
+      ],
+      "baseline_delta_pi_5_to_6": 0.46746666666666664
+    },
+    {
+      "filename": "wtb-38.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-38.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "26b91bb76cb8207389d5507ec8dcdcee34ec01bfc938e8d8999de4411c7f806a",
+      "byte_count": 1565802,
+      "fly": "wtb-38",
+      "experiment_datetime": "2023-07-27T10:30:50",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 26891,
+          "punished_ms": 3109,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119960,
+          "next_period_start_ms": 239971,
+          "missing_bracketing_ms": 0,
+          "pi": 0.7927333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.7927333333333333,
+            0.7927333333333333
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 9888,
+          "punished_ms": 20112,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239971,
+          "next_period_start_ms": 359966,
+          "missing_bracketing_ms": 0,
+          "pi": -0.3408,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.3408,
+            -0.3408
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959970,
+          "next_period_start_ms": 1079963,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 1.3408,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.3408,
+        1.3408
+      ],
+      "baseline_delta_pi_5_to_6": -1.1335333333333333
+    },
+    {
+      "filename": "wtb-40.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-40.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "2cb32188d39bc9fa09d90ffa8c3b08b569486a4dc5369368c7d025ece6e4c548",
+      "byte_count": 1580783,
+      "fly": "wtb-40",
+      "experiment_datetime": "2023-07-27T13:52:23",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 10100,
+          "punished_ms": 19900,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119974,
+          "next_period_start_ms": 239969,
+          "missing_bracketing_ms": 0,
+          "pi": -0.32666666666666666,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.32666666666666666,
+            -0.32666666666666666
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 27462,
+          "punished_ms": 2538,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239969,
+          "next_period_start_ms": 359976,
+          "missing_bracketing_ms": 0,
+          "pi": 0.8308,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.8308,
+            0.8308
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 0,
+          "punished_ms": 30000,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959971,
+          "next_period_start_ms": 1079976,
+          "missing_bracketing_ms": 0,
+          "pi": -1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -1.0,
+            -1.0
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": -1.8308,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        -1.8308,
+        -1.8308
+      ],
+      "baseline_delta_pi_5_to_6": 1.1574666666666666
+    },
+    {
+      "filename": "wtb-44.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-44.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "648a60c36d2866cb575fc4afa34522e16cae8bd71664c466ac0826d19e2c0742",
+      "byte_count": 1586709,
+      "fly": "wtb-44",
+      "experiment_datetime": "2023-09-12T09:47:13",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 24079,
+          "punished_ms": 5921,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119978,
+          "next_period_start_ms": 239988,
+          "missing_bracketing_ms": 0,
+          "pi": 0.6052666666666666,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.6052666666666666,
+            0.6052666666666666
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 7690,
+          "punished_ms": 22310,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239988,
+          "next_period_start_ms": 359981,
+          "missing_bracketing_ms": 0,
+          "pi": -0.48733333333333334,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.48733333333333334,
+            -0.48733333333333334
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 29116,
+          "punished_ms": 884,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959989,
+          "next_period_start_ms": 1079980,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9410666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9410666666666667,
+            0.9410666666666667
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 1.4284000000000001,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.4284000000000001,
+        1.4284000000000001
+      ],
+      "baseline_delta_pi_5_to_6": -1.0926
+    },
+    {
+      "filename": "wtb-46.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-46.xml",
+      "side": "right",
+      "author_comment": "weak avoidance",
+      "sha256": "4147dbc28b84686acbe74fc9ccaf8e37213d41d23a4f78c8cf81489b9fda829c",
+      "byte_count": 1568999,
+      "fly": "wtb-46",
+      "experiment_datetime": "2023-09-12T12:41:54",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 0,
+          "punished_ms": 30000,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119988,
+          "next_period_start_ms": 239997,
+          "missing_bracketing_ms": 0,
+          "pi": -1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 3218,
+          "punished_ms": 26782,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 239997,
+          "next_period_start_ms": 359977,
+          "missing_bracketing_ms": 0,
+          "pi": -0.7854666666666666,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.7854666666666666,
+            -0.7854666666666666
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959984,
+          "next_period_start_ms": 1079976,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319976,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319960
+      },
+      "delta_pi": 1.7854666666666668,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.7854666666666668,
+        1.7854666666666668
+      ],
+      "baseline_delta_pi_5_to_6": 0.21453333333333335
+    },
+    {
+      "filename": "wtb-48.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-48.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "6489638a170387262dc4111cdb0b24bb03dc9fe85e84ecfa770569f2903fbbf5",
+      "byte_count": 1585320,
+      "fly": "wtb-48",
+      "experiment_datetime": "2023-09-13T12:15:21",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 4839,
+          "punished_ms": 25161,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 119985,
+          "next_period_start_ms": 239984,
+          "missing_bracketing_ms": 0,
+          "pi": -0.6774,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.6774,
+            -0.6774
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 19079,
+          "punished_ms": 10921,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239984,
+          "next_period_start_ms": 359980,
+          "missing_bracketing_ms": 0,
+          "pi": 0.27193333333333336,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.27193333333333336,
+            0.27193333333333336
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 29889,
+          "punished_ms": 111,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1814,
+          "period_start_ms": 959986,
+          "next_period_start_ms": 1079983,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9926,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9926,
+            0.9926
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 0.7206666666666667,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.7206666666666667,
+        0.7206666666666667
+      ],
+      "baseline_delta_pi_5_to_6": 0.9493333333333334
+    },
+    {
+      "filename": "wtb-52.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-52.xml",
+      "side": "right",
+      "author_comment": "",
+      "sha256": "4e2da679772552208ce055f3742f08e99fa7de36b67e6cedcea3e8dd0c9c9e57",
+      "byte_count": 1575059,
+      "fly": "wtb-52",
+      "experiment_datetime": "2023-09-13T14:57:13",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 18350,
+          "punished_ms": 11650,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119970,
+          "next_period_start_ms": 239964,
+          "missing_bracketing_ms": 0,
+          "pi": 0.22333333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.22333333333333333,
+            0.22333333333333333
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 15894,
+          "punished_ms": 14106,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 39,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239964,
+          "next_period_start_ms": 359974,
+          "missing_bracketing_ms": 0,
+          "pi": 0.0596,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.0596,
+            0.0596
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 19451,
+          "punished_ms": 10549,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1812,
+          "period_start_ms": 959963,
+          "next_period_start_ms": 1079970,
+          "missing_bracketing_ms": 0,
+          "pi": 0.29673333333333335,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.29673333333333335,
+            0.29673333333333335
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 0.23713333333333336,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.23713333333333336,
+        0.23713333333333336
+      ],
+      "baseline_delta_pi_5_to_6": -0.16373333333333334
+    },
+    {
+      "filename": "wtb-54.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-54.xml",
+      "side": "right",
+      "author_comment": "highly variable OM before, olderfly",
+      "sha256": "3c11224c3818a542397c2116b1be9eec7ef035048504348140e2d88330c8f6b4",
+      "byte_count": 1593612,
+      "fly": "wtb-54",
+      "experiment_datetime": "2023-09-14T08:59:26",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 873,
+          "punished_ms": 29127,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 119976,
+          "next_period_start_ms": 239969,
+          "missing_bracketing_ms": 0,
+          "pi": -0.9418,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.9418,
+            -0.9418
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 24703,
+          "punished_ms": 5297,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 38,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239969,
+          "next_period_start_ms": 359974,
+          "missing_bracketing_ms": 0,
+          "pi": 0.6468666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.6468666666666667,
+            0.6468666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 30000,
+          "punished_ms": 0,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 959974,
+          "next_period_start_ms": 1079980,
+          "missing_bracketing_ms": 0,
+          "pi": 1.0,
+          "pi_bounds_unknown_sign_in_gaps": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": null,
+      "delta_pi": 0.3531333333333333,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        0.3531333333333333,
+        0.3531333333333333
+      ],
+      "baseline_delta_pi_5_to_6": 1.5886666666666667
+    },
+    {
+      "filename": "wtb-58.xml",
+      "url": "https://epub.uni-regensburg.de/54804/1/wtb-58.xml",
+      "side": "right",
+      "author_comment": "a few, brief pasues during OM periods",
+      "sha256": "e9ca6ec0c3bfcc657b74c8247bf888ca40141fa78f129a4b69c7d6a7ad7cada7",
+      "byte_count": 1581656,
+      "fly": "wtb-58",
+      "experiment_datetime": "2023-09-14T14:03:14",
+      "windows": {
+        "5": {
+          "covered_ms": 30000,
+          "safe_ms": 19706,
+          "punished_ms": 10294,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1812,
+          "period_start_ms": 119983,
+          "next_period_start_ms": 239984,
+          "missing_bracketing_ms": 0,
+          "pi": 0.3137333333333333,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.3137333333333333,
+            0.3137333333333333
+          ]
+        },
+        "6": {
+          "covered_ms": 30000,
+          "safe_ms": 5873,
+          "punished_ms": 24127,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 36,
+          "n_contributing_intervals": 1813,
+          "period_start_ms": 239984,
+          "next_period_start_ms": 359972,
+          "missing_bracketing_ms": 0,
+          "pi": -0.6084666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            -0.6084666666666667,
+            -0.6084666666666667
+          ]
+        },
+        "12": {
+          "covered_ms": 30000,
+          "safe_ms": 29410,
+          "punished_ms": 590,
+          "nan_torque_ms": 0,
+          "long_gap_ms": 0,
+          "long_gap_signed_ms": 0,
+          "long_gap_known_ms": 0,
+          "max_sample_interval_ms": 37,
+          "n_contributing_intervals": 1812,
+          "period_start_ms": 959970,
+          "next_period_start_ms": 1079972,
+          "missing_bracketing_ms": 0,
+          "pi": 0.9606666666666667,
+          "pi_bounds_unknown_sign_in_gaps": [
+            0.9606666666666667,
+            0.9606666666666667
+          ]
+        }
+      },
+      "terminal_out_of_sequence_sample": {
+        "row": 79743,
+        "time_ms": 1319971,
+        "xml_period_index": 17,
+        "previous_time_ms": 1319956
+      },
+      "delta_pi": 1.5691333333333333,
+      "delta_pi_bounds_unknown_sign_in_gaps": [
+        1.5691333333333333,
+        1.5691333333333333
+      ],
+      "baseline_delta_pi_5_to_6": -0.9222
+    }
+  ],
+  "verdict": "side_consistent_early_retention_not_established",
+  "criteria": {
+    "complete_author_cohort": true,
+    "mean_post_pi_positive_both_sides": true,
+    "mean_post_pi_equal_side_bootstrap_lower_positive": true,
+    "mean_post_pi_positive_each_side_leave_one_out": true,
+    "mean_post_pi_positive_each_side_unknown_gap_sign": true,
+    "mean_delta_pi_positive_both_sides": true,
+    "mean_delta_pi_equal_side_bootstrap_lower_positive": true,
+    "mean_delta_pi_positive_each_side_leave_one_out": false,
+    "mean_delta_pi_positive_each_side_unknown_gap_sign": true
+  },
+  "estimates": {
+    "left": {
+      "n": 22,
+      "mean_pre_pi": 0.16102121212121212,
+      "mean_post_pi": 0.23703030303030304,
+      "mean_delta_pi": 0.07600909090909093,
+      "median_delta_pi": 0.23310000000000003,
+      "n_positive_delta": 13,
+      "n_negative_delta": 9,
+      "n_zero_delta": 0,
+      "mean_post_pi_leave_one_out_range": [
+        0.2006984126984127,
+        0.29593650793650794
+      ],
+      "mean_delta_pi_leave_one_out_range": [
+        -0.015403174603174577,
+        0.1612857142857143
+      ],
+      "mean_post_pi_bounds_unknown_sign_in_gaps": [
+        0.23703030303030304,
+        0.23703030303030304
+      ],
+      "mean_delta_pi_bounds_unknown_sign_in_gaps": [
+        0.07600909090909093,
+        0.07600909090909093
+      ],
+      "n_baseline_5_to_6": 22,
+      "mean_baseline_delta_pi_5_to_6": 0.1661090909090909
+    },
+    "right": {
+      "n": 21,
+      "mean_pre_pi": -0.15753333333333336,
+      "mean_post_pi": 0.6228698412698412,
+      "mean_delta_pi": 0.7804031746031745,
+      "median_delta_pi": 1.2570000000000001,
+      "n_positive_delta": 16,
+      "n_negative_delta": 5,
+      "n_zero_delta": 0,
+      "mean_post_pi_leave_one_out_range": [
+        0.6040133333333333,
+        0.7040133333333334
+      ],
+      "mean_delta_pi_leave_one_out_range": [
+        0.72137,
+        0.9109633333333333
+      ],
+      "mean_post_pi_bounds_unknown_sign_in_gaps": [
+        0.6228698412698412,
+        0.6228698412698412
+      ],
+      "mean_delta_pi_bounds_unknown_sign_in_gaps": [
+        0.7804031746031745,
+        0.7804031746031745
+      ],
+      "n_baseline_5_to_6": 21,
+      "mean_baseline_delta_pi_5_to_6": -0.0034095238095238067
+    },
+    "all_flies": {
+      "n": 43,
+      "mean_pre_pi": 0.005448062015503875,
+      "mean_post_pi": 0.4254635658914729,
+      "mean_delta_pi": 0.420015503875969,
+      "median_delta_pi": 0.37260000000000004,
+      "n_positive_delta": 29,
+      "n_negative_delta": 14,
+      "n_zero_delta": 0,
+      "mean_post_pi_leave_one_out_range": [
+        0.411784126984127,
+        0.4594031746031746
+      ],
+      "mean_delta_pi_leave_one_out_range": [
+        0.38249999999999995,
+        0.4736063492063492
+      ],
+      "mean_post_pi_bounds_unknown_sign_in_gaps": [
+        0.4254635658914729,
+        0.4254635658914729
+      ],
+      "mean_delta_pi_bounds_unknown_sign_in_gaps": [
+        0.420015503875969,
+        0.420015503875969
+      ],
+      "n_baseline_5_to_6": 43,
+      "mean_baseline_delta_pi_5_to_6": 0.08332093023255814
+    },
+    "equal_side_weight": {
+      "mean_pre_pi": 0.001743939393939381,
+      "mean_post_pi": 0.42995007215007214,
+      "mean_delta_pi": 0.42820613275613273,
+      "mean_baseline_delta_pi_5_to_6": 0.08134978354978355
+    },
+    "common_drift_in_signed_raw_torque_pi": {
+      "mean_pre_pi": 0.15927727272727274,
+      "mean_post_pi": -0.1929197691197691,
+      "mean_delta_pi": -0.3521970418470418,
+      "mean_baseline_delta_pi_5_to_6": 0.08475930735930735
+    }
+  },
+  "bootstrap_95_percent": {
+    "left": {
+      "mean_post_pi": [
+        -0.04787272727272726,
+        0.5094242424242424
+      ],
+      "mean_delta_pi": [
+        -0.2785090909090909,
+        0.4297757575757576
+      ]
+    },
+    "right": {
+      "mean_post_pi": [
+        0.3497746031746032,
+        0.8528603174603174
+      ],
+      "mean_delta_pi": [
+        0.32505079365079365,
+        1.1917269841269842
+      ]
+    },
+    "equal_side_weight": {
+      "mean_post_pi": [
+        0.2345748917748918,
+        0.612225901875902
+      ],
+      "mean_delta_pi": [
+        0.13991457431457432,
+        0.7023425685425686
+      ]
+    },
+    "left_minus_right": {
+      "mean_post_pi": [
+        -0.7621174603174603,
+        -0.002707070707070658
+      ],
+      "mean_delta_pi": [
+        -1.259878354978355,
+        -0.13671717171717168
+      ]
+    }
+  },
+  "elapsed_s": 9.419045927000013
+}

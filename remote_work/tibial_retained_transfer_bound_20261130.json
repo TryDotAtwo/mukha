@@ -1,0 +1,71 @@
+{
+  "scope": "fixed input replay and first-spike bounds for two isolated ordinary right-T1 routes",
+  "graph_sha256": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "source_sha256": "8ada3e7fdfcfbe60e737a30a4fa6869be1df88da36918c03280c71c72ef84d62",
+  "probe_report_sha256": "6074019502a6495d53d1e3edf112fbd709582261a6497394951e234c5cde5169",
+  "probe_trace_sha256": "2f9c72887df62db91ef8f64ad0f7f45ff351bbeee952329d302c8fbe5d1a85aa",
+  "tick_s": 0.0001,
+  "recall_delay_ticks_after_induction_off": 100000,
+  "named_site": {
+    "afferent": 913052,
+    "premotor": 800549,
+    "motor": 810098,
+    "afferent_to_premotor_csr_edge": 22464672,
+    "afferent_to_motor_csr_edge": 24258972,
+    "premotor_to_motor_csr_edge": 24258798
+  },
+  "measured_physical_waveform": {
+    "afferent_events": 0,
+    "max_prethreshold_mv_above_cut": 2.279803873063625,
+    "max_prethreshold_absolute_tick": 199,
+    "max_archive_fit_error_mv": 2.2648549702353193e-14,
+    "diagnostic_gain_mv_per_rad": 2.0,
+    "min_gain_exclusive_mv_per_rad_for_first_spike_on_same_finite_waveform": 6.1408791192141665,
+    "event_driven_contact_transfer_can_influence_this_same_silent_probe": false
+  },
+  "phase_verified_single_positive_event": {
+    "emitted_absolute_tick": 51,
+    "arrived_absolute_tick": 69,
+    "first_voltage_absolute_tick": 70,
+    "targets": {
+      "800549": {
+        "contacts": 7,
+        "peak_mv": 0.022048423572000247,
+        "max_archive_fit_error_mv": 3.587408148320037e-14,
+        "min_effective_weight_multiplier_exclusive_from_rest": 317.4830153793601,
+        "min_coincident_background_mv_above_rest_exclusive": 6.977951576428
+      },
+      "810098": {
+        "contacts": 2,
+        "peak_mv": 0.00629954959200007,
+        "max_archive_fit_error_mv": 1.5344496506752847e-14,
+        "min_effective_weight_multiplier_exclusive_from_rest": 1111.1905538277604,
+        "min_coincident_background_mv_above_rest_exclusive": 6.993700450408
+      }
+    }
+  },
+  "optimistic_ordinary_train_bounds_by_min_isi": {
+    "22": {
+      "per_contact_mv": 0.045545546566645806,
+      "afferent_to_relay_max_mv": 0.31881882596652067,
+      "direct_plus_relay_to_motor_max_mv": 5.920921053663955,
+      "min_afferent_to_relay_multiplier_exclusive_from_rest": 21.956043463804342,
+      "min_relay_to_motor_multiplier_exclusive_from_rest": 1.1850961269268,
+      "min_coincident_motor_background_mv_above_rest_exclusive": 1.079078946336045
+    },
+    "23": {
+      "per_contact_mv": 0.04357397292119446,
+      "afferent_to_relay_max_mv": 0.3050178104483612,
+      "direct_plus_relay_to_motor_max_mv": 5.66461647975528,
+      "min_afferent_to_relay_multiplier_exclusive_from_rest": 22.949479539277867,
+      "min_relay_to_motor_multiplier_exclusive_from_rest": 1.2394246623042584,
+      "min_coincident_motor_background_mv_above_rest_exclusive": 1.3353835202447204
+    }
+  },
+  "limitations": [
+    "isolated route calculations start from rest with no other inputs or pending arrivals",
+    "the optimistic two-input bound lets positive inputs align independently and indefinitely",
+    "weights, voltage thresholds and mode are the frozen artificial profile",
+    "input counts and timing during the observed acute probe do not constrain induction or decay"
+  ]
+}
