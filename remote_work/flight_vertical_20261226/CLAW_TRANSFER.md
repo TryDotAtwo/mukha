@@ -125,3 +125,33 @@ a different positive constant multiplier on 1 + y for each branch
 and fly. Use the scalar projection and allow either permutation.
 This bound uses the test responses, so it cannot be a predictive score.
 The original transfer verdict stands regardless of either result.
+
+[Diagnostic](../../simplified_flight/claw_swing_baseline.py) · [Processed errors](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/8d8c2dc217c8d14013e63246dfdb9230009fe2d0/flight/claw-reference-20261229)
+
+The published swing rows have lowest ten-frame means from 0.01552
+to 0.12523 in ΔF/F. A trace normalized by that rule exactly once
+would have minimum ten-frame mean zero. Averaging after separate
+normalizations could contribute. The trial-specific reference cannot
+be recovered exactly from these exported traces.
+
+Using the ten-frame reference on each predicted trace gives aggregate
+MSE 0.31262 for history and 0.12973 for static. In the optimistic
+branch comparison the losses are 0.63954 and 0.28477. Even fitting
+one multiplier per branch on the swing responses themselves leaves
+best paired errors of 0.08421 and 0.05645. The latter two are only
+algebraic floors within this family. The normalization matters but
+does not justify choosing the adaptation state. Keep both the
+failed candidate and the ambiguity about which cell is measured.
+Obtain synchronized angle, fluorescence and reference before averaging
+repeats, plus a response from the corresponding identified unit,
+before inferring a spiking input.
+
+Run in order with the original [recordings](https://faculty.washington.edu/tuthill/docs/Mamiya2018Data.zip).
+Use the hash printed by the predictor. The scorer reads an already
+written forecast, with no parameter updates.
+
+```sh
+python -m simplified_flight.claw_swing_predict Mamiya2018Data.zip predictions.json
+python -m simplified_flight.claw_swing_score Mamiya2018Data.zip predictions.json "$FORECAST_SHA256" score.json
+python -m simplified_flight.claw_swing_baseline Mamiya2018Data.zip predictions.json score.json baseline.json
+```
