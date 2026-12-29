@@ -23,3 +23,17 @@ under unchanged inhibition is diagnostic only.
 This avoids another neural run and can redirect work from the terminals to
 upstream recruitment. It cannot exclude changes elsewhere, different states,
 unobserved sensory channels or another learning mechanism.
+
+## First discrepancy
+
+The [initial comparison](https://github.com/TryDotAtwo/mukha/actions/runs/52422468493)
+stopped at body sample 26 in the positive pose. Recorded knee opening was
+2.9579893365034136 rad, replay 2.957989336503414 rad. This precedes any
+neural spike. The knee angle is computed from the three landmark positions
+and is unused by this recording's pilot. Preserve the exact comparison
+for every output, including this field. Record the first differing index
+and maximum differences by column. Report any discrepancy as a failed
+exact replication in that field. Independently compare both schedules to
+a freshly realized zero train in the same job. Such within-job effects
+do not certify reproduction of a mismatched archival trace. Evaluate the
+voltage and event replay independently from the physical comparison.

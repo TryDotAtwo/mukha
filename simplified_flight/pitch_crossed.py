@@ -44,37 +44,50 @@ def histories():
     return result
 
 
+def compare(replay, measured):
+    if replay.shape != measured.shape or not np.isfinite(replay).all():
+        raise ArithmeticError('replay contains invalid samples')
+    diff = np.argwhere(replay != measured)
+    if not len(diff):
+        return dict(matched=True)
+    i, j = map(int, diff[0])
+    return dict(matched=False, first=[i, j, float(measured[i,j]), float(replay[i,j])],
+                count_by_column=(replay != measured).sum(0).tolist(),
+                max_abs_by_column=abs(replay - measured).max(0).tolist())
+
+
 def physical(a, xml, hist, out):
     result = {}
     for pose, row in hist.items():
         angle, n = row['info']['angle_deg'], row['info']['end_tick']
+        _, silent = mechanical_control(a, xml, angle, row['motor'][:0], n)
+        off = compare(silent, row['off'])
+        out[pose+'_silent_vehicle'] = silent
+        print('OFF', pose, json.dumps(off), flush=True)
         for source in [pose]+[k for k in hist if k != pose]:
             other = hist[source]
             if other['info']['end_tick'] != n:
                 raise ValueError('exposure')
             posture, vehicle = mechanical_control(a, xml, angle, other['motor'], n)
             key = pose+'_'+source
+            diagonal = None
             if source == pose:
-                for field, replay in [('posture', posture), ('vehicle', vehicle)]:
-                    if not np.array_equal(replay, row[field]):
-                        i, j = np.argwhere(replay != row[field])[0]
-                        raise ArithmeticError((key, field, i, j, replay[i,j], row[field][i,j]))
-            silent = row['off']
+                diagonal = {k:compare(r,row[k]) for k,r in [('posture',posture),('vehicle',vehicle)]}
+                print('DIAGONAL', key, json.dumps(diagonal), flush=True)
             if not np.array_equal(vehicle[:,0], silent[:,0]):
                 raise ValueError('plant clock')
             err = np.degrees(abs(vehicle[:,2]) - abs(silent[:,2]))
             applied = vehicle[:,1] - silent[:,1]
             hits = np.flatnonzero(applied)
             result[key] = dict(pose_deg=angle, recorded_at_deg=other['info']['angle_deg'],
-                diagonal_matched=True if source == pose else None,
+                diagonal=diagonal, off=off,
                 contact_peak=posture[:,4:6].max(0).tolist(),
                 first_applied_plant_tick=int(vehicle[hits[0],0]) if len(hits) else None,
                 applied_min=float(applied.min()), applied_max=float(applied.max()),
                 mean_abs_error_delta_deg=float(err.mean()), end_abs_error_delta_deg=float(err[-1]))
             print('POSE', key, json.dumps(result[key]), flush=True)
-            if source != pose:
-                out[key+'_posture'] = posture
-                out[key+'_vehicle'] = vehicle
+            out[key+'_posture'] = posture
+            out[key+'_vehicle'] = vehicle
     return result
 
 
