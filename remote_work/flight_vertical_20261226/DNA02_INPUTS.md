@@ -75,3 +75,70 @@ exclude an entire class without choosing a reversal. Check the same
 issue on recorded voltages in the motor and learning pathways. If the
 bound still admits a spike, only then does evaluating a particular
 conductance hypothesis on that input distinguish alternatives.
+
+## A first-spike obstruction independent of passive shunting
+
+[Implementation](../../simplified_flight/passive_current_comparison.py) ·
+[Replays](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/1072bcd8f0d60da57aa93c1278faaf45a44c953e/flight/passive-comparison-20261229)
+
+Let D be voltage relative to rest. Let g be the original signed trace
+at the start of a tick. Between arrivals the proposed passive family has
+
+    τm D′ = −(1 + q(t))D + g exp(−t/τs),    q(t) ≥ 0.
+
+Time t here is measured from tick start. This includes positive passive
+synaptic conductances normalized by leak when their total current
+at rest matches the original waveform. It allows changing strengths
+of extra shunts with zero current at rest. Other time constants, a
+different resting drive, adaptation and changing upstream spikes fall
+outside this family.
+
+With U initially zero and A, B, C the point decay and coupling factors,
+compute U⁺ = max(0, A U + C g), then g⁺ = B g + arrival.
+Until the first spike, D ≤ U at each grid point. When D stays nonnegative,
+removing q can only raise the solution. If it crosses up from below,
+g is positive throughout that interval and the unshunted comparison
+started at U ≥ 0 is already nonnegative at the crossing. Otherwise
+a nonpositive terminal D is covered by the maximum with zero.
+This induction uses the single exponential between arrivals.
+Rectification is applied **only to the comparison**, never to a neuron.
+The threshold test occurs on the grid and requires a strict excess.
+
+| Body or group | Upper mV above rest at −12° | At +12° |
+|---|---:|---:|
+| DNa02 R | 11.367 | 4.481 |
+| DNa02 L | 5.665 | 4.887 |
+| Larger of the two AOTU025 bounds | 5.779 | 1.788 |
+| Ti extensor 804257 | 1.523 | 2.601 |
+| Ti extensor 815678 | 9.428 | 8.782 |
+| Largest of four right Ti flexor bounds | 0.072 | 0.123 |
+| Left Ti extensor 815344 | 4.881 | 3.009 |
+
+The gap is 7 mV. A ceiling above it gives no evidence of a spike.
+Among these motor cells only 815678 can respond in this class, and
+the original emits three spikes at each pose. Three of the four
+DNa02 comparisons and all four AOTU025 comparisons exclude firing.
+This is a real-valued inequality evaluated in FP64. Reported maxima
+are rounded for display. All 41 original spike trains per pose agreed,
+and all 98,000 recorded voltages per pose matched on the 28 included
+monitors. The monitor subset excludes the two reconstructed DNa02s.
+
+The nominal chloride value is −122.35 mV. Only DNa02s crossed it,
+for 264 and 1,632 samples at −12°, 551 and 1,466 samples at +12°
+(R and L). The chloride comparison assumes ideal equilibration with
+the solutions. It cannot recover the actual dendritic chloride level.
+
+### Decision for the remaining case and the motor bottleneck
+
+Enclose the remaining DNa02 first spike for 0 mV excitatory reversal and
+inhibitory reversals from the nominal pipette calculation to −60 mV.
+These two references define a sensitivity range only. For the separate
+question of changed kinetics and strength at the terminals, transfer the
+non-GF VNC equation and its table without fitting. Keep actual arrivals
+and all contact multiplicities. The [author archive](https://github.com/pena-rodrigo/ceballos_et_al2026_iscience/tree/c8d36e2675de650f79b18b9f21e45a31d7328f91)
+contains AppleDouble records for Python sources, so the unit of the
+jump cannot be recovered from that code. Report the effect of one jump
+per pair alongside per contact. For an optimistic bound, let each
+excitatory contact contribute and remove inhibition. If even this
+fails, another inhibitory fit cannot help for those arrivals. This
+is a frozen-input test without Poisson background or a new network run.
