@@ -65,3 +65,42 @@ column for the MBON bias is headed `6x` where the underlying two response
 blocks say `5min`. Test whether that column equals the bias computed
 from the paired labelled 5min rates for every fly before identifying
 it with the third imaging bout. Preserve the literal header.
+
+## Discrepancy before adopting a biological target
+
+The original [five-second analysis](../../simplified_flight/gamma_cohort.py)
+at 95902eb13c95c83ce53fb0b04e0f9b25f9b76ad6 reproduced all 192 background
+values exactly. Of the nominal five-second responses, 90 of 96 PPL101
+and 94 of 96 MBON11 values disagreed with the nearest integer count.
+All 72 post-Pre biases disagreed by the same criterion. The largest
+absolute response differences were 3.733 and 11.133 Hz. This rejects
+the interpretation that those background columns were subtracted
+directly from the on rates to obtain the Fig. 3 responses. All workbook
+biases exactly equal the contrast calculated from the workbook rates,
+including the column actually headed `6x`. Keep this original outcome.
+
+### Secondary identification question
+
+At the fixed five-second on window, the implied background, on rate
+minus published evoked response, lies on the 1/3 Hz lattice for all
+192 presentations to within the exported precision. Swapping the roles
+of the windows does not explain the values. For 147 presentations,
+adding the published five-second background to the response does not
+give a rate on that lattice. A duration of three seconds is the
+shortest common whole-second count explanation for the implied
+background. This does not yet specify the location, prove that the
+subtraction was used or exclude more complex operators.
+
+Test the immediate pre-odour three seconds [2,5) against **every**
+published rate using the same spike convention. A single discrepancy
+rejects this explanation. For identifiability, report the intersection
+of all possible contiguous, equal, whole-frame, pre-odour intervals
+realizing the required implied rate for every presentation. Derive
+candidate lengths using the least common multiple of the reduced rate
+denominators together with the 1 kHz clock and five-second preperiod.
+Compute possible starts by intersecting the constraints from consecutive
+ordered peaks. Do not choose a best-fit window if the intersection is
+empty. If it is not unique, retain the ambiguity. Compare empirical
+targets with and without the change to the baseline and preserve the
+original check. This secondary result will describe a compatible
+observation operator, not an independently specified validation.
