@@ -65,7 +65,7 @@ def summary(values):
                 negative=int(np.sum(v<0)),zero=int(np.sum(v==0)),positive=int(np.sum(v>0)))
 
 
-def counts(z,panel,cell,line,fly,stage,odor):
+def peaks_ms(z,panel,cell,line,fly,stage,odor):
     part=STAGES.index(stage)+1
     path=(f'Figure3/Panel {panel}/Imaging{part}-{stage}/'
           f'{cell}_{fly}_{line},pAce_CS{odor}_{stage}.mat')
@@ -78,7 +78,12 @@ def counts(z,panel,cell,line,fly,stage,odor):
             or np.any(peaks!=np.rint(peaks)) or not np.all(np.diff(peaks)>0)
             or not np.all((peaks>=1)&(peaks<=3*size))):
         raise ValueError(('clock',path))
-    t=peaks.astype(np.int64)-1
+    return peaks.astype(np.int64)-1
+
+
+def counts(z,panel,cell,line,fly,stage,odor):
+    t=peaks_ms(z,panel,cell,line,fly,stage,odor)
+    size=int(DURATION_S*1000)
     stop=np.searchsorted(t,2*size)
     baseline=np.searchsorted(t,size+np.arange(-1,2))
     return np.stack([baseline,stop-baseline],axis=-1)
