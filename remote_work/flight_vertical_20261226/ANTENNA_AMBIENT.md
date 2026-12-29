@@ -69,3 +69,53 @@ largest ordinary postsynaptic response to just one spike from rest,
 before a threshold reset. This distinguishes a single-input threshold
 from dependence on exact synchrony at the first relay. It does not
 measure the unitary response in vivo.
+
+### Re-excitation is not required for the burst
+
+[Isolation assay](../../simplified_flight/antenna_isolation.py) ·
+[Results](../../reports/antenna_isolation.json)
+
+With the isolated somatic equations the three right afferents emit
+at tick 789 and the four left ones at tick 1059, once each instead
+of 27 spikes in total. In the first-wave arm the left spikes are
+recorded as somatic spikes only and never enter the delay ring.
+Every ordinary replacement is confined to this diagnostic.
+
+| APL | VP2 transmitted | Exterior | ALPN spikes | γ spikes | PPL101 per cell |
+|---|---:|---|---:|---:|---:|
+| point | 7 | recorded | 2120 | 2328 | 8 |
+| spatial | 7 | recorded | 2190 | 6272 | 11 |
+| point | first 3 | silent | 2462 | 3932 | 9 |
+| spatial | first 3 | silent | 2515 | 6712 | 11 |
+
+There is thus a burst from just the right triple on the selected rows.
+The result does not require repeated firing by the afferents. It does
+not yet imply a burst from one afferent. Keeping feedback as a
+sensitivity is important. [Anatomical input](https://reiserlab.org/celltype-explorer-drosophila-male-cns/types/TRN_VP2.html)
+and [central terminal calcium](https://www.nature.com/articles/s41467-021-22322-w#Fig3)
+alone do not distinguish terminal modulation from a change in peripheral
+spike generation.
+
+For a single positive point event from rest, the maximum of
+C (A^d−B^d)/(A−B) occurs at one of the integers around
+log(log B / log A) / log(A / B). Here it is at d=92 ticks.
+At the signed fast gain, 162 contacts suffice to cross the 7 mV
+gap. All three right VP2s have a suprathreshold isolated pair to
+VP2_l2PN (14419), with 240, 217 and 222 contacts. Their unreset
+peaks would be 10.39, 9.40 and 9.61 mV respectively. These are
+computed peaks of the free response, not measurements. Two of four
+left objects individually cross for VP2_adPN (10736).
+
+Run `python -m simplified_flight.antenna_isolation stash graph.zip apl.npz`.
+
+### Distinguish synchrony from single-spike recruitment
+
+For each member of the actual first wave, let only that spike reach the
+same otherwise silent circuit with isolated afferents. Use the exact
+same first emission tick and remaining interval. Keep PPL onset and
+count, all active populations and first-relay spikes. If individual
+spikes can elicit both PPL responses, an explanation requiring a
+coincident triple is untenable for those conditions. If not, preserve
+the distinction between synchrony and the total number of inputs.
+Report the result under each APL hypothesis. No stimulus is selected
+for a subsequent flight based on its success in this intervention.
