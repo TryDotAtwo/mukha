@@ -363,6 +363,43 @@ def _score_pair(arms, donor_training, plan, pair, expected_arms):
     return result
 
 
+def _recall_coverage(arms, cases, matched, movement):
+    """Scope of the observed probes. Legacy records contain no mark-only sibling."""
+    by_sign = {"negative": [], "positive": [], "no_unique_direction": []}
+    by_parent = {}
+    for row in matched:
+        key = row["pair_id"]
+        probe = arms[key]["contingent"]["after"]
+        error = math.remainder(probe["samples"][0][1] - cases[key]["target_rad"], math.tau)
+        side = ("no_unique_direction" if abs(error) in (0., math.pi)
+                else "positive" if error > 0. else "negative")
+        by_sign[side].append(key)
+        row["probe_initial_error_rad"] = error
+        # Equal signs on two physical starts and opposite signs after two
+        # unrelated lessons have different evidential value.
+        by_parent.setdefault(probe["neural_before_sha256"], set()).add(side)
+    needed = {"positive", "negative"}
+    both = bool(by_sign["positive"] and by_sign["negative"])
+    same = [digest for digest, sides in by_parent.items() if needed <= sides]
+    missing = []
+    if not movement:
+        missing.append("movement_only_arm")
+    if not both:
+        missing.append("both_initial_error_signs")
+    if not same:
+        missing.append("opposite_probes_from_one_delayed_neural_state")
+    if not all(row["passed"] for row in matched):
+        missing.append("prespecified_margin_against_every_control")
+    # v1/v2 delay starts are not an erase fork. No change to the return
+    # code of the historical, narrower controls test.
+    missing.append("matched_memory_erasure")
+    return {"cases_by_initial_error": by_sign, "both_directions_observed": both,
+            "common_recall_parents_covering_both_signs": sorted(same),
+            "recorded_bidirectional_controls_passed": (
+                movement and both and all(row["passed"] for row in matched)),
+            "causal_recall_demonstrated": False, "missing": missing}
+
+
 def score(plan_path, record_paths, *, plan_sha256):
     """Score a frozen plan's complete set of matched runtime traces."""
     plan, actual_sha = _read(plan_path)
@@ -395,6 +432,7 @@ def score(plan_path, record_paths, *, plan_sha256):
             else "recorded_controls_failed", "scope": "one-axis tilt learning on recorded cases",
             "plan_sha256": actual_sha, "record_sha256": record_sha, "tick_ns": plan["tick_ns"],
             "delay_ns": DELAY_NS, "matched": matched,
+            "recall": _recall_coverage(arms_by_case, cases, matched, MOVEMENT_ONLY in expected_arms),
             "producer_authenticated": False, "biological_acceptance": False, "flight_success": False}
 
 

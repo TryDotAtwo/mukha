@@ -71,6 +71,22 @@ class LearningGateTest(unittest.TestCase):
 
             passed = score(plan_path, paths, plan_sha256=plan_sha)
             self.assertEqual(passed["status"], "recorded_controls_passed")
+            coverage = passed["recall"]
+            self.assertFalse(coverage["recorded_bidirectional_controls_passed"])
+            self.assertEqual(coverage["cases_by_initial_error"]["positive"], ["a", "b"])
+            self.assertIn("matched_memory_erasure", coverage["missing"])
+            # Here change the measured tilt, preserving the entire MAE trace.
+            for path in paths:
+                if path.name.startswith("b_"):
+                    row = json.loads(path.read_bytes())
+                    for phase in ("before", "after"):
+                        for sample in row["stages"][phase]["samples"]:
+                            sample[1] *= -1.
+                    _write(path, row)
+            two = score(plan_path, paths, plan_sha256=plan_sha)["recall"]
+            self.assertTrue(two["recorded_bidirectional_controls_passed"])
+            self.assertEqual(two["common_recall_parents_covering_both_signs"], [delay_digest])
+            self.assertFalse(two["causal_recall_demonstrated"])
             matched = passed["matched"][0]
             self.assertEqual(matched["movement_only_knee_match"]["stop_tick"], 8)
             self.assertEqual(matched["movement_only_knee_match"]["max_delta_rad"], 0.0)
