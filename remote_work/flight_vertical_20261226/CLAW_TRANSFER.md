@@ -74,3 +74,7 @@ mean loss differences on omitting any one fly. A change of sign
 under omission leaves a fragile result. No outcome authorizes a
 membrane current or a full graph experiment. The latter still
 needs a matched response of an identified sensory neuron.
+
+The forecast for 740 fly-frames used only ramp fluorescence and angle
+measurements. Its SHA-256 before opening the swing fluorescence was
+`4ac37b67618039c5600a7415093a36d22fc506975a874c11e5fbbff5da8563b2`.
