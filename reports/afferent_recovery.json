@@ -1,0 +1,212 @@
+{
+  "commit": "5b9331a23af32f7a6ded23b135a12ca4aa319f18",
+  "run": 52433433562,
+  "histories": {
+    "plus": {
+      "proln_named": {
+        "relays": {
+          "19428": {
+            "kind": "DNge144",
+            "baseline": 0,
+            "status": "reset constrained",
+            "source_weights": {
+              "816782": 2.475,
+              "905668": 0.55
+            },
+            "first_possible": 816,
+            "minimum_isi_ticks": null,
+            "max_unit_contribution": 0.15748873980000214
+          },
+          "519660": {
+            "kind": "AN10B009",
+            "baseline": 8,
+            "status": "reset constrained",
+            "source_weights": {
+              "913052": 0.275
+            },
+            "first_possible": 1084,
+            "minimum_isi_ticks": 105,
+            "max_unit_contribution": 0.3717951803684295
+          },
+          "800407": {
+            "kind": "IN18B016",
+            "baseline": 0,
+            "status": "reset constrained",
+            "source_weights": {
+              "816782": 1.6500000000000001,
+              "817245": 1.375,
+              "905668": 1.375,
+              "933556": 0.55
+            },
+            "first_possible": 274,
+            "minimum_isi_ticks": 125,
+            "max_unit_contribution": 0.30748911371949605
+          },
+          "904286": {
+            "kind": "IN21A022",
+            "baseline": 0,
+            "status": "reset constrained",
+            "source_weights": {
+              "816782": 9.625,
+              "817245": 8.25,
+              "905668": 4.4,
+              "933556": 1.375
+            },
+            "first_possible": 74,
+            "minimum_isi_ticks": 65,
+            "max_unit_contribution": 0.6879832360725572
+          }
+        },
+        "motors": {
+          "810098": {
+            "old_upper_mv": -43.7149583695629,
+            "upper_mv": -49.028517391127714,
+            "tick": 995,
+            "weights": {
+              "519660": 0.55,
+              "904286": 2.75,
+              "913052": 0.55
+            },
+            "first_not_excluded": null
+          },
+          "1050091581": {
+            "old_upper_mv": -30.452305256292107,
+            "upper_mv": -41.43255589261066,
+            "tick": 995,
+            "weights": {
+              "19428": 0.275,
+              "800407": 1.1,
+              "807183": -0.275,
+              "808684": -4.675000000000001,
+              "816782": 1.375,
+              "817245": 0.8250000000000001,
+              "904286": 5.775,
+              "905668": 0.8250000000000001
+            },
+            "first_not_excluded": 305
+          },
+          "1050126678": {
+            "old_upper_mv": -42.12971729931282,
+            "upper_mv": -47.9662290854321,
+            "tick": 1064,
+            "weights": {
+              "19428": 0.275,
+              "800004": -0.275,
+              "800407": 0.275,
+              "807183": -0.275,
+              "808684": -0.275,
+              "816782": 0.275,
+              "817245": 0.55,
+              "902262": -0.275,
+              "904286": 3.3000000000000003
+            },
+            "first_not_excluded": null
+          }
+        }
+      }
+    },
+    "minus": {
+      "proln_named": {
+        "relays": {
+          "19428": {
+            "kind": "DNge144",
+            "baseline": 0,
+            "status": "reset constrained",
+            "source_weights": {
+              "816782": 2.475,
+              "905668": 0.55
+            },
+            "first_possible": 815,
+            "minimum_isi_ticks": null,
+            "max_unit_contribution": 0.15748873980000214
+          },
+          "519660": {
+            "kind": "AN10B009",
+            "baseline": 8,
+            "status": "reset constrained",
+            "source_weights": {
+              "913052": 0.275
+            },
+            "first_possible": 1076,
+            "minimum_isi_ticks": 123,
+            "max_unit_contribution": 0.31470146820930356
+          },
+          "800407": {
+            "kind": "IN18B016",
+            "baseline": 0,
+            "status": "reset constrained",
+            "source_weights": {
+              "816782": 1.6500000000000001,
+              "817245": 1.375,
+              "905668": 1.375,
+              "933556": 0.55
+            },
+            "first_possible": 274,
+            "minimum_isi_ticks": 139,
+            "max_unit_contribution": 0.29330945519969076
+          },
+          "904286": {
+            "kind": "IN21A022",
+            "baseline": 0,
+            "status": "reset constrained",
+            "source_weights": {
+              "816782": 9.625,
+              "817245": 8.25,
+              "905668": 4.4,
+              "933556": 1.375
+            },
+            "first_possible": 74,
+            "minimum_isi_ticks": 65,
+            "max_unit_contribution": 0.6832918383392123
+          }
+        },
+        "motors": {
+          "810098": {
+            "old_upper_mv": -43.73937759433377,
+            "upper_mv": -49.04206561597015,
+            "tick": 950,
+            "weights": {
+              "519660": 0.55,
+              "904286": 2.75,
+              "913052": 0.55
+            },
+            "first_not_excluded": null
+          },
+          "1050091581": {
+            "old_upper_mv": -30.60218529245447,
+            "upper_mv": -41.47083641210646,
+            "tick": 950,
+            "weights": {
+              "19428": 0.275,
+              "800407": 1.1,
+              "807183": -0.275,
+              "808684": -4.675000000000001,
+              "816782": 1.375,
+              "817245": 0.8250000000000001,
+              "904286": 5.775,
+              "905668": 0.8250000000000001
+            },
+            "first_not_excluded": 305
+          },
+          "1050126678": {
+            "old_upper_mv": -42.133928537020104,
+            "upper_mv": -47.96680801950912,
+            "tick": 1064,
+            "weights": {
+              "19428": 0.275,
+              "800004": -0.275,
+              "800407": 0.275,
+              "807183": -0.275,
+              "808684": -0.275,
+              "816782": 0.275,
+              "817245": 0.55,
+              "902262": -0.275,
+              "904286": 3.3000000000000003
+            },
+            "first_not_excluded": null
+          }
+        }
+      }
+    }
+  }
+}

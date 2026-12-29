@@ -48,3 +48,31 @@ A second interval optimization bounds delivery to the motor cell.
 Require recorded relay events to remain admissible. A tighter upper
 bound below threshold excludes that route in this fixed-background
 two-link assay. A crossing still requires a realizable schedule.
+
+## Including the reset
+
+[Results](../../reports/afferent_recovery.json) ·
+[Run](https://github.com/TryDotAtwo/mukha/actions/runs/52433433562)
+
+With recovery, 810098 remains at or below −49.0285 mV and 1050126678
+at or below −47.9662 mV. This excludes all five main flexors in both
+presentations even in the two-link relaxation. The remaining accessory
+candidate 1050091581 reaches an upper estimate of −41.4326 mV. An
+important positive relay is IN21A022 (904286). Neither the number nor
+the timing of its actual spikes follows from this optimization.
+
+Use a single constructive control, all sources forced at their first
+possible emission tick 1 and thereafter at the fastest reset-allowed
+interval. Recompute all retained excitatory and inhibitory relays from
+the same train and every fixed arrival in published order. Verify the
+unmodified input reproduces recorded relay and recipient events first.
+Keep other inputs, including longer feedback routes, on their original
+schedules. A positive result establishes possibility for this restricted
+network only. Failure on this one control would leave other schedules open.
+
+Also remove each positive delivery in the upper bound and find the
+necessary per-source spacing by monotone bisection, without retuning
+any parameters. Increasing a common minimum spacing shrinks the
+admissible set. It cannot increase the independently maximized drive.
+This is a necessary bound on at least one interspike interval. It
+cannot be converted into a measured mean firing rate.
