@@ -131,7 +131,7 @@ def probe(a,rows,cells,histories,n,point_sources):
                     first_change=first,max_depolarization_mv=float(p.max()-REST))
     return out
 
-def run(root,folder):
+def bind_recordings(root,folder):
     left,right,histories,lit=read_inputs(folder)
     a,_,paths,_=staged(root)
     spec,labels,lock=chemistry(a,root)
@@ -156,6 +156,12 @@ def run(root,folder):
     if any(any(np.diff(tt).min(initial=REFRACTORY+1)<=REFRACTORY for tt in h.values())
            for h in histories):
         raise ValueError('point train has unexpected spacing')
+    return (left,right,histories,a,top,unit,labels,kind,superclass,excluded,point,external,nonpoint)
+
+
+def run(root,folder):
+    (left,right,histories,a,top,unit,labels,kind,superclass,
+     excluded,point,external,nonpoint)=bind_recordings(root,folder)
     report=dict(graph=GRAPH_ID,model=left['model'],dt_ms=DT_MS,ticks=left['end_tick'],
              angles=[left['angle_deg'],right['angle_deg']],graded_pairs=int(top.owned),
              fixed_other_histories=True,targets={},photoreceptors={})
