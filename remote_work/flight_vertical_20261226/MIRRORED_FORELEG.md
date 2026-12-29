@@ -31,3 +31,43 @@ and no effect with the contact removed. Report negative results at either
 pose. Activation is imposed from the archive, so even success establishes
 only physical reachability. The silent antagonists, proprioception,
 induction and control after ten seconds remain separate questions.
+
+## Result
+
+[Run 52425092574](https://github.com/TryDotAtwo/mukha/actions/runs/52425092574) ·
+[code](https://github.com/TryDotAtwo/mukha/blob/308927953da26f423d592eaf74b20e7d96eea416/simplified_flight/mirrored_foreleg_replay.py) ·
+[arrays and plot](https://github.com/TryDotAtwo/mukha/releases/tag/pitch-muscle-20261229)
+
+Values relative to the silent arm at the same start. The listed command
+is the signed extremum of the change in **applied** pitch. Error is
+absolute pitch in degrees, so a negative change is helpful.
+
+| Pose | Activation target | Peak command Δ | Final error Δ | Mean error Δ |
+|---|---|---:|---:|---:|
+| −12° | Extensor as recorded | 0.432528 | -0.190334 | -0.035709 |
+| −12° | Flexor substitution | -0.685320 | 0.272330 | 0.048706 |
+| +12° | Extensor as recorded | 0.965443 | 0.226283 | 0.032964 |
+| +12° | Flexor substitution | -0.550498 | -0.089670 | -0.010600 |
+
+The two directions are physically accessible. The archived right extensor
+drive increases applied pitch at both poses. The reversed effect requires
+the artificial flexor control. The +12° extensor trial reached the
+command limit of 1. The silent mechanism itself applies pitch in
+[−0.02367, −0.00857] and [+0.03316, +0.05252], respectively. Absolute
+performance and a same-pose intervention are different quantities.
+Disconnected arms have zero fork forces and exactly zero applied changes.
+
+Across 15 paired tendons the largest absolute path length difference in
+the reflected comparison was 5.0e−16 mm, with joint origin components
+within 4.5e−16 mm. The restored body and bench traces matched byte for
+byte from neural ticks 1350 (−12°) and 1950 (+12°). This covers replay
+continuation in the same process. No live nervous system was restored.
+The extensor envelope still uses the engineering twitch model. The
+orientation and opening differ from the original torque rig, so the
+earlier retinal and proprioceptive histories cannot stand in for a new
+closed-loop run.
+
+The NPZ body columns are tick (0.1 ms), extensor, flexor, opening in
+radians, front and rear fork normal force in model units, stick angle
+in radians and pitch command. Craft columns are completed step (5 ms),
+applied pitch, pitch in radians and angular velocity in radians per second.

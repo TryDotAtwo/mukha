@@ -1,0 +1,24 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "source": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/visual-sustained-20261229/visual-sustained.zip",
+    "09fd62369710c9803bcbfe845bcc5a0477c716e25616c8a3152a68bbebe0590b"
+  ],
+  "purpose": "Mechanical test of mirrored muscles with archived activation. No online inference or training.",
+  "members": {
+    "mirrored-foreleg": [
+      "muscle.json",
+      "muscle.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "mirrored-foreleg",
+      "id": 18103198673,
+      "job": 162170498528,
+      "commit": "308927953da26f423d592eaf74b20e7d96eea416",
+      "run": 52425092574,
+      "digest": "sha256:34c37a04328c2b7d8205a1ab6b016212f5392c56826fb5313ee9f5d5692c13d3"
+    }
+  ]
+}

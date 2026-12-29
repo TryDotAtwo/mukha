@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column, cable, rectify, sustained, crossed]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column, cable, rectify, sustained, crossed, bilateral]
         default: transmission
   push:
     branches: [main]
@@ -40,6 +40,7 @@ on:
       - 'remote_work/flight_vertical_20261226/rectify_manifest.json'
       - 'remote_work/flight_vertical_20261226/sustained_manifest.json'
       - 'remote_work/flight_vertical_20261226/crossed_manifest.json'
+      - 'remote_work/flight_vertical_20261226/bilateral_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -150,7 +151,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/crossed_manifest.json'; then
             DATASET=crossed
           fi
-          if [[ "$DATASET" == crossed ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/bilateral_manifest.json'; then
+            DATASET=bilateral
+          fi
+          if [[ "$DATASET" == bilateral ]]; then
+            echo 'ZIP_NAME=pitch-muscle.zip' >> "$GITHUB_ENV"
+            echo 'TAG=pitch-muscle-20261229' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=bilateral_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · two directions of the mechanical pitch linkage' >> "$GITHUB_ENV"
+            echo 'NOTES=Replay of the recorded right extensor envelope and a separate intervention on its antagonist. No live learning. [Report](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/MIRRORED_FORELEG.md).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == crossed ]]; then
             echo 'ZIP_NAME=pitch-crossed.zip' >> "$GITHUB_ENV"
             echo 'TAG=pitch-crossed-20261229' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
@@ -439,6 +450,11 @@ jobs:
         run: |
           python -m pip install --quiet matplotlib==3.10.0
           python remote_work/flight_vertical_20261226/plot_crossed.py "$ZIP_NAME"
+      - name: Plot bilateral observations from the frozen package
+        if: env.MANIFEST == 'bilateral_manifest.json'
+        run: |
+          python -m pip install --quiet matplotlib==3.10.0
+          python remote_work/flight_vertical_20261226/plot_bilateral.py "$ZIP_NAME"
       - name: Publish generated data on GitHub and read back the public asset
         env:
           GH_TOKEN: ${{ github.token }}
