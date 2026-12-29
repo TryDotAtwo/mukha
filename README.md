@@ -12,6 +12,13 @@ the biological and causal checks.
 
 ## Status of the embodied loop
 
+[Visual access to the learning contacts](remote_work/flight_vertical_20261226/VISUAL_CONTACT_ACCESS.md) · [Two recorded histories and controls](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/2dc1a8c7f4fdc31fea01475308b97838d28dff93/flight/visual-access-20261229)
+
+Five of 206 KCγ-d fired in both untrained pitch records. The first
+difference in their spikes came **after** the earliest MBON11 difference.
+Direct visual projection input alone recruited none on those histories.
+None of the R7/R8 inputs to aMe12 received light in this configuration.
+
 [Finite exposure and passive continuation](remote_work/flight_vertical_20261226/FINITE_EXPOSURE.md) · [States and measured events](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/eba7c67d9b566f29fbd7ca395bce3fd352053105/flight/finite-input-20261229)
 
 The molecular pitch command can close an external heating and induction
