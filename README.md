@@ -107,6 +107,14 @@ MBON11 animals had a negative differential change, averaging −32.85 Hz.
 This defines a measurement for a future matched experiment. No dopamine
 calibration or flight skill follows from the data alone.
 
+[Passive throttle balance](remote_work/flight_vertical_20261226/THROTTLE_BALANCE.md)
+identified full throttle at +12° on the original slider **with no leg
+contact**. A separate opposed-rack option keeps the unloaded command at
+zero on both tilted mounts. At +12° a passive leg still contributes
+0.986%. The fixed extensor pulse moved this mechanism through contact and
+changed actual thrust in an upright wiring test. No acquisition or launch
+is inferred from it.
+
 ## Physiological inference
 
 [Passive knee measurements and assembly](remote_work/flight_vertical_20261226/PASSIVE_KNEE.md)
