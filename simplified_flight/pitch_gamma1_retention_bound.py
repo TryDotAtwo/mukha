@@ -1,6 +1,7 @@
 """Check the artificial gamma1 profile against the flight lesson's 10 s delay."""
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import math
@@ -12,7 +13,8 @@ from tempfile import TemporaryDirectory
 from remote_work.hige_order_20261106 import gamma1_universal_retention_bound as parent
 
 
-def evaluate(runtime_dir):
+@contextmanager
+def bindings_for(runtime_dir):
     # Evaluate precisely the archived recurrence from the parent proof. The
     # current CPU source adds a separate graded voltage hook before reset.
     reference_name = "apl_combined_cpu_reference_20261122.py"
@@ -22,6 +24,11 @@ def evaluate(runtime_dir):
         bindings = Path(temporary)
         for name in parent.SOURCE_SHA256:
             copyfile(pinned_reference if name == reference_name else runtime_dir / name, bindings / name)
+        yield bindings
+
+
+def evaluate(runtime_dir):
+    with bindings_for(runtime_dir) as bindings:
         prior = parent.evaluate(bindings)
     step = Fraction(str(prior["step_seconds"]))
     ticks = int(Fraction(10) / step)
