@@ -1,0 +1,58 @@
+{
+  "source": "https://cdn.elifesciences.org/articles/96084/elife-96084-fig7-v1.tif",
+  "sha256": "8f7b8703f4cdec68558cb8b9ac4069628a509c9fbf90e8119d0fba19e1b2c19d",
+  "job": "https://github.com/TryDotAtwo/mukha/actions/runs/52423635961/job/162165574415",
+  "positions": "left, top, width, height in original pixels, raw OCR",
+  "labels": [
+    [
+      2144,
+      147,
+      90,
+      33,
+      "slow"
+    ],
+    [
+      2250,
+      146,
+      125,
+      44,
+      "(SETI)"
+    ],
+    [
+      2508,
+      146,
+      73,
+      34,
+      "fast"
+    ],
+    [
+      2597,
+      146,
+      123,
+      44,
+      "(FETIi)"
+    ],
+    [
+      2270,
+      198,
+      122,
+      34,
+      "10347"
+    ],
+    [
+      2635,
+      198,
+      122,
+      34,
+      "10737"
+    ]
+  ],
+  "supplement": "https://cdn.elifesciences.org/articles/96084/elife-96084-supp6-v1.csv",
+  "supplement_sha256": "b56b0563f6a6000b2a43fbc7ebec46297668e8e3b6c6d596843d5ad5aab83a65",
+  "serial_roles": {
+    "10347": "slow",
+    "10737": "fast"
+  },
+  "individual_identity_confirmed": false,
+  "force_assigned": false
+}

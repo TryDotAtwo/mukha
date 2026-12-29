@@ -1,15 +1,20 @@
 name: Trace silent motor input and check independent unit labels
 on:
   workflow_dispatch:
+    inputs:
+      component:
+        description: Evidence to refresh
+        type: choice
+        options: [currents, figure, index]
+        default: currents
   push:
     paths:
-      - '.github/workflows/pitch-motor-observation.yml'
-      - 'simplified_flight/pitch_source_currents.py'
       - 'remote_work/flight_vertical_20261226/motor_sources.py'
 permissions:
   contents: read
 jobs:
   currents:
+    if: github.event_name == 'workflow_dispatch' && inputs.component == 'currents'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,14 +31,22 @@ jobs:
           path: vertical/motor-inputs.json
           if-no-files-found: error
   independent:
+    if: github.event_name == 'push' || inputs.component != 'currents'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: |
+      - name: Inspect only the source requested
+        env:
+          INPUT: ${{ inputs.component || 'index' }}
+        run: |
+          if [[ "$INPUT" == index ]]; then
+            python3 -u remote_work/flight_vertical_20261226/motor_sources.py --index
+            exit
+          fi
           if ! command -v tesseract >/dev/null; then
             sudo apt-get update -qq
             sudo apt-get install -y -qq tesseract-ocr
           fi
-          python3 -u remote_work/flight_vertical_20261226/motor_sources.py
+          python3 -u remote_work/flight_vertical_20261226/motor_sources.py --figure

@@ -1,5 +1,43 @@
 # Motor interface evidence ledger
 
+## Serial labels from the original figure
+
+In [Cheong et al., Figure 7B](https://cdn.elifesciences.org/articles/96084/elife-96084-fig7-v1.tif)
+the slow SETi column is headed at x=2144 and the fast FETi column at
+x=2508. The serial numbers below them start at x=2270 (10347) and x=2635
+(10737). Both numbers are at y=198, directly below the class labels at
+y=146–147 in the original TIFF. [OCR coordinates and source digest](../reports/tibia_extensor_figure_roles.json)
+preserve the raw labels, including imperfect OCR of the acronyms. The
+slow/fast words and serial numbers suffice. Together with
+[Supplement 6](../reports/tibia_extensor_serial_groups.json) and
+[the curated group join](ASTRA3_MOTOR_EVIDENCE.md) this resolves the
+class annotation at group level.
+
+| MaleCNS soma labels L, R | Curated MANC group | Serial set | Extensor class |
+|---|---:|---:|---|
+| 815344, 804257 | 11657 | 10347 | Slow (SETi) |
+| 800636, 815678 | 11706 | 10737 | Fast (FETi) |
+
+In the [two sustained histories](../remote_work/flight_vertical_20261226/PITCH_CROSSED.md)
+both active annotated extensor bodies belong to the fast group. The two slow
+members were silent. This updates earlier uncertainty about the group labels.
+The earlier notes are a record of what each source supported individually.
+Predicted single-cell matches, side of the innervated muscle, recruitment
+order, activation dynamics and force per event remain separate. No
+calibration was made from flight behavior.
+
+[Azevedo et al., Figure 4](https://elifesciences.org/articles/56754#fig4)
+report approximately 10 and 1 μN per isolated event for fast and intermediate
+flexors. At the same load, pose and command state the
+[pooled decoder](../simplified_flight/resident_pilot.py) emits identical
+commands for different individual flexors. It cannot represent that
+class contrast. Transferring this force ratio from flexion to extension or
+selecting a MaleCNS flexor by its simulated performance is unsupported.
+The [author's selection](https://github.com/tony-azevedo/FlyAnalysis/blob/c68159f1f7a4ecc957c708ae8411fd2550482f63/Records/Azevedo_2020_Records/Script_alignSingleSpikes.m#L19-L28)
+uses single spikes at position zero and excludes 180222_F1_C1.
+
+## Earlier evidence by source
+
 Current interpretation: `mancBodyid` is a predicted match, while `mancGroup` is
 curated. This is documented by the dataset tooling author:
 https://natverse.org/malecns/reference/mcns_predict_group.html.

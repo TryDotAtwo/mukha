@@ -1,0 +1,301 @@
+{
+  "run": "https://github.com/TryDotAtwo/mukha/actions/runs/52423635961/job/162165574891",
+  "code": "854309b1ab261d662b731f6620d6888a0013314d",
+  "signs": {
+    "acetylcholine": 1,
+    "gaba": -1,
+    "glutamate": -1,
+    "histamine": -1,
+    "dopamine": 0,
+    "octopamine": 0,
+    "serotonin": 0,
+    "missing_annotation": 0
+  },
+  "scope": "Delayed voltage contributions on fixed recorded presynaptic events. Integrated values in mV ticks. Not a network intervention.",
+  "rows": [
+    {
+      "arm": "plus",
+      "body": "804257",
+      "no_negative_peak_mv": -47.44261026086369,
+      "doubled_positive_alone_peak_mv": -42.885220521727376,
+      "same_glutamate_magnitude_opposite_sign_peak_mv": -47.13154564908092,
+      "no_glutamate_peak_mv": -49.36252628525277,
+      "positive_peak_tick": 1258,
+      "negative_mv_at_positive_peak": -7.392364605954416,
+      "strongest_inhibitor": [
+        -11087.914426273073,
+        903573,
+        "gaba",
+        "IN13A006"
+      ],
+      "by_transmitter": {
+        "acetylcholine": {
+          "min_mv": 0,
+          "max_mv": 4.5573897391363145
+        },
+        "gaba": {
+          "min_mv": -8.35089340509524,
+          "max_mv": 0
+        },
+        "glutamate": {
+          "min_mv": -5.8528270587774465,
+          "max_mv": 0
+        }
+      }
+    },
+    {
+      "arm": "plus",
+      "body": "810098",
+      "no_negative_peak_mv": -50.64676261028993,
+      "doubled_positive_alone_peak_mv": -49.29352522057987,
+      "same_glutamate_magnitude_opposite_sign_peak_mv": -52,
+      "no_glutamate_peak_mv": -52,
+      "positive_peak_tick": 2076,
+      "negative_mv_at_positive_peak": -5.136277821986011,
+      "strongest_inhibitor": [
+        -12400.045497484598,
+        800551,
+        "gaba",
+        "IN19A015"
+      ],
+      "by_transmitter": {
+        "acetylcholine": {
+          "min_mv": 0,
+          "max_mv": 1.353237389710064
+        },
+        "gaba": {
+          "min_mv": -16.308085958123204,
+          "max_mv": 0
+        },
+        "glutamate": {
+          "min_mv": -1.1853865066642595,
+          "max_mv": 0
+        }
+      }
+    },
+    {
+      "arm": "plus",
+      "body": "821635",
+      "no_negative_peak_mv": -50.68345482455709,
+      "doubled_positive_alone_peak_mv": -49.36690964911417,
+      "same_glutamate_magnitude_opposite_sign_peak_mv": -52,
+      "no_glutamate_peak_mv": -52,
+      "positive_peak_tick": 2438,
+      "negative_mv_at_positive_peak": -8.000511376734078,
+      "strongest_inhibitor": [
+        -10645.339827939573,
+        904246,
+        "gaba",
+        "IN12B018"
+      ],
+      "by_transmitter": {
+        "acetylcholine": {
+          "min_mv": 0,
+          "max_mv": 1.3165451754429145
+        },
+        "gaba": {
+          "min_mv": -7.85430976646461,
+          "max_mv": 0
+        },
+        "glutamate": {
+          "min_mv": -0.6847614696962386,
+          "max_mv": 0
+        }
+      }
+    },
+    {
+      "arm": "plus",
+      "body": "827188",
+      "no_negative_peak_mv": -51.83990886764444,
+      "doubled_positive_alone_peak_mv": -51.67981773528888,
+      "same_glutamate_magnitude_opposite_sign_peak_mv": -52,
+      "no_glutamate_peak_mv": -52,
+      "positive_peak_tick": 1706,
+      "negative_mv_at_positive_peak": -2.816735581853171,
+      "strongest_inhibitor": [
+        -4503.797619512895,
+        904246,
+        "gaba",
+        "IN12B018"
+      ],
+      "by_transmitter": {
+        "acetylcholine": {
+          "min_mv": 0,
+          "max_mv": 0.16009113235556133
+        },
+        "gaba": {
+          "min_mv": -3.1030870159678883,
+          "max_mv": 0
+        },
+        "glutamate": {
+          "min_mv": -0.4638152278962696,
+          "max_mv": 0
+        }
+      }
+    },
+    {
+      "arm": "plus",
+      "body": "1050031705",
+      "no_negative_peak_mv": -52,
+      "doubled_positive_alone_peak_mv": -52,
+      "same_glutamate_magnitude_opposite_sign_peak_mv": -52,
+      "no_glutamate_peak_mv": -52,
+      "positive_peak_tick": 0,
+      "negative_mv_at_positive_peak": 0,
+      "strongest_inhibitor": [
+        -182.35361025712646,
+        800551,
+        "gaba",
+        "IN19A015"
+      ],
+      "by_transmitter": {
+        "gaba": {
+          "min_mv": -0.3119013969762788,
+          "max_mv": 0
+        }
+      }
+    },
+    {
+      "arm": "minus",
+      "body": "804257",
+      "no_negative_peak_mv": -47.5958343211453,
+      "doubled_positive_alone_peak_mv": -43.191668642290594,
+      "same_glutamate_magnitude_opposite_sign_peak_mv": -47.15813343405427,
+      "no_glutamate_peak_mv": -50.47066871906435,
+      "positive_peak_tick": 1270,
+      "negative_mv_at_positive_peak": -4.105879577551521,
+      "strongest_inhibitor": [
+        -11119.286045391893,
+        903573,
+        "gaba",
+        "IN13A006"
+      ],
+      "by_transmitter": {
+        "acetylcholine": {
+          "min_mv": 0,
+          "max_mv": 4.404165678854706
+        },
+        "gaba": {
+          "min_mv": -9.586941065179582,
+          "max_mv": 0
+        },
+        "glutamate": {
+          "min_mv": -5.049857349551795,
+          "max_mv": 0
+        }
+      }
+    },
+    {
+      "arm": "minus",
+      "body": "810098",
+      "no_negative_peak_mv": -50.57847294658253,
+      "doubled_positive_alone_peak_mv": -49.15694589316506,
+      "same_glutamate_magnitude_opposite_sign_peak_mv": -52,
+      "no_glutamate_peak_mv": -52,
+      "positive_peak_tick": 1376,
+      "negative_mv_at_positive_peak": -11.094882318965675,
+      "strongest_inhibitor": [
+        -13431.159861481106,
+        800551,
+        "gaba",
+        "IN19A015"
+      ],
+      "by_transmitter": {
+        "acetylcholine": {
+          "min_mv": 0,
+          "max_mv": 1.4215270534174695
+        },
+        "gaba": {
+          "min_mv": -15.532735251650221,
+          "max_mv": 0
+        },
+        "glutamate": {
+          "min_mv": -0.8208142458759897,
+          "max_mv": 0
+        }
+      }
+    },
+    {
+      "arm": "minus",
+      "body": "821635",
+      "no_negative_peak_mv": -50.65891241410936,
+      "doubled_positive_alone_peak_mv": -49.31782482821871,
+      "same_glutamate_magnitude_opposite_sign_peak_mv": -52,
+      "no_glutamate_peak_mv": -52,
+      "positive_peak_tick": 2763,
+      "negative_mv_at_positive_peak": -7.760644970082728,
+      "strongest_inhibitor": [
+        -10758.047562752798,
+        904246,
+        "gaba",
+        "IN12B018"
+      ],
+      "by_transmitter": {
+        "acetylcholine": {
+          "min_mv": 0,
+          "max_mv": 1.3410875858906433
+        },
+        "gaba": {
+          "min_mv": -7.633731337028243,
+          "max_mv": 0
+        },
+        "glutamate": {
+          "min_mv": -0.640263820192041,
+          "max_mv": 0
+        }
+      }
+    },
+    {
+      "arm": "minus",
+      "body": "827188",
+      "no_negative_peak_mv": -51.74866981955378,
+      "doubled_positive_alone_peak_mv": -51.49733963910756,
+      "same_glutamate_magnitude_opposite_sign_peak_mv": -52,
+      "no_glutamate_peak_mv": -52,
+      "positive_peak_tick": 2673,
+      "negative_mv_at_positive_peak": -2.564147391462221,
+      "strongest_inhibitor": [
+        -4551.481661164646,
+        904246,
+        "gaba",
+        "IN12B018"
+      ],
+      "by_transmitter": {
+        "acetylcholine": {
+          "min_mv": 0,
+          "max_mv": 0.2513301804462208
+        },
+        "gaba": {
+          "min_mv": -2.9493191803284047,
+          "max_mv": 0
+        },
+        "glutamate": {
+          "min_mv": -0.1161012761451124,
+          "max_mv": 0
+        }
+      }
+    },
+    {
+      "arm": "minus",
+      "body": "1050031705",
+      "no_negative_peak_mv": -52,
+      "doubled_positive_alone_peak_mv": -52,
+      "same_glutamate_magnitude_opposite_sign_peak_mv": -52,
+      "no_glutamate_peak_mv": -52,
+      "positive_peak_tick": 0,
+      "negative_mv_at_positive_peak": 0,
+      "strongest_inhibitor": [
+        -197.51705678648688,
+        800551,
+        "gaba",
+        "IN19A015"
+      ],
+      "by_transmitter": {
+        "gaba": {
+          "min_mv": -0.2857347204832536,
+          "max_mv": 0
+        }
+      }
+    }
+  ]
+}

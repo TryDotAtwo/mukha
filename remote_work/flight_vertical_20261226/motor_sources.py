@@ -61,7 +61,13 @@ def flexor():
     files = json.loads(Path('reports/azevedo2020_file_inventory.json').read_text())['files']
     source, = [f for f in files if f['path'].startswith('Dataset_3-')]
     print('FILE', source['path'], source['size'], source['_links']['self'])
-    with ZipFile(Index(source)) as z:
+    stream = Index(source)
+    # Probe the fixed-size end-of-central-directory record directly.
+    # zipfile normalizes OSError (including HTTPError) into BadZipFile.
+    stream.seek(-22, 2)
+    footer = stream.read()
+    print('DIRECTORY_SUFFIX', len(footer), footer[:4].hex())
+    with ZipFile(stream) as z:
         print('INDEX', len(z.namelist()))
         for info in z.infolist():
             if 'fperspike' in info.filename.lower() or 'dataset3_sif' in info.filename.lower():
@@ -69,7 +75,8 @@ def flexor():
 
 
 if __name__ == '__main__':
-    for observe in (extensor, flexor):
+    import sys
+    for observe in ((flexor,) if '--index' in sys.argv else (extensor,) if '--figure' in sys.argv else (extensor, flexor)):
         try:
             observe()
         except (HTTPError, URLError, TimeoutError, BadZipFile, ValueError, subprocess.CalledProcessError) as error:
