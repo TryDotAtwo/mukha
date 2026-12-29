@@ -1,0 +1,36 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "source": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/visual-sustained-20261229/visual-sustained.zip",
+    "09fd62369710c9803bcbfe845bcc5a0477c716e25616c8a3152a68bbebe0590b"
+  ],
+  "purpose": "All foreleg motor candidate event times, anatomical projections and crossed schedules with a class cut. Physical replay only.",
+  "members": {
+    "foreleg-coverage": [
+      "foreleg.json",
+      "foreleg.npz"
+    ],
+    "foreleg-nerve": [
+      "nerve.json",
+      "nerve.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "foreleg-coverage",
+      "id": 18104577842,
+      "job": 162175120007,
+      "commit": "829e44aebe9e3029aae16ffa81d7cc37ba3405f6",
+      "run": 52426470790,
+      "digest": "sha256:80172667856b61022ce1c3c1482f5cd90a4bccbfe92edff6e74303737d197fc2"
+    },
+    {
+      "name": "foreleg-nerve",
+      "id": 18105098477,
+      "job": 162178555791,
+      "commit": "a922a2014ad7429791a190c46079119fbb0c889a",
+      "run": 52427507988,
+      "digest": "sha256:662ffbec871698499e8d671841585526af727f7109ebbc9e102fa3805338bf64"
+    }
+  ]
+}

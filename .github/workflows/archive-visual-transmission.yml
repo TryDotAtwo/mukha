@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column, cable, rectify, sustained, crossed, bilateral]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column, cable, rectify, sustained, crossed, bilateral, foreleg]
         default: transmission
   push:
     branches: [main]
@@ -41,6 +41,7 @@ on:
       - 'remote_work/flight_vertical_20261226/sustained_manifest.json'
       - 'remote_work/flight_vertical_20261226/crossed_manifest.json'
       - 'remote_work/flight_vertical_20261226/bilateral_manifest.json'
+      - 'remote_work/flight_vertical_20261226/foreleg_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -154,7 +155,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/bilateral_manifest.json'; then
             DATASET=bilateral
           fi
-          if [[ "$DATASET" == bilateral ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/foreleg_manifest.json'; then
+            DATASET=foreleg
+          fi
+          if [[ "$DATASET" == foreleg ]]; then
+            echo 'ZIP_NAME=pitch-foreleg.zip' >> "$GITHUB_ENV"
+            echo 'TAG=pitch-foreleg-20261229' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=foreleg_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · exit nerves and crossed foreleg schedules' >> "$GITHUB_ENV"
+            echo 'NOTES=Foreleg motor census with all 135 candidate units. The two-way mechanical result depends on two disputed projections. [Report](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/FORELEG_CENSUS.md).' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == bilateral ]]; then
             echo 'ZIP_NAME=pitch-muscle.zip' >> "$GITHUB_ENV"
             echo 'TAG=pitch-muscle-20261229' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
@@ -455,6 +466,11 @@ jobs:
         run: |
           python -m pip install --quiet matplotlib==3.10.0
           python remote_work/flight_vertical_20261226/plot_bilateral.py "$ZIP_NAME"
+      - name: Plot foreleg observations from the frozen package
+        if: env.MANIFEST == 'foreleg_manifest.json'
+        run: |
+          python -m pip install --quiet matplotlib==3.10.0
+          python remote_work/flight_vertical_20261226/plot_foreleg.py "$ZIP_NAME"
       - name: Publish generated data on GitHub and read back the public asset
         env:
           GH_TOKEN: ${{ github.token }}

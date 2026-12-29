@@ -12,6 +12,13 @@ the biological and causal checks.
 
 ## Physiological inference
 
+[Motor projection and the exit nerve check](remote_work/flight_vertical_20261226/FORELEG_CENSUS.md) · [Motor events and controls](https://github.com/TryDotAtwo/mukha/releases/tag/pitch-foreleg-20261229)
+
+A mirrored right leg can move the stick in both directions. A replay improved
+both poses only with two disputed motor assignments. Excluding them produced
+one-sided control for both archived schedules. Twitch amplitudes and effector
+sides remain unresolved. This is a mechanical diagnostic with learning off.
+
 [Continuous vision on the physical pitch bench](remote_work/flight_vertical_20261226/AMBIENT_LIVE_RESULT.md) · [Data](https://github.com/TryDotAtwo/mukha/releases/tag/visual-sustained-20261229)
 
 Both poses recruited the same extensor at different times. The error grew

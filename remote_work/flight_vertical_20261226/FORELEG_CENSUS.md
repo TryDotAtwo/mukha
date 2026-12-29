@@ -98,3 +98,37 @@ well, since counteracting drift need not reduce error from the initial
 pose. The cut addresses the whole class, not a unilateral axon by itself.
 Any surviving explanation still requires an actual closed loop and a
 test of learning.
+
+## The two-way result did not survive the nerve check
+
+[Run 52427507988](https://github.com/TryDotAtwo/mukha/actions/runs/52427507988) ·
+[replay source](../../simplified_flight/foreleg_nerve.py) ·
+[plot, input event times and measurements](https://github.com/TryDotAtwo/mukha/releases/tag/pitch-foreleg-20261229)
+
+The two conflicts removed were 803412 and 838321. They contributed 18
+of 33 and 20 of 35 projected events in the positive and negative histories
+respectively. Every remaining schedule increased applied pitch relative
+to silent. Error changes below are in degrees relative to the silent
+same-pose arm. The last column is the actual signed pitch.
+
+| Pose | Recorded at | Peak command Δ | Mean error Δ | Final error Δ | Final pitch |
+|---|---|---:|---:|---:|---:|
+| 12° | +12° | 0.965443 | 0.032964 | 0.226283 | 12.303978° |
+| 12° | −12° | 0.958980 | 0.085836 | 0.398993 | 12.476688° |
+| -12° | +12° | 0.401602 | -0.010869 | -0.083299 | -11.944092° |
+| -12° | −12° | 0.432528 | -0.035709 | -0.190334 | -11.837057° |
+
+The right remotor event in the positive history occurred at tick 3007
+(body 803314). Cutting both sides of the class leaves the final errors
+unchanged at the displayed precision. This does not exclude interactions
+with the excluded units. Holding neural activity fixed excludes reafference.
+The incoming patterns were recorded in a different leg configuration.
+Neither mapping is an independently calibrated spike-to-force law.
+
+The next useful motor input is a matched single-unit force transient
+with the simultaneously recorded spike, known side, initial joint pose,
+mechanical load and instrument response. A single peak alone cannot
+identify an excitation waveform and a force scale. Preserve uncertainty
+in the alternative anatomical interpretations until individual axons are
+identified. Separately resolve why the passive throttle is already on a
+stop before using it in a full mission.
