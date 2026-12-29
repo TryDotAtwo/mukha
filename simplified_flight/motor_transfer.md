@@ -73,3 +73,26 @@ Condition on that result and recompute the next decision. The empirical
 distribution requires comparable independent preparations. Unsupported
 outcomes and missing prices cannot justify purchasing another screen.
 The software does not predict odds from the two flight traces.
+
+## Recorded interval
+
+For a readout restricted to ticks 0 through H−1, subtract
+g Σ_i d^(H−t_i) q^(n−1−i) from the right side of the time sum identity
+with i indexed from zero. This is the unobserved residual. The two
+exposures must share the same recorded H. Recover it from the prior
+afferent result tied to the same sustained recordings. Never end a
+trace at the last event of the selected cell.
+
+The finite polynomial P=(1−d)(A_plus−A_minus)/g can have extrema at
+interior gains. Group coefficients by d power and test their signs in
+the Bernstein basis of q. If the leading sign is uniform, at most two
+sign changes remain for each q, and the simple root at d=1 has the
+same derivative sign as the leading term, exactly one interior root
+exists for each q. The implementation abstains outside this certificate.
+Bisect the two uniform signs over the entire q interval with integer
+coefficients at dyadic d. For a quadratic check the vertex as well as the
+endpoints. For higher degrees use an exact Sturm sequence if the
+Bernstein bound is inconclusive. The right boundary q=1 only represents
+a limiting sign for a vanishing pulse. At zero gain both traces are zero.
+The optional impulse samples distinguish conditional decay regimes at
+the specified readout horizon. Neither horizon measures physical force.

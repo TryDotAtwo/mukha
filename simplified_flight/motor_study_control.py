@@ -6,6 +6,23 @@ from .cockpit import DT_S
 
 
 def run():
+    # Compare finite sums to the actuator input recurrence, with a spike
+    # on the rightmost included tick. All arithmetic here is exact dyadic.
+    from .motor_transfer import excitation
+    from .motor_gaps import window_terms,_positive
+    def direct(train,horizon):
+        state=(0.,)
+        total=0.
+        for t in range(horizon):
+            state=excitation(state,[1] if t in train else [],{1:0},{1:0.5},(0.75,))
+            total+=state[0]
+        return total
+    minus,plus,stop=[0,1,4],[1,2,5],6
+    P=window_terms(minus,plus,stop)
+    if (sum(v*0.75**h*0.5**j for (h,j),v in P.items()) !=
+            0.5*(direct(plus,stop)-direct(minus,stop)) or _positive([1,-5,5])):
+        raise ArithmeticError('lost endpoint or interior gain')
+
     low=resolve_transfer('lower',())
     b,k=low.support.channels[0]
     try:

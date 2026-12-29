@@ -13,7 +13,7 @@ import argparse
 import json
 
 from .decisions import Decisions
-from .motor_gaps import certificate
+from .motor_gaps import certificate,window_certificate
 from .cockpit import DT_S
 from .foreleg_readout import MUSCLES,inventory
 from .pitch_session import resolve_transfer
@@ -44,7 +44,14 @@ def schedules():
                 raise ValueError('invalid motor spike time')
             for t in ticks:
                 events[n][t].append(b)
-    return events
+    clock=json.loads((Path(__file__).resolve().parents[1]/'reports/afferent_access.json').read_text())
+    if (clock['graph']!=GRAPH_ID or tuple(clock['parent'])!=SUSTAINED or
+            clock['dt_ms']*0.001!=DT_S or set(clock['histories'])!=set(events)):
+        raise ValueError('motor clock from a different recording')
+    end={x['ticks'] for x in clock['histories'].values()}
+    if len(end)!=1 or any(max(slots,default=-1)>=next(iter(end)) for slots in events.values()):
+        raise ValueError('recording endpoints disagree')
+    return events,end.pop()
 
 
 def cost(parts):
@@ -91,7 +98,7 @@ def choose_protocol(context,study):
     return {k:str(v) if isinstance(v,Fraction) else v for k,v in asdict(choice).items()}
 
 
-def summarize(events,observations=(),study=None):
+def summarize(events,observations=(),study=None,*,stop=None):
     """Only motor IDs, clocks, anatomy and independent evidence enter this choice."""
     study={} if study is None else study
     lo=resolve_transfer('lower',observations)
@@ -136,7 +143,10 @@ def summarize(events,observations=(),study=None):
         matched=all(context[k] for k in ('load','instrument','cost_unit'))
         decision=choose_protocol(context,study if matched else {})
         contrast={}
+        window=None
         if set(history)=={'minus','plus'}:
+            if stop is not None:
+                window=window_certificate(history['minus'],history['plus'],DT_S,stop)
             contrast=certificate(history['minus'],history['plus'],DT_S)
             if 'survival_fast' in contrast:
                 # Sufficient signs only. Do not declare a direction when the
@@ -151,7 +161,7 @@ def summarize(events,observations=(),study=None):
                         sign=contrast['sign_slow']
                 contrast['sign_from_evidence']=sign
         eligible.append(dict(context=context,unknown_gain=gain_unknown,unknown_survival=survival_unknown,
-                             isolated_contrast=contrast,protocol_choice=decision))
+                             isolated_contrast=contrast,recorded_contrast=window,protocol_choice=decision))
     return dict(source=ARCHIVE,graph=GRAPH_ID,scope='candidate nerve map, archived spikes only',
                 assignments=stats,active_assigned=dict(active),
                 two_sided_right_pitch_targets=eligible,
@@ -168,8 +178,9 @@ def run():
     p.add_argument('--observations',type=Path)
     p.add_argument('--output',type=Path,default=Path('motor-study.json'))
     args=p.parse_args()
-    out=summarize(schedules(),json.loads(args.observations.read_text()) if args.observations else (),
-                  json.loads(args.study.read_text()) if args.study else {})
+    events,stop=schedules()
+    out=summarize(events,json.loads(args.observations.read_text()) if args.observations else (),
+                  json.loads(args.study.read_text()) if args.study else {},stop=stop)
     args.output.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
     print('IDENTIFICATION',json.dumps(out,allow_nan=False),flush=True)
 
