@@ -40,3 +40,33 @@ run, all signed arrivals independently from original rows, the first membrane
 responses against scalar equations with and without that input from the same
 state, and passive marks against their original schedule. Do not use a
 counterfactual membrane sample to steer a simulation.
+
+## Measurements and discrepancy
+
+The [two public invocations](https://github.com/TryDotAtwo/mukha/actions/runs/52449492732)
+advanced the 1150 checkpoint to 1350 and separately restarted at 1250.
+A [read-only comparison](https://github.com/TryDotAtwo/mukha/actions/runs/52449967169)
+preserves the failed earlier-branch assertion. [Data](../../reports/retinal_slope.json).
+
+Four arrivals came from three Lawf2 bodies. Cells 35464, 27339 and 27111
+reached three receptors. At tick 1238 the first two input currents are
+3.454 and 4.3175 pA by the transfer hypothesis. Their first additional
+voltage steps relative to identical opening, gating and tonic state are
+0.0054791 and 0.0068514 mV. All 332 nonzero input samples and all zero
+samples matched reconstruction from the original incoming rows. First
+active membrane samples agreed with direct scalar integration.
+The split had three live receptor currents, 1,564 point entries,
+373 nonzero gamma1 entries and 1,840,752 and 1,937,682 nonzero APL entries.
+The last 100 ticks and final state matched byte for byte between batch
+and a separate scalar process on this host, across 7 and 102 fields.
+All marks followed passive decay.
+
+**Different assertion, failed.** Comparing to the previously archived
+strict branch before the first arrival, five opening angles of the right
+knee differed, first at recorded body tick 1177 (2.059459358316341 versus
+2.0594593583163414 rad). Maximum absolute difference 4.440892098500626e−16 rad.
+The remaining recorded body variables, events, voltages and vehicle
+samples matched exactly. The knee afferent is disabled and the difference
+precedes the incoming current. Keep this mismatch visible. Do not claim
+identity between runs on different hosts, calibrated physical input or
+learned control from this observation.

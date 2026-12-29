@@ -1,0 +1,46 @@
+{
+  "release": {
+    "tag": "retinal-slope-20261229",
+    "title": "MaleCNS · Conditional current and a nonidentical prior body readout",
+    "notes": "[Methods and limits](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/RETINAL_SLOPE.md) · Same-host state and suffix agree. Prior knee readout differs in five samples. No physiological claim."
+  },
+  "purpose": "Conditional receptor-current continuation and failed comparison to an earlier host. Store only one copy of matching arrays.",
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "parent": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/joint-prefix-20261229/joint-prefix.zip",
+    "406bbe527979b99fc1429fe64198f64b0bd0cc99bd43f8d6610bf5b281ba720e"
+  ],
+  "prior_match": false,
+  "members": {
+    "retinal-slope": [
+      "projected/checkpoint.npz",
+      "projected/end.npz",
+      "projected/session.json",
+      "restored/session.json",
+      "projected/ticks-1150-1200.npz",
+      "projected/ticks-1200-1250.npz",
+      "projected/ticks-1250-1350.npz"
+    ],
+    "slope-observations": [
+      "slope.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "retinal-slope",
+      "id": 18115111363,
+      "job": 162251819511,
+      "commit": "0b6293d6269cfdb369f202c3041b58e8e5b2dea2",
+      "run": 52449492732,
+      "digest": "sha256:ce0827c9d262b082fd0e9aecb1fd1a635c4ea7eb38dc161a211583052e8dd6ce"
+    },
+    {
+      "name": "slope-observations",
+      "id": 18115111546,
+      "job": 162253388218,
+      "commit": "f695daf0a27bf61c32b180c6c21d85dbf348102a",
+      "run": 52449967169,
+      "digest": "sha256:f4f3e27f68c86f7e706b9f12b9f302b273fd9d1abbdedcf7152917327c920537"
+    }
+  ]
+}
