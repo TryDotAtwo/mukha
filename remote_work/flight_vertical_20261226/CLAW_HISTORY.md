@@ -54,3 +54,50 @@ unambiguous trace regions. Retain unknown areas, including overlaps,
 instead of fitting traces through them. Report conditional constraints
 on the necessary prior range or observation timing. The calibration
 does not supply a spike count, a missing contact or a motor command.
+
+## Tracked-angle discrimination before computing the contrasts
+
+Use both X-branch clusters of every ramp-and-hold record in the
+[authors' archive](https://faculty.washington.edu/tuthill/docs/Mamiya2018Data.zip).
+The [existing polarity table](../../reports/mamiya_claw_angle_polarity.json)
+identifies X cluster 2 with flexion and 1 with extension in *all* trials.
+Use both labels in both orders. This avoids identifying receptor tuning
+from a successful control response. These labels are within-trial pixel
+groups. Matching a label is not tracking the same axon. Use file fly
+numbers within each order, report separately and do not add the two
+sample sizes.
+
+The inset shading covers five calcium frame centres, 6.50 to 2.50
+frame intervals before the midpoint of the next steepest tracked step.
+Locate steps on angle only, in the signed protocol order. Use the
+last five indicated frames with a separate shift of one frame each way.
+The two sweeps give eight nonterminal pairs, omitting the turn and
+the final incomplete hold. Use every such pair. Normalize fluorescence
+by its own row peak. First compare the interior stops and then check
+linear interpolation of the two measured curves to the paper's 5°
+grid without extrapolation. Give each fly equal weight. Use the
+flexion side below 90° and extension side above 90° for the preferred
+half comparison, from the minimum reported for this preparation.
+Restrict grid averages to complete coverage. Show all other points
+separately. Contrast is the direction activating the cluster minus
+the opposite direction in both orders. A first-versus-second sweep
+effect can mimic a preferred direction in only one order.
+
+For unequal angles let W be the one-dimensional transport cost
+between the two kernel-weighted histories in degrees. Combine only
+the common measured ages, averaging over the same frames and stops
+on both sides. If the instantaneous signal has Lipschitz constant L,
+then |Δ| ≤ L W + R T, with T the unmatched kernel mass.
+Indeed a signed mass with total zero contributes the sum of its
+prefix masses times adjacent differences of the signal, each at
+most L times the intervening angle gap. Thus W is the sum of
+absolute prefix masses times those gaps. For any monotone signal
+on the preferred half one can also bound the signed effect with
+no slope limit. Discard a matched age to the range term if either
+angle lies outside that half. On the rest a monotone signal is a
+nonnegative mixture of upward steps in the preferred coordinate,
+of total height at most R. The largest positive difference in mass
+above a possible step gives the remaining multiplier of R.
+This tests conditional explanations at the recorded cadence. It
+does not model unobserved within-frame motion. Report required
+scales or residual bounds, with no fitted biological cutoff.
