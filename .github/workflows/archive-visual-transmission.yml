@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column, cable, rectify, sustained, crossed, bilateral, foreleg]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column, cable, rectify, sustained, crossed, bilateral, foreleg, held-exposure]
         default: transmission
   push:
     branches: [main]
@@ -42,6 +42,7 @@ on:
       - 'remote_work/flight_vertical_20261226/crossed_manifest.json'
       - 'remote_work/flight_vertical_20261226/bilateral_manifest.json'
       - 'remote_work/flight_vertical_20261226/foreleg_manifest.json'
+      - 'remote_work/flight_vertical_20261226/held_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -158,7 +159,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/foreleg_manifest.json'; then
             DATASET=foreleg
           fi
-          if [[ "$DATASET" == foreleg ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/held_manifest.json'; then
+            DATASET=held-exposure
+          fi
+          if [[ "$DATASET" == held-exposure ]]; then
+            echo 'ZIP_NAME=molecular-pitch.zip' >> "$GITHUB_ENV"
+            echo 'TAG=molecular-pitch-20261229' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=held_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · molecular pitch continuation' >> "$GITHUB_ENV"
+            echo 'NOTES=Full graph and continuous molecular vision. Clean-process continuation inside a held exposure through the next frame. Induction off. No motor acquisition claim.' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == foreleg ]]; then
             echo 'ZIP_NAME=pitch-foreleg.zip' >> "$GITHUB_ENV"
             echo 'TAG=pitch-foreleg-20261229' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"

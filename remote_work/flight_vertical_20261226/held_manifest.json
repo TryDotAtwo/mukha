@@ -1,0 +1,97 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Nonempty illumination across clean-process restoration at tick 150. No induction, no spatial APL or motor conclusion.",
+  "members": {
+    "molecular-session": [
+      "continuous/session.json",
+      "continuous/checkpoint.npz",
+      "continuous/end.npz",
+      "continuous/ticks-0-150.npz",
+      "continuous/ticks-150-200.npz",
+      "continuous/ticks-200-250.npz",
+      "resumed/session.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "molecular-session",
+      "id": 18108767397,
+      "job": 162203223729,
+      "commit": "d69fffc0281a1779534a6a670dad246cdef94631",
+      "run": 52434845258,
+      "digest": "sha256:2cd1b21bddb3c0d4f4b197cb30e67bb87e5f7cc0ba04607708bc93486ede999a"
+    }
+  ],
+  "comparison": {
+    "cut": 150,
+    "end": 250,
+    "terminal_arrays": 94,
+    "trace_arrays": [
+      6,
+      6
+    ],
+    "photons_after": 12181,
+    "stochastic_proposals": 477,
+    "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+    "retina": "4f88546ebcb9277f82a9f33330d0c4e7352a89393bc4d7ae9fd1128fe9c360ac",
+    "advance": [
+      {
+        "start": 0,
+        "end": 150,
+        "path": "ticks-0-150.npz",
+        "photons": 18271,
+        "dark_proposals": 643,
+        "spikes": 0,
+        "classes": 28318,
+        "step_ns": 11877827100,
+        "retina_ns": 10360355788
+      },
+      {
+        "start": 150,
+        "end": 200,
+        "path": "ticks-150-200.npz",
+        "photons": 6020,
+        "dark_proposals": 233,
+        "spikes": 0,
+        "classes": 35340,
+        "step_ns": 3142922471,
+        "retina_ns": 2789591574
+      },
+      {
+        "start": 200,
+        "end": 250,
+        "path": "ticks-200-250.npz",
+        "photons": 6161,
+        "dark_proposals": 244,
+        "spikes": 0,
+        "classes": 41996,
+        "step_ns": 3248981693,
+        "retina_ns": 2728724714
+      }
+    ]
+  },
+  "times": [
+    {
+      "end": 250,
+      "photons": 30452,
+      "spikes": 0,
+      "dark_proposals": 1120,
+      "step_ns": 18269731264,
+      "retina_ns": 15878672076,
+      "total_ns": 37739121446,
+      "peak_rss_kib": 2100532,
+      "trace_and_save_ns": 2682542126
+    },
+    {
+      "end": 250,
+      "photons": 12181,
+      "spikes": 0,
+      "dark_proposals": 477,
+      "step_ns": 9783599960,
+      "retina_ns": 8577802956,
+      "total_ns": 25868013975,
+      "peak_rss_kib": 2069912,
+      "trace_and_save_ns": 1475741314
+    }
+  ]
+}
