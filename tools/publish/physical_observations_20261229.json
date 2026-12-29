@@ -1,0 +1,20 @@
+[
+  [
+    "reports/flexor_probe.json",
+    "https://raw.githubusercontent.com/TryDotAtwo/mukha/b2108e937b77eeb3505fb4097e7bdac301bce6f0/reports/flexor_probe.json",
+    3006,
+    "a08d5f4dfea1af9c3a4fc2c335494e832491bad8"
+  ],
+  [
+    "reports/mbon11_observations.json",
+    "https://raw.githubusercontent.com/TryDotAtwo/mukha/b2108e937b77eeb3505fb4097e7bdac301bce6f0/reports/mbon11_observations.json",
+    7430,
+    "57a5c2590ed73580956e7d65b09d1d39c7170471"
+  ],
+  [
+    "reports/mbon11_panel_match.json",
+    "https://raw.githubusercontent.com/TryDotAtwo/mukha/b2108e937b77eeb3505fb4097e7bdac301bce6f0/reports/mbon11_panel_match.json",
+    3740,
+    "0a4066b5bf8dafd3af8979e704d31f383984cd54"
+  ]
+]
