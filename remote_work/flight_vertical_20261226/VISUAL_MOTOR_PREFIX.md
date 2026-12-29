@@ -117,3 +117,59 @@ unaltered histories of affected point rows and the survival of the
 complete unaltered branch. Stop a branch before an unsupported
 change to a graded or external channel. A retained branch can still
 be an overapproximation of the continuous state of the writer.
+
+## The first motor event survives every allowed visual release
+
+[Results and reproduction inputs](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/e9ed1aa07d473b3da2eee22ac820245c8b27c89e/flight/visual-motor-prefix-20261229) ·
+[Code at evaluation](https://github.com/TryDotAtwo/mukha/blob/f9ce74c04ed05c1340fe24edce3a141511914f34/simplified_flight/visual_motor_split.py)
+
+At −12° the first possible change in output 10704 consists of
+retaining tick 1129 or shifting to 1130. A later split leaves
+**three histories in the outer set** through the motor deadline,
+including the original. The other two change 11 or 13 relevant
+cells, including PPL101 body 11900. Their first altered PPL101
+event is at tick 1148. No trajectory needed a changed graded or
+external channel. The calculation matched the reference spikes of
+1,864 affected point rows over their relevant intervals. There
+are zero unresolved histories and zero changed reader events.
+
+Consequently, at **both** poses every choice of normalized release
+in [0,1] on the 233 visual pairs alone leaves all six reader spike
+trains unchanged through tick 1308 inclusive, even if transmission
+already differs on the very first event. This conclusion permits
+feedback. It does not require every surviving history to be feasible.
+It does require fixed other contacts and identical starting state
+outside the allowed synaptic changes. The two poses are compared
+each to their own archived setting.
+
+To see why the branch calculation covers all such interventions,
+assume every point spike through the preceding block agrees with
+one surviving case on the cells still relevant to the deadline.
+Each current input is determined by that prefix and an allowed
+release. Each non-writer row therefore has a unique point response
+in this block. The writer bounds include every crossing after its
+last fixed reset. Capping the upper voltage on a no-spike branch
+retains all non-crossing states. The algorithm includes each
+possible crossing as well as silence whenever permitted. Repeating
+this argument covers the next block. The backward edge count can
+only enlarge this set, since even zero-weight pairs count. The empty
+edit set persists as a control at every block.
+
+This does not test potentiation, prior alterations of the rest of
+the brain, plasticity on other KC inputs or changes after 130.8 ms.
+In particular the opportunity for earlier effects from KCγ-m
+survives. Neither pose supplies evidence of acquired correction.
+The [crossed motion study](PITCH_CROSSED.md) also found that merely
+swapping the two recorded motor schedules preserves the unfavorable
+direction of the command at the negative pitch.
+
+Use the staged graph directory and the original sustained ZIP and
+selected pairs NPZ as in [the access study](VISUAL_CONTACT_ACCESS.md).
+The middle command retains the inconclusive relaxation. Only the last
+command distinguishes mutually exclusive spike times in the network.
+
+```sh
+python -m simplified_flight.visual_motor_prefix resources optic visual_motor_prefix.json
+python -m simplified_flight.visual_motor_reach resources optic visual_motor_reach.json
+python -m simplified_flight.visual_motor_split resources optic visual_motor_split.json
+```

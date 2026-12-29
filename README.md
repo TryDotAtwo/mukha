@@ -60,6 +60,12 @@ A separate [optical replay](remote_work/flight_vertical_20261226/INNER_RETINA.md
 contrasts through the window. The candidate chemical transfer remains
 unresolved under joint measurement uncertainty.
 
+Even arbitrary depression on all 233 selected KCγ-d and KCαβ-p
+pairs from entry [cannot alter the first motor difference](remote_work/flight_vertical_20261226/VISUAL_MOTOR_PREFIX.md)
+at 130.8 ms. This covers the two recorded starting states with
+all other contacts fixed. Later motor effects and other routes
+remain open.
+
 [Finite exposure and passive continuation](remote_work/flight_vertical_20261226/FINITE_EXPOSURE.md) · [States and measured events](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/eba7c67d9b566f29fbd7ca395bce3fd352053105/flight/finite-input-20261229)
 
 The molecular pitch command can close an external heating and induction
