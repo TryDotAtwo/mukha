@@ -27,3 +27,30 @@ earlier mismatch before attributing a change to APL. A single counterexample
 to spatial equivalence does not estimate physiological inhibition.
 The [fast-only response limitation](LOCAL_APL.md) and [paired response
 boundary](PAIRED_RESPONSE.md) remain in force.
+
+## First failure
+
+The [original session](https://github.com/TryDotAtwo/mukha/actions/runs/52447135262)
+failed before tick 1350. The [recovery](https://github.com/TryDotAtwo/mukha/actions/runs/52447995627)
+read the original checkpoint at 1150. There were 1,616 point events, 349 nonzero
+local entries, 1,840,752 and 1,937,682 nonzero entries in the two arbor rings,
+and 1,441 positive marks. From 1150 up to 1200 the voltage, event, body and vehicle
+arrays matched the uninterrupted inference suffix byte for byte. Local marks
+matched 50 passive updates exactly. The terminal state remains unchecked.
+
+The [first rejected arrival](../../reports/joint_first_arrival.json) at 1237
+was Lawf2 35464 emitted at 1219, reaching registered receptors 46599 and
+172641 with four and five contacts. The respective 1.1 and 1.375 are signed
+point-model drives in mV. Feeding them to a molecular receptor as conductances,
+as light or as imposed voltages has no dimensional justification. The guard
+prevented this. The state after the exception is unusable. Recover the original
+checkpoint, and justify any conversion and change in model identity.
+
+Comparing to the archived point-APL condition before the rejected tick,
+18,468 versus 10,462 events were recorded. The first non-APL difference is
+cell 10423 at tick 973, later than the causal lower bound 926. No spike of
+35464 was observed in the point-APL branch in that time horizon. These are
+conditional responses. [Lawf2 recordings and ChAT labelling](https://faculty.washington.edu/tuthill/docs/tuthill_et_al_neuron_2014.pdf)
+support a spiking cholinergic candidate. [Yuan et al.](https://doi.org/10.1111/jnc.15036)
+report both ChAT and VGlut. Sign, gain and kinetics of the receptor contact
+require independent evidence.

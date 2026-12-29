@@ -1,0 +1,36 @@
+name: Preserve active-session data
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'remote_work/flight_vertical_20261226/session_pack_*.json'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Collect just the declared remote measurements and read back the public asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for file in $(git diff --name-only HEAD^ HEAD -- 'remote_work/flight_vertical_20261226/session_pack_*.json'); do
+            export MANIFEST="$(basename "$file")"
+            TAG=$(jq -er .release.tag "$file")
+            [[ "$TAG" =~ ^[a-z0-9-]+$ ]]
+            export ZIP_NAME="${TAG%-*}.zip"
+            python remote_work/flight_vertical_20261226/collect_sensory.py
+            if ! gh release view "$TAG" >/dev/null 2>&1; then
+              gh release create "$TAG" "$ZIP_NAME" --target "$GITHUB_SHA" --latest=false \
+                --title "$(jq -er .release.title "$file")" --notes "$(jq -er .release.notes "$file")"
+            fi
+            curl -fsSL --retry 4 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ZIP_NAME" -o public-copy.zip
+            cmp public-copy.zip "$ZIP_NAME"
+            echo "Public GitHub readback matched $TAG"
+          done

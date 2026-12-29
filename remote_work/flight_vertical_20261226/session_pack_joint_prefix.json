@@ -1,0 +1,204 @@
+{
+  "release": {
+    "tag": "joint-prefix-20261229",
+    "title": "MaleCNS · Joint retinal boundary and neck motor observations",
+    "notes": "[First unsupported arrival](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/COMBINED_SESSION.md) · [Neck recruitment](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/NECK_RECRUITMENT.md). Recovered prefix only. The original joint session stopped before the requested end."
+  },
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Stop at the first unsupported receptor event. Retain the exact checkpoint at 1150 and only valid traces. Partial continuation overlaps the last complete segment. Separate neck census from archived 350 ms starts.",
+  "prefix": {
+    "revision": "b938e0cd8e543c4fa54333ef778278bd0701b659",
+    "run": 52447135262,
+    "segments": [
+      {
+        "start": 0,
+        "end": 200,
+        "path": "ticks-0-200.npz",
+        "photons": 23993,
+        "dark_proposals": 876,
+        "spikes": 0,
+        "classes": 35137,
+        "step_ns": 9933004669,
+        "retina_ns": 6301794219,
+        "local": {
+          "pending": 0,
+          "positive_marks": 0,
+          "max_mark": 0,
+          "min_resource": 1
+        },
+        "induction": true,
+        "apl_pending": [
+          0,
+          0
+        ]
+      },
+      {
+        "start": 200,
+        "end": 400,
+        "path": "ticks-200-400.npz",
+        "photons": 24552,
+        "dark_proposals": 924,
+        "spikes": 0,
+        "classes": 62069,
+        "step_ns": 5414085311,
+        "retina_ns": 2868568445,
+        "local": {
+          "pending": 0,
+          "positive_marks": 0,
+          "max_mark": 0,
+          "min_resource": 1
+        },
+        "induction": true,
+        "apl_pending": [
+          0,
+          0
+        ]
+      },
+      {
+        "start": 400,
+        "end": 600,
+        "path": "ticks-400-600.npz",
+        "photons": 24330,
+        "dark_proposals": 907,
+        "spikes": 0,
+        "classes": 88557,
+        "step_ns": 6262927295,
+        "retina_ns": 3889409343,
+        "local": {
+          "pending": 0,
+          "positive_marks": 0,
+          "max_mark": 0,
+          "min_resource": 1
+        },
+        "induction": true,
+        "apl_pending": [
+          0,
+          0
+        ]
+      },
+      {
+        "start": 600,
+        "end": 800,
+        "path": "ticks-600-800.npz",
+        "photons": 24353,
+        "dark_proposals": 898,
+        "spikes": 165,
+        "classes": 114044,
+        "step_ns": 7149504059,
+        "retina_ns": 4393729632,
+        "local": {
+          "pending": 0,
+          "positive_marks": 0,
+          "max_mark": 0,
+          "min_resource": 1
+        },
+        "induction": true,
+        "apl_pending": [
+          0,
+          0
+        ]
+      },
+      {
+        "start": 800,
+        "end": 1000,
+        "path": "ticks-800-1000.npz",
+        "photons": 24163,
+        "dark_proposals": 899,
+        "spikes": 967,
+        "classes": 139048,
+        "step_ns": 7346576605,
+        "retina_ns": 4860204798,
+        "local": {
+          "pending": 26,
+          "positive_marks": 0,
+          "max_mark": 0,
+          "min_resource": 0.6
+        },
+        "induction": true,
+        "apl_pending": [
+          1840752,
+          1899094
+        ]
+      },
+      {
+        "start": 1000,
+        "end": 1150,
+        "path": "ticks-1000-1150.npz",
+        "photons": 18201,
+        "dark_proposals": 704,
+        "spikes": 9618,
+        "classes": 157692,
+        "step_ns": 6003304802,
+        "retina_ns": 3883277049,
+        "local": {
+          "pending": 349,
+          "positive_marks": 1441,
+          "max_mark": 0.1337345408632108,
+          "min_resource": 0.31418444041291704
+        },
+        "induction": true,
+        "apl_pending": [
+          1840752,
+          1937682
+        ]
+      },
+      {
+        "start": 1150,
+        "end": 1200,
+        "path": "ticks-1150-1200.npz",
+        "photons": 6116,
+        "dark_proposals": 241,
+        "spikes": 4343,
+        "classes": 163899,
+        "step_ns": 1933402339,
+        "retina_ns": 1335787249,
+        "local": {
+          "pending": 371,
+          "positive_marks": 1441,
+          "max_mark": 0.1304326232844476,
+          "min_resource": 0.2601193721798183
+        },
+        "induction": false,
+        "apl_pending": [
+          1840752,
+          1937682
+        ]
+      }
+    ]
+  },
+  "members": {
+    "combined-abort": [
+      "failure.json",
+      "partial.npz",
+      "prefix/combined/checkpoint.npz",
+      "prefix/combined/ticks-0-200.npz",
+      "prefix/combined/ticks-200-400.npz",
+      "prefix/combined/ticks-400-600.npz",
+      "prefix/combined/ticks-600-800.npz",
+      "prefix/combined/ticks-800-1000.npz",
+      "prefix/combined/ticks-1000-1150.npz",
+      "prefix/combined/ticks-1150-1200.npz"
+    ],
+    "neck_recruitment": [
+      "neck_recruitment.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "combined-abort",
+      "id": 18113743956,
+      "job": 162246862872,
+      "commit": "8f5dd863a457bf534db1cb06f07798ce8618effb",
+      "run": 52447995627,
+      "digest": "sha256:9530384364630c423ab470330eb5f7c5dc056ad33c99ea9127a61080a746778c"
+    },
+    {
+      "name": "neck_recruitment",
+      "id": 18112729090,
+      "job": 162247446156,
+      "commit": "f1890bfd526a1f52267ba4069e70144ebb1f2bc1",
+      "run": 52448172590,
+      "digest": "sha256:3d94213cd21adb34039b7377269431a857b10f7610cb878afa9986f3cf9243ec"
+    }
+  ]
+}
