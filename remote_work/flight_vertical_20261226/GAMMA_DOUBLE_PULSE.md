@@ -292,3 +292,43 @@ measurement filter. It cannot exclude a change in recruited spikes,
 an outward component, drift exceeding the recorded range or nonlinear
 clamp effects. Representative curves and direction of peaks have
 already been inspected. These are internal consistency checks.
+
+### What the waveform does and does not resolve
+
+[Reader](../../simplified_flight/yamada_waveforms.py) ·
+[Effective waveform measurements](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/9aa654b15a43d6850a173211324c77ba5c3da344/flight/current-waveforms-20261229)
+
+Use the two most prominent inward peaks in each raw trace, the printed
+300 ms scale and the initial 400 ms baseline. For central readings use
+the baseline median. For conservative bounds extend the baseline through
+the largest one-interval span allowed by the line widths, including
+the edge vertex. Let each baseline vary independently across this
+entire extended range. Vary the scale-bar endpoints by half the bar
+width each and trace locations within their stroke. The tests describe
+the displayed polylines. They do not measure between-trial uncertainty.
+
+| Example | Peak separation ms | Half decay ms | Lower limit ms | Intervening minimum / first peak | Raw at +400 ms / first | Upper bound |
+|---|---:|---:|---:|---:|---:|---:|
+| B before | 393 | 162 | 47.8 | 0.326 | 0.828 | 1.282 |
+| B low Ca | 374 | 167 | 71.7 | 0.349 | 1.047 | 1.468 |
+| C before | 380 | 168 | 27.2 | 0.321 | 0.977 | 1.826 |
+| C high Ca | 378 | 211 | 71.2 | 0.407 | 0.767 | 1.232 |
+| D before | 389 | 183 | 47.8 | 0.386 | 0.890 | 1.345 |
+| D antagonist | 390 | 170 | 44.4 | 0.357 | 0.892 | 1.375 |
+
+All six peak separations admit 400 ms at the plotted resolution.
+Even the smallest baseline lower limit exceeds 5 log(2) = 3.466 ms.
+The unfiltered state in [the point operator](../../simplified_flight/live_signed_point.py)
+cannot serve directly as the measured current of an isolated pulse.
+By contrast all baseline *upper* bounds for the raw aligned ratio exceed
+one. With this conservative reading we cannot separately exclude a common
+positive filter from the raw curves. The stronger result using the
+authors' PPRs still requires their isolated-response interpretation.
+The next useful input is paired recordings of single-flash recruitment,
+the reference waveform and responses at multiple intervals from the same
+preparation. Do not fit the whole network to the half-decays in this table.
+
+```sh
+python -m simplified_flight.yamada_waveforms read PMC10557778.2.pdf saline_trace.json
+python -m simplified_flight.yamada_waveforms test saline_trace.json trace_test.json
+```
