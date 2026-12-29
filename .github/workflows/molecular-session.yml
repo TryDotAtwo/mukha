@@ -1,0 +1,62 @@
+name: Restore molecular pitch inside a live exposure
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/molecular-session.yml'
+      - 'simplified_flight/molecular_session.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet numpy==2.1.3 pyarrow==19.0.1 mujoco==3.14.0 scipy==1.15.3 Pillow==11.3.0 numba==0.61.2 openpyxl==3.1.5 rdata
+      - name: Hold one exposure across a clean-process restore and then refresh the camera
+        env:
+          OPENBLAS_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          read -r cut end < <(python - <<'PY'
+          from simplified_flight.cockpit import DT_S
+          from simplified_flight.pitch_bench import PitchBench
+          step=round(PitchBench.dt/DT_S)
+          frame=round(.020/DT_S)
+          print(frame-step,frame+step)
+          PY
+          )
+          args=(--inputs resources --tilt 0 --condition sham-no_current --end "$end" --motor-transfer lower --vision molecular --receptor-trace)
+          python -u -m simplified_flight.pitch_session "${args[@]}" --cut "$cut" --output continuous
+          python -u -m simplified_flight.pitch_session "${args[@]}" --restore continuous/checkpoint.npz --reuse --output resumed
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from simplified_flight.pitch_snapshot import compare
+          a,b=Path('continuous'),Path('resumed')
+          before,after=[json.loads((d/'session.json').read_text()) for d in (a,b)]
+          assert after['context']==before['context']
+          assert after['start']<after['context']['eye_ticks']<after['end']==before['end']
+          fields=compare(a/'end.npz',b/'end.npz')
+          matched=[]
+          for row in after['segments']:
+              assert row['photons']>0
+              matched.append(compare(a/row['path'],b/row['path']))
+          assert len(matched)==2
+          print('EXPOSURE',json.dumps(dict(cut=after['start'],end=after['end'],terminal_arrays=fields,
+               trace_arrays=matched,photons_after=after['photons'],stochastic_proposals=after['dark_proposals'],
+               graph=after['context']['graph'],retina=after['context']['retina'],advance=before['segments'])))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: molecular-session
+          path: |
+            continuous/
+            resumed/session.json
+          if-no-files-found: warn

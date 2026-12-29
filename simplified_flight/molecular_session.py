@@ -1,0 +1,202 @@
+"""Full continuous molecular optics in the ordinary physical pitch session.
+
+A new simulation starts from dark receptors with streams keyed uniformly
+by anatomical body ID. Neither an old trace nor a reward waveform is
+required. Only the induction-off, non-spatial APL profile is supported.
+"""
+from dataclasses import asdict
+from pathlib import Path
+import json
+import math
+import resource
+from time import perf_counter_ns
+
+import numpy as np
+
+from .ambient_live import (APERTURE_DEG,FLUX,SEED,MICROVILLI,LI_V,E_SYN,LiveEye,
+    FlightVision,ContinuousCamera,lens_centres,new_cell,traces,REST,Topology,
+    LivePoint,chemistry,assign,published,GRAPH_ID,AristaTonicProbe,PPL,BASE,
+    EmbodiedFlight,PitchBench,source_body)
+from .cockpit import DT_S
+from .foreleg_readout import ForelegPilot
+from .pitch_session import resolve_transfer
+from .pitch_snapshot import read,save
+from .passive_pitch_contact_check import prepare_passive_pitch_start
+from .registered_gaze import MANIFEST,XML
+from .resident_pilot import RightKneeInput,RIGHT_KNEE_AFFERENT_BODY
+from .retinal_vertical import staged
+from .signed_heat_pulse import PARENT_S,WARM
+
+
+class TimedEye(LiveEye):
+    elapsed_ns=0
+
+    def advance(self,t,light,v):
+        start=perf_counter_ns()
+        super().advance(t,light,v)
+        self.elapsed_ns+=perf_counter_ns()-start
+
+
+def setup(args):
+    if args.occluded or args.apl_map or args.on_path!='relay':
+        raise ValueError('continuous molecular optics requires its bilateral relay profile')
+    observations=json.loads(args.excitation.read_text()) if args.excitation else ()
+    decoder=resolve_transfer(args.motor_transfer,observations)
+    if decoder is None:
+        raise ValueError('choose a muscle excitation bound or identified transfer')
+    knee=None
+    if args.knee_input is not None:
+        knee=RightKneeInput(**json.loads(args.knee_input.read_text()))
+    arm,mode=args.condition.split('-',1)
+    if arm not in ('sham','warm'):
+        raise ValueError('unknown thermal input')
+    root=args.inputs
+    root.mkdir(exist_ok=True,parents=True)
+    a,_,paths,_=(staged if args.reuse else published)(root)
+    xml=root/'flymimic/assets/models'/XML if args.reuse else source_body(root)
+    spec,labels,lock=chemistry(a,root)
+    units,_=assign(a,root,spec,labels,lock,mode)
+    key,_,reference=next(traces())
+    if key!='on':
+        raise ValueError('unexpected relay recording')
+    offsets={family:x[0]-REST for family,x in reference.items()}
+    retina=FlightVision.from_files(root/'status.csv',root/'body_ids.npy',ray_profile='mcns')
+    camera=ContinuousCamera(root,retina,lens_centres(axis_field='ucl_rot'),aperture_deg=APERTURE_DEG,
+                            white=FLUX,sites=MICROVILLI,seed=SEED)
+    top=Topology(a,paths,camera,labels,on_path='relay',l2_return_to=camera.keys,
+                 relay_offsets_mv=offsets,vertical='bilateral')
+    init={b:new_cell([SEED,b]).checkpoint() for b in camera.keys}
+    eye=TimedEye(camera,init,FLUX,resting_mv=LI_V,reversal_mv=E_SYN,share=1.)
+    del init
+    eye.reset_record()
+    keep=sorted(set(decoder.bodies)|set(PPL)|{RIGHT_KNEE_AFFERENT_BODY})
+    circuit=LivePoint(top,units,[a.lookup[b] for b in keep],retina=eye)
+    thermal=AristaTonicProbe(a.ids,allocation='per_arista')
+    pilot=ForelegPilot(circuit,a.ids,None,thermal=thermal,scope='nerve',right_knee=knee,
+                       drive=args.motor_transfer,observations=observations)
+    body=prepare_passive_pitch_start(xml,MANIFEST,args.tilt,spring_reference_rad=0.,
+                   right_knee_model='mirrored_muscles',muscle_step='held')
+    rig=EmbodiedFlight(PitchBench(math.radians(args.tilt)),body,pilot,(5.,3.),
+                       eye_origin='eye_mass',facet_sensor=camera)
+    context=dict(graph=GRAPH_ID,pairs=int(len(a.weights)),size=len(a.ids),graded=top.owned,
+        condition=args.condition,heat=[PARENT_S,BASE,WARM],tilt_deg=args.tilt,dt_s=DT_S,
+        vision=camera.identity,retina=eye.identity,seed_rule='base-and-body-v1',
+        circuit=circuit.identity,plant=rig.plant.snapshot()['schema'],body=body.model_identity,
+        eye_ticks=rig.eye_ticks,vehicle_ticks=rig.neural_ticks,induction=False,spatial_apl=False,
+        muscle=json.loads(json.dumps(decoder.binding)),held=True,unassigned=[b for b in decoder.bodies
+              if b not in decoder.channels],knee_hypothesis=asdict(knee) if knee else None,
+        load_receptors=False,physiology_validated=False)
+    return rig,context,arm
+
+
+def resume(rig,context,path):
+    state=read(path,context)
+    t=state.body.tick
+    packet=state.eyes.photon_packet
+    if (state.neural_start_tick!=0 or t!=state.pilot.tick or t!=state.pilot.circuit.tick
+          or t%rig.neural_ticks or state.eyes.tick!=max(0,(t-1)//rig.eye_ticks*rig.eye_ticks)
+          or packet is None or packet.identity!=context['vision'] or packet.start!=state.eyes.tick
+          or len(packet.rows)!=rig.eye_ticks or any(r.tick!=packet.start+i for i,r in enumerate(packet.rows))):
+        raise ValueError('inconsistent saved exposure or absolute tick')
+    rig.restore(state)
+
+def run(args):
+    start=perf_counter_ns()
+    rig,context,arm=setup(args)
+    if args.restore is not None:
+        resume(rig,context,args.restore)
+    c=rig.pilot.circuit
+    eye=c.retina
+    first=c.tick
+    if (not first<args.end or args.end%rig.neural_ticks or
+            args.cut is not None and (not first<args.cut<args.end or args.cut%rig.neural_ticks)):
+        raise ValueError('end and cut must advance to a physical step boundary')
+    args.output.mkdir(exist_ok=True,parents=True)
+    for name in ('end.npz','checkpoint.npz','session.json'):
+        if (args.output/name).exists():
+            raise FileExistsError('supply a fresh output directory')
+    detailed=args.receptor_trace
+    window=min(args.end-first,rig.eye_ticks)
+    # The dense receptor recording, if requested, coexists with its
+    # contiguous write buffer for at most one exposure.
+    reserve=window*len(eye.rows)*np.dtype(np.int64).itemsize*(4 if detailed else 1)
+    c.plan_delivery(args.end,folder=args.inputs,reserve=reserve,record_ticks=window)
+    body=[]
+    vehicle=[]
+    receptor=[]
+    stream=[]
+    total_spikes=photons=dark=0
+    report=dict(context=context,start=first,monitor_ids=c.topology.ids[c.monitor].tolist(),
+                motor_ids=list(rig.pilot.decoder.bodies),receptor_ids=c.topology.ids[eye.rows].tolist(),
+                full_receptor_trace=detailed,segments=stream,
+                body_fields=['tick','opening_rad','pitch','throttle','front','rear'],
+                vehicle_fields=['step','applied_pitch','pitch_rad','velocity','temperature_c'],
+                setup_ns=perf_counter_ns()-start)
+    thermal_tick=round(PARENT_S/DT_S)
+    if thermal_tick%rig.neural_ticks:
+        raise ValueError('thermal onset inside physical step')
+    def record(row):
+        if row.tick!=c.tick or rig.pilot._vision_inputs is not rig.eyes.photon_packet:
+            raise ValueError('wrong sensory packet or body clock')
+        front,rear=(sum(face) for face in row.pitch_contact_normal_force_model_units)
+        body.append((row.tick,row.right_knee_opening_rad,row.controls.pitch,row.controls.throttle,front,rear))
+        if detailed:
+            receptor.append(c.v[eye.rows])
+    step_ns=write_ns=0
+    while c.tick<args.end:
+        t=c.tick
+        stop=min(args.end, (t//rig.eye_ticks+1)*rig.eye_ticks)
+        if args.cut is not None and t<args.cut<stop:
+            stop=args.cut
+        start_step=perf_counter_ns()
+        eye_begin=eye.elapsed_ns
+        for _ in range((stop-t)//rig.neural_ticks):
+            temp=WARM if arm=='warm' and c.tick>=thermal_tick else BASE
+            previous=rig.cockpit.observe().controls.pitch
+            craft,last=rig.advance(induction=False,temperature_c=temp,observe_body_step=record)
+            if craft.applied[1]!=previous or c.tick!=last.tick:
+                raise ArithmeticError('open-loop control or stale physics')
+            vehicle.append((craft.tick,previous,rig.plant.pitch_rad,rig.plant.velocity,temp))
+        elapsed=perf_counter_ns()-start_step
+        step_ns+=elapsed
+        if c.tick!=stop or len(body)!=stop-t or len(eye.counts)!=stop-t or len(c.volts)!=stop-t:
+            raise ValueError('missing observations')
+        before=perf_counter_ns()
+        target=args.output/f'ticks-{t}-{stop}.npz'
+        trace=dict(events=np.asarray(c.journal,np.int64).reshape(-1,2),
+                   volts=np.asarray(c.volts),body=np.asarray(body),vehicle=np.asarray(vehicle))
+        if not all(np.isfinite(a).all() for a in trace.values()):
+            raise ArithmeticError('invalid physical or neural observation')
+        if detailed:
+            trace.update(receptor=np.asarray(receptor),photons=np.asarray(eye.counts))
+        n_photons=sum(int(a.sum()) for a in eye.counts)
+        photons+=n_photons
+        dark+=len(eye.proposals)
+        total_spikes+=len(c.journal)
+        tmp=target.with_suffix('.part')
+        with tmp.open('wb') as f:
+            np.savez_compressed(f,**trace)
+        tmp.replace(target)
+        del trace
+        stream.append(dict(start=t,end=stop,path=target.name,photons=n_photons,
+                           dark_proposals=len(eye.proposals),spikes=len(c.journal),
+                           classes=sum(cell.n for cell in eye.cells),step_ns=elapsed,
+                           retina_ns=eye.elapsed_ns-eye_begin))
+        c.journal.clear()
+        c.volts.clear()
+        body.clear()
+        vehicle.clear()
+        receptor.clear()
+        eye.reset_record()
+        if stop==args.cut or stop==args.end:
+            save(args.output/('end.npz' if stop==args.end else 'checkpoint.npz'),
+                 context,rig.checkpoint())
+        write_ns+=perf_counter_ns()-before
+        print('OPTICAL_SEGMENT',json.dumps(stream[-1],allow_nan=False),flush=True)
+    report.update(end=c.tick,photons=photons,dark_proposals=dark,spikes=total_spikes,
+                  delivery=c.delivery.report(),step_ns=step_ns,retina_ns=eye.elapsed_ns,
+                  trace_and_save_ns=write_ns,total_ns=perf_counter_ns()-start,
+                  peak_rss_kib=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
+    (args.output/'session.json').write_text(json.dumps(report,allow_nan=False,indent=2)+'\n')
+    print('OPTICAL_END',json.dumps({k:report[k] for k in ('end','photons','spikes','dark_proposals',
+          'step_ns','retina_ns','total_ns','peak_rss_kib','trace_and_save_ns')}),flush=True)

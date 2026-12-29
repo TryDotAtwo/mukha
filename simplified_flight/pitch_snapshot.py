@@ -1,6 +1,7 @@
 """Typed, non-executable session snapshots for the physical pitch bench."""
 from dataclasses import fields
 import json
+from .continuous_photons import Packet,PhotonTick
 from pathlib import Path
 import numpy as np
 
@@ -9,12 +10,12 @@ from .cockpit import CockpitSnapshot
 from .bilateral_tibia import BilateralState
 from .embodied import EyeFrame, FlightSnapshot
 from .lamina_ort import OrtCheckpoint
-from .live_signed_point import PointState,SpatialPointState
+from .live_signed_point import PointState,SpatialPointState,RetinalPointState
 from .resident_pilot import PilotSnapshot, RightKneeInput
 
 
 TYPES={t.__name__:t for t in (FlightSnapshot,EyeFrame,CockpitSnapshot,BilateralState,PilotSnapshot,ForelegCheckpoint,
-                                PointState,SpatialPointState,OrtCheckpoint,RightKneeInput)}
+                                PointState,SpatialPointState,RetinalPointState,Packet,PhotonTick,OrtCheckpoint,RightKneeInput)}
 FORMAT='pitch-loop-v1'
 
 
@@ -26,6 +27,22 @@ def payload(context,state):
             return [type(x).__name__,{f.name:encode(getattr(x,f.name)) for f in fields(x)}]
         if isinstance(x,dict): return ['object',{k:encode(v) for k,v in x.items()}]
         if isinstance(x,list): return ['list',[encode(y) for y in x]]
+        if (isinstance(x,tuple) and x and isinstance(x[0],dict) and
+                x[0].get('version')=='absorbed-photons-gq-v1'):
+            # All MT words and positions go into a single numeric array.
+            # Preserve insertion order of the molecular histogram. Random
+            # ranks in the next event depend on this order.
+            mt=[]; records=[]; rows=[]; offsets=[0]
+            for cell in x:
+                version,words,gauss=cell['reactions_rng']
+                if version!=3 or cell['version']!=x[0]['version']:
+                    raise ValueError('different molecular state encoding')
+                mt.append(words)
+                rows.extend((*state,count) for state,count in cell['population'])
+                offsets.append(len(rows))
+                records.append(({k:v for k,v in cell.items() if k not in ('reactions_rng','population')},gauss))
+            return ['molecules',encode((records,np.asarray(mt,np.uint32),
+                    np.asarray(offsets,np.int64),np.asarray(rows,np.int64)))]
         if isinstance(x,tuple): return ['tuple',[encode(y) for y in x]]
         if isinstance(x,(np.ndarray,bytes)):
             name='v'+str(len(arrays))
@@ -84,6 +101,20 @@ def read(path,context,*,mapper=None,state_type=FlightSnapshot):
                     if a.ndim!=1 or a.dtype!=np.uint8: raise ValueError('invalid byte array')
                     return a.tobytes()
                 return a
+            if kind=='molecules':
+                records,mt,offsets,rows=decode(value)
+                if (mt.dtype!=np.uint32 or mt.ndim!=2 or len(mt)!=len(records)
+                      or rows.dtype!=np.int64 or rows.ndim!=2 or offsets.dtype!=np.int64
+                      or offsets.shape!=(len(records)+1,) or offsets[0]!=0
+                      or offsets[-1]!=len(rows) or np.any(offsets[1:]<=offsets[:-1])):
+                    raise ValueError('invalid molecular array boundaries')
+                cells=[]
+                for i,(cell,gauss) in enumerate(records):
+                    cell['reactions_rng']=(3,tuple(mt[i].tolist()),gauss)
+                    cell['population']=[(tuple(row[:-1]),row[-1])
+                                 for row in rows[offsets[i]:offsets[i+1]].tolist()]
+                    cells.append(cell)
+                return tuple(cells)
             if kind=='list': return list(map(decode,value))
             if kind=='tuple': return tuple(map(decode,value))
             if kind=='object': return {k:decode(v) for k,v in value.items()}

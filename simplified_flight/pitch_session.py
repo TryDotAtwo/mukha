@@ -161,6 +161,15 @@ def segment(sim,arm,stop,monitor,path):
 
 
 def run(args):
+    if args.vision=='molecular':
+        if args.on_path is None:
+            args.on_path='relay'
+        from .molecular_session import run as run_molecular
+        return run_molecular(args)
+    if args.knee_input or args.receptor_trace:
+        raise ValueError('the supplied observation options require molecular vision')
+    if args.on_path is None:
+        args.on_path='point'
     out=args.output
     out.mkdir(exist_ok=True,parents=True)
     sim,context,monitor=setup(args.inputs,args.condition,args.tilt,reuse=args.reuse,occluded=args.occluded,apl_map=args.apl_map,on_path=args.on_path,
@@ -197,7 +206,10 @@ if __name__=='__main__':
     p.add_argument('--occluded',action='store_true')
     p.add_argument('--restore',type=Path)
     p.add_argument('--apl-map',type=Path,help='Use verified APL projection for fast local inhibition only')
-    p.add_argument('--on-path',choices=('point','direct','relay'),default='point',
+    p.add_argument('--vision',choices=('point','molecular'),default='point')
+    p.add_argument('--knee-input',type=Path,help='Explicit diagnostic RightKneeInput, uncalibrated')
+    p.add_argument('--receptor-trace',action='store_true',help='Save dense receptor traces by exposure')
+    p.add_argument('--on-path',choices=('point','direct','relay'),
                    help='L1 to Mi1/Tm3. Relay also uses nonspiking cholinergic outputs. Uncalibrated')
     p.add_argument('--motor-transfer',required=True,choices=('archived_torque','lower','upper','identified'),
                    help='Explicit diagnostic drive or a conditional excitation model')

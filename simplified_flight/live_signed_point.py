@@ -230,12 +230,15 @@ class LivePoint:
                      g.csr.indices.dtype.str,g.csr.indptr.dtype.str,self.external is not None)
             self.delivery=Delivery(g,context)
 
-    def plan_delivery(self,end,*,reserve=0,folder=None,measurements=None):
+    def plan_delivery(self,end,*,reserve=0,folder=None,measurements=None,record_ticks=None):
         if self.delivery is not None:
             if folder is not None:
                 self.delivery.profiles(folder)
             # Future monitor rows and the contiguous export both coexist.
-            reserved=reserve+(end-self.tick)*len(self.monitor)*self.v.itemsize*2
+            rows=end-self.tick if record_ticks is None else record_ticks
+            if type(rows) is not int or not 0<rows<=end-self.tick:
+                raise ValueError('invalid retained monitor horizon')
+            reserved=reserve+rows*len(self.monitor)*self.v.itemsize*2
             self.delivery.plan(self.tick,end,reserve=reserved,measurements=measurements)
 
     def checkpoint(self):

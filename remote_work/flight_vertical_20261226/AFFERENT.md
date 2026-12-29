@@ -76,3 +76,34 @@ any parameters. Increasing a common minimum spacing shrinks the
 admissible set. It cannot increase the independently maximized drive.
 This is a necessary bound on at least one interspike interval. It
 cannot be converted into a measured mean firing rate.
+
+## One timing schedule shared by all recipients
+
+[The actual relay and motor schedules](../../reports/afferent_common.json)
+were [checked](https://github.com/TryDotAtwo/mukha/actions/runs/52433919436)
+against unmodified recorded events first. With the forced first-ready
+train, the remaining recipient 1050091581 reached −45.285 and −45.331 mV
+in the positive and negative conditions and never spiked. The inhibitory
+IN09A021 and excitatory IN21A022 both fired. This one specific schedule
+does not resolve all admissible trains.
+
+Even the permissive bound without the positive delivery from IN21A022
+stays at or below −45.180 mV. With all links and a minimum sensory gap
+of 38 ticks it stays below −45.123 mV. At 37 ticks the bound exceeds
+threshold slightly. Thus a first discharge in these two-link models
+requires both that relay's contribution and at least one sensory
+interspike interval no longer than 3.7 ms. Spikes every 3.7 ms are
+not established as sufficient. The model lacks a direct measurement of
+the required synchrony and strength in right T1.
+
+[Independent left T1 correspondences](https://github.com/flyconnectome/2023neckconnective/blob/94637d7d82920234ef0bfdbf383c000e74a8b45a/Supplemental_files/Supplemental_file13_other_MANC_FANC_matching.tsv#L479-L480)
+and [Lee's contact tables](https://github.com/sagrawal/Lee_2024/tree/4328b1d5549749f1014c4d73cccc0c5241d98ae4/synapse_tables)
+support a conditional hook-extension interpretation. IN19A005 receives
+18 hook-extension and 4 claw-flexion contacts. IN21A004 receives 54
+claw-extension contacts. The identity of IN21A022 in those preparations
+remains unresolved. [Dallmann et al.](https://www.nature.com/articles/s41586-025-09554-2)
+report attenuation of the hook calcium signal during self-movement.
+The [comparison](https://github.com/chrisjdallmann/feco-inhibition/blob/e1233f4a987c532c9f1ab42273af21a0a6a50393/code/README.md#L549-L563)
+uses periods of at least half a second. Neither 350 ms parent supplies
+this comparison. Calcium timing and video noise rejection do not
+establish a minimum interspike interval.
