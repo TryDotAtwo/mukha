@@ -96,3 +96,33 @@ Bernstein bound is inconclusive. The right boundary q=1 only represents
 a limiting sign for a vanishing pulse. At zero gain both traces are zero.
 The optional impulse samples distinguish conditional decay regimes at
 the specified readout horizon. Neither horizon measures physical force.
+
+## Multiple samples in one silent tail
+
+A single time cannot check whether a proposed decay law is adequate.
+An imprecise peak can also hide information carried by the ratio between
+two later observations. Use every pair of measured lags from the same
+cell, with lag zero for the rested event. If Lᵢ ≤ g dⁱ ≤ Uᵢ is required,
+then for j > i,
+
+    Lⱼ ≤ Uᵢ d^(j−i)    and    Lᵢ d^(j−i) ≤ Uⱼ.
+
+When d is positive these inequalities give all pairwise intersections
+of the allowed gain intervals. Intervals on a line have a common point
+if every pair overlaps. At zero survival every positive lag must allow
+zero. Intersect the resulting survival ranges across cells driving the
+same muscle. Their event gains remain separate. Compare the rational
+powers exactly before rounding the surviving interval out to binary64.
+If one gain can no longer explain all lags, reject the model for these
+data. The reported gain and survival projections still form an outer
+box. A joint lower or upper endpoint can be unattainable and cannot be
+assumed to bound the motion of the lever.
+
+For example, a peak known only to lie in [0,1] followed by 1/8 then
+1/16 identifies d = 1/2 and g = 1/4. A rise from 1/8 to 1/4 is
+impossible in silence. A third observation of 1/64 after 1/8, 1/16
+has a different decay ratio and is also excluded. These cases are
+arithmetic controls without animal data. When a sign follows from
+the calibrated box, the study reports it separately for the finite
+record and the complete silent tail. The timing check spans all saved
+ticks, including the silent period after the last event.

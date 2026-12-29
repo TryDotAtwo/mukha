@@ -30,26 +30,70 @@ def outward(lo,hi):
                      math.nextafter(b,1.) if b<hi else b))
 
 
+def _root_below(a,b):
+    """Compare nonnegative rational powers without a floating-point tolerance."""
+    x,n=a
+    y,m=b
+    g=math.gcd(n,m)
+    return x**(m//g)<y**(n//g)
+
+
+def _root_bounds(r):
+    """Outward binary64 enclosure of a rational positive-integer root."""
+    x,n=r
+    if x==0 or x==1 or n==1:
+        return outward(x,x)
+    a,b=0.,1.
+    while True:
+        m=(a+b)/2
+        if m==a or m==b:
+            return a,b
+        v=Fraction(m)**n
+        if v==x:
+            return m,m
+        if v<x:
+            a=m
+        else:
+            b=m
+
+
 def survival_bounds(ratio,n):
-    """Take the positive nth root in [0,1] with outward rounding."""
-    if n==1:
-        return ratio
-    def root(x):
-        if x in (0.,1.):
-            return x,x
-        a,b=0.,1.
-        while True:
-            m=(a+b)/2
-            if m==a or m==b:
-                return a,b
-            v=Fraction(m)**n
-            if v==x:
-                return m,m
-            if v<x:
-                a=m
-            else:
-                b=m
-    return root(ratio[0])[0],root(ratio[1])[1]
+    """Enclose both endpoints of the positive nth root in [0,1]."""
+    if type(n) is not int or n<=0:
+        raise ValueError('positive integer lag required')
+    lo,hi=interval(ratio)
+    return _root_bounds((Fraction(lo),n))[0],_root_bounds((Fraction(hi),n))[1]
+
+
+def common_decay(channels, observed, count):
+    """Eliminate one gain per cell, retaining shared muscle survival.
+
+    For lag i the interval is L_i <= g*d**i <= H_i. For any j>i
+    both L_j <= H_i*d**(j-i) and L_i*d**(j-i) <= H_j must hold.
+    For d>0 these are every pairwise intersection of gain intervals,
+    hence sufficient too. At d=0 all positive lags must allow zero.
+    """
+    bounds=[[(Fraction(0),1),(Fraction(1),1)] for _ in range(count)]
+    for b,series in observed.items():
+        k=channels[b]
+        samples=sorted(series.items())
+        for index,(j,(later_lo,later_hi)) in enumerate(samples):
+            for i,(earlier_lo,earlier_hi) in samples[:index]:
+                if later_lo>earlier_hi:
+                    raise ValueError('rise in the absence of input contradicts candidate')
+                if later_lo:
+                    left=Fraction(later_lo)/Fraction(earlier_hi),j-i
+                    if _root_below(bounds[k][0],left):
+                        bounds[k][0]=left
+                if earlier_lo>later_hi:
+                    right=Fraction(later_hi)/Fraction(earlier_lo),j-i
+                    if _root_below(right,bounds[k][1]):
+                        bounds[k][1]=right
+        if _root_below(bounds[k][1],bounds[k][0]):
+            raise ValueError('no common survival for all measured tails on this muscle')
+    used=set(channels.values())
+    return [(_root_bounds(x)[0],_root_bounds(y)[1]) if k in used else (0.,0.)
+            for k,(x,y) in enumerate(bounds)]
 
 
 def quotient(numerator,denominator):
@@ -93,8 +137,7 @@ def constrain(groups,muscles,rows=()):
     if not channels or len(pairs)!=len(channels) or len(groups)!=len(muscles):
         raise ValueError('invalid muscle ownership')
     gains={b:(0.,1.) for b in channels}
-    tails={}
-    decay=[(0.,1.) if g else (0.,0.) for g in groups]
+    observed={b:{0:bound} for b,bound in gains.items()}
     sources=[]
     for row in rows:
         b=row['body_id']
@@ -108,17 +151,19 @@ def constrain(groups,muscles,rows=()):
             raise ValueError('unmatched twitch experiment')
         sources.append((b,row['preparation'],row['load'],row['source'],row['instrument'],
                         row['identity_evidence']))
-        gains[b]=overlap(gains[b],interval(row['at_event']))
+        observed[b][0]=overlap(observed[b][0],interval(row['at_event']))
         tail=row['next_tick'] if n==1 and 'tail' not in row else row['tail']
-        tails[b,n]=overlap(tails.get((b,n),(0.,1.)),interval(tail))
+        observed[b][n]=overlap(observed[b].get(n,(0.,1.)),interval(tail))
     if len({(s[1],s[2]) for s in sources})>1:
         raise ValueError('separate unmatched preparations and loads')
-    for (b,n),tail in tails.items():
-        k=channels[b]
-        decay[k]=overlap(decay[k],survival_bounds(quotient(tail,gains[b]),n))
-    for (b,n),tail in tails.items():
-        decay_power=outward(*(Fraction(v)**n for v in decay[channels[b]]))
-        gains[b]=overlap(gains[b],quotient(tail,decay_power))
+    decay=common_decay(channels,observed,len(muscles))
+    for b,series in observed.items():
+        gains[b]=series[0]
+        for n,tail in series.items():
+            if not n:
+                continue
+            power=outward(*(Fraction(v)**n for v in decay[channels[b]]))
+            gains[b]=overlap(gains[b],quotient(tail,power))
     return Support(pairs,tuple(gains.values()),tuple(decay),tuple(sources))
 
 

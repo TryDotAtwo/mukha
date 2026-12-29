@@ -110,7 +110,10 @@ def summarize(events,observations=(),study=None,*,stop=None):
         unknown=defaultdict(int)
         count=0
         envelope={}
-        for t in range(max(slots,default=-1)+1):
+        last=max(slots,default=-1)
+        if stop is not None and stop<=last:
+            raise ValueError('truncated motor history')
+        for t in range(stop if stop is not None else last+1):
             unit_ids=slots.get(t,())
             lo.step(unit_ids)
             hi.step(unit_ids)
@@ -148,18 +151,20 @@ def summarize(events,observations=(),study=None,*,stop=None):
             if stop is not None:
                 window=window_certificate(history['minus'],history['plus'],DT_S,stop)
             contrast=certificate(history['minus'],history['plus'],DT_S)
-            if 'survival_fast' in contrast:
+            for diagnostic in (contrast,window):
+                if not diagnostic or 'survival_fast' not in diagnostic:
+                    continue
                 # Sufficient signs only. Do not declare a direction when the
                 # observations straddle a crossover, include zero, or include
                 # a non-decaying pulse. This is a single-unit diagnostic.
                 a,d=lo.survival[k],hi.survival[k]
                 sign=None
                 if lo.gains[b]>0 and 0<a<=d<1:
-                    if d<contrast['survival_fast'][0]:
-                        sign=contrast['sign_fast']
-                    elif a>contrast['survival_slow'][1]:
-                        sign=contrast['sign_slow']
-                contrast['sign_from_evidence']=sign
+                    if d<diagnostic['survival_fast'][0]:
+                        sign=diagnostic['sign_fast']
+                    elif a>diagnostic['survival_slow'][1]:
+                        sign=diagnostic['sign_slow']
+                diagnostic['sign_from_evidence']=sign
         eligible.append(dict(context=context,unknown_gain=gain_unknown,unknown_survival=survival_unknown,
                              isolated_contrast=contrast,recorded_contrast=window,protocol_choice=decision))
     return dict(source=ARCHIVE,graph=GRAPH_ID,scope='candidate nerve map, archived spikes only',

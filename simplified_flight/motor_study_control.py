@@ -48,6 +48,24 @@ def run():
     del observed['next_tick']
     if resolve_transfer('upper',[observed]).survival[k]!=1/2:
         raise AssertionError('incorrect inference from a non-adjacent observation')
+    # An unresolved peak need not imply unresolved decay. Opposite
+    # endpoints alone used to admit even an increasing silent tail.
+    one=dict(row,at_event=[0.,1.],next_tick=[1/8]*2)
+    two=dict(observed,at_event=[0.,1.],tail=[1/16]*2)
+    for endpoint in ('lower','upper'):
+        resolved=resolve_transfer(endpoint,[one,two])
+        if (resolved.survival[k],resolved.gains[b])!=(1/2,1/4):
+            raise AssertionError('joint calibrated tail was lost')
+    for bad in ([one,dict(two,tail=[1/4]*2)],
+                [one,two,dict(two,events=[1,0,0,0],tail=[1/64]*2)]):
+        try:
+            resolve_transfer('upper',bad)
+        except ValueError as e:
+            if 'absence of input' not in str(e) and 'common survival' not in str(e):
+                raise
+        else:
+            raise AssertionError('accepted incompatible observations from one impulse')
+    print('JOINT two tails identify gain and survival, rising and non-exponential tails rejected')
     context={'fixture':'complementary observations'}
     def price(n):
         return dict(preparation=0,compile=0,acquire=n,rent=0,retries=0,analysis=0)
