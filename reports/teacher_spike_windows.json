@@ -1,0 +1,788 @@
+{
+ "source": "https://zenodo.org/records/10998457",
+ "file_sha256": "978400a3d6058c66db172b5713fce7eee6ec9bee365a7c1b3669071e9dcd760e",
+ "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+ "pretraining_counts_recovered": 48,
+ "peaks_by_fly_and_trial": {
+  "PPL101": {
+   "135": {
+    "Fly01": {
+     "+": 6,
+     "-": 6
+    },
+    "Fly02": {
+     "+": 6,
+     "-": 6
+    },
+    "Fly03": {
+     "+": 5,
+     "-": 5
+    },
+    "Fly04": {
+     "+": 6,
+     "-": 7
+    },
+    "Fly05": {
+     "+": 7,
+     "-": 7
+    },
+    "Fly06": {
+     "+": 7,
+     "-": 8
+    },
+    "Fly07": {
+     "+": 7,
+     "-": 10
+    },
+    "Fly08": {
+     "+": 6,
+     "-": 7
+    },
+    "Fly09": {
+     "+": 7,
+     "-": 8
+    },
+    "Fly10": {
+     "+": 9,
+     "-": 7
+    },
+    "Fly11": {
+     "+": 8,
+     "-": 7
+    },
+    "Fly12": {
+     "+": 5,
+     "-": 5
+    }
+   },
+   "136": {
+    "Fly01": {
+     "+": 6,
+     "-": 6
+    },
+    "Fly02": {
+     "+": 6,
+     "-": 6
+    },
+    "Fly03": {
+     "+": 5,
+     "-": 5
+    },
+    "Fly04": {
+     "+": 6,
+     "-": 7
+    },
+    "Fly05": {
+     "+": 7,
+     "-": 7
+    },
+    "Fly06": {
+     "+": 7,
+     "-": 8
+    },
+    "Fly07": {
+     "+": 7,
+     "-": 10
+    },
+    "Fly08": {
+     "+": 6,
+     "-": 7
+    },
+    "Fly09": {
+     "+": 7,
+     "-": 8
+    },
+    "Fly10": {
+     "+": 9,
+     "-": 7
+    },
+    "Fly11": {
+     "+": 8,
+     "-": 7
+    },
+    "Fly12": {
+     "+": 5,
+     "-": 5
+    }
+   },
+   "350": {
+    "Fly01": {
+     "+": 12,
+     "-": 11
+    },
+    "Fly02": {
+     "+": 12,
+     "-": 11
+    },
+    "Fly03": {
+     "+": 8,
+     "-": 9
+    },
+    "Fly04": {
+     "+": 11,
+     "-": 11
+    },
+    "Fly05": {
+     "+": 11,
+     "-": 10
+    },
+    "Fly06": {
+     "+": 12,
+     "-": 15
+    },
+    "Fly07": {
+     "+": 10,
+     "-": 13
+    },
+    "Fly08": {
+     "+": 9,
+     "-": 11
+    },
+    "Fly09": {
+     "+": 15,
+     "-": 15
+    },
+    "Fly10": {
+     "+": 13,
+     "-": 13
+    },
+    "Fly11": {
+     "+": 13,
+     "-": 11
+    },
+    "Fly12": {
+     "+": 9,
+     "-": 11
+    }
+   },
+   "351": {
+    "Fly01": {
+     "+": 12,
+     "-": 11
+    },
+    "Fly02": {
+     "+": 12,
+     "-": 11
+    },
+    "Fly03": {
+     "+": 8,
+     "-": 9
+    },
+    "Fly04": {
+     "+": 11,
+     "-": 11
+    },
+    "Fly05": {
+     "+": 11,
+     "-": 10
+    },
+    "Fly06": {
+     "+": 12,
+     "-": 15
+    },
+    "Fly07": {
+     "+": 10,
+     "-": 13
+    },
+    "Fly08": {
+     "+": 9,
+     "-": 11
+    },
+    "Fly09": {
+     "+": 15,
+     "-": 15
+    },
+    "Fly10": {
+     "+": 13,
+     "-": 13
+    },
+    "Fly11": {
+     "+": 13,
+     "-": 11
+    },
+    "Fly12": {
+     "+": 9,
+     "-": 12
+    }
+   }
+  },
+  "MBON11": {
+   "135": {
+    "Fly01": {
+     "+": 8,
+     "-": 11
+    },
+    "Fly02": {
+     "+": 9,
+     "-": 9
+    },
+    "Fly03": {
+     "+": 11,
+     "-": 11
+    },
+    "Fly04": {
+     "+": 8,
+     "-": 11
+    },
+    "Fly05": {
+     "+": 10,
+     "-": 9
+    },
+    "Fly06": {
+     "+": 8,
+     "-": 8
+    },
+    "Fly07": {
+     "+": 7,
+     "-": 9
+    },
+    "Fly08": {
+     "+": 11,
+     "-": 11
+    },
+    "Fly09": {
+     "+": 12,
+     "-": 10
+    },
+    "Fly10": {
+     "+": 9,
+     "-": 11
+    },
+    "Fly11": {
+     "+": 8,
+     "-": 8
+    },
+    "Fly12": {
+     "+": 9,
+     "-": 11
+    }
+   },
+   "136": {
+    "Fly01": {
+     "+": 8,
+     "-": 11
+    },
+    "Fly02": {
+     "+": 9,
+     "-": 9
+    },
+    "Fly03": {
+     "+": 11,
+     "-": 11
+    },
+    "Fly04": {
+     "+": 8,
+     "-": 11
+    },
+    "Fly05": {
+     "+": 10,
+     "-": 9
+    },
+    "Fly06": {
+     "+": 8,
+     "-": 8
+    },
+    "Fly07": {
+     "+": 7,
+     "-": 9
+    },
+    "Fly08": {
+     "+": 11,
+     "-": 11
+    },
+    "Fly09": {
+     "+": 12,
+     "-": 10
+    },
+    "Fly10": {
+     "+": 9,
+     "-": 11
+    },
+    "Fly11": {
+     "+": 8,
+     "-": 8
+    },
+    "Fly12": {
+     "+": 9,
+     "-": 11
+    }
+   },
+   "350": {
+    "Fly01": {
+     "+": 17,
+     "-": 26
+    },
+    "Fly02": {
+     "+": 19,
+     "-": 21
+    },
+    "Fly03": {
+     "+": 23,
+     "-": 24
+    },
+    "Fly04": {
+     "+": 16,
+     "-": 22
+    },
+    "Fly05": {
+     "+": 17,
+     "-": 17
+    },
+    "Fly06": {
+     "+": 15,
+     "-": 14
+    },
+    "Fly07": {
+     "+": 15,
+     "-": 15
+    },
+    "Fly08": {
+     "+": 24,
+     "-": 23
+    },
+    "Fly09": {
+     "+": 27,
+     "-": 22
+    },
+    "Fly10": {
+     "+": 19,
+     "-": 23
+    },
+    "Fly11": {
+     "+": 18,
+     "-": 17
+    },
+    "Fly12": {
+     "+": 21,
+     "-": 26
+    }
+   },
+   "351": {
+    "Fly01": {
+     "+": 17,
+     "-": 26
+    },
+    "Fly02": {
+     "+": 19,
+     "-": 21
+    },
+    "Fly03": {
+     "+": 23,
+     "-": 24
+    },
+    "Fly04": {
+     "+": 17,
+     "-": 22
+    },
+    "Fly05": {
+     "+": 17,
+     "-": 17
+    },
+    "Fly06": {
+     "+": 15,
+     "-": 14
+    },
+    "Fly07": {
+     "+": 15,
+     "-": 15
+    },
+    "Fly08": {
+     "+": 24,
+     "-": 23
+    },
+    "Fly09": {
+     "+": 27,
+     "-": 22
+    },
+    "Fly10": {
+     "+": 19,
+     "-": 23
+    },
+    "Fly11": {
+     "+": 18,
+     "-": 17
+    },
+    "Fly12": {
+     "+": 21,
+     "-": 26
+    }
+   }
+  }
+ },
+ "comparisons": {
+  "point": {
+   "duration_ms": 135,
+   "cells": {
+    "10704": {
+     "role": "MBON11",
+     "spikes": 6,
+     "135ms": {
+      "empirical_max": 12,
+      "flies_reaching_count": 12
+     },
+     "136ms": {
+      "empirical_max": 12,
+      "flies_reaching_count": 12
+     },
+     "concentration": {
+      "model_span_ms": 18.8,
+      "min_span_ms_by_fly": {
+       "Fly01": 59,
+       "Fly02": 52,
+       "Fly03": 53,
+       "Fly04": 59,
+       "Fly05": 60,
+       "Fly06": 49,
+       "Fly07": 74,
+       "Fly08": 35,
+       "Fly09": 51,
+       "Fly10": 62,
+       "Fly11": 75,
+       "Fly12": 56
+      },
+      "min_recorded_ms": 35,
+      "flies_as_short": 0,
+      "flies_as_short_with_one_frame": 0
+     }
+    },
+    "11327": {
+     "role": "PPL101",
+     "spikes": 8,
+     "135ms": {
+      "empirical_max": 10,
+      "flies_reaching_count": 5
+     },
+     "136ms": {
+      "empirical_max": 10,
+      "flies_reaching_count": 5
+     },
+     "concentration": {
+      "model_span_ms": 27.700000000000003,
+      "min_span_ms_by_fly": {
+       "Fly01": 173,
+       "Fly02": 194,
+       "Fly03": 236,
+       "Fly04": 160,
+       "Fly05": 148,
+       "Fly06": 88,
+       "Fly07": 50,
+       "Fly08": 170,
+       "Fly09": 116,
+       "Fly10": 103,
+       "Fly11": 132,
+       "Fly12": 237
+      },
+      "min_recorded_ms": 50,
+      "flies_as_short": 0,
+      "flies_as_short_with_one_frame": 0
+     }
+    },
+    "11402": {
+     "role": "MBON11",
+     "spikes": 9,
+     "135ms": {
+      "empirical_max": 12,
+      "flies_reaching_count": 10
+     },
+     "136ms": {
+      "empirical_max": 12,
+      "flies_reaching_count": 10
+     },
+     "concentration": {
+      "model_span_ms": 28.3,
+      "min_span_ms_by_fly": {
+       "Fly01": 97,
+       "Fly02": 105,
+       "Fly03": 95,
+       "Fly04": 90,
+       "Fly05": 108,
+       "Fly06": 138,
+       "Fly07": 134,
+       "Fly08": 71,
+       "Fly09": 89,
+       "Fly10": 103,
+       "Fly11": 144,
+       "Fly12": 100
+      },
+      "min_recorded_ms": 71,
+      "flies_as_short": 0,
+      "flies_as_short_with_one_frame": 0
+     }
+    },
+    "11900": {
+     "role": "PPL101",
+     "spikes": 8,
+     "135ms": {
+      "empirical_max": 10,
+      "flies_reaching_count": 5
+     },
+     "136ms": {
+      "empirical_max": 10,
+      "flies_reaching_count": 5
+     },
+     "concentration": {
+      "model_span_ms": 27.700000000000003,
+      "min_span_ms_by_fly": {
+       "Fly01": 173,
+       "Fly02": 194,
+       "Fly03": 236,
+       "Fly04": 160,
+       "Fly05": 148,
+       "Fly06": 88,
+       "Fly07": 50,
+       "Fly08": 170,
+       "Fly09": 116,
+       "Fly10": 103,
+       "Fly11": 132,
+       "Fly12": 237
+      },
+      "min_recorded_ms": 50,
+      "flies_as_short": 0,
+      "flies_as_short_with_one_frame": 0
+     }
+    }
+   }
+  },
+  "spatial": {
+   "duration_ms": 135,
+   "cells": {
+    "10704": {
+     "role": "MBON11",
+     "spikes": 8,
+     "135ms": {
+      "empirical_max": 12,
+      "flies_reaching_count": 12
+     },
+     "136ms": {
+      "empirical_max": 12,
+      "flies_reaching_count": 12
+     },
+     "concentration": {
+      "model_span_ms": 21.8,
+      "min_span_ms_by_fly": {
+       "Fly01": 85,
+       "Fly02": 85,
+       "Fly03": 82,
+       "Fly04": 86,
+       "Fly05": 92,
+       "Fly06": 93,
+       "Fly07": 111,
+       "Fly08": 65,
+       "Fly09": 72,
+       "Fly10": 88,
+       "Fly11": 115,
+       "Fly12": 85
+      },
+      "min_recorded_ms": 65,
+      "flies_as_short": 0,
+      "flies_as_short_with_one_frame": 0
+     }
+    },
+    "11327": {
+     "role": "PPL101",
+     "spikes": 11,
+     "135ms": {
+      "empirical_max": 10,
+      "flies_reaching_count": 0
+     },
+     "136ms": {
+      "empirical_max": 10,
+      "flies_reaching_count": 0
+     },
+     "concentration": {
+      "model_span_ms": 31.3,
+      "min_span_ms_by_fly": {
+       "Fly01": 294,
+       "Fly02": 286,
+       "Fly03": 420,
+       "Fly04": 314,
+       "Fly05": 294,
+       "Fly06": 228,
+       "Fly07": 143,
+       "Fly08": 326,
+       "Fly09": 207,
+       "Fly10": 257,
+       "Fly11": 234,
+       "Fly12": 326
+      },
+      "min_recorded_ms": 143,
+      "flies_as_short": 0,
+      "flies_as_short_with_one_frame": 0
+     }
+    },
+    "11402": {
+     "role": "MBON11",
+     "spikes": 12,
+     "135ms": {
+      "empirical_max": 12,
+      "flies_reaching_count": 1
+     },
+     "136ms": {
+      "empirical_max": 12,
+      "flies_reaching_count": 1
+     },
+     "concentration": {
+      "model_span_ms": 32.1,
+      "min_span_ms_by_fly": {
+       "Fly01": 136,
+       "Fly02": 183,
+       "Fly03": 147,
+       "Fly04": 160,
+       "Fly05": 161,
+       "Fly06": 235,
+       "Fly07": 241,
+       "Fly08": 143,
+       "Fly09": 134,
+       "Fly10": 147,
+       "Fly11": 216,
+       "Fly12": 141
+      },
+      "min_recorded_ms": 134,
+      "flies_as_short": 0,
+      "flies_as_short_with_one_frame": 0
+     }
+    },
+    "11900": {
+     "role": "PPL101",
+     "spikes": 11,
+     "135ms": {
+      "empirical_max": 10,
+      "flies_reaching_count": 0
+     },
+     "136ms": {
+      "empirical_max": 10,
+      "flies_reaching_count": 0
+     },
+     "concentration": {
+      "model_span_ms": 31.200000000000003,
+      "min_span_ms_by_fly": {
+       "Fly01": 294,
+       "Fly02": 286,
+       "Fly03": 420,
+       "Fly04": 314,
+       "Fly05": 294,
+       "Fly06": 228,
+       "Fly07": 143,
+       "Fly08": 326,
+       "Fly09": 207,
+       "Fly10": 257,
+       "Fly11": 234,
+       "Fly12": 326
+      },
+      "min_recorded_ms": 143,
+      "flies_as_short": 0,
+      "flies_as_short_with_one_frame": 0
+     }
+    }
+   }
+  },
+  "ambient_plus": {
+   "duration_ms": 350,
+   "cells": {
+    "10704": {
+     "role": "MBON11",
+     "spikes": 69,
+     "350ms": {
+      "empirical_max": 27,
+      "flies_reaching_count": 0
+     },
+     "351ms": {
+      "empirical_max": 27,
+      "flies_reaching_count": 0
+     }
+    },
+    "11327": {
+     "role": "PPL101",
+     "spikes": 68,
+     "350ms": {
+      "empirical_max": 15,
+      "flies_reaching_count": 0
+     },
+     "351ms": {
+      "empirical_max": 15,
+      "flies_reaching_count": 0
+     }
+    },
+    "11402": {
+     "role": "MBON11",
+     "spikes": 76,
+     "350ms": {
+      "empirical_max": 27,
+      "flies_reaching_count": 0
+     },
+     "351ms": {
+      "empirical_max": 27,
+      "flies_reaching_count": 0
+     }
+    },
+    "11900": {
+     "role": "PPL101",
+     "spikes": 68,
+     "350ms": {
+      "empirical_max": 15,
+      "flies_reaching_count": 0
+     },
+     "351ms": {
+      "empirical_max": 15,
+      "flies_reaching_count": 0
+     }
+    }
+   }
+  },
+  "ambient_minus": {
+   "duration_ms": 350,
+   "cells": {
+    "10704": {
+     "role": "MBON11",
+     "spikes": 69,
+     "350ms": {
+      "empirical_max": 27,
+      "flies_reaching_count": 0
+     },
+     "351ms": {
+      "empirical_max": 27,
+      "flies_reaching_count": 0
+     }
+    },
+    "11327": {
+     "role": "PPL101",
+     "spikes": 68,
+     "350ms": {
+      "empirical_max": 15,
+      "flies_reaching_count": 0
+     },
+     "351ms": {
+      "empirical_max": 15,
+      "flies_reaching_count": 0
+     }
+    },
+    "11402": {
+     "role": "MBON11",
+     "spikes": 77,
+     "350ms": {
+      "empirical_max": 27,
+      "flies_reaching_count": 0
+     },
+     "351ms": {
+      "empirical_max": 27,
+      "flies_reaching_count": 0
+     }
+    },
+    "11900": {
+     "role": "PPL101",
+     "spikes": 68,
+     "350ms": {
+      "empirical_max": 15,
+      "flies_reaching_count": 0
+     },
+     "351ms": {
+      "empirical_max": 15,
+      "flies_reaching_count": 0
+     }
+    }
+   }
+  }
+ },
+ "matched_preparation": false,
+ "independent_units": "flies within cell type"
+}

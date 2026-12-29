@@ -136,3 +136,36 @@ span of the **same number** of consecutive recorded peaks in a single
 baseline. Report ties and the one-frame allowance. These are
 descriptive concentration tests, not fitted thresholds, cell-specific
 calibration or estimates of population probabilities.
+
+### Equal-duration outcome
+
+[Results by fly](../../reports/teacher_spike_windows.json) ·
+[Executable comparison](../../simplified_flight/teacher_spike_windows.py)
+
+| Model segment | PPL101 counts | largest recorded PPL1 count | MBON11 counts | largest recorded MBON count |
+|---|---|---:|---|---:|
+| point 135 ms | 8, 8 | 10 | 6, 9 | 12 |
+| spatial 135 ms | 11, 11 | 10 | 8, 12 | 12 |
+| point +12° 350 ms | 68, 68 | 15 | 69, 76 | 27 |
+| point −12° 350 ms | 68, 68 | 15 | 69, 77 | 27 |
+
+Even where 135 ms counts overlap, all eight modeled bursts are more
+concentrated than observed. For example, the eight point PPL spikes
+span 27.7 ms against a minimum of 50 ms. Eleven spatial PPL spikes span
+31.2–31.3 ms against 143 ms. One extra frame changes none of the
+empirical count maxima or these concentration conclusions. These are
+author-detected peaks. Timing uncertainty does not cover missed peaks.
+
+The illuminated start cannot stand in for the measured preodor background
+in these cells. The observation is conditional on these two cohorts of
+female animals and a distinct modeled preparation. It does not identify
+a gain, the response to this cockpit, an error in any particular
+photoreceptor, or a dopamine concentration. Next locate the pre-KC
+source in the [recurrent replay](KC_LATERAL.md). A blackout, an
+adapted scene and a physical increment would have distinct meanings.
+
+Use the two original XLSX files and Figure3.zip together in one directory.
+
+```sh
+python -m simplified_flight.teacher_spike_windows /path/to/huang stash
+```
