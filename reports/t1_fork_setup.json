@@ -1,0 +1,177 @@
+{
+  "dt_s": 0.0001,
+  "settle_ticks": 5000,
+  "poses": {
+    "plus_linked": {
+      "tilt_deg": 12,
+      "opening_deg": [
+        117.96416967655489,
+        132.27135843705756
+      ],
+      "command_range": [
+        -0.07193081891909925,
+        0.5975297243989596
+      ],
+      "front": {
+        "half_space": "positive towards outside",
+        "pad_thickness_mm": 0.02,
+        "min_contact_distance_mm": -0.005840383892478387,
+        "max_normal_force": 0.2776162298700995,
+        "face_contact_count": 174,
+        "loaded_count": 169,
+        "first_loaded": 100,
+        "last_loaded": 273,
+        "inside_vertex_samples": 174,
+        "deepest_vertex_mm": 0.005840383892478499,
+        "first_transverse_clear": 402,
+        "first_beyond_outer": null,
+        "first_normal_overlap": 100,
+        "transition_ordered": {
+          "inside_before_first": true,
+          "outside_after_last": false
+        },
+        "start_signed_distances": [
+          -0.010000000000000018,
+          -0.11740608302769216,
+          -0.11161050447352108,
+          -0.12695022540635045
+        ],
+        "end_signed_distances": [
+          0.11504879699917975,
+          -0.0012173672221827345,
+          0.11353916336983734,
+          -0.05444478564276274
+        ],
+        "transverse_gaps_at_exit": null,
+        "largest_per_tick_normal_change_mm": 0.00018600744647040424
+      },
+      "rear": {
+        "half_space": "positive towards outside",
+        "pad_thickness_mm": 0.02,
+        "min_contact_distance_mm": 0,
+        "max_normal_force": 0,
+        "face_contact_count": 0,
+        "loaded_count": 0,
+        "first_loaded": null,
+        "last_loaded": null,
+        "inside_vertex_samples": 0,
+        "deepest_vertex_mm": 0,
+        "first_transverse_clear": 402,
+        "first_beyond_outer": null,
+        "first_normal_overlap": null,
+        "transition_ordered": {
+          "inside_before_first": true,
+          "outside_after_last": false
+        },
+        "start_signed_distances": [
+          -0.010000000000000018,
+          -0.11740608302769216,
+          -0.11161050447352108,
+          -0.12695022540635045
+        ],
+        "end_signed_distances": [
+          -0.12618871580550936,
+          -0.24245488002687188,
+          0.11353916336983734,
+          -0.05444478564276247
+        ],
+        "transverse_gaps_at_exit": null,
+        "largest_per_tick_normal_change_mm": 0.00018600744647040424
+      }
+    },
+    "minus_linked": {
+      "tilt_deg": -12,
+      "opening_deg": [
+        117.96416967655489,
+        132.24260869197764
+      ],
+      "command_range": [
+        -0.0743862332207163,
+        0.6179268150181367
+      ],
+      "front": {
+        "half_space": "positive towards outside",
+        "pad_thickness_mm": 0.02,
+        "min_contact_distance_mm": -0.00617949192040013,
+        "max_normal_force": 0.28635666907626706,
+        "face_contact_count": 179,
+        "loaded_count": 174,
+        "first_loaded": 102,
+        "last_loaded": 280,
+        "inside_vertex_samples": 179,
+        "deepest_vertex_mm": 0.006179491920400144,
+        "first_transverse_clear": 409,
+        "first_beyond_outer": null,
+        "first_normal_overlap": 102,
+        "transition_ordered": {
+          "inside_before_first": true,
+          "outside_after_last": false
+        },
+        "start_signed_distances": [
+          -0.010000000000000018,
+          -0.11740608302769216,
+          -0.11161050447352108,
+          -0.12695022540635045
+        ],
+        "end_signed_distances": [
+          0.09075469679745693,
+          -0.024863501671752056,
+          0.13563381321142642,
+          -0.07753806913675976
+        ],
+        "transverse_gaps_at_exit": null,
+        "largest_per_tick_normal_change_mm": 0.00018709666890821125
+      },
+      "rear": {
+        "half_space": "positive towards outside",
+        "pad_thickness_mm": 0.02,
+        "min_contact_distance_mm": 0,
+        "max_normal_force": 0,
+        "face_contact_count": 0,
+        "loaded_count": 0,
+        "first_loaded": null,
+        "last_loaded": null,
+        "inside_vertex_samples": 0,
+        "deepest_vertex_mm": 0,
+        "first_transverse_clear": 409,
+        "first_beyond_outer": null,
+        "first_normal_overlap": 1097,
+        "transition_ordered": {
+          "inside_before_first": true,
+          "outside_after_last": false
+        },
+        "start_signed_distances": [
+          -0.010000000000000018,
+          -0.11740608302769216,
+          -0.11161050447352108,
+          -0.12695022540635045
+        ],
+        "end_signed_distances": [
+          -0.10254258135594019,
+          -0.2181607798251492,
+          0.13563381321142642,
+          -0.07753806913675976
+        ],
+        "transverse_gaps_at_exit": null,
+        "largest_per_tick_normal_change_mm": 0.00018709666890823207
+      }
+    }
+  },
+  "neural_steps": 0,
+  "columns": [
+    "opening_rad",
+    "command",
+    "front_load",
+    "rear_load"
+  ],
+  "per_face": [
+    "nearest_inner_plane_crossing",
+    "outer_clearance",
+    "y_gap",
+    "z_gap",
+    "inside_vertex_depth",
+    "min_contact_or_zero",
+    "contacts",
+    "pad_thickness"
+  ]
+}

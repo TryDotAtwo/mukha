@@ -223,3 +223,43 @@ leaving the transverse footprint and penetration. Test the actual mesh
 vertices against the solid pad, preserving force and contact distance.
 The final command must match the beginning of the archived replay.
 This locates the loss without choosing a mounting offset by trial.
+
+### Where the foot goes
+
+[Measurement](../../simplified_flight/t1_fork_setup.py) ·
+[All samples summarized](../../reports/t1_fork_setup.json)
+
+The command at the end of settlement exactly matches the initial
+replay command at both tilts. On the positive and negative starts the
+front face carries its first load at 10.0 and 10.2 ms, the last at
+27.3 and 28.0 ms. The foot clears the side of the moving front pad
+by 40.2 and 40.9 ms respectively. By the first neural tick its lateral
+clearance is 113.54 and 135.63 µm. The rear face never carries a load.
+The largest penetration measured on the front face is 5.84 and 6.18 µm
+into a 20 µm thick pad. The whole foot never passes beyond either outer
+plane at sampled times. Soft contact and substep motion remain limitations.
+The peak commands are already +0.598 and +0.618 before any motor history.
+This loss occurs during preparation, independently of the neural output.
+
+## Assembly with continuous mechanics
+
+The fixed fixture deliberately retains the earlier mounting coordinates.
+It relaxes the free body with its original knee, then switches law at
+insertion. That transient could explain the loss. A distinct sensitivity
+will use the same conditional knee law throughout free relaxation, mounting,
+settlement and use. The source keyframe has ψ = 102.59°, outside the
+linear region. Initialize just that coordinate at the unique zero-load
+angle of the spring, holding the other source conditions fixed. Refuse
+an ambiguous geometric inverse or an excursion beyond the support.
+Use the unchanged two-second free relaxation, place the fork from the
+resulting anatomy once without tilt or motor data, then retain this one
+placement across signs and controls. No search for an offset is allowed.
+
+If the loss was specific to the inconsistent assembly, a persistent
+transverse gap may disappear and a recorded motor history may once again
+produce a distinct applied trajectory relative to silence. Measure both
+of these independently on the existing paired inputs. In particular an
+initially loaded fork is not motor control. If contact still disappears,
+do not choose new geometries from these outcomes. A different result
+would confound the mount and the pre-insertion history. This comparison
+cannot determine the actual pose, force or stiffness of a single fly.
