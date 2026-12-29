@@ -4,7 +4,6 @@ from io import BytesIO
 import json
 import math
 from pathlib import Path
-import sys
 from zipfile import ZipFile
 
 import mujoco as mj
@@ -44,7 +43,39 @@ def metrics(p,c):
                 first_command=float(c[0,1]),final_pitch_deg=float(np.degrees(c[-1,2])))
 
 
-def run(archive,resources,out):
+class Settlement:
+    """Read the current mesh from the ordinary assembly, before motor activity."""
+    def __init__(self):
+        self.rows=[]
+
+    def __call__(self,body,pose):
+        from .t1_fork_setup import bounds
+        m=body.model
+        if not self.rows:
+            self.foot=m.geom('RFTarsus5_geom').id
+            i=m.geom_dataid[self.foot]
+            base=m.mesh_vertadr[i]
+            self.verts=m.mesh_vert[base:base+m.mesh_vertnum[i]].astype(float)
+            self.pads=[m.geom(n).id for n in ('stick_handle','stick_fork_back')]
+            self.mount=m.body('cockpit_stick').pos.tolist()
+        d=body._view
+        self.rows.append([pose.right_knee_opening_rad,pose.controls.pitch,
+                          *map(sum,pose.pitch_contact_normal_force_model_units),
+                          *bounds(m,d,self.foot,self.verts,self.pads[0],1),
+                          *bounds(m,d,self.foot,self.verts,self.pads[1],-1)])
+
+    def summarize(self):
+        from .t1_fork_setup import describe,SETTLE_TICKS,DT_S
+        z=np.asarray(self.rows)
+        if z.shape!=(SETTLE_TICKS+1,20) or not np.isfinite(z).all():
+            raise ValueError('incomplete settlement')
+        return dict(pivot_mm=self.mount,dt_s=DT_S,
+                    opening_deg=np.degrees(z[[0,-1],0]).tolist(),
+                    command_range=[float(z[:,1].min()),float(z[:,1].max())],
+                    front=describe(z[:,4:12],z[:,2]),rear=describe(z[:,12:20],z[:,3]))
+
+
+def run(archive,resources,out,*,continuous=False):
     if sha256(archive.read_bytes()).hexdigest()!=MECHANICAL[1]:
         raise ValueError('changed history')
     xml=resources/'flymimic/assets/models'/XML
@@ -55,6 +86,7 @@ def run(archive,resources,out):
         meta=json.loads(z.read('mirrored-foreleg/muscle.json'))
         inputs=np.load(BytesIO(z.read('mirrored-foreleg/muscle.npz')),allow_pickle=False)
     resume_required=True
+    mount=None
     for name,info in meta['cases'].items():
         if not name.endswith('_linked'):
             continue
@@ -65,12 +97,22 @@ def run(archive,resources,out):
         case=report['cases'][name]=dict(tilt=tilt,ticks=len(act)-1)
         t0=int(np.flatnonzero(act[:,0])[0])
         case['first_excitation_tick']=t0
-        for law in ('source','published-median'):
+        laws=('published-continuous',) if continuous else ('source','published-median')
+        for law in laws:
+            watcher=Settlement() if continuous else None
             dest=out/(name+'-'+law+'.npz')
             body=prepare_passive_pitch_start(xml,MANIFEST,tilt,
-                right_knee_model='mirrored_muscles',muscle_step='held',t1_passive=law)
+                right_knee_model='mirrored_muscles',muscle_step='held',t1_passive=law,on_settle=watcher)
             start=body.snapshot()
-            if law=='source':
+            if continuous:
+                if mount is None:
+                    mount=body.model_identity
+                elif mount!=body.model_identity:
+                    raise ArithmeticError('tilt-dependent mounting')
+                case['stationary_check']=measure(body)
+                case['assembly']=watcher.summarize()
+                report['reference_binding']=body.t1_spring.binding
+            elif law=='source':
                 baseline=body.model
                 original=start
             else:
@@ -87,7 +129,7 @@ def run(archive,resources,out):
                 case['stationary_check']=measure(body)
                 report['reference_binding']=body.t1_spring.binding
             saved=dict(model=body.model_identity)
-            arrays={}
+            arrays={'setup':np.asarray(watcher.rows)} if continuous else {}
             for branch,u in (('silent',np.zeros_like(act)),('recorded',act)):
                 body.restore(start)
                 resume=resume_required and law!='source' and branch=='recorded'
@@ -127,4 +169,11 @@ def run(archive,resources,out):
 
 
 if __name__=='__main__':
-    run(*map(Path,sys.argv[1:]))
+    from argparse import ArgumentParser
+    cli=ArgumentParser(description=__doc__)
+    cli.add_argument('archive',type=Path)
+    cli.add_argument('resources',type=Path)
+    cli.add_argument('out',type=Path)
+    cli.add_argument('--continuous',action='store_true',
+                     help='Only the prespecified continuous-law assembly, no baseline rerun')
+    run(**vars(cli.parse_args()))

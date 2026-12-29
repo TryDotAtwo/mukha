@@ -219,8 +219,8 @@ if __name__=='__main__':
     p.add_argument('--vision',choices=('point','molecular'),default='point')
     p.add_argument('--artificial-gamma1',choices=('inference','induction'),
                    help='Experimental local release law. Both modes retain passive dynamics and queued releases.')
-    p.add_argument('--t1-passive',choices=('source','published-median'),default='source',
-                   help='Right T1 elastic response only. The cohort sensitivity is not an identified individual.')
+    p.add_argument('--t1-passive',choices=('source','published-median','published-continuous'),default='source',
+                   help='Right T1 law. published-median retains the old mount. published-continuous also uses the spring before assembly.')
     p.add_argument('--probe-gamma1-mark',choices=('keep','erase'),
                    help='One readout intervention after restore. Keep all pending releases, resource and other state.')
     p.add_argument('--induction-until',type=int,

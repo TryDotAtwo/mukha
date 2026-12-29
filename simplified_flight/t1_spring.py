@@ -1,6 +1,6 @@
 """A right T1 passive spring, conditional on the population reference in Fig 3C.
 
-The instrument stays at its original mount. No world state, sensed error
+Mounting is independent of the force law. No world state, sensed error
 or action enters the force law. Use the derivative of the segment angle,
 not an additional spring in the existing hinge coordinate.
 """
@@ -69,6 +69,29 @@ class CohortSpring:
                 raise ValueError('a passive bias spans another joint')
             self.actuators.append(i)
         m.actuator_biastype[self.actuators]=mj.mjtBias.mjBIAS_NONE
+
+    def rest_coordinate(self,m):
+        """Invert the anatomical rest angle within the physical joint limits.
+
+        This uses only geometry. It never evaluates the spring outside the
+        measured interval. An ambiguous branch needs an observed pose.
+        """
+        if not m.jnt_limited[self.joint]:
+            raise ValueError('T1 requires anatomical hinge limits')
+        lo,hi=map(float,m.jnt_range[self.joint])
+        phase=self.q0+math.atan2(self.sine,self.cosine)
+        amplitude=math.hypot(self.cosine,self.sine)
+        target=math.cos(self.neutral)-self.offset
+        if not abs(target)<amplitude:
+            raise ValueError('no regular T1 rest pose')
+        delta=math.acos(target/amplitude)
+        solutions=[]
+        for a in (phase-delta,phase+delta):
+            for k in range(math.ceil((lo-a)/math.tau),math.floor((hi-a)/math.tau)+1):
+                solutions.append(a+k*math.tau)
+        if len(solutions)!=1 or not lo<solutions[0]<hi:
+            raise ValueError('no unique interior T1 rest pose')
+        return solutions[0]
 
     def moment(self,q):
         dq=q-self.q0

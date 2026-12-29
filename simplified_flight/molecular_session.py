@@ -182,6 +182,8 @@ def setup(args):
         load_receptors=False,physiology_validated=False)
     if body.t1_spring is not None:
         context['t1_spring']=list(body.t1_spring.binding)
+        if args.t1_passive=='published-continuous':
+            context['t1_mount']='rest-before-free-relaxation-v1'
     if circuit.feedback is not None:
         from .apl_cable import MAPPING
         context['apl']=dict(projection_sha256=MAPPING,profile='early-local-apl-v1',

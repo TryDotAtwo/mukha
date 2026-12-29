@@ -42,7 +42,8 @@ def _cockpit(body, asset_manifest, spring_reference_rad, *, stick_gap_mm=0.01, p
 
 def prepare_passive_pitch_start(body, asset_manifest, tilt_deg, *, spring_reference_rad=None, stick_gap_mm=0.01,
                                 pitch_fork_offset_mm=0., throttle_damping='stock', throttle_axis='longitudinal',
-                                right_knee_model='torque', stick_contact=True, muscle_step='native', t1_passive='source'):
+                                right_knee_model='torque', stick_contact=True, muscle_step='native', t1_passive='source',
+                                on_settle=None):
     """Return tick-zero body settled under the gravity of a bench at tilt_deg."""
     if spring_reference_rad is None:
         # The legacy diagnostic preload is specific to the torque model.
@@ -54,8 +55,12 @@ def prepare_passive_pitch_start(body, asset_manifest, tilt_deg, *, spring_refere
                        pitch_fork_offset_mm=pitch_fork_offset_mm, throttle_damping=throttle_damping,
                        throttle_axis=throttle_axis, right_knee_model=right_knee_model, muscle_step=muscle_step, t1_passive=t1_passive, stick_contact=stick_contact)
     motors = MotorActivation()
+    if on_settle is not None:
+        on_settle(cockpit,cockpit.observe())
     for _ in range(SETTLE_TICKS):
-        cockpit.step(motors, effective_gravity_mm_s2=gravity)
+        pose=cockpit.step(motors, effective_gravity_mm_s2=gravity)
+        if on_settle is not None:
+            on_settle(cockpit,pose)
     settled = cockpit.snapshot()
     integration = np.frombuffer(settled.integration_f64_le, dtype="<f8").copy()
     # Preserve the settled configuration, velocity and solver warm start.

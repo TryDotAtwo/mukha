@@ -432,8 +432,11 @@ class Cockpit:
             raise ValueError("unknown muscle integration mode")
         self.muscle_step = muscle_step
         self.mirrored = right_knee_model == "mirrored_muscles"
-        if t1_passive not in ("source","published-median") or (t1_passive!="source" and not self.mirrored):
+        if t1_passive not in ("source","published-median","published-continuous") or (t1_passive!="source" and not self.mirrored):
             raise ValueError("the T1 reference requires mirrored muscles")
+        continuous = t1_passive == "published-continuous"
+        if continuous and muscle_step != "held":
+            raise ValueError("continuous T1 preparation requires held integration")
         if self.mirrored and (not right_knee_actuation or right_knee_passive_centering
                               or right_knee_spring_reference_rad or left_knee_return_offset_rad):
             raise ValueError("mirrored muscles require the pitch fork without extra knee springs")
@@ -484,14 +487,34 @@ class Cockpit:
         relaxed.ctrl.fill(_MUSCLE_REST)
         if muscle_step == "held":
             from .held_muscles import HeldMuscles
+            if continuous:
+                from .t1_spring import CohortSpring
+                preparation = CohortSpring(author)
+                # Only this hinge in the source keyframe is replaced. The
+                # measured spring does not cover its original angle.
+                relaxed.qpos[preparation.position] = preparation.rest_coordinate(author)
             settle = HeldMuscles(author).step
-            for _ in range(relax_ticks):
-                settle(relaxed)
+            if continuous:
+                for _ in range(relax_ticks):
+                    preparation.install(relaxed)
+                    try:
+                        settle(relaxed)
+                    finally:
+                        preparation.clear(relaxed)
+            else:
+                for _ in range(relax_ticks):
+                    settle(relaxed)
         else:
             for _ in range(relax_ticks):
                 mj.mj_step(author, relaxed)
         self._check_dynamics(relaxed)
-        mj.mj_forward(author, relaxed)
+        if continuous:
+            preparation.install(relaxed)
+        try:
+            mj.mj_forward(author, relaxed)
+        finally:
+            if continuous:
+                preparation.clear(relaxed)
 
         if left_knee_return_offset_rad:
             name = "joint_LFTibia_pitch"
@@ -523,9 +546,11 @@ class Cockpit:
             digest.update(name.encode("utf-8") + b"\0" + hashlib.sha256(contents).digest())
         self.model = mj.MjModel.from_xml_string(xml, assets)
         self.t1_spring = None
-        if t1_passive=="published-median":
-            # Mount the unchanged cockpit first. Apply the alternative
-            # law during the physical settling interval and throughout use.
+        if continuous:
+            digest.update(b"t1-rest-before-free-relaxation-v1\0")
+        if t1_passive!="source":
+            # The XML is compiled again after the one-time free-body mount.
+            # This instance owns the bias replacement during use.
             from .t1_spring import CohortSpring
             self.t1_spring = CohortSpring(self.model)
             digest.update(repr(self.t1_spring.binding).encode("ascii"))
