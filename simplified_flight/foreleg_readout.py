@@ -1,0 +1,126 @@
+"""Explicit motor-to-muscle hypotheses, with each individual event retained."""
+import csv
+from dataclasses import dataclass
+from pathlib import Path
+import numpy as np
+
+from .cockpit import MotorActivation, PROXIMAL_NAMES
+from .resident_pilot import MUSCLE_DECAY, SPIKE_ACTIVATION, MOTOR_BODIES, ResidentPilot, compact_indices
+
+SOURCE = Path(__file__).resolve().parents[1]/'reports/curated_motor_targets.csv'
+TARGETS = {
+    'Ti extensor MN':'Tibia_extensor_93932',
+    'Ti flexor MN':'Tibia_flex_93434',
+    'Sternal anterior rotator MN':'C_sternal_anterior_rotator',
+    'Sternal posterior rotator MN':'C_sternal_posterior_rotator',
+    'Sternal adductor MN':'C_sternal_adductor',
+    'Pleural remotor/abductor MN':'C_pleural_remotor_and_abductor',
+    'Tr extensor MN':'F_trochanter_extensor',
+    'Acc. tr flexor MN':'F_accesory_trochanter_flexor',
+}
+MUSCLES = tuple(side+'F'+TARGETS[typ] for side in ('R','L')
+                for typ in ('Ti extensor MN','Ti flexor MN')) + PROXIMAL_NAMES
+
+
+def inventory():
+    """One row per front-leg candidate, including unresolved units."""
+    with SOURCE.open(newline='', encoding='utf-8') as f:
+        rows = [r for r in csv.DictReader(f) if r['limb_annotation']=='front']
+    out = {int(r['bodyId']):r for r in rows}
+    if not rows or len(out)!=len(rows):
+        raise ValueError('missing or duplicate foreleg body ID')
+    return out
+
+
+def target(row, scope):
+    """somaSide is ONLY a candidate effector side. Never distribute ambiguous names."""
+    if scope not in ('group','label','tibia'):
+        raise ValueError('specify a motor projection')
+    if row['somaNeuromere']!='T1' or row['somaSide'] not in ('R','L'):
+        return None
+    name = row['source_type_label']
+    if name not in TARGETS:
+        return None
+    if scope=='tibia' and (name not in ('Ti extensor MN','Ti flexor MN') or row['exitNerve']!='ProLN'):
+        return None
+    evidence = row['curated_evidence_status']
+    if evidence=='curated_group_and_muscle_label_agree':
+        if row['curated_target']+' MN'!=name:
+            raise ValueError('inconsistent target name')
+    elif scope=='group' or evidence!='no_curated_group':
+        return None
+    return row['somaSide']+'F'+TARGETS[name]
+
+
+class ForelegDecoder:
+    """The existing saturating twitch is a shared engineering hypothesis."""
+    def __init__(self, rows, scope):
+        self.scope = scope
+        self.bodies = tuple(sorted(rows))
+        self.groups = tuple(tuple(b for b in self.bodies if target(rows[b],scope)==m)
+                            for m in MUSCLES)
+        self.channels = {b:i for i,g in enumerate(self.groups) for b in g}
+        if len(self.channels)!=sum(map(len,self.groups)) or not self.channels:
+            raise ValueError('empty or duplicate foreleg assignment')
+        self.levels = (0.,)*len(MUSCLES)
+
+    def step(self, emitted):
+        values = [a*MUSCLE_DECAY for a in self.levels]
+        for b in emitted:
+            k = self.channels.get(int(b))
+            if k is not None:
+                values[k] += (1.-values[k])*SPIKE_ACTIVATION
+        self.levels = tuple(values)
+        re,rf,le,lf = values[:4]
+        return MotorActivation(rf_tibia_extensor=re,rf_tibia_flexor=rf,
+                               lf_tibia_extensor=le,lf_tibia_flexor=lf,proximal=self.levels[4:])
+
+
+@dataclass(frozen=True)
+class ForelegCheckpoint:
+    parent: object
+    scope: str
+    groups: tuple
+    levels: tuple
+
+    @property
+    def tick(self):
+        return self.parent.tick
+
+    @property
+    def circuit(self):
+        return self.parent.circuit
+
+
+class ForelegPilot(ResidentPilot):
+    """Use the resident sensory path, observing all foreleg units regardless of assignment."""
+    def __init__(self, circuit, body_ids, projector, *, thermal, scope, right_knee=None):
+        rows = inventory()
+        self.decoder = ForelegDecoder(rows,scope)
+        ids = self.decoder.bodies
+        if not all(int(body_ids[int(rows[b]['graph_index'])])==b for b in ids):
+            raise ValueError('motor inventory does not match graph order')
+        others = tuple(b for b in ids if b not in MOTOR_BODIES)
+        super().__init__(circuit, body_ids, projector, thermal=thermal, monitor_bodies=others,
+                         right_knee=right_knee)
+        order = {int(i):k for k,i in enumerate(self.observe)}
+        self.columns = [order[int(i)] for i in compact_indices(body_ids,ids)]
+        self.observed_ids = np.asarray(ids)
+
+    def _commands(self, spikes):
+        commands = [self.decoder.step(self.observed_ids[row!=0]) for row in spikes[:,self.columns]]
+        self.activation = self.decoder.levels[:2]
+        return commands
+
+    def checkpoint(self):
+        d = self.decoder
+        return ForelegCheckpoint(super().checkpoint(),d.scope,d.groups,d.levels)
+
+    def restore(self, state):
+        d = self.decoder
+        if (not isinstance(state,ForelegCheckpoint) or (state.scope,state.groups)!=(d.scope,d.groups)
+                or len(state.levels)!=len(MUSCLES) or state.levels[:2]!=state.parent.activation
+                or not all(0<=a<=1 for a in state.levels)):
+            raise ValueError('different motor projection or invalid muscle state')
+        super().restore(state.parent)
+        d.levels = state.levels

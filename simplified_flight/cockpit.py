@@ -45,6 +45,14 @@ _PAIRS = (
     ("foreleg_stick_contact", "RFTarsus5_geom", "stick_handle"),
 )
 _FORK_PAIR = ("foreleg_stick_back_contact", "RFTarsus5_geom", "stick_fork_back")
+# Non-tibial channels with a single named counterpart per side. These are
+# muscle control inputs, never stick coordinates or joint torques.
+PROXIMAL_TENDONS = (
+    "C_sternal_anterior_rotator", "C_sternal_posterior_rotator",
+    "C_sternal_adductor", "C_pleural_remotor_and_abductor",
+    "F_trochanter_extensor", "F_accesory_trochanter_flexor",
+)
+PROXIMAL_NAMES = tuple(side + 'F' + name for side in ('L','R') for name in PROXIMAL_TENDONS)
 Vec3 = tuple[float, float, float]
 
 
@@ -58,6 +66,7 @@ class MotorActivation:
     lf_tibia_flexor: float = 0.0
     rf_tibia_extensor: float = 0.0
     rf_tibia_flexor: float = 0.0
+    proximal: tuple[float, ...] = ()  # PROXIMAL_NAMES, empty resets every muscle to rest
 
 
 @dataclass(frozen=True)
@@ -512,6 +521,8 @@ class Cockpit:
                  if self.mirrored else _RIGHT_KNEE_MOTORS)
         self._right_muscles = tuple(self._id(mj.mjtObj.mjOBJ_ACTUATOR, name)
                                     for name in right) if right_knee_actuation else ()
+        self._proximal = ([self._id(mj.mjtObj.mjOBJ_ACTUATOR, name) for name in PROXIMAL_NAMES]
+                          if self.mirrored else [])
         self._throttle_address = self._qpos_address(_THROTTLE_JOINT)
         stick_joints = (None, _STICK_JOINTS[1], None) if right_knee_actuation else _STICK_JOINTS
         self._stick_addresses = tuple(self._qpos_address(name) if name else None for name in stick_joints)
@@ -648,7 +659,14 @@ class Cockpit:
             raise ValueError("motor levels must be finite in [0, 1] and signed torques in [-1, 1]")
         if not self._right_muscles and np.any(muscles[2:]):
             raise ValueError("right tibial activation requires the right-knee cockpit profile")
+        proximal = np.asarray(motors.proximal, dtype=np.float64)
+        if (proximal.shape not in ((0,), (len(self._proximal),))
+                or not np.isfinite(proximal).all() or np.any((proximal < 0) | (proximal > 1))):
+            raise ValueError("invalid proximal channels or incompatible foreleg geometry")
         self._set_gravity(gravity)
+        if self._proximal:
+            self._data.ctrl[self._proximal] = (np.maximum(proximal, _MUSCLE_REST)
+                                                if proximal.size else _MUSCLE_REST)
         self._data.ctrl[list(self._muscles)] = np.maximum(muscles[:2], _MUSCLE_REST)
         if self._right_muscles:
             self._data.ctrl[list(self._right_muscles)] = (
