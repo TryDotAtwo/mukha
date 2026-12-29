@@ -140,7 +140,7 @@ def main(directory=None):
     b = workbook('puff', directory)
     try:
         puff = {name: clamp(b[s], unit) for name, s, unit in (
-            ('firing', 'Fig7l', 'Hz'), ('latency', 'Figs8i', 'ms'),
+            ('firing', 'Fig7l', 'Hz'), ('latency', 'Figs8i', 's (inferred from scale, plotted in ms)'),
             ('afterhyperpolarization', 'Figs8j', 'mV'))}
     finally:
         b.close()
