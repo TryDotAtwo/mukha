@@ -115,6 +115,12 @@ zero on both tilted mounts. At +12° a passive leg still contributes
 changed actual thrust in an upright wiring test. No acquisition or launch
 is inferred from it.
 
+[Thermal route to the front leg](remote_work/flight_vertical_20261226/VP2_MOTOR_ROUTE.md)
+corrects a gain mismatch. The 82-contact relay transmits in the signed
+point recordings. DNa02 remains silent on both. Even with every sign
+made positive, the isolated chain fails at IN03B019 because of the
+presynaptic recovery interval. Other routes are still possible.
+
 ## Physiological inference
 
 [Passive knee measurements and assembly](remote_work/flight_vertical_20261226/PASSIVE_KNEE.md)
