@@ -132,3 +132,44 @@ includes a lack of a measurable KC calcium response to local lobe ACh.
 [Liu et al., Fig. 3](https://elifesciences.org/articles/13238#fig3)
 report dye coupling. Neither fixes a rapid chemical γ→γ conductance or
 an edge-specific electrical current. The fast path remains a hypothesis.
+
+### Recorded point ancestry and the reduced circuit
+
+[Point ancestry](../../simplified_flight/kc_ancestry.py) ·
+[Event set](../../reports/kc_ancestry.json)
+
+Starting at tick 996 we followed every earlier active point input in
+the published rows whose arrival could already have reached voltage.
+All earlier spikes of a required source are included, retaining both
+signs and possible dependencies through refractory resets. This is
+an overestimate, including some ineffective arrivals. Graded inputs
+are not reconstructed.
+
+Among 182 bodies there are 247 demanded events. Adding all seven
+thermosensory VP2 bodies brings the reduced circuit to 186 bodies.
+Driven only by the same 25 °C probe, the circuit reproduced the first
+γ spike at tick 996 with the same pre-reset voltage. **123 of the 247
+demanded event comparisons differ**, starting with Pm4 at tick 628.
+No drive produced zero spikes. Thus matching the endpoint in a selected
+subnetwork does not reconstruct the upstream history. Use
+`python -m simplified_flight.kc_ancestry stash graph.zip`.
+
+## Separate ambient VP2 and external input on anatomical rows
+
+Use a partition independent of firing. Include all annotated ALPN,
+ALLN, ALIN, ALON, olfactory, hygrosensory and thermosensory cells plus
+all KCs, both APLs and both PPL101s. In each APL configuration check the
+intact 135 ms replay against every event on these rows and the teacher
+voltage samples. Compare keeping the recorded external point trains
+while removing only the direct thermal increment with keeping the
+thermal increment and silencing all external point trains. With
+neither input the zero solution follows by induction from rest. The
+thermal probe stays at the original 25 °C, with the same physical
+mapping, feedback and repeated spikes. No altered contact weights.
+
+Report the first differing event, active cells, first spike and counts
+per population, and both teacher trains. Test whether ambient stimulation
+alone reproduces the first KC and how much activity remains with the probe
+removed. Recorded external trains may contain feedback to prior VP2
+drive, so sufficiency on the restricted anatomy and necessity on the
+whole graph are separate questions.
