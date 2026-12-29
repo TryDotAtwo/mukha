@@ -163,3 +163,35 @@ If staggered inputs also recruit both teachers, exact synchrony is
 not required in the tested case. If none recruit them, timing at the
 same count changes recruitment. If cell order matters, keep that
 dependence and do not select a favorable ordering.
+
+### Timing determines whether the signal reaches the teachers in this comparison
+
+[Calculation](../../simplified_flight/antenna_timing.py) ·
+[Six orders](../../reports/antenna_timing.json)
+
+The staggered emissions occurred at ticks 248, 519 and 789. Their
+arrivals were at 266, 537 and 807. Over 99.998% of each free
+exponential trace area lies before the end, including the latest
+release (the same time as all three synchronous releases). This
+quantity excludes resetting, refractoriness and recurrent inputs.
+
+| Three right VP2 events, same identities and latest time | ALPN spikes | γ spikes | PPL101 spikes, both cells |
+|---|---:|---:|---:|
+| simultaneous, point APL | 2,462 | 3,932 | 18 |
+| simultaneous, spatial APL | 2,515 | 6,712 | 22 |
+| at the aggregate period, every order | 5 | 0 | 0 |
+
+All six orders produced 13–20 ALLN spikes. There was no input with
+nonzero point weight to either APL in any staggered history, so the
+initial zero states, queues and zero release are invariant by induction.
+The spatial result follows without another numerical run.
+
+The aggregate firing rate alone does **not** determine early recruitment.
+This experiment shows sensitivity to timing, not a way to calibrate the
+timing from the desired outcome. It does not identify the actual phase
+statistics in the animal. Both timing interventions keep all exterior
+inputs silent and remove the sensory return current. They do not
+predict the effect of changing VP2 timing during embodied flight.
+No phase convention has been adopted as a new biological default.
+
+Run `python -m simplified_flight.antenna_timing stash graph.zip apl.npz`.

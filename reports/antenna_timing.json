@@ -1,0 +1,380 @@
+{
+ "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+ "dt_ms": 0.1,
+ "emission_ticks": [
+  248,
+  519,
+  789
+ ],
+ "arrival_ticks": [
+  266,
+  537,
+  807
+ ],
+ "end_exclusive": 1350,
+ "aggregate_rate_Hz": 37,
+ "unreset_linear_trace_area_fraction_to_end": [
+  0.9999999996158546,
+  0.999999913229575,
+  0.9999807884711847
+ ],
+ "PPL101_ids": [
+  11327,
+  11900
+ ],
+ "simultaneous_PPL101": {
+  "point": 18,
+  "spatial": 22
+ },
+ "permutations": [
+  {
+   "order": [
+    70171,
+    514687,
+    514688
+   ],
+   "point": {
+    "first_ALPN": {
+     "tick": 297,
+     "bodies": [
+      14419
+     ]
+    },
+    "first_APL_input": null,
+    "active": {
+     "ALPN": 3,
+     "ALLN": 8,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "spikes": {
+     "ALPN": 5,
+     "ALLN": 14,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "teachers_and_first_ALPN": {
+     "11327": [],
+     "11900": [],
+     "14419": [
+      297,
+      572,
+      844
+     ]
+    }
+   },
+   "spatial": "equal by zero input to both APLs"
+  },
+  {
+   "order": [
+    70171,
+    514688,
+    514687
+   ],
+   "point": {
+    "first_ALPN": {
+     "tick": 297,
+     "bodies": [
+      14419
+     ]
+    },
+    "first_APL_input": null,
+    "active": {
+     "ALPN": 3,
+     "ALLN": 8,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "spikes": {
+     "ALPN": 5,
+     "ALLN": 14,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "teachers_and_first_ALPN": {
+     "11327": [],
+     "11900": [],
+     "14419": [
+      297,
+      570,
+      845
+     ]
+    }
+   },
+   "spatial": "equal by zero input to both APLs"
+  },
+  {
+   "order": [
+    514687,
+    70171,
+    514688
+   ],
+   "point": {
+    "first_ALPN": {
+     "tick": 303,
+     "bodies": [
+      14419
+     ]
+    },
+    "first_APL_input": null,
+    "active": {
+     "ALPN": 3,
+     "ALLN": 8,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "spikes": {
+     "ALPN": 5,
+     "ALLN": 13,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "teachers_and_first_ALPN": {
+     "11327": [],
+     "11900": [],
+     "14419": [
+      303,
+      566,
+      844
+     ]
+    }
+   },
+   "spatial": "equal by zero input to both APLs"
+  },
+  {
+   "order": [
+    514687,
+    514688,
+    70171
+   ],
+   "point": {
+    "first_ALPN": {
+     "tick": 303,
+     "bodies": [
+      14419
+     ]
+    },
+    "first_APL_input": null,
+    "active": {
+     "ALPN": 3,
+     "ALLN": 8,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "spikes": {
+     "ALPN": 5,
+     "ALLN": 13,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "teachers_and_first_ALPN": {
+     "11327": [],
+     "11900": [],
+     "14419": [
+      303,
+      570,
+      839
+     ]
+    }
+   },
+   "spatial": "equal by zero input to both APLs"
+  },
+  {
+   "order": [
+    514688,
+    70171,
+    514687
+   ],
+   "point": {
+    "first_ALPN": {
+     "tick": 302,
+     "bodies": [
+      14419
+     ]
+    },
+    "first_APL_input": null,
+    "active": {
+     "ALPN": 4,
+     "ALLN": 16,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "spikes": {
+     "ALPN": 5,
+     "ALLN": 20,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "teachers_and_first_ALPN": {
+     "11327": [],
+     "11900": [],
+     "14419": [
+      302,
+      568
+     ]
+    }
+   },
+   "spatial": "equal by zero input to both APLs"
+  },
+  {
+   "order": [
+    514688,
+    514687,
+    70171
+   ],
+   "point": {
+    "first_ALPN": {
+     "tick": 302,
+     "bodies": [
+      14419
+     ]
+    },
+    "first_APL_input": null,
+    "active": {
+     "ALPN": 3,
+     "ALLN": 11,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "spikes": {
+     "ALPN": 5,
+     "ALLN": 14,
+     "ALIN": 0,
+     "ALON": 0,
+     "APL": 0,
+     "olfactory": 0,
+     "PPL101": 0,
+     "KCab": 0,
+     "KCg": 0,
+     "thermosensory": 0,
+     "KCa'b'": 0,
+     "hygrosensory": 0,
+     "TRN_VP2": 0,
+     "KC": 0
+    },
+    "teachers_and_first_ALPN": {
+     "11327": [],
+     "11900": [],
+     "14419": [
+      302,
+      574,
+      836
+     ]
+    }
+   },
+   "spatial": "equal by zero input to both APLs"
+  }
+ ],
+ "measured_phases": false,
+ "full_graph_intervention": false
+}
