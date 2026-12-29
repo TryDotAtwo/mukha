@@ -60,7 +60,7 @@ def run():
     craft=PitchBench(0.)
     craft.restore(state.plant)
     gravity=state.effective_gravity_mm_s2
-    obs={k:[] for k in ('numpy','separate','fma','fsum')}
+    obs={k:[] for k in ('actual','numpy','separate','fma','fsum')}
     rows=[]
     for _ in range(state.body.tick,target.body.tick,cfg['vehicle_ticks']):
         held=body.observe().controls
@@ -68,7 +68,8 @@ def run():
             frame=body.step(MotorActivation(),gravity)
             x,y,z=body.render_data().xpos[body._right_knee_landmarks]
             a,b=x-y,z-y
-            obs['numpy'].append(frame.right_knee_opening_rad)
+            obs['actual'].append(frame.right_knee_opening_rad)
+            obs['numpy'].append(math.atan2(float(np.linalg.norm(np.cross(a,b))),float(a@b)))
             obs['separate'].append(opening(a,b,False))
             obs['fma'].append(opening(a,b,True))
             obs['fsum'].append(math.atan2(math.hypot(*np.cross(a,b)),
@@ -95,6 +96,9 @@ def run():
           disagreement_ticks=(old[old[:,1]!=new[:len(old),1],0].astype(int).tolist()),
           same_observer_inputs=True,comparisons=crossed)
     print('KNEE',json.dumps(result,allow_nan=False))
+    if (not same or not result['same_plant'] or any(not x['other_fields_exact'] for x in crossed.values())
+            or obs['actual']!=obs['separate'] or crossed['projected']['observers']['actual']['mismatches']):
+        raise ArithmeticError('physical integration or measured opening changed')
 
 
 if __name__=='__main__':run()

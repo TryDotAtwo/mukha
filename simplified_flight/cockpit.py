@@ -54,6 +54,19 @@ PROXIMAL_TENDONS = (
 )
 PROXIMAL_NAMES = tuple(side + 'F' + name for side in ('L','R') for name in PROXIMAL_TENDONS)
 Vec3 = tuple[float, float, float]
+KNEE_OPENING='knee-atan2-separate-xyz-v1'
+
+
+def knee_opening(proximal,distal):
+    """Angle at the tibia. Keep products and additions separately rounded.
+
+    Only three components are involved. A BLAS dot may silently contract
+    products on one CPU and round them before accumulation on another.
+    """
+    x,y,z=map(float,proximal)
+    a,b,c=map(float,distal)
+    u,v,w=y*c-z*b,z*a-x*c,x*b-y*a
+    return math.atan2(math.sqrt((u*u+v*v)+w*w),(x*a+y*b)+z*c)
 
 
 @dataclass(frozen=True)
@@ -639,7 +652,7 @@ class Cockpit:
         if self._right_knee_landmarks is not None:
             femur, tibia, tarsus = data.xpos[self._right_knee_landmarks]
             proximal, distal = femur - tibia, tarsus - tibia
-            opening = math.atan2(float(np.linalg.norm(np.cross(proximal, distal))), float(proximal @ distal))
+            opening = knee_opening(proximal,distal)
         return CockpitState(
             self._tick, float(data.time), throttle, (yaw, pitch, roll), controls,
             float(data.qpos[self._knee_address]), tuple(float(data.qpos[i]) for i in self._neck_addresses),

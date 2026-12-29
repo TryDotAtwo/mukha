@@ -189,6 +189,9 @@ def setup(args):
         # the current invocation's input and may switch across a restore.
         del context['induction']
         context['local']=local.spec
+    if knee is not None:
+        from .cockpit import KNEE_OPENING
+        context['knee_observer']=KNEE_OPENING
     if eye.retinal_profile is not None:
         context['retinal_current']=list(eye.retinal_profile)
     return rig,context,arm
