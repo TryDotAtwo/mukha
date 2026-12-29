@@ -85,6 +85,12 @@ both DNa02 cells stayed silent and reached reconstructed minima between
 −134 and −161 mV. Their same cholinergic input alone supported 27–29
 spikes in 350 ms. The signed current model needs an independent check
 of voltage dependence. No inhibitory input has been removed in flight.
+Keeping the original current at rest excludes the first spike for all
+four DNa02 records over the stated reversal range. Transferring a
+published VNC conductance table leaves all ten primary flexor
+candidates below threshold even with only excitatory input.
+This is conditional on the archived input trains. The
+[acute AOTU assay](remote_work/flight_vertical_20261226/AOTU_CURRENT.md) addresses intrinsic response separately.
 
 The [internal temperature pathway](remote_work/flight_vertical_20261226/INTERNAL_HEAT.md)
 has four AC candidates and 253 anatomical contacts onto LPN.

@@ -142,3 +142,83 @@ per pair alongside per contact. For an optimistic bound, let each
 excitatory contact contribute and remove inhibition. If even this
 fails, another inhibitory fit cannot help for those arrivals. This
 is a frozen-input test without Poisson background or a new network run.
+
+## Which uncertainty changes the first event?
+
+[First passage](../../simplified_flight/synaptic_first_passage.py) ·
+[Refinement and bilateral inventory](../../simplified_flight/bilateral_first_passage.py) ·
+[Measured bounds and input counts](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/c700c4a75ff04aac8a6630b50b9356eab135116b/flight/synaptic-passage-20261229)
+
+The last admitted DNa02 R at −12° also stays silent for the entire
+stated reversal interval. Its unreset peak is at most −46.298 mV
+for a −45 mV threshold. For positive and absolute negative currents at
+rest P,N in voltage units, q at the start of the step is
+P/(Eexc−REST)+N/(REST−Einh). The extra attenuation in the integrating
+factor on the initial voltage is exp(−Q), with
+Q = q (1−B) τs/τm. The attenuation on the decaying input falls
+between exp(−Q) and one. Interval propagation reverses the extrema for
+negative terms. No monotone dependence of peak voltage on Einh is assumed.
+
+For primary tibial cells we then changed membrane and synaptic dynamics
+together. Non-GF parameters are 72 pF, 300 MΩ, −55 mV leak, −40 mV
+threshold. ACh has 0.27 nS and 1.1 ms, GABA 0.8 nS and 5.4 ms,
+GluCl 0.8 nS and 5 ms. The two inhibitory amplitudes are estimates
+in the source paper. No weak connections are dropped, no inference of
+exogenous Poisson drive is made and the existing delayed inputs are
+used verbatim. Each calculation starts at rest. A silent result here
+does not exclude longer routes or different afferent activity.
+
+For the 10 primary flexor candidates, neither unit convention
+can reach threshold in either record. Even the excitation-only
+per-contact upper bound is at most −43.96 mV on the left and
+−49.56 mV on the right. This tests every annotated primary candidate
+regardless of motor identity. It cannot calibrate an actuator.
+
+| Extensor | Point spikes at −12°, +12° | First event per contact | First event per pair | ACh-only per contact |
+|---|---:|---|---|---|
+| 804257 R | 0, 0 | excluded both | excluded both | excluded both |
+| 815678 R | 3, 3 | excluded both | excluded both | required both |
+| 815344 L | 0, 0 | excluded both | excluded both | required both |
+| 800636 L | 7, 9 | required both | excluded both | required both |
+
+These are results of three counterfactuals on the same input.
+Assignment by soma side is provisional. Neither unit convention
+fixes the missing drive to the flexors. In particular, switching
+the right motor stage alone to the tabulated VNC model would lose
+the active extensor at **both** angles. The whole network could
+respond differently.
+
+### Accuracy at the decision
+
+Before the first spike the passive voltage stays between the lowest
+and highest reversals. Excitatory conductance raises its derivative
+and inhibitory conductance lowers it there. Bracket the flow on each
+step by the two combinations of endpoint conductances. Each frozen
+flow has an exact exponential update. Three comparisons straddled
+threshold, all on right extensors.
+
+Refine only undecided cases using x = ∫ G(t) dt / Cm, where G includes
+leak, L is the step length in x, and r is the instantaneous equilibrium.
+The drive contribution is ∫ exp(x−L) r(x) dx on [0,L]. Replacing r
+by its exact average in x gives (1−exp(−L)) mean(r). The absolute
+error is at most L (1−exp(−L)) range(r) / 4 by Cauchy–Schwarz and
+the variance bound for bounded variables. The mean uses integrated
+channel conductances. The range uses the same endpoint combinations.
+This excludes all three remaining crossings. For 815678 at −12° the
+initial voltage bound was −40.848 to −39.671 mV, and refinement lowers
+the upper limit to −40.260 mV. These are analytic enclosures evaluated
+with binary64 arithmetic. No post-spike rule is needed.
+
+### Reproduction
+
+Use the graph inputs and both sustained histories in [the route setup](VP2_MOTOR_ROUTE.md).
+Use the bound PMC PDF from the observer source. The two evaluation
+scripts reuse the preceding result to avoid redoing resolved rows.
+
+```sh
+python -m simplified_flight.dna02_observer PMC12279373.1.pdf dna02_observer.json
+python -m simplified_flight.dna02_inputs resources optic dna02_inputs.json
+python -m simplified_flight.passive_current_comparison resources optic passive_current.json
+python -m simplified_flight.synaptic_first_passage resources optic synaptic_passage.json
+python -m simplified_flight.bilateral_first_passage resources optic synaptic_passage.json bilateral_passage.json
+```
