@@ -66,6 +66,31 @@ def trace(folder,meta,start,stop):
         return a['vehicle'],a['events']
 
 
+def local_contrast(top,p,a,hot,sham,cut):
+    """The local recurrence sees only its own selected pre/teacher events."""
+    from types import SimpleNamespace
+    from .local_expression import partition
+    from .thermal_escape_replay import DELAY
+    ids,ptr,src,weights,kinds,_=top
+    membership=partition(SimpleNamespace(ids=ids,ptr=ptr,src=src,weights=weights))
+    pairs=[(pre,teacher) for g in membership.values() for pre,teacher,_,_ in g.values()]
+    def stamp(rows):
+        return {(int(t),int(b)) for t,b in rows}
+    direct,control=map(stamp,(hot,sham))
+    if (len(direct)!=len(hot) or len(control)!=len(sham) or not p['induction']
+            or not a['induction'] or a['context']['local']!=p['context']['local']
+            or len(pairs)!=a['context']['local']['pairs']):
+        raise ValueError('different contact rules or nonbinary inputs')
+    changed={b for t,b in direct^control}
+    affected=sum(bool({pre,teacher}&changed) for pre,teacher in pairs)
+    by_id={int(i):kinds[j] for j,i in enumerate(ids) if int(i) in changed}
+    return dict(pulse_only=sorted(direct-control),sham_only=sorted(control-direct),
+                sources=by_id,pairs=len(pairs),changed_inputs=affected,
+                local_state_equal_by_recurrence=affected==0,
+                first_possible_point_arrival=min((t+DELAY for t,b in direct^control),default=None),
+                induction_end_exclusive=cut)
+
+
 def check(example,parent,resources):
     whole=example/'continuous'
     split=example/'restored'
@@ -112,7 +137,7 @@ def check(example,parent,resources):
     tail=rows(top,ctx,y,end,z)(cold_events,BASE)
     if np.array_equal(warm,base):
         raise ArithmeticError('no sensory effect')
-    return dict(graph=ctx['graph'],profile=ctx['local']['profile'],program=plan,
+    return dict(pulse_contrast=local_contrast(top,p,a,hot_events,sham_events,cut),graph=ctx['graph'],profile=ctx['local']['profile'],program=plan,
         cut=cut,end=end,terminal_byte_equal_fields=t1,passive_trace_byte_equal_fields=t2,
         positive_additions=int(np.sum(added>0)),positive_marks_at_cut=int(np.sum(y.local[0][:,2]>0)),
         point_pending=sum(map(len,y.pending)),release_pending=int(np.count_nonzero(y.local[1])),
