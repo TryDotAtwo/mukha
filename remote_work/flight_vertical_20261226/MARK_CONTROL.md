@@ -35,3 +35,54 @@ target voltage, spike and emitting pair's terminal local state and release
 ring. Report changes downstream separately from effects at the synapse.
 A changed voltage need not change a spike. This short sham continuation
 cannot establish learning, specificity or 10-second retention.
+
+## Observed effect of the prior state
+
+[Session at 4a4ddc7](https://github.com/TryDotAtwo/mukha/blob/4a4ddc75363b298e989ada2ac110030a8d5f66a5/simplified_flight/molecular_session.py) · [Comparison](../../simplified_flight/gamma_mark_check.py) · [Measurements](../../reports/gamma_mark.json) · [Passive erase archive](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/625f50380708c431341755a2e721c9b8febec93c/flight/mark-probe-20261229)
+
+The existing passive continuation used the ordinary no-op at the split.
+Only erase was missing. The fresh process restored the same 167,216
+objects, 25,587,572 pairs and 766,586 graded ownership records at +12°.
+It erased 567 positive marks. Both continuations absorbed 24,275 photons
+and recorded 903 dark proposals. The direct target-row reconstruction
+using the actual event histories agreed exactly for all MBON voltages
+and thresholds, and for each emitting pair's terminal state and queued
+releases (1,155 pairs for keep and 1,153 for erase). The scalar release
+equation is shared with the live implementation.
+
+| Target | First changed emission | Release keep → erase | Changed arrival | First voltage change | Changed spike times keep → erase |
+|---|---:|---:|---:|---:|---|
+| 11402 | 1150 | 0.668528 → 0.685349 | 1168 | 1169 | 1277, 1311, 1347 → 1276, 1309, 1342 |
+| 10704 | 1151 | 0.672777 → 0.690033 | 1169 | 1193 | none |
+
+The first changed event anywhere was the earlier 11402 spike at tick
+1276. The subsequent histories diverged. A missing event counts as zero
+in the release comparison, so later maxima combine timing and amplitude.
+The two continuations had 9,093 and 9,082 spikes respectively, differing
+at 269 (tick, body) positions across 137 bodies. Neither MBON changed
+its count. The thermal command stayed off at 25 °C. No monitored foreleg
+motor spike, applied control or vehicle state changed. The lower bound
+on excitation is zero by definition. The knee observation differs by
+at most 4.45 × 10⁻¹⁶ rad across hosts, with knee feedback disabled.
+See the [observation arithmetic](RETINAL_SLOPE.md).
+
+This isolates a short-lived effect of a mark produced at ambient
+temperature. It did not require heat, a task or action-dependent teaching.
+[The ten-second bound](LOCAL_EXPRESSION.md) still applies to this law.
+Use `python -m simplified_flight.gamma_mark_check` after placing the
+archived induce and express directories under origin/ and extracting
+the erase archive at the checkout root.
+
+## Does the changed output return to the teaching cells?
+
+Two PPL voltages changed during the same passive read. To distinguish
+direct MBON feedback from the rest of the recurrent network, reconstruct
+both signed incoming rows with all observed events. Require exact
+threshold and voltage histories first. Then exchange only the two MBON
+spike histories between the branches, holding every other presynaptic
+train as observed in its own branch. Compare the first changed input,
+voltage and spike in each cell. A shift with the exchanged timing
+identifies sensitivity of that row to direct feedback. A shift persisting
+with the same MBON timing requires other inputs on that recording.
+The intervention is conditional on those histories. It cannot identify
+a closed-loop response after removal of the connection.

@@ -1,0 +1,376 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "pairs": 25587572,
+  "cells": 167216,
+  "graded": 766586,
+  "profile": {
+    "profile": "artificial-gamma1-signed-v1",
+    "pair_sha256": "6c44c2afb80f581afe6b4f36dbf6cc6fe34a70fdff983ec097ef41c0548713e0",
+    "pairs": 1692,
+    "contacts": 23336,
+    "partial_pairs": 1062,
+    "step_s": 0.0001,
+    "delay_ticks": 18,
+    "targets": [
+      10704,
+      11402
+    ],
+    "teachers": [
+      11327,
+      11900
+    ],
+    "parameters": [
+      [
+        0.02,
+        0.03,
+        0.2,
+        0.04,
+        0.4,
+        10.0,
+        0.01
+      ],
+      [
+        0.02,
+        0.03,
+        0.2,
+        0.04,
+        0.4,
+        10.0,
+        0.01
+      ]
+    ]
+  },
+  "condition": "sham-no_current",
+  "tilt_deg": 12.0,
+  "cut": 1150,
+  "end": 1350,
+  "dt_s": 0.0001,
+  "mark_operation": {
+    "operation": "erase",
+    "at_tick": 1150,
+    "before": {
+      "pending": 138,
+      "positive_marks": 567,
+      "max_mark": 0.04276746191984762,
+      "min_resource": 0.41654462774745893
+    },
+    "changed_marks": 567
+  },
+  "pending_tagged": 131,
+  "pending_point": 861,
+  "results": {
+    "keep": {
+      "replay": {
+        "induction": false,
+        "targets": [
+          {
+            "body": 10704,
+            "spikes": [
+              1129,
+              1170,
+              1203,
+              1240,
+              1279,
+              1317
+            ],
+            "active_mixed_arrivals": 161,
+            "voltage_exact": true
+          },
+          {
+            "body": 11402,
+            "spikes": [
+              1064,
+              1098,
+              1140,
+              1171,
+              1202,
+              1236,
+              1277,
+              1311,
+              1347
+            ],
+            "active_mixed_arrivals": 361,
+            "voltage_exact": true
+          }
+        ],
+        "pairs_with_pre": 1155
+      },
+      "spikes": 9093,
+      "photons": 24275,
+      "dark_proposals": 903,
+      "terminal": {
+        "pending": 192,
+        "positive_marks": 567,
+        "max_mark": 0.03869759981950633,
+        "min_resource": 0.2618210749256703
+      },
+      "recorded_step_ns": 41498221158,
+      "recorded_total_ns": 64290505319,
+      "peak_rss_kib": 2440068,
+      "eye": "reference"
+    },
+    "erase": {
+      "replay": {
+        "induction": false,
+        "targets": [
+          {
+            "body": 10704,
+            "spikes": [
+              1129,
+              1170,
+              1203,
+              1240,
+              1279,
+              1317
+            ],
+            "active_mixed_arrivals": 161,
+            "voltage_exact": true
+          },
+          {
+            "body": 11402,
+            "spikes": [
+              1064,
+              1098,
+              1140,
+              1171,
+              1202,
+              1236,
+              1276,
+              1309,
+              1342
+            ],
+            "active_mixed_arrivals": 361,
+            "voltage_exact": true
+          }
+        ],
+        "pairs_with_pre": 1153
+      },
+      "spikes": 9082,
+      "photons": 24275,
+      "dark_proposals": 903,
+      "terminal": {
+        "pending": 187,
+        "positive_marks": 0,
+        "max_mark": 0.0,
+        "min_resource": 0.2503768593774124
+      },
+      "recorded_step_ns": 67227679758,
+      "recorded_total_ns": 110298078783,
+      "peak_rss_kib": 2350804,
+      "eye": "reference"
+    }
+  },
+  "targets": {
+    "10704": {
+      "first_changed_release": {
+        "tick": 1151,
+        "edge": 806299,
+        "keep": 0.6727766863989766,
+        "erase": 0.6900334008155693,
+        "due": 1169
+      },
+      "changed_releases": 480,
+      "changed_due_in_window": 344,
+      "erase_larger": 391,
+      "max_abs_release_change": 1.0,
+      "incoming": {
+        "first": 1169,
+        "changed_ticks": 140,
+        "max_abs": 54.65821404294588
+      },
+      "voltage_mv": {
+        "first": 1193,
+        "changed_ticks": 65,
+        "max_abs": 0.1928455772905764
+      }
+    },
+    "11402": {
+      "first_changed_release": {
+        "tick": 1150,
+        "edge": 1344720,
+        "keep": 0.6685282004345394,
+        "erase": 0.6853488555733802,
+        "due": 1168
+      },
+      "changed_releases": 526,
+      "changed_due_in_window": 476,
+      "erase_larger": 526,
+      "max_abs_release_change": 0.022003477735618615,
+      "incoming": {
+        "first": 1168,
+        "changed_ticks": 160,
+        "max_abs": 2.4104985679801487
+      },
+      "voltage_mv": {
+        "first": 1169,
+        "changed_ticks": 65,
+        "max_abs": 6.990027244666145
+      }
+    }
+  },
+  "first_changed_event": [
+    1276,
+    11402
+  ],
+  "changed_event_count": 269,
+  "changed_bodies": [
+    10118,
+    10321,
+    10561,
+    10973,
+    10977,
+    11327,
+    11402,
+    11783,
+    12162,
+    14225,
+    16524,
+    20402,
+    20915,
+    22166,
+    24315,
+    32617,
+    37916,
+    39531,
+    43354,
+    45199,
+    45380,
+    46497,
+    48596,
+    49544,
+    49545,
+    50820,
+    52564,
+    53756,
+    54255,
+    56251,
+    57219,
+    57806,
+    60545,
+    63199,
+    64860,
+    67000,
+    67257,
+    67468,
+    69264,
+    69539,
+    69611,
+    69854,
+    70614,
+    71166,
+    73196,
+    73197,
+    73354,
+    74760,
+    75907,
+    76488,
+    76594,
+    77093,
+    77628,
+    78880,
+    79275,
+    80143,
+    80532,
+    80663,
+    81001,
+    81349,
+    81385,
+    81630,
+    81740,
+    81968,
+    82292,
+    83108,
+    84987,
+    85512,
+    85805,
+    87697,
+    88000,
+    89442,
+    89782,
+    91287,
+    91800,
+    93065,
+    93216,
+    93786,
+    95941,
+    96231,
+    96624,
+    98275,
+    99225,
+    102954,
+    103750,
+    106511,
+    106885,
+    106905,
+    109161,
+    110282,
+    111576,
+    112359,
+    113090,
+    113429,
+    114090,
+    115664,
+    117016,
+    120259,
+    120660,
+    127203,
+    130324,
+    130439,
+    130531,
+    133435,
+    133564,
+    134430,
+    134742,
+    135883,
+    139988,
+    144317,
+    145193,
+    147589,
+    147646,
+    148122,
+    152559,
+    154465,
+    158368,
+    160750,
+    165365,
+    166049,
+    169734,
+    172288,
+    172298,
+    172492,
+    175168,
+    176984,
+    177085,
+    179398,
+    185892,
+    186170,
+    191728,
+    214044,
+    522749,
+    537458,
+    538096,
+    579942,
+    945591
+  ],
+  "motor_changes": [],
+  "local_state_changed_pairs": {
+    "x": 89,
+    "c": 815,
+    "m": 567,
+    "r": 624,
+    "drive": 0
+  },
+  "terminal_release_slots_changed": 186,
+  "max_body_deltas": {
+    "tick": 0.0,
+    "opening_rad": 4.440892098500626e-16,
+    "pitch": 0.0,
+    "throttle": 0.0,
+    "front": 0.0,
+    "rear": 0.0
+  },
+  "vehicle_exact": true,
+  "no_heat": true,
+  "physiology_validated": false,
+  "acquired_control_tested": false
+}
