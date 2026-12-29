@@ -3,8 +3,8 @@
 Coordinates are in millimetres in the cockpit frame (+X forward, +Y left,
 +Z up). The author model's thorax support and left foreleg muscles are
 retained. Neck torques and optional right foreleg probes are engineering
-actuators. The right-knee profile uses an antagonist torque hypothesis
-and a passive pitch-only control. The caller supplies neural activation.
+actuators. The pitch-only fork can use the historical torque profile or
+the explicit mirrored-muscle hypothesis. The caller supplies activation.
 """
 
 from __future__ import annotations
@@ -302,7 +302,8 @@ def _throttle_frame(model, data, layout, gap):
 
 def _install_cockpit(root, left_bounds, right_bounds, enabled, throttle_gap, stick_gap, probes,
                      right_knee, neck_reference_support, right_knee_passive_centering,
-                     right_knee_spring_reference_rad, fork_offset_mm, throttle_return_stiffness, throttle_damping, throttle_frame):
+                     right_knee_spring_reference_rad, fork_offset_mm, throttle_return_stiffness, throttle_damping, throttle_frame,
+                     mirrored=False):
     world = root.find("worldbody")
     head = world.find(".//body[@name='Head']")
     actuators = root.find("actuator")
@@ -325,7 +326,7 @@ def _install_cockpit(root, left_bounds, right_bounds, enabled, throttle_gap, sti
             source_joint.attrib.update(limited="true", range="-0.30 0.30",
                                        damping="0.02", stiffness="0.03")
             _motor(actuators, joint, torque="0.06")
-    if right_knee:
+    if right_knee and not mirrored:
         _right_knee_actuators(world, root.find("equality"), actuators,
                               passive_centering=right_knee_passive_centering,
                               spring_reference_rad=right_knee_spring_reference_rad)
@@ -397,9 +398,16 @@ class Cockpit:
         throttle_return_stiffness: float = 0.5,
         throttle_damping: str = "stock",
         throttle_axis: str = "longitudinal",
+        right_knee_model: str = "torque",
     ):
         if dt_s != DT_S:
             raise ValueError(f"cockpit clock must be {DT_S} seconds per tick")
+        if right_knee_model not in ("torque", "mirrored_muscles"):
+            raise ValueError("unknown right foreleg model")
+        self.mirrored = right_knee_model == "mirrored_muscles"
+        if self.mirrored and (not right_knee_actuation or right_knee_passive_centering
+                              or right_knee_spring_reference_rad or left_knee_return_offset_rad):
+            raise ValueError("mirrored muscles require the pitch fork without extra knee springs")
         if right_foreleg_diagnostics and right_knee_actuation:
             raise ValueError("choose the right-knee actuator or the independent right-coxa diagnostics")
         if type(neck_reference_support) is not bool:
@@ -435,6 +443,10 @@ class Cockpit:
         source_text = source_bytes.decode("utf-8")
         root = ET.fromstring(source_text)
         assets = _source_assets(source, root, Path(asset_manifest) if asset_manifest else None)
+        if self.mirrored:
+            from .mirrored_foreleg import bilateral
+            bilateral(root)
+            source_text = ET.tostring(root, encoding="unicode")
         author = mj.MjModel.from_xml_string(source_text, assets)
         relaxed = mj.MjData(author)
         pose_key = _object_id(author, mj.mjtObj.mjOBJ_KEY, "default-pose")
@@ -463,7 +475,8 @@ class Cockpit:
                                       stick_gap_mm, right_foreleg_diagnostics, right_knee_actuation,
                                       neck_reference_support, right_knee_passive_centering, spring_reference,
                                       pitch_fork_offset_mm, throttle_return_stiffness, throttle_damping,
-                                      _throttle_frame(author, relaxed, throttle_axis, throttle_gap_mm))
+                                      _throttle_frame(author, relaxed, throttle_axis, throttle_gap_mm),
+                                      mirrored=self.mirrored)
         xml = ET.tostring(root, encoding="unicode")
         digest = hashlib.sha256(b"flymimic-passive-cockpit-v1\0")
         digest.update(mj.__version__.encode("ascii") + b"\0")
@@ -495,8 +508,10 @@ class Cockpit:
                               ("LFTibia_extensor_93932", "LFTibia_flex_93434"))
         self._neck = self._actuator_ids(_NECK_JOINTS)
         self._right_probes = self._actuator_ids(_RIGHT_PROBES) if right_foreleg_diagnostics else ()
+        right = (("RFTibia_extensor_93932", "RFTibia_flex_93434")
+                 if self.mirrored else _RIGHT_KNEE_MOTORS)
         self._right_muscles = tuple(self._id(mj.mjtObj.mjOBJ_ACTUATOR, name)
-                                    for name in _RIGHT_KNEE_MOTORS) if right_knee_actuation else ()
+                                    for name in right) if right_knee_actuation else ()
         self._throttle_address = self._qpos_address(_THROTTLE_JOINT)
         stick_joints = (None, _STICK_JOINTS[1], None) if right_knee_actuation else _STICK_JOINTS
         self._stick_addresses = tuple(self._qpos_address(name) if name else None for name in stick_joints)
@@ -636,7 +651,8 @@ class Cockpit:
         self._set_gravity(gravity)
         self._data.ctrl[list(self._muscles)] = np.maximum(muscles[:2], _MUSCLE_REST)
         if self._right_muscles:
-            self._data.ctrl[list(self._right_muscles)] = muscles[2:]
+            self._data.ctrl[list(self._right_muscles)] = (
+                np.maximum(muscles[2:], _MUSCLE_REST) if self.mirrored else muscles[2:])
         self._data.ctrl[list(self._neck + self._right_probes)] = signed
         mj.mj_step(self.model, self._data)
         self._check_dynamics(self._data)
