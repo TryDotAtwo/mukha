@@ -24,6 +24,14 @@ Tethered fly experiments motivate external heat conditional on optical orientati
 
 The same limit holds below the test threshold with different initial resource states when both arms have a common presynaptic spike sequence from induction-off onward. For a completed tick `k`, let `a=exp(−dt/τr)`, `b=exp(−dt/τm)`. Then `|Δr_k| ≤ a |Δr_(k−1)| + U0 |Δm_k|` since resource is in `[0,1]` and `exp(−m)` is 1-Lipschitz on nonnegative `m`. With `|Δm_k| ≤ 40200 b^k` and `|Δr_0|≤1`, the normalized release difference at a common probe spike is bounded by `40200 b^k + a^k + U0·40200 b^k·(1−(a/b)^k)/(1−a/b)`. The absolute bound at `k=100000` is `1.561e−15` (rounded upward, `dt=.0001 s`, `τr=.04 s`, `τm=.2 s`, `U0=.4`). This leaves open a difference sustained by diverging spike histories or other parts of the nervous system. [CPU recurrence](../remote_work/hige_order_20261106/apl_combined_cpu_reference_20261122.py)
 
+[Conditional replay](../remote_work/flight_vertical_20261226/LOCAL_EXPRESSION.md) tightens the
+common-input resource bound by convexity. On the two ambient molecular
+records, enabling the artificial rule already changes MBON11 spikes.
+[Exchanging the PPL channel](../remote_work/flight_vertical_20261226/LOCAL_EXCHANGE.md) on the older
+equal-duration heater records produced a locally detectable timing
+change too late for the first decoded motor difference. The two vision
+protocols are distinct. Neither establishes acquisition.
+
 `reports/malecns_motor_candidates.csv` identifies right-foreleg T1/ProLN tibial extensor candidates `804257` and `815678` and five main flexor candidates `810098`, `821635`, `827188`, `1050031705` and `1050189039`. The current pilot uses the first four and both extensors. [Expanded motor coverage](../remote_work/flight_vertical_20261226/REFIRE.md) includes the omitted main unit and all nine accessory flexors as diagnostic observations. The mechanical joint, torque sign and gain approval fields are empty for these rows. A bounded neck-label lookup yielded no exact candidate. These candidates give anatomical antagonists for a leg, with the craft actuator mapping still unmeasured.
 
 The pinned 1,692-pair file has postsynaptic bodies `10704` and `11402` and teacher bodies `11327` and `11900`. None of the six right-tibia candidates occurs as a presynaptic, postsynaptic or teacher body in those pairs. The incoming rows of those six candidates and their 622 distinct direct predecessors contain no route of one or two chemical pairs from either selected postsynaptic body. Longer paths remain possible. The fixed profile has no direct plasticity target at the six motor outputs. [Selected-pair bytes](../remote_work/hige_order_20261106/kaggle_apl_full_partial_partition_preflight_20261122_output/v1/selected_pairs.npz) · [Pinned profile](../remote_work/hige_order_20261106/male_cns_artificial_profile_20261122.py)
