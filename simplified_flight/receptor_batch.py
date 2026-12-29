@@ -55,7 +55,7 @@ class _Owner:
 
 
 @njit(nogil=True,fastmath=False)
-def _consume(owners,left,right,sites,marks,indptr,flags,g,reversal,dark,v,sizes,opened,current):
+def _consume(owners,left,right,sites,marks,indptr,flags,g,reversal,dark,v,sizes,opened,current,feedback):
     for j in range(left,right):
         lane=owners[j]
         a,b=indptr[j],indptr[j+1]
@@ -68,7 +68,7 @@ def _consume(owners,left,right,sites,marks,indptr,flags,g,reversal,dark,v,sizes,
         lane.q=q
         current[j]=G_TRP_PS*.001*max(-st[0],0.)*op
         opened[j]=op
-        lane.state=_integrate(st,op,0.,True,g[j],reversal)
+        lane.state=_integrate(st,op,feedback[j],True,g[j],reversal)
         sizes[j]=n
         v[j]=REST+(lane.state[0]-dark[j])
 
@@ -106,6 +106,7 @@ class ReceptorBatch:
         self.sizes=np.asarray([c.n for c in cells],np.int64)
         self.opened=np.empty(n,np.int64)
         self.current=np.empty(n)
+        self.zero_density=np.zeros(n)
         self.indptr=np.empty(n+1,np.int64)
         self.indptr[0]=0
         self.clean=True
@@ -149,12 +150,17 @@ class ReceptorBatch:
         marks=np.asarray([m for j in sorted(rows) for m in rows[j]],np.float64).reshape(-1,3)
         return counts,marks,np.empty(len(marks),bool)
 
-    def step(self,tick,light,g,reversal,proposals):
+    def step(self,tick,light,g,reversal,proposals,*,feedback=None):
         if not self.clean or tick!=self.tick:
             raise ValueError('incomplete or out-of-order receptor update')
         if (g.shape!=self.v.shape or g.dtype!=np.float64 or
                 not np.isfinite(g).all() or (g<0).any() or not math.isfinite(reversal)):
             raise ValueError('invalid tonic conductance')
+        if feedback is None:
+            feedback=self.zero_density
+        elif (feedback.shape!=self.v.shape or feedback.dtype!=np.float64
+              or not np.isfinite(feedback).all()):
+            raise ValueError('invalid synaptic current density')
         self.clean=False
         if self.published:
             for c in self.cells:
@@ -162,7 +168,7 @@ class ReceptorBatch:
             self.published=False
         counts,marks,flags=self._marks(light)
         args=(self.sites,marks,self.indptr,flags,g,reversal,self.dark,self.v,
-              self.sizes,self.opened,self.current)
+              self.sizes,self.opened,self.current,feedback)
         if self.pool is None:
             _consume(self.owners,0,len(self.cells),*args)
         else:

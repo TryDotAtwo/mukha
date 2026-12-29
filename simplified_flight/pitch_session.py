@@ -170,6 +170,8 @@ def run(args):
         return run_molecular(args)
     if getattr(args,'artificial_gamma1',None) is not None:
         raise ValueError('the local gamma1 profile requires molecular vision')
+    if getattr(args,'retinal_current',None) is not None:
+        raise ValueError('point-to-photoreceptor conversion requires molecular eyes')
     if args.knee_input or args.receptor_trace or args.retinal_execution!='auto':
         raise ValueError('the supplied observation options require molecular vision')
     if args.on_path is None:
@@ -218,6 +220,8 @@ if __name__=='__main__':
     p.add_argument('--knee-input',type=Path,help='Explicit diagnostic RightKneeInput, uncalibrated')
     p.add_argument('--retinal-execution',choices=('reference','batch','auto'),default='auto',
                    help='Numerical executor only. The snapshot is portable between executors.')
+    p.add_argument('--retinal-current',choices=('slope',),
+                   help='Conditional signed current preserving the point model dV/dt. Default rejects unmapped inputs.')
     p.add_argument('--receptor-trace',action='store_true',help='Save dense receptor traces by exposure')
     p.add_argument('--on-path',choices=('point','direct','relay'),
                    help='L1 to Mi1/Tm3. Relay also uses nonspiking cholinergic outputs. Uncalibrated')

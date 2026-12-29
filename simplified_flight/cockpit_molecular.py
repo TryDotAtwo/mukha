@@ -35,6 +35,7 @@ class RecordingEye(PackedEye):
 class MarkedEye(RecordingEye):
     """Consume only ordered receptor absorptions in the normal pre-release phase."""
     reads_photons=True
+    point_density=None
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
         if (tuple(map(int,self.vision.body_ids[self.positions]))!=self.vision.keys or
@@ -60,6 +61,7 @@ class MarkedEye(RecordingEye):
         if (len(events)!=len(light.events) or any(type(j) is not int or not 0<=j<len(g) for j in events)):
             raise ValueError('invalid receptor index')
         self.last=tuple(c.advance(self.origin+t,None,tonic=(float(gi),self.reversal),
+                        feedback=0. if self.point_density is None else float(self.point_density[j]),
                         observed=events.get(j,())) for j,(c,gi) in enumerate(zip(self.cells,g,strict=True)))
 
 

@@ -18,6 +18,8 @@ from .ambient_live import (APERTURE_DEG,FLUX,SEED,MICROVILLI,LI_V,E_SYN,LiveEye,
     LivePoint,chemistry,assign,published,GRAPH_ID,AristaTonicProbe,PPL,BASE,
     EmbodiedFlight,PitchBench,source_body)
 from .cockpit import DT_S
+from reference.absorbed_photons import CAPACITANCE_UF_CM2
+from .thermal_escape_replay import TAU_M_MS
 from .l2_receptor_return import ReturnEye
 from .foreleg_readout import ForelegPilot
 from .pitch_session import resolve_transfer
@@ -29,9 +31,22 @@ from .retinal_vertical import staged
 from .signed_heat_pulse import PARENT_S,WARM
 
 
+SLOPE_PROFILE=('signed-point-slope-v1',CAPACITANCE_UF_CM2,TAU_M_MS)
+
+
 class TimedEye(LiveEye):
     elapsed_ns=0
     group=None
+    retinal_profile=None
+    sample_density=False
+    first_synaptic=None
+
+    def take_point_trace(self,trace):
+        # Sign, multiplicity and decay remain the point hypothesis.
+        # Preserve the instantaneous current term dv/dt in mV/ms.
+        if self.retinal_profile!=SLOPE_PROFILE:
+            raise ValueError('unknown retinal transfer')
+        self.point_density=(CAPACITANCE_UF_CM2/TAU_M_MS)*trace[self.rows]
 
     def plan(self,tick,execution):
         self._time(tick)
@@ -57,10 +72,20 @@ class TimedEye(LiveEye):
         return super()._reference(cells,dark)
 
     def _step_cells(self,t,light,g):
+        sample=self.sample_density and self.first_synaptic is None and np.any(self.point_density)
+        if sample:
+            cells=self.cells if self.group is None else self.group.owners
+            old={int(i):list(map(float,cells[int(i)].state)) for i in np.flatnonzero(self.point_density)}
         if self.group is None:
-            return super()._step_cells(t,light,g)
-        counts=self.group.step(self.origin+t,light,g,self.reversal,self.proposals)
-        self.counts.append(counts)
+            super()._step_cells(t,light,g)
+        else:
+            counts=self.group.step(self.origin+t,light,g,self.reversal,self.proposals,feedback=self.point_density)
+            self.counts.append(counts)
+        if sample:
+            self.first_synaptic=[dict(tick=t,position=i,state=before,after=list(map(float,cells[i].state)),
+                    opened=int(self.last[i][1] if self.group is None else self.group.opened[i]),
+                    tonic=[float(g[i]),self.reversal],density=float(self.point_density[i]))
+                    for i,before in old.items()]
 
     def advance(self,t,light,v):
         start=perf_counter_ns()
@@ -127,6 +152,11 @@ def setup(args):
     eye=TimedEye(camera,init,FLUX,resting_mv=LI_V,reversal_mv=E_SYN,share=1.)
     del init
     eye.reset_record()
+    profile=getattr(args,'retinal_current',None)
+    if profile=='slope':
+        eye.retinal_profile=SLOPE_PROFILE
+    elif profile is not None:
+        raise ValueError('unknown molecular input')
     keep=sorted(set(decoder.bodies)|set(PPL)|{RIGHT_KNEE_AFFERENT_BODY})
     local=None
     if getattr(args,'artificial_gamma1',None) is not None:
@@ -159,6 +189,8 @@ def setup(args):
         # the current invocation's input and may switch across a restore.
         del context['induction']
         context['local']=local.spec
+    if eye.retinal_profile is not None:
+        context['retinal_current']=list(eye.retinal_profile)
     return rig,context,arm
 
 
@@ -196,7 +228,9 @@ def run(args):
     window=min(args.end-first,rig.eye_ticks)
     # The dense receptor recording, if requested, coexists with its
     # contiguous write buffer for at most one exposure.
-    reserve=window*len(eye.rows)*np.dtype(np.int64).itemsize*(4 if detailed else 1)
+    record_density=detailed and c.retinal_profile is not None
+    eye.sample_density=record_density
+    reserve=window*len(eye.rows)*np.dtype(np.int64).itemsize*((4 if detailed else 1)+2*record_density)
     from .eye_plan import EyePlan
     first_stop=min(args.end,(first//rig.eye_ticks+1)*rig.eye_ticks,
                    args.end if args.cut is None else args.cut)
@@ -209,6 +243,7 @@ def run(args):
     body=[]
     vehicle=[]
     receptor=[]
+    density=[]
     stream=[]
     total_spikes=photons=dark=0
     report=dict(context=context,eye_execution=executor,start=first,induction=induction,
@@ -231,6 +266,7 @@ def run(args):
         body.append((row.tick,row.right_knee_opening_rad,row.controls.pitch,row.controls.throttle,front,rear))
         if detailed:
             receptor.append(c.v[eye.rows])
+            if record_density:density.append(eye.point_density)
     step_ns=write_ns=0
     while c.tick<args.end:
         t=c.tick
@@ -265,6 +301,8 @@ def run(args):
         photons+=n_photons
         dark+=len(eye.proposals)
         total_spikes+=len(c.journal)
+        if record_density:
+            trace['retinal_density_uA_cm2']=np.asarray(density)
         tmp=target.with_suffix('.part')
         with tmp.open('wb') as f:
             np.savez_compressed(f,**trace)
@@ -287,12 +325,15 @@ def run(args):
         body.clear()
         vehicle.clear()
         receptor.clear()
+        density.clear()
         eye.reset_record()
         if stop==args.cut or stop==args.end:
             save(args.output/('end.npz' if stop==args.end else 'checkpoint.npz'),
                  context,rig.checkpoint())
         write_ns+=perf_counter_ns()-before
         print('OPTICAL_SEGMENT',json.dumps(stream[-1],allow_nan=False),flush=True)
+    if record_density:
+        report["first_synaptic"]=eye.first_synaptic
     eye.close()
     report.update(end=c.tick,photons=photons,dark_proposals=dark,spikes=total_spikes,
                   delivery=c.delivery.report(),step_ns=step_ns,retina_ns=eye.elapsed_ns,

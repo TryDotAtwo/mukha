@@ -114,6 +114,7 @@ def _tick(population, voltage, ns, events, chemistry, proposals):
 # coupling match the choices documented in docs/PHOTON_NUMERICS.md.
 DARK = (-81.9925, .2184, .9653, .0117, .9998, .0017, 1.)
 SUBSTEPS = 10
+CAPACITANCE_UF_CM2 = 4.  # original membrane denominator, dV/dt = j/C
 G_TRP_PS = 8.
 AREA_FACTOR = 15.7  # VisTrans pA to microampere/cm² conversion
 
@@ -150,7 +151,7 @@ def membrane(state, open_count, feedback=0., *, tonic=None):
         chloride = .006*(v+30)
         trp = open_count*G_TRP_PS*.001*max(-v,0.) / AREA_FACTOR
         external = feedback if tonic is None else feedback + g*(reversal-v)/AREA_FACTOR
-        v += h*(external+trp-potassium-chloride)/4
+        v += h*(external+trp-potassium-chloride)/CAPACITANCE_UF_CM2
     ns_inf = adaptation_target(v)
     ns += (ns_inf-ns)*DT
     result = (v,sa,si,dra,dri,nov,ns)

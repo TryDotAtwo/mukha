@@ -23,7 +23,7 @@ from .thermal_escape_replay import A,B,C,REST,RESET,REFRACTORY,THRESHOLD,DT_MS,D
 
 
 @njit
-def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,stimulus,continuous,external=None,local=None):
+def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,stimulus,continuous,external=None,local=None,project_current=False):
     s=t%DELAY
     if count[s]:
         if outgoing:
@@ -48,8 +48,11 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
         if not np.isfinite(stimulus[j]):
             raise ValueError('nonfinite physical drive')
         if external is not None and external[j]:
-            if inbox[j] or g[j] or ready[j] or stimulus[j]:
+            if ready[j] or stimulus[j] or (not project_current and (inbox[j] or g[j])):
                 raise ValueError('external receptor received unsupported point input')
+            if project_current:
+                g[j]=B*g[j]+inbox[j]
+                inbox[j]=0.
             continue
         if t>=ready[j]:
             v[j]=REST+A*(v[j]-REST)+C*g[j]
@@ -177,6 +180,10 @@ class SpatialRetinalPointState(RetinalPointState):
     local: tuple | None
 
 
+def projected_identity(identity,profile):
+    return sha256(repr((identity,tuple(profile))).encode('ascii')).hexdigest()
+
+
 class LivePoint:
     def __init__(self,topology,unit,monitor,*,transmission=None,retina=None,local=None):
         self.transmission=transmission
@@ -248,6 +255,9 @@ class LivePoint:
                 raise ValueError('incompatible local contact owner')
             signature.update(local.identity.encode())
         self.identity=signature.hexdigest()
+        self.retinal_profile=getattr(retina,'retinal_profile',None)
+        if self.retinal_profile is not None:
+            self.identity=projected_identity(self.identity,self.retinal_profile)
         self.delivery=None
         if getattr(topology,'delivery_graph',None) is not None:
             g=topology.delivery_graph
@@ -313,7 +323,8 @@ class LivePoint:
         mask=self.topology.continuous
         if self.external is not None:
             mask=mask|self.external
-            if np.any(state.g[self.external]): raise ValueError('point trace in molecular cell')
+            if self.retinal_profile is None and np.any(state.g[self.external]):
+                raise ValueError('point trace in molecular cell')
         if np.any(state.ready[mask]) or any(mask[q].any() for q in state.pending):
             raise ValueError('nonspiking cells cannot be refractory or queued')
         if self.local is not None:
@@ -394,11 +405,15 @@ class LivePoint:
                     timed=policy.select(t,self.count)
                 outgoing=policy.chosen=='outgoing'
                 r=policy.graph.columns if outgoing else policy.graph.csr
+            if self.retinal_profile is not None:
+                # g is the signed drive at the start of t. The incoming
+                # batch will enter the molecular membrane at t+1.
+                self.retina.take_point_trace(self.g)
             if timed:
                 before=perf_counter_ns()
             _prepare(t,outgoing,r.indptr,r.indices,r.data,self.units,self.queued,self.count,
                      self.activity,self.v,self.g,self.ready,self.inbox,stim,top.continuous,self.external,
-                     self.local.route if self.local is not None else None)
+                     self.local.route if self.local is not None else None,self.retinal_profile is not None)
             if timed:
                 policy.update(t,perf_counter_ns()-before)
             if self.retina is not None:

@@ -34,7 +34,7 @@ from ctypes.util import find_library
 import math
 
 from numba import njit
-from .absorbed_photons import DT,SUBSTEPS,G_TRP_PS,AREA_FACTOR,adaptation_target
+from .absorbed_photons import DT,SUBSTEPS,G_TRP_PS,AREA_FACTOR,adaptation_target,CAPACITANCE_UF_CM2
 from .packed_receptor import PackedReceptor
 
 
@@ -77,7 +77,7 @@ def _integrate(state,opened,current,use_tonic,g,reversal):
         chloride=.006*(v+30)
         trp=opened*G_TRP_PS*.001*max(-v,0.)/AREA_FACTOR
         external=current+g*(reversal-v)/AREA_FACTOR if use_tonic else current
-        v+=h*(external+trp-potassium-chloride)/4
+        v+=h*(external+trp-potassium-chloride)/CAPACITANCE_UF_CM2
     ns+=(_adapt(v)-ns)*DT
     result=(v,sa,si,dra,dri,nov,ns)
     for j in range(len(result)):
