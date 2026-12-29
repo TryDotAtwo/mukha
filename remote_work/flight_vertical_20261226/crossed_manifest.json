@@ -1,0 +1,24 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "Fixed-history terminal bounds and crossed motor scheduling. Same-pose mechanical replay includes the silent baseline. No learning or physiological acceptance.",
+  "source": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/visual-sustained-20261229/visual-sustained.zip",
+    "09fd62369710c9803bcbfe845bcc5a0477c716e25616c8a3152a68bbebe0590b"
+  ],
+  "members": {
+    "crossed": [
+      "crossed.json",
+      "crossed.npz"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "crossed",
+      "id": 18104250494,
+      "job": 162162496801,
+      "commit": "74d2c78a08b9301d9cecf881d9ab0611a5261569",
+      "run": 52422745047,
+      "digest": "sha256:2acc1572e8eb19fc9095c8e126cde021545d2298ca342fcf213963e537b61dc6"
+    }
+  ]
+}

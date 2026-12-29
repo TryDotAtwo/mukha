@@ -16,7 +16,7 @@ the biological and causal checks.
 
 Both poses recruited the same extensor at different times. The error grew
 at negative pitch and decreased slightly at positive pitch compared with
-motor-off. Learning was disabled.
+motor-off. Learning was disabled. [Crossing the recorded spike times](remote_work/flight_vertical_20261226/PITCH_CROSSED.md) left the pitch command one-sided at both poses.
 
 [Delayed motor events and two T5 tests](remote_work/flight_vertical_20261226/RECTIFICATION_RESULT.md) · [Data](https://github.com/TryDotAtwo/mukha/releases/tag/visual-response-20261228)
 
