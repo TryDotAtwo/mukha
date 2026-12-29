@@ -10,12 +10,12 @@ from .cockpit import CockpitSnapshot
 from .bilateral_tibia import BilateralState
 from .embodied import EyeFrame, FlightSnapshot
 from .lamina_ort import OrtCheckpoint
-from .live_signed_point import PointState,SpatialPointState,RetinalPointState,LocalRetinalPointState
+from .live_signed_point import PointState,SpatialPointState,RetinalPointState,LocalRetinalPointState,SpatialRetinalPointState
 from .resident_pilot import PilotSnapshot, RightKneeInput
 
 
 TYPES={t.__name__:t for t in (FlightSnapshot,EyeFrame,CockpitSnapshot,BilateralState,PilotSnapshot,ForelegCheckpoint,
-                                PointState,SpatialPointState,RetinalPointState,LocalRetinalPointState,Packet,PhotonTick,OrtCheckpoint,RightKneeInput)}
+                                PointState,SpatialPointState,RetinalPointState,LocalRetinalPointState,SpatialRetinalPointState,Packet,PhotonTick,OrtCheckpoint,RightKneeInput)}
 FORMAT='pitch-loop-v1'
 
 

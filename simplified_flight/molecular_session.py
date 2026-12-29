@@ -96,7 +96,7 @@ class TimedEye(LiveEye):
 
 
 def setup(args):
-    if args.occluded or args.apl_map or args.on_path!='relay':
+    if args.occluded or args.on_path!='relay':
         raise ValueError('continuous molecular optics requires its bilateral relay profile')
     observations=json.loads(args.excitation.read_text()) if args.excitation else ()
     decoder=resolve_transfer(args.motor_transfer,observations)
@@ -121,7 +121,7 @@ def setup(args):
     retina=FlightVision.from_files(root/'status.csv',root/'body_ids.npy',ray_profile='mcns')
     camera=ContinuousCamera(root,retina,lens_centres(axis_field='ucl_rot'),aperture_deg=APERTURE_DEG,
                             white=FLUX,sites=MICROVILLI,seed=SEED)
-    top=Topology(a,paths,camera,labels,on_path='relay',l2_return_to=camera.keys,
+    top=Topology(a,paths,camera,labels,apl_map=args.apl_map,on_path='relay',l2_return_to=camera.keys,
                  relay_offsets_mv=offsets,vertical='bilateral')
     init={b:new_cell([SEED,b]).checkpoint() for b in camera.keys}
     eye=TimedEye(camera,init,FLUX,resting_mv=LI_V,reversal_mv=E_SYN,share=1.)
@@ -145,10 +145,15 @@ def setup(args):
         condition=args.condition,heat=[PARENT_S,BASE,WARM],tilt_deg=args.tilt,dt_s=DT_S,
         vision=camera.identity,retina=eye.identity,seed_rule='base-and-body-v1',
         circuit=circuit.identity,plant=rig.plant.snapshot()['schema'],body=body.model_identity,
-        eye_ticks=rig.eye_ticks,vehicle_ticks=rig.neural_ticks,induction=False,spatial_apl=False,
+        eye_ticks=rig.eye_ticks,vehicle_ticks=rig.neural_ticks,induction=False,spatial_apl=circuit.feedback is not None,
         muscle=json.loads(json.dumps(decoder.binding)),held=True,unassigned=[b for b in decoder.bodies
               if b not in decoder.channels],knee_hypothesis=asdict(knee) if knee else None,
         load_receptors=False,physiology_validated=False)
+    if circuit.feedback is not None:
+        from .apl_cable import MAPPING
+        context['apl']=dict(projection_sha256=MAPPING,profile='early-local-apl-v1',
+                 ids=top.ids[circuit.feedback.indices].tolist(),pairs=len(top.apl[0].edge_id),
+                 contacts=len(top.apl[0].source_row))
     if local is not None:
         # Only the rule, membership and clock are immutable. Induction is
         # the current invocation's input and may switch across a restore.
@@ -177,6 +182,9 @@ def run(args):
     eye=c.retina
     induction=getattr(args,'artificial_gamma1',None)=='induction'
     first=c.tick
+    until=getattr(args,'induction_until',None)
+    if until is not None and (not induction or until<0 or until%rig.neural_ticks):
+        raise ValueError('induction ends at an absolute vehicle boundary in induction mode')
     if (not first<args.end or args.end%rig.neural_ticks or
             args.cut is not None and (not first<args.cut<args.end or args.cut%rig.neural_ticks)):
         raise ValueError('end and cut must advance to a physical step boundary')
@@ -192,6 +200,8 @@ def run(args):
     from .eye_plan import EyePlan
     first_stop=min(args.end,(first//rig.eye_ticks+1)*rig.eye_ticks,
                    args.end if args.cut is None else args.cut)
+    if until is not None and first<until<first_stop:
+        first_stop=until
     selection=EyePlan(eye,args.inputs,args.end-first,first_stop-first,reserve,args.retinal_execution)
     executor=eye.plan(first,selection.mode)
     executor['policy']=selection.details
@@ -208,6 +218,9 @@ def run(args):
                 body_fields=['tick','opening_rad','pitch','throttle','front','rear'],
                 vehicle_fields=['step','applied_pitch','pitch_rad','velocity','temperature_c'],
                 setup_ns=perf_counter_ns()-start)
+    if until is not None:
+        report['induction_until']=until
+        report['induction']=induction and first<until
     thermal_tick=round(PARENT_S/DT_S)
     if thermal_tick%rig.neural_ticks:
         raise ValueError('thermal onset inside physical step')
@@ -224,12 +237,15 @@ def run(args):
         stop=min(args.end, (t//rig.eye_ticks+1)*rig.eye_ticks)
         if args.cut is not None and t<args.cut<stop:
             stop=args.cut
+        if until is not None and t<until<stop:
+            stop=until
+        writing=induction and (until is None or t<until)
         start_step=perf_counter_ns()
         eye_begin=eye.elapsed_ns
         for _ in range((stop-t)//rig.neural_ticks):
             temp=WARM if arm=='warm' and c.tick>=thermal_tick else BASE
             previous=rig.cockpit.observe().controls.pitch
-            craft,last=rig.advance(induction=induction,temperature_c=temp,observe_body_step=record)
+            craft,last=rig.advance(induction=writing,temperature_c=temp,observe_body_step=record)
             if craft.applied[1]!=previous or c.tick!=last.tick:
                 raise ArithmeticError('open-loop control or stale physics')
             vehicle.append((craft.tick,previous,rig.plant.pitch_rad,rig.plant.velocity,temp))
@@ -259,7 +275,9 @@ def run(args):
                            classes=eye.class_count(),step_ns=elapsed,
                            retina_ns=eye.elapsed_ns-eye_begin))
         if c.local is not None:
-            stream[-1]['local']=c.local.summary()
+            stream[-1].update(local=c.local.summary(),induction=writing)
+        if c.feedback is not None:
+            stream[-1]['apl_pending']=[int(np.count_nonzero(group[2])) for group in c.feedback.state]
         if selection.pending:
             mode=selection.observed(stream[-1]['retina_ns'])
             if mode!=executor['execution']:

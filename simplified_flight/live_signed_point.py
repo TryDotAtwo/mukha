@@ -3,7 +3,7 @@
 All state belongs to one episode. The optional gamma1 dynamics read
 only emitted spikes. The controller cannot access flight telemetry.
 """
-from copy import deepcopy
+from copy import copy,deepcopy
 from dataclasses import dataclass
 from hashlib import sha256
 from types import SimpleNamespace
@@ -129,8 +129,8 @@ class Topology:
             owned+=len(boundary.edge_id)
         self.l2_return=None
         if l2_return_to is not None:
-            if on_path!='relay' or self.apl is not None:
-                raise ValueError('the molecular return requires the non-spatial relay profile')
+            if on_path!='relay':
+                raise ValueError('the molecular return requires the graded relay profile')
             from .l2_receptor_return import bind_return
             self.l2_return=bind_return(a,vision,labels,point,l2_return_to)
             owned+=len(self.l2_return[1])
@@ -169,6 +169,12 @@ class RetinalPointState(PointState):
 @dataclass(frozen=True)
 class LocalRetinalPointState(RetinalPointState):
     local: tuple
+
+
+@dataclass(frozen=True)
+class SpatialRetinalPointState(RetinalPointState):
+    apl: tuple
+    local: tuple | None
 
 
 class LivePoint:
@@ -224,9 +230,16 @@ class LivePoint:
         self.retina=retina
         self.external=None
         if retina is not None:
-            if self.joint is None or self.feedback is not None:
-                raise ValueError('molecular forward test requires graded relay without spatial APL')
+            if self.joint is None:
+                raise ValueError('molecular forward test requires the graded relay')
             self.external=retina.bind(topology)
+            if self.feedback is not None:
+                # Never infer a receptor current or a nonspiking input
+                # from an APL boundary supporting point neighbors only.
+                boundary=topology.apl[0]
+                if (self.external[boundary.edge_pre].any() or self.external[boundary.edge_post].any()
+                        or topology.continuous[boundary.edge_pre].any()):
+                    raise ValueError('APL requires a different receptor or graded input operator')
             signature.update(retina.identity.encode())
         self.local=local
         if local is not None:
@@ -261,6 +274,9 @@ class LivePoint:
         point=(self.identity,self.tick,self.v.copy(),self.g.copy(),self.ready.copy(),
                           tuple(row[:n].copy() for row,n in zip(self.queued,self.count,strict=True)),
                           tuple(o.checkpoint() for o,_ in self.owners))
+        if self.feedback is not None and self.retina is not None:
+            return SpatialRetinalPointState(*point,self.retina.checkpoint(self.tick),
+                    self.feedback.checkpoint(self.tick),self.local.checkpoint() if self.local is not None else None)
         if self.local is not None:
             return LocalRetinalPointState(*point,self.retina.checkpoint(self.tick),self.local.checkpoint())
         if self.retina is not None:
@@ -272,6 +288,8 @@ class LivePoint:
         schema=SpatialPointState if self.feedback is not None else PointState
         if self.retina is not None:schema=RetinalPointState
         if self.local is not None:schema=LocalRetinalPointState
+        if self.feedback is not None and self.retina is not None:
+            schema=SpatialRetinalPointState
         if (type(state) is not schema or self.transmission is not None or
             state.identity!=self.identity or type(state.tick) is not int or state.tick<0 or
             len(state.graded)!=len(self.owners) or len(state.pending)!=DELAY):
@@ -300,6 +318,8 @@ class LivePoint:
             raise ValueError('nonspiking cells cannot be refractory or queued')
         if self.local is not None:
             self.local.validate(state.local,state.pending,state.tick)
+        elif getattr(state,'local',None) is not None:
+            raise ValueError('unexpected contact state')
         owners=[]
         for item,(owner,tonic) in zip(state.graded,self.owners,strict=True):
             clone=deepcopy(owner)
@@ -311,9 +331,14 @@ class LivePoint:
             if (np.any(state.v[ii]!=REST) or np.any(state.g[ii]) or np.any(state.ready[ii])
                     or any(np.isin(ids,ii).any() for ids in state.pending)):
                 raise ValueError('inactive point columns contain APL state')
-            self.feedback.restore(state.tick,state.apl)
+            # Keep the previous arbor state until the complete retinal
+            # packet, including its return channels, has been accepted.
+            staged_feedback=copy(self.feedback)
+            staged_feedback.restore(state.tick,state.apl)
         if self.retina is not None:
             self.retina.restore(state.tick,state.retina,state.v)
+        if self.feedback is not None:
+            self.feedback=staged_feedback
         if self.local is not None:
             self.local.restore(state.local)
         self.v[:]=state.v
