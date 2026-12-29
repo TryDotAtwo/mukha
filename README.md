@@ -64,6 +64,14 @@ motor candidates had identical voltage histories. The motor drive was
 held at its zero lower bound. This was a sham exposure, **not acquired
 pitch control**. [Archived result](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/625f50380708c431341755a2e721c9b8febec93c/flight/mark-probe-20261229).
 
+The [internal temperature pathway](remote_work/flight_vertical_20261226/INTERNAL_HEAT.md)
+has four AC candidates and 253 anatomical contacts onto LPN.
+The point profile transmits zero current there. The observed extra
+rise of the intact group compared with AC silencing was about 3.29 Hz
+for stable 25 to 30 °C heating. Five receptor transcripts are represented
+in the independent LPN cluster. The temperature of the brain during
+the brief arista probe and AC contribution to PPL101 are unknown.
+
 Two limitations preclude interpreting this signal as reinforcement or
 ten-second retention. The modeled [ambient teaching bursts](remote_work/flight_vertical_20261226/TEACHER_BACKGROUND.md)
 exceed the concentration of peaks in the comparison cohort. Their
