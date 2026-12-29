@@ -94,7 +94,7 @@ def records(root,manifest):
     return {'point':point_record,'spatial':spatial}
 
 
-def layout(zip_path):
+def layout(zip_path,*,with_classes=False):
     params=json.loads(Path('reports/malecns_sign_diagnostic.json').read_text())['spec']
     with ZipFile(zip_path) as z:
         def raw(name):
@@ -110,7 +110,7 @@ def layout(zip_path):
             return BytesIO(b)
         ids,ptr,src,w=[np.load(read(n+'.npy'),allow_pickle=False) for n in
                        ('body_ids','indptr','indices','synapse_counts')]
-        nodes=read_table(read('nodes.feather'),columns=['bodyId','type'])
+        nodes=read_table(read('nodes.feather'),columns=['bodyId','type']+(['class'] if with_classes else []))
         tx=read_table(read('neurotransmitters.feather'),columns=['body','consensus_nt'])
     if not np.array_equal(nodes['bodyId'].to_numpy(),ids):
         raise ValueError('unordered source labels')
@@ -119,6 +119,8 @@ def layout(zip_path):
     kinds=nodes['type'].to_pylist()
     units=np.array([params['weight_mv_per_contact']*signed[nt.get(int(a)) or 'missing_annotation']
                     for a in ids],dtype=np.float64)
+    if with_classes:
+        return ids,ptr,src,w,kinds,units,nodes['class'].to_pylist()
     return ids,ptr,src,w,kinds,units
 
 
