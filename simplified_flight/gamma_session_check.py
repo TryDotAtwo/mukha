@@ -28,7 +28,7 @@ def load(p):
     return json.loads((p/'session.json').read_text())
 
 
-def evaluate(a,roles,unit,config,inputs,cut,final,*,erase=False):
+def evaluate(a,roles,unit,config,inputs,cut,final,*,erase=False,observations=None):
     h,groups,coeff=config
     times=defaultdict(set)
     voltage=[]
@@ -54,6 +54,7 @@ def evaluate(a,roles,unit,config,inputs,cut,final,*,erase=False):
     for y,pairs in sorted(roles.items()):
         net=np.zeros(end)
         count=0
+        emissions={}
         for x,e,n in a.inputs(y):
             w=float(unit[a.lookup[x]])
             if not times[x]:
@@ -73,6 +74,8 @@ def evaluate(a,roles,unit,config,inputs,cut,final,*,erase=False):
                 cue=int(t in times[x])
                 state,out=parent._step(state,t,cue,int(t in times[b]),t<cut or on,groups[k],coeff[k],h)
                 ring[t%DELAY]=out
+                if observations is not None and cue and t+DELAY>=cut:
+                    emissions[t,int(e)]=float(out)
                 if cue and t+DELAY<end:
                     net[t+DELAY]+=float(n*w)+(s*w)*(out-1.)
                     if w and n>s and out!=1.: count+=1
@@ -87,6 +90,8 @@ def evaluate(a,roles,unit,config,inputs,cut,final,*,erase=False):
             ids=np.flatnonzero(observed!=expected)
             j=int(ids[0]) if len(ids) else 0
             raise ArithmeticError(('target replay',on,y,j,expected[j],observed[j],stamps,sorted(times[y])))
+        if observations is not None:
+            observations[y]=(emissions,net[cut:],observed[cut:])
         result.append(dict(body=y,spikes=stamps,active_mixed_arrivals=count,voltage_exact=True))
     return dict(induction=on,targets=result,pairs_with_pre=checked)
 
