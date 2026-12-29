@@ -50,9 +50,11 @@ def anatomy(graph):
              internal_edges=int(inside[pre].sum()),contacts=int(w[edges].sum()))
 
 
-def simulate(a,mode,row,times,assembly,thermal,external,*,vp2='network'):
+def simulate(a,mode,row,times,assembly,thermal,external,*,vp2='network',singleton=None):
     if vp2 not in ('network','isolated','first'):
         raise ValueError('unrecognized diagnostic')
+    if singleton is not None and vp2!='first':
+        raise ValueError('singleton requires the first-wave intervention')
     full=thermal and external and vp2=='network'
     first_wave=None
     feedback=LocalFeedback(assembly,a.u) if mode=='spatial' else None
@@ -109,6 +111,10 @@ def simulate(a,mode,row,times,assembly,thermal,external,*,vp2='network'):
             forward=fired[~np.isin(fired,aff)]
         elif vp2!='network' and first_wave is None and set(aff).intersection(fired):
             first_wave=t
+            if singleton is not None:
+                if singleton not in aff or singleton not in fired:
+                    raise ValueError('not a first-wave afferent')
+                forward=fired[(~np.isin(fired,aff))|(fired==singleton)]
         queue[t%DELAY]=np.sort(np.concatenate((boundary,forward))) if external else forward
     stats={}
     for role,ix in sorted(a.groups.items()):
