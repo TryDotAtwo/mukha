@@ -1,0 +1,298 @@
+{
+  "archive": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/pitch-muscle-20261229/pitch-muscle.zip",
+    "6cd25d12a7ee7af081788def12fb289be3124a640a2fecf9af498944beba74a7"
+  ],
+  "engine": "3.14.0",
+  "live_neural": false,
+  "held": true,
+  "physiology_validated": false,
+  "cases": {
+    "plus_linked": {
+      "tilt": 12,
+      "ticks": 3500,
+      "first_excitation_tick": 1903,
+      "stationary_check": {
+        "psi_deg": 47.69441505069343,
+        "landmark_moment": 0.00003975640154311759,
+        "hinge_moment": 0.000039756401543221996,
+        "absolute_error": 1.0440866921035408e-16
+      },
+      "assembly": {
+        "pivot_mm": [
+          1.1280057679018332,
+          -0.4710920828772488,
+          2.4481496129035776
+        ],
+        "dt_s": 0.0001,
+        "opening_deg": [
+          132.2584979360194,
+          132.30558494930656
+        ],
+        "command_range": [
+          0,
+          0.03687094574563937
+        ],
+        "front": {
+          "half_space": "positive towards outside",
+          "pad_thickness_mm": 0.02,
+          "min_contact_distance_mm": -0.0000695790471218334,
+          "max_normal_force": 0.15449184189088816,
+          "face_contact_count": 44,
+          "loaded_count": 35,
+          "first_loaded": 2004,
+          "last_loaded": 4522,
+          "inside_vertex_samples": 44,
+          "deepest_vertex_mm": 0.00006957904712188469,
+          "first_transverse_clear": null,
+          "first_beyond_outer": null,
+          "first_normal_overlap": 2004,
+          "transition_ordered": {
+            "inside_before_first": true,
+            "outside_after_last": false
+          },
+          "start_signed_distances": [
+            -0.010000000000000122,
+            -0.12646916201732303,
+            -0.105341718606585,
+            -0.12462846493772561
+          ],
+          "end_signed_distances": [
+            -0.0019211359742303483,
+            -0.1189130640589335,
+            -0.09369041655812896,
+            -0.1108124735678672
+          ],
+          "transverse_gaps_at_exit": null,
+          "largest_per_tick_normal_change_mm": 0.000032536627266252505
+        },
+        "rear": {
+          "half_space": "positive towards outside",
+          "pad_thickness_mm": 0.02,
+          "min_contact_distance_mm": 0,
+          "max_normal_force": 0,
+          "face_contact_count": 0,
+          "loaded_count": 0,
+          "first_loaded": null,
+          "last_loaded": null,
+          "inside_vertex_samples": 0,
+          "deepest_vertex_mm": 0,
+          "first_transverse_clear": null,
+          "first_beyond_outer": null,
+          "first_normal_overlap": null,
+          "transition_ordered": {
+            "inside_before_first": true,
+            "outside_after_last": false
+          },
+          "start_signed_distances": [
+            -0.010000000000000052,
+            -0.12646916201732294,
+            -0.105341718606585,
+            -0.12462846493772561
+          ],
+          "end_signed_distances": [
+            -0.017556097958389666,
+            -0.13454802604309282,
+            -0.09369041655812896,
+            -0.11081247356786705
+          ],
+          "transverse_gaps_at_exit": null,
+          "largest_per_tick_normal_change_mm": 0.00003253662726623169
+        }
+      },
+      "published-continuous": {
+        "model": "dc45e324339ffa150dfb756f4d513cc6e37e60ff7bb983a60220d40881ea9bc2",
+        "silent": {
+          "opening_range_deg": [
+            132.20448502878784,
+            132.32059083490915
+          ],
+          "peak_forces": [
+            0.15669841745638863,
+            0
+          ],
+          "loaded_samples": [
+            37,
+            0
+          ],
+          "pitch_range": [
+            0.028653746892778595,
+            0.04333725095524968
+          ],
+          "first_command": 0.03687094574563937,
+          "final_pitch_deg": 12.058737162957106
+        },
+        "restart_equal": true,
+        "recorded": {
+          "opening_range_deg": [
+            132.2686705108654,
+            150.37444075983024
+          ],
+          "peak_forces": [
+            0.7759897962700336,
+            0.22194261947071448
+          ],
+          "loaded_samples": [
+            72,
+            79
+          ],
+          "pitch_range": [
+            0.028653746892778595,
+            0.6627792822184825
+          ],
+          "first_command": 0.03687094574563937,
+          "final_pitch_deg": 12.200190954918494
+        },
+        "extreme_applied_delta": 0.6244501285155352,
+        "first_changed_step": 40,
+        "same_start": true
+      }
+    },
+    "minus_linked": {
+      "tilt": -12,
+      "ticks": 3500,
+      "first_excitation_tick": 1309,
+      "stationary_check": {
+        "psi_deg": 47.75210356138154,
+        "landmark_moment": -0.0009072754551840348,
+        "hinge_moment": -0.0009072754551840345,
+        "absolute_error": 3.2526065174565133e-19
+      },
+      "assembly": {
+        "pivot_mm": [
+          1.1280057679018332,
+          -0.4710920828772488,
+          2.4481496129035776
+        ],
+        "dt_s": 0.0001,
+        "opening_deg": [
+          132.2584979360194,
+          132.24789643861845
+        ],
+        "command_range": [
+          -0.025424996664180178,
+          0
+        ],
+        "front": {
+          "half_space": "positive towards outside",
+          "pad_thickness_mm": 0.02,
+          "min_contact_distance_mm": 0,
+          "max_normal_force": 0,
+          "face_contact_count": 0,
+          "loaded_count": 0,
+          "first_loaded": null,
+          "last_loaded": null,
+          "inside_vertex_samples": 0,
+          "deepest_vertex_mm": 0,
+          "first_transverse_clear": null,
+          "first_beyond_outer": null,
+          "first_normal_overlap": null,
+          "transition_ordered": {
+            "inside_before_first": true,
+            "outside_after_last": false
+          },
+          "start_signed_distances": [
+            -0.010000000000000122,
+            -0.12646916201732303,
+            -0.105341718606585,
+            -0.12462846493772561
+          ],
+          "end_signed_distances": [
+            -0.018933419364503108,
+            -0.13507850413714872,
+            -0.1016225323966186,
+            -0.1143371783483435
+          ],
+          "transverse_gaps_at_exit": null,
+          "largest_per_tick_normal_change_mm": 0.00004419301251475799
+        },
+        "rear": {
+          "half_space": "positive towards outside",
+          "pad_thickness_mm": 0.02,
+          "min_contact_distance_mm": -0.0000424746089577526,
+          "max_normal_force": 0.15198668078928537,
+          "face_contact_count": 8,
+          "loaded_count": 8,
+          "first_loaded": 3033,
+          "last_loaded": 3040,
+          "inside_vertex_samples": 8,
+          "deepest_vertex_mm": 0.00004247460895774949,
+          "first_transverse_clear": null,
+          "first_beyond_outer": null,
+          "first_normal_overlap": 3033,
+          "transition_ordered": {
+            "inside_before_first": true,
+            "outside_after_last": false
+          },
+          "start_signed_distances": [
+            -0.010000000000000052,
+            -0.12646916201732294,
+            -0.105341718606585,
+            -0.12462846493772561
+          ],
+          "end_signed_distances": [
+            -0.0013906578801741488,
+            -0.11753574265281977,
+            -0.1016225323966186,
+            -0.11433717834834378
+          ],
+          "transverse_gaps_at_exit": null,
+          "largest_per_tick_normal_change_mm": 0.00004419301251475105
+        }
+      },
+      "published-continuous": {
+        "model": "dc45e324339ffa150dfb756f4d513cc6e37e60ff7bb983a60220d40881ea9bc2",
+        "silent": {
+          "opening_range_deg": [
+            132.23359144599232,
+            132.33069321716508
+          ],
+          "peak_forces": [
+            0,
+            0.15760686484163164
+          ],
+          "loaded_samples": [
+            0,
+            40
+          ],
+          "pitch_range": [
+            -0.03547749007745908,
+            -0.006008955134864213
+          ],
+          "first_command": -0.016842450320416872,
+          "final_pitch_deg": -12.027802680854114
+        },
+        "recorded": {
+          "opening_range_deg": [
+            132.2478373793096,
+            150.05921653698428
+          ],
+          "peak_forces": [
+            0,
+            0.052994783319651066
+          ],
+          "loaded_samples": [
+            0,
+            21
+          ],
+          "pitch_range": [
+            -0.024470527044632914,
+            -0.005477564466624406
+          ],
+          "first_command": -0.016842450320416872,
+          "final_pitch_deg": -12.027013603272376
+        },
+        "extreme_applied_delta": 0.029999925610834675,
+        "first_changed_step": 58,
+        "same_start": true
+      }
+    }
+  },
+  "reference_binding": [
+    "right-t1-forward-marginal-medians-v1",
+    "82a6e72adb90e7f1c433d96da9685c1d382a581b26eb0ba065aaa57e8a1a54e8",
+    0.8324668481482926,
+    0.9740282517223994,
+    0.6981317007977318
+  ]
+}

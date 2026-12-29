@@ -104,3 +104,67 @@ empty. If it is not unique, retain the ambiguity. Compare empirical
 targets with and without the change to the baseline and preserve the
 original check. This secondary result will describe a compatible
 observation operator, not an independently specified validation.
+
+### Identified observation and descriptive target
+
+[Inverse calculation](../../simplified_flight/gamma_background_inverse.py) ·
+[Numbers](../../reports/gamma_cohort.json) ·
+[Original and secondary results](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/3b0324863ebc17a10f06219426d0b3e1a08bc801/flight/assembly-and-observer-20261229)
+
+**Only [2,5) seconds** works for every trial in the specified class of
+pre-odour windows. R = N[5,10)/5 − N[2,5)/3 reproduces all 192 rates
+within 4.27 × 10⁻¹⁴ Hz. All reported biases equal those calculated
+from the workbook rates, including `6x` at the third stage in MBON11.
+By contrast, the Extended Data background still uses the first five
+seconds. The sliding windows for a plotted time course are a third
+object. This identification used the exported responses and the
+detected times. It is not evidence of the authors' actual code and
+does not uniquely identify a nonlinear or noncontiguous estimator.
+
+For an implied background frequency b in spikes per second, a candidate
+duration L in ms requires bL/1000 to be integral. The reduced denominator
+of b cannot exceed 5000. Distinct possible rates are separated by at
+least 1/5000² Hz. Resolve the exported number within half that distance
+and require simultaneous compatibility for all trials. The least common
+multiple of all reduced denominators of b/1000 is 3000. The only
+positive multiple in the preperiod is 3000. If j spikes precede the
+start and n fall in the window, the start must be strictly after peak j
+and at or before peak j+1. Its end must similarly lie between peaks j+n
+and j+n+1, with the same open and closed endpoints. Union over j, then
+intersect over recordings. The only remaining start is sample 2000
+on the zero-based clock.
+
+Bias relative to Pre in Hz, mean ± between-fly SEM, 12 flies per panel.
+
+| Panel | Mid | 5 min | 1 hour | Paired change from 5 min to 1 hour |
+|---|---:|---:|---:|---:|
+| PPL101 | +1.24 ± 1.74 | +2.96 ± 1.68 | +0.78 ± 1.67 | −2.18 ± 2.37 |
+| MBON11 | −22.16 ± 3.98 | −32.85 ± 5.07 | −12.12 ± 5.26 | +20.73 ± 4.32 |
+
+At five minutes the MBON changes in R+ and R− are −47.28 and
+−14.43 Hz. The contrast is negative in **12 of 12**, and all
+leave-one-out means fall between −35.15 and −29.50 Hz. At one hour
+it is negative in nine and positive in three, with less negative bias
+than at five minutes in 11. With the originally proposed five-second
+baseline the corresponding means were −34.15 and −12.60 Hz and
+all 12 moved toward higher bias. The estimator affects individual
+conclusions. The pre-stimulus background bias alone is +4.25 Hz
+at five minutes with the three-second window. It cannot by itself
+account for −32.85 Hz.
+
+This is a quantitative **output** target for the matched conditioning
+assay. PPL101 and MBON11 are independent panels, not paired measurements
+of a causal transfer. The electrode stimulus, odours, head fixation and
+earlier tests differ from the physical pitch experiment. Do not use the
+numbers as per-contact updates, a dopamine scale or a required margin in
+degrees. A direct test needs a matched stimulus protocol and upstream
+sensory recruitment as well as the output cells.
+
+```sh
+python -m simplified_flight.gamma_cohort /path/to/huang
+python -m simplified_flight.gamma_background_inverse /path/to/huang
+```
+
+The input folder contains Figure3.zip and workbooks 8, 15 and 16
+from the original publication. The archived derived files are
+gamma/paired.json and gamma/inverse.json.

@@ -32,7 +32,23 @@ direct release contrast before the delayed test. Independent
 remain necessary. The [spatial APL and retinal current test](remote_work/flight_vertical_20261226/RETINAL_SLOPE.md)
 covers a different profile from this passive read.
 
+[Reconstruction of the γ1 recording](remote_work/flight_vertical_20261226/GAMMA_COHORT.md) · [Numerical results and physical trajectories](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/3b0324863ebc17a10f06219426d0b3e1a08bc801/flight/assembly-and-observer-20261229)
+
+The 192 published odour responses agree with the five-second stimulus
+rate minus the preceding three-second rate. At five minutes all 12
+MBON11 animals had a negative differential change, averaging −32.85 Hz.
+This defines a measurement for a future matched experiment. No dopamine
+calibration or flight skill follows from the data alone.
+
 ## Physiological inference
+
+[Passive knee measurements and assembly](remote_work/flight_vertical_20261226/PASSIVE_KNEE.md)
+
+Switching the right knee to a population-reference spring at insertion
+caused lateral slip before the first neural tick. Applying it throughout
+preparation and use restored contact but gave only positive changes in
+applied command on the two recorded extensor schedules. The positive
+start worsened. Both variants are optional mechanical sensitivity tests.
 
 [Motor projection and the exit nerve check](remote_work/flight_vertical_20261226/FORELEG_CENSUS.md) · [Motor events and controls](https://github.com/TryDotAtwo/mukha/releases/tag/pitch-foreleg-20261229)
 

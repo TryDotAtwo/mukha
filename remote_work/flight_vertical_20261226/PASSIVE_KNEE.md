@@ -263,3 +263,57 @@ initially loaded fork is not motor control. If contact still disappears,
 do not choose new geometries from these outcomes. A different result
 would confound the mount and the pre-insertion history. This comparison
 cannot determine the actual pose, force or stiffness of a single fly.
+
+### Result with the law applied throughout
+
+[Setup and replay](../../simplified_flight/t1_passive_replay.py) ·
+[Measurements](../../reports/t1_continuous.json) · [Traces](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/3b0324863ebc17a10f06219426d0b3e1a08bc801/flight/assembly-and-observer-20261229)
+
+The explicit `--t1-passive published-continuous` option places the
+knee at ψ₀ by solving a + b cos Δq + c sin Δq = cos ψ₀ within the
+observed joint limits. It requires exactly one regular interior root.
+Free relaxation and the whole bench episode then use one and the same
+law. It does not replace either previous assembly. The hardware identity
+is identical for the two signs. Its fork pivot in model mm is
+(1.12801, −0.47109, 2.44815), from the relaxed geometry before the
+tilt is supplied. The active continuation from tick 1950 reproduced
+both the body and vehicle series exactly.
+
+The transverse projections overlap throughout both **settlements**.
+The foot begins each trial clear of both faces. This falsifies the
+need for a side exit under this spring. It leaves open how much the
+mount or the earlier free relaxation contributes. No conclusion about
+a real animal follows from either assembly in isolation.
+
+| Tilt | First drive tick | First different contact tick | First different vehicle step | Largest command difference | Terminal pitch, silent → recorded |
+|---:|---:|---:|---:|---:|---:|
+| +12° | 1903 | 1916 | 40 | +0.624450 | +12.05874° → +12.20019° |
+| −12° | 1309 | 2816 | 58 | +0.030000 | −12.02780° → −12.02701° |
+
+Both peak changes have the **same** sign. At positive tilt the recorded
+drive adds front contact at ticks 1916–1952, followed by further front
+and rear loads. At negative tilt the recorded branch has no loads at all
+after the drive. Its only rear contact at ticks 788–808 is shared with
+silence. Silence loads the rear again at 2816–2823 and 2844–2854.
+The small positive change there comes from avoiding this later load.
+The actual negative-tilt command stays below zero. Comparing only its
+absolute sign misses this distinction.
+
+This is conditional on the archived pure-extensor excitations, with
+learning disabled and no fresh neural computation. It worsens absolute
+terminal error on the positive start and changes the negative start by
+less than a thousandth of a degree. A preparation that restores physical
+leverage has not demonstrated bidirectional motor control. The
+[missing single-unit calibration](FLEXOR_PROBE.md) remains necessary.
+
+```sh
+python -m simplified_flight.t1_fork_setup resources setup
+python -m simplified_flight.t1_passive_replay --continuous pitch-muscle.zip resources continuous
+```
+
+In the archive each continuous NPZ contains the 5,001 setup samples in
+the same column order as setup/setup.json, then silent and recorded
+arrays. Body columns are tick, extensor, flexor, opening in radians,
+front and rear normal forces, stick deflection in radians and pitch
+command. Vehicle columns are step, applied pitch command, pitch and
+angular velocity (radians and seconds). Tick zero follows settlement.
