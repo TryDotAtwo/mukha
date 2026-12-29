@@ -15,9 +15,9 @@ class FirstKC:
         self.first,self.bodies=next((t,x[a.gamma[x]]) for t,(x,_) in enumerate(times)
                                      if a.gamma[x].any())
         # The earliest possible consequence of KC output is transmission
-        # after DELAY steps, followed by g(t+1), then v(t+2).
+        # after DELAY steps. The inbox enters g on arrival and V one tick later.
         self.first_kc=next(t for t,(x,_) in enumerate(times) if a.kc[x].any())
-        if self.first>=self.first_kc+DELAY+2:
+        if self.first>=self.first_kc+DELAY+1:
             raise ValueError('first gamma may have a recurrent KC contribution')
         self.edges={}
         self.parts=defaultdict(list)
@@ -31,8 +31,8 @@ class FirstKC:
         if t==self.first:
             for y in self.bodies:
                 self.vpre[y]=REST+A*(v[y]-REST)+C*g[y]
-        # An arrival at t has no effect on v(t) or v(t+1).
-        lag=self.first-t-1
+        # An arrival at t first affects the threshold at t+1.
+        lag=self.first-t
         if lag<=0:
             return
         factor=C*(A**lag-B**lag)/(A-B)
