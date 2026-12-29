@@ -1,0 +1,152 @@
+{
+  "source_commit": "7e10ecd3d9b3f9b52b10be58d27b5cb989b695cb",
+  "run": 52437952106,
+  "source": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/pitch-foreleg-20261229/pitch-foreleg.zip",
+    "03b34383a2cf0d927ca35ddec2f2a8a1835e23af1bb0e0524b95dc020319fcca"
+  ],
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "clock": "reports/afferent_access.json",
+  "biological_validation": false,
+  "candidates": [
+    {
+      "body_id": 815678,
+      "muscle": "RFTibia_extensor_93932",
+      "dt_s": 0.0001,
+      "ticks": {
+        "minus": [
+          1308,
+          1539,
+          3319
+        ],
+        "plus": [
+          1902,
+          2553,
+          2827
+        ]
+      },
+      "full_tail_tau_s": [
+        0.021532462007835478,
+        0.02356185234972342
+      ],
+      "window": {
+        "stop_exclusive": 3500,
+        "scope": "fixed binary inputs from rest, excitation before actuator",
+        "polynomial": [
+          [
+            181,
+            0,
+            1
+          ],
+          [
+            231,
+            0,
+            1
+          ],
+          [
+            231,
+            1,
+            -1
+          ],
+          [
+            274,
+            0,
+            -1
+          ],
+          [
+            274,
+            1,
+            1
+          ],
+          [
+            651,
+            0,
+            -1
+          ],
+          [
+            651,
+            1,
+            1
+          ],
+          [
+            673,
+            0,
+            -1
+          ],
+          [
+            925,
+            1,
+            -1
+          ],
+          [
+            925,
+            2,
+            1
+          ],
+          [
+            947,
+            1,
+            -1
+          ],
+          [
+            1598,
+            2,
+            -1
+          ],
+          [
+            1780,
+            0,
+            1
+          ],
+          [
+            1780,
+            1,
+            -1
+          ],
+          [
+            1961,
+            1,
+            1
+          ],
+          [
+            2011,
+            1,
+            1
+          ],
+          [
+            2011,
+            2,
+            -1
+          ],
+          [
+            2192,
+            2,
+            1
+          ]
+        ],
+        "certified": true,
+        "sign_fast": 1,
+        "sign_slow": -1,
+        "survival_fast": [
+          0.9988517702259672,
+          0.9988517702259673
+        ],
+        "survival_slow": [
+          0.9990191793146932,
+          0.9990191793146933
+        ],
+        "crossover_tau_s": [
+          0.08704057304404791,
+          0.10190542720232651
+        ],
+        "first_crossing_interior_gain": true,
+        "optional_single_tail": {
+          "delay_ticks": 941,
+          "fast_ratio": 0.3392204748546632,
+          "slow_ratio": 0.39716431732178553,
+          "separation": 0.05794384246712231
+        }
+      }
+    }
+  ]
+}

@@ -168,3 +168,24 @@ largest separation of these boundary ratios, 0.35172 vs 0.38484.
 This describes which observation could resolve a sign, subject to an
 independently identified right T1 unit, known timing, load and observer.
 The recorded peak alone is insufficient. Biological uncertainty remains.
+
+## Excitation actually observed through tick 3499
+
+[The finite-window calculation](../../reports/foreleg_window.json) uses the
+same histories and the two matched 350 ms endpoints from the
+[sustained replay](../../reports/afferent_access.json). For each positive
+event gain the crossover exists and is unique in this conditional law.
+It falls between **87.04057 and 101.90543 ms**. The fastest boundary
+occurs at an interior gain. Sampling only gains near zero and one would
+miss it.
+
+For every time constant strictly between 23.56186 ms and 87.04057 ms,
+the two readouts have opposite signs at every positive gain. The
+minus record ends only 181 ticks after its last pulse. Much more of
+that pulse remains outside the recorded sum. The optional single
+normalized sample for the finite-window question moves to 94.1 ms
+under the same error and cost assumptions (0.33922 vs 0.39716).
+The crossing estimates are conditional on fixed discharge times and
+zero starting excitation. They supply no physiological time constant for
+this cell. Neither a force ordering nor a change of policy follows.
+[Run with the recorded endpoint](https://github.com/TryDotAtwo/mukha/actions/runs/52437952106).
