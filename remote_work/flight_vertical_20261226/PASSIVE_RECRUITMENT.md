@@ -132,3 +132,57 @@ Retain all pathways and identify relays needed for the bound to span the
 drawn means even at the lower edge of the reading interval. If the upper
 bound permits the observation, do not claim it is attainable. No tonic
 background, spike-to-muscle gain, or feedback circuit is calibrated here.
+
+## Bounds with one intervening neuron
+
+[Relay analysis](../../simplified_flight/flexor_relays.py) ·
+[Paths and recovery times](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/21f543736a4fffaccbd8720f25a6fbcb525f2b91/flight/flexor-relays-20261229)
+
+At each available age k the largest passive contribution includes the
+new lag h(k) plus the optimum through k−d or skips the new lag. Use all
+positive input and allow inhibition to vanish. Starting at rest, if
+the resulting maximum never exceeds 7 mV a relay remains silent.
+Otherwise the first possible age sets a lower bound on the next
+interval by adding the 22 refractory ticks. Evaluate the packed sum
+again at that new spacing. Treat each relay phase independently.
+Neither the optimum nor the timing of one cell is assumed realizable
+simultaneously with the others.
+
+| Source set | Relays not excluded / linked | Largest positive primary span | Largest positive accessory span |
+|---|---:|---:|---:|
+| 913052 | 0 / 23 | 1.199 mV | 0 mV |
+| Eight named | 6 / 54 | 3.006 mV | 10.639 mV |
+| Thirteen chordotonal | 5 / 52 | 3.006 mV | 10.639 mV |
+
+The sets overlap. A named SNpp41 (905407) has subclass leg, outside
+the explicitly labelled chordotonal set. With either expanded input
+the only primary cell able to span the low edge of the fast mean at
+−123°/s is 810098. Its extra allowed drive comes from 904286 (IN21A022).
+This relay receives 35, 30, 16 and 5 contacts from 816782, 817245,
+905668 and 933556 respectively. All four are SNpp39. At 0.1 ms per
+tick the earliest relay emission is 74 ticks after a sensory emission.
+Its effect on a primary cell first becomes possible after another
+18+1 ticks, or **9.3 ms total**. Relay emissions are at least 78
+ticks apart in this isolated model. 904286 is also necessary to
+span the slow drawn mean at 1050091581 in the accessory pool.
+Cell-specific functional identities, other pathways, background
+activity and natural timing are unresolved.
+
+```sh
+python -m simplified_flight.flexor_relays resources passive_recruitment.json flexor_relays.json
+```
+
+### A constructive test
+
+Use the same chordotonal sources with a single shared schedule, first
+emission at tick 1 and then the minimum reset-allowed period. This
+unphysiologically permissive input is a test of implementation and
+capacity only. Limit the readout to the [fastest ordinary experimental
+ramp](https://github.com/tony-azevedo/FlyAnalysis/blob/c68159f1f7a4ecc957c708ae8411fd2550482f63/Records/Azevedo_2020_Records/Plot_ExampleRampsForFigures.m#L41-L65)
+window of 10/150 s in the command units. Use the retained primary
+candidate and compare its peak from rest to the drawn fast mean.
+Remove the required relay output alone, then the direct source input
+alone. Keep all other events fixed. If the intact response crosses
+the measurement scale, report the schedule and first contributing
+time. A failure would leave other schedules open. No firing frequency
+or force scale is to be chosen to match the target.
