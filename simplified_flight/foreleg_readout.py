@@ -22,6 +22,16 @@ MUSCLES = tuple(side+'F'+TARGETS[typ] for side in ('R','L')
                 for typ in ('Ti extensor MN','Ti flexor MN')) + PROXIMAL_NAMES
 
 
+# Table A4 and Figs A4, A6, A9, A11 of Azevedo et al., anatomical appendix.
+# This cross-preparation constraint does not prove homology in an individual.
+EXIT_NERVE = {
+    'Ti extensor MN':'ProLN', 'Ti flexor MN':'ProLN',
+    'Sternal anterior rotator MN':'VProN', 'Sternal posterior rotator MN':'ProAN',
+    'Sternal adductor MN':'ProAN', 'Pleural remotor/abductor MN':'ProAN',
+    'Tr extensor MN':'ProLN', 'Acc. tr flexor MN':'ProLN',
+}
+
+
 def inventory():
     """One row per front-leg candidate, including unresolved units."""
     with SOURCE.open(newline='', encoding='utf-8') as f:
@@ -34,7 +44,7 @@ def inventory():
 
 def target(row, scope):
     """somaSide is ONLY a candidate effector side. Never distribute ambiguous names."""
-    if scope not in ('group','label','tibia'):
+    if scope not in ('group','label','tibia','nerve'):
         raise ValueError('specify a motor projection')
     if row['somaNeuromere']!='T1' or row['somaSide'] not in ('R','L'):
         return None
@@ -43,11 +53,13 @@ def target(row, scope):
         return None
     if scope=='tibia' and (name not in ('Ti extensor MN','Ti flexor MN') or row['exitNerve']!='ProLN'):
         return None
+    if scope=='nerve' and row['exitNerve']!=EXIT_NERVE[name]:
+        return None
     evidence = row['curated_evidence_status']
     if evidence=='curated_group_and_muscle_label_agree':
         if row['curated_target']+' MN'!=name:
             raise ValueError('inconsistent target name')
-    elif scope=='group' or evidence!='no_curated_group':
+    elif scope in ('group','nerve') or evidence!='no_curated_group':
         return None
     return row['somaSide']+'F'+TARGETS[name]
 
