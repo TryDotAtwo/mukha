@@ -6,6 +6,7 @@ on:
       - '.github/workflows/motor-study.yml'
       - 'simplified_flight/motor_study.py'
       - 'simplified_flight/motor_transfer.py'
+      - 'simplified_flight/motor_gaps.py'
       - 'simplified_flight/motor_study_control.py'
 permissions:
   contents: read

@@ -13,6 +13,7 @@ import argparse
 import json
 
 from .decisions import Decisions
+from .motor_gaps import certificate
 from .cockpit import DT_S
 from .foreleg_readout import MUSCLES,inventory
 from .pitch_session import resolve_transfer
@@ -134,12 +135,27 @@ def summarize(events,observations=(),study=None):
                      instrument=study.get('instrument'),cost_unit=study.get('cost_unit'))
         matched=all(context[k] for k in ('load','instrument','cost_unit'))
         decision=choose_protocol(context,study if matched else {})
+        contrast={}
+        if set(history)=={'minus','plus'}:
+            contrast=certificate(history['minus'],history['plus'],DT_S)
+            if 'survival_fast' in contrast:
+                # Sufficient signs only. Do not declare a direction when the
+                # observations straddle a crossover, include zero, or include
+                # a non-decaying pulse. This is a single-unit diagnostic.
+                a,d=lo.survival[k],hi.survival[k]
+                sign=None
+                if lo.gains[b]>0 and 0<a<=d<1:
+                    if d<contrast['survival_fast'][0]:
+                        sign=contrast['sign_fast']
+                    elif a>contrast['survival_slow'][1]:
+                        sign=contrast['sign_slow']
+                contrast['sign_from_evidence']=sign
         eligible.append(dict(context=context,unknown_gain=gain_unknown,unknown_survival=survival_unknown,
-                             protocol_choice=decision))
+                             isolated_contrast=contrast,protocol_choice=decision))
     return dict(source=ARCHIVE,graph=GRAPH_ID,scope='candidate nerve map, archived spikes only',
                 assignments=stats,active_assigned=dict(active),
                 two_sided_right_pitch_targets=eligible,
-                calibration='check effector identity, sham and isolated event with first decay',
+                calibration='check effector identity, sham and isolated event with silent decay',
                 falsification='independent two-event trace with measured interval and same load',
                 unique_excitation_on_recorded_prefix=not any(s['first_divergence'] for s in stats.values()),
                 complete_coverage=not any(s['unresolved'] for s in stats.values()),

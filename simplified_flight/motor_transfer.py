@@ -3,6 +3,8 @@
 The saturating hypothesis assumes fixed timing, a gain per motor unit and
 one survival per muscle per tick. Excitation precedes actuator integration.
 """
+from fractions import Fraction
+import math
 from dataclasses import dataclass
 from .cockpit import DT_S
 
@@ -21,13 +23,43 @@ def overlap(a,b):
     return lo,hi
 
 
+def outward(lo,hi):
+    """Enclose two nonnegative exact fractions using binary64 endpoints."""
+    a,b=float(lo),float(hi)
+    return interval((math.nextafter(a,0.) if a>lo else a,
+                     math.nextafter(b,1.) if b<hi else b))
+
+
+def survival_bounds(ratio,n):
+    """Take the positive nth root in [0,1] with outward rounding."""
+    if n==1:
+        return ratio
+    def root(x):
+        if x in (0.,1.):
+            return x,x
+        a,b=0.,1.
+        while True:
+            m=(a+b)/2
+            if m==a or m==b:
+                return a,b
+            v=Fraction(m)**n
+            if v==x:
+                return m,m
+            if v<x:
+                a=m
+            else:
+                b=m
+    return root(ratio[0])[0],root(ratio[1])[1]
+
+
 def quotient(numerator,denominator):
     """Enclose q in [0,1] such that numerator=q*denominator, including 0/0."""
     lo,hi=numerator
     a,b=denominator
     if lo>b:
         raise ValueError('rise in the absence of input contradicts candidate')
-    return interval((lo/b if b else 0.,min(1.,hi/a) if a else 1.))
+    return outward(Fraction(lo)/Fraction(b) if b else Fraction(0),
+                   min(Fraction(1),Fraction(hi)/Fraction(a)) if a else Fraction(1))
 
 
 @dataclass(frozen=True)
@@ -48,7 +80,7 @@ class Support:
 
 
 def constrain(groups,muscles,rows=()):
-    """Use a rested isolated pulse followed by one tick with no event.
+    """Use a rested isolated pulse followed by a recorded silent interval.
 
     Accept intervals for excitation corrected independently for timing,
     sensor dynamics, passive load and activation. No raw displacement,
@@ -61,28 +93,32 @@ def constrain(groups,muscles,rows=()):
     if not channels or len(pairs)!=len(channels) or len(groups)!=len(muscles):
         raise ValueError('invalid muscle ownership')
     gains={b:(0.,1.) for b in channels}
-    tails=dict(gains)
+    tails={}
     decay=[(0.,1.) if g else (0.,0.) for g in groups]
     sources=[]
     for row in rows:
         b=row['body_id']
         if type(b) is not int or b not in channels or muscles[channels[b]]!=row['muscle']:
             raise ValueError('unmatched cell, side or effector')
-        if (row['observable']!='normalized_excitation' or row['dt_s']!=DT_S
-                or row['initial_excitation']!=0 or row['events']!=[1,0]
+        n=len(row['events'])-1
+        if (n<1 or row['observable']!='normalized_excitation' or row['dt_s']!=DT_S
+                or row['initial_excitation']!=0 or row['events']!=[1]+[0]*n
                 or not all(isinstance(row[k],str) and row[k].strip() for k in
                    ('preparation','source','load','instrument','identity_evidence'))):
             raise ValueError('unmatched twitch experiment')
         sources.append((b,row['preparation'],row['load'],row['source'],row['instrument'],
                         row['identity_evidence']))
         gains[b]=overlap(gains[b],interval(row['at_event']))
-        tails[b]=overlap(tails[b],interval(row['next_tick']))
+        tail=row['next_tick'] if n==1 and 'tail' not in row else row['tail']
+        tails[b,n]=overlap(tails.get((b,n),(0.,1.)),interval(tail))
     if len({(s[1],s[2]) for s in sources})>1:
         raise ValueError('separate unmatched preparations and loads')
-    for b,k in pairs:
-        decay[k]=overlap(decay[k],quotient(tails[b],gains[b]))
-    for b,k in pairs:
-        gains[b]=overlap(gains[b],quotient(tails[b],decay[k]))
+    for (b,n),tail in tails.items():
+        k=channels[b]
+        decay[k]=overlap(decay[k],survival_bounds(quotient(tail,gains[b]),n))
+    for (b,n),tail in tails.items():
+        decay_power=outward(*(Fraction(v)**n for v in decay[channels[b]]))
+        gains[b]=overlap(gains[b],quotient(tail,decay_power))
     return Support(pairs,tuple(gains.values()),tuple(decay),tuple(sources))
 
 

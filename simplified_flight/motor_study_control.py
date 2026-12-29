@@ -26,6 +26,11 @@ def run():
             model.step(events)
             if model.levels[k]!=expected:
                 raise ArithmeticError('pulse, decay or saturation')
+    # Later observation in the *same* independent pulse trace.
+    observed=dict(row,events=[1,0,0],tail=[1/8]*2)
+    del observed['next_tick']
+    if resolve_transfer('upper',[observed]).survival[k]!=1/2:
+        raise AssertionError('incorrect inference from a non-adjacent observation')
     context={'fixture':'complementary observations'}
     def price(n):
         return dict(preparation=0,compile=0,acquire=n,rent=0,retries=0,analysis=0)
