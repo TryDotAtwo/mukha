@@ -29,7 +29,10 @@ rules out rescuing the current 40 ms resource by merely extending
 a passive mark, under a matched linear release observer. The minimum
 discrepancies at minutes 3 and 4 remain 0.124 and 0.209 units of
 normalized first amplitude after allowing for plot resolution and
-unknown covariance. No currently verified retention rule is active.
+unknown covariance. [Before training](remote_work/flight_vertical_20261226/GAMMA_DOUBLE_PULSE.md#the-basal-pulse-pair-already-distinguishes-the-model),
+even complete depletion in that model gives a ratio of at least 0.99995.
+The largest upper reading of the baseline paired-pulse ratios is 0.7611.
+No currently verified retention rule is active.
 
 [Left foreleg measurements](remote_work/flight_vertical_20261226/BRK_POSTURE.md)
 show opposite posture dependence in the extensor and one accessory

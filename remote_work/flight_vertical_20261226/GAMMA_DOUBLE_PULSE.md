@@ -183,3 +183,98 @@ between amplitude and PPR and propagate stroke ranges. Disagreement
 addresses a literal model of these individual traces, not a formal
 test of a population distribution. No marker or peak is used to fit
 a parameter for the flight trial.
+
+## The basal pulse pair already distinguishes the model
+
+[Saline reader and test](../../simplified_flight/yamada_saline.py) ·
+[Individual measurements and matching matrices](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/3bcb193613b99ca7655e107b1fdd6eb36a043f3a/flight/basal-pulses-20261229)
+
+In [Fig. 1B–D](https://pmc.ncbi.nlm.nih.gov/articles/PMC11068490/#F1)
+the baseline solution had 1.5 mM Ca and 4 mM Mg. Individual lines in the
+vector figure connect the two solutions for each recorded cell within
+one ordinate. Left panel ratios here are means of individual ratios.
+The right ordinate is PPR. As a scale check all gray-line means coincide
+with the corresponding outlines of the colored or hollow bars.
+
+| Change from baseline | Lines | Mean first response ratio | Mean PPR before → after | Baselines below 0.60 including stroke |
+|---|---:|---:|---:|---:|
+| 0.7 Ca, 5.5 Mg (mM) | 6 | 0.597 | 0.490 → 0.746 | 4 |
+| 5 Ca, 0.5 Mg (mM) | 6 | 2.156 | 0.675 → 0.357 | 0 |
+| 10 µM mecamylamine | 5 | 0.494 | 0.375 → 0.364 | 5 |
+
+Keep the cohorts separate. Some of their individual baseline PPRs are
+very close and the figure does not establish unique animal IDs across
+panels. No pooling of independent replicates is needed.
+
+For fixed utilization U, first-pulse resource R₁ ≤ 1 and no extra inputs,
+the update gives R₂ = 1 − exp(−Δ/T) [1 − (1−U)R₁].
+The model uses U = 0.4, T = 40 ms, Δ = 400 ms. Even allowing complete
+depletion at the first pulse gives PPR ≥ 0.9999546 (rounded).
+The highest baseline upper limit among the displayed lines is 0.7611.
+With the matched first-pulse denominator the stronger result is
+
+    R₂/R₁ = (1−exp(−Δ/T))/R₁ + (1−U) exp(−Δ/T)
+          ≥ 1 − U exp(−Δ/T) ≥ 1 − U.
+
+This inequality survives aggregation with nonnegative first-response
+weights, including undepleted residual synapses. Thus even replacing
+T by *any* recovery time at the current U misses the low ratios in B and D.
+For a measured upper limit q below one, one or more contributing pools
+must have T ≥ −Δ / log(1−q), if recovery is the only cause of the deficit.
+In D the smallest ratio requires a slowest pool of at least 1.095 s.
+This is a conditional lower bound. A single interval leaves a continuum
+of possible utilization and recovery combinations.
+
+### Testing ionic gain separately
+
+Suppose each contact contributes Aᵢ Uᵢ to the fully rested first peak.
+Then
+
+    1 − PPR = Σ Aᵢ Uᵢ² exp(−Δ/Tᵢ) / Σ Aᵢ Uᵢ.
+
+Multiplying every Uᵢ in one cell's inputs by λ multiplies both 1 − PPR
+and first peak by λ. Each recorded cell may have a different λ. Compare
+the two estimates allowing the origin and each endpoint to vary by
+half its stroke. For the two ratios the common origins are zero amplitude
+and PPR = 1 respectively. Across different lines allow independent
+origins as a conservative relaxation. Form edges for intersecting
+intervals and find the largest matching, without presuming that the
+two orders identify cells.
+
+The maximum compatible counts are 1/6 for low Ca and 2/6 for high Ca.
+In every complete matching one or more ratios differ by at least 0.258
+and 0.373, respectively (rounded). The directions agree in all six cells
+per condition. A single proportional change per cell fails to reproduce
+these plotted magnitudes exactly. Differences may include trial noise.
+The antagonist control changed first amplitudes in all five cells while
+PPR differences had both signs. The paper reports no significant PPR
+change under that intervention. It is excluded from the ionic gain test.
+
+These are measurement-model constraints. They assume pulse fidelity,
+an isolated linear peak and no unobserved activity. A postsynaptic
+sensitivity change, receptor desensitization, prolonged recruitment or
+incomplete waveform subtraction could violate that interpretation.
+The first useful distinction is the effective waveform and recovery at
+a second interval, before applying an induction model.
+
+```sh
+python -m simplified_flight.yamada_saline read PMC10557778.2.pdf saline_pulses.json
+python -m simplified_flight.yamada_saline test saline_pulses.json saline_test.json
+```
+
+## Independent check of a pulse assumption
+
+The representative traces above Fig. 1B–D are available as polylines.
+Use the three baseline traces and all three interventions without
+selecting a waveform. Locate the first and next negative-going current
+peaks in the raw curves. Compare peak separation with the stated 400 ms
+and read the pre-second-pulse residual relative to the first peak.
+Compare how quickly each curve passes half its peak on the descending
+current tail with the 5 ms modeled synaptic state. Use the printed time
+bar and cross-check the interval from the two peaks. Where these conflict,
+report both clocks and avoid inferring a time constant. Bound the reading
+by plot resolution and baseline variation. These displayed curves are
+examples without an independent estimate of trial error. An optical
+response can involve recruitment jitter, more than one spike, electrode
+filtering and dendritic filtering. Its shape is an effective signal,
+not an isolated receptor constant.
