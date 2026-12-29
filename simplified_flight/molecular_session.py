@@ -2,7 +2,7 @@
 
 A new simulation starts from dark receptors with streams keyed uniformly
 by anatomical body ID. Neither an old trace nor a reward waveform is
-required. Only the induction-off, non-spatial APL profile is supported.
+required. An explicit engineering profile permits KC release dynamics and induction.
 """
 from dataclasses import asdict
 from pathlib import Path
@@ -128,7 +128,12 @@ def setup(args):
     del init
     eye.reset_record()
     keep=sorted(set(decoder.bodies)|set(PPL)|{RIGHT_KNEE_AFFERENT_BODY})
-    circuit=LivePoint(top,units,[a.lookup[b] for b in keep],retina=eye)
+    local=None
+    if getattr(args,'artificial_gamma1',None) is not None:
+        from .live_gamma1 import LocalGamma
+        local=LocalGamma(a,top)
+        keep=sorted(set(keep)|set(local.spec['targets'])|set(local.spec['teachers']))
+    circuit=LivePoint(top,units,[a.lookup[b] for b in keep],retina=eye,local=local)
     thermal=AristaTonicProbe(a.ids,allocation='per_arista')
     pilot=ForelegPilot(circuit,a.ids,None,thermal=thermal,scope='nerve',right_knee=knee,
                        drive=args.motor_transfer,observations=observations)
@@ -144,6 +149,11 @@ def setup(args):
         muscle=json.loads(json.dumps(decoder.binding)),held=True,unassigned=[b for b in decoder.bodies
               if b not in decoder.channels],knee_hypothesis=asdict(knee) if knee else None,
         load_receptors=False,physiology_validated=False)
+    if local is not None:
+        # Only the rule, membership and clock are immutable. Induction is
+        # the current invocation's input and may switch across a restore.
+        del context['induction']
+        context['local']=local.spec
     return rig,context,arm
 
 
@@ -165,6 +175,7 @@ def run(args):
         resume(rig,context,args.restore)
     c=rig.pilot.circuit
     eye=c.retina
+    induction=getattr(args,'artificial_gamma1',None)=='induction'
     first=c.tick
     if (not first<args.end or args.end%rig.neural_ticks or
             args.cut is not None and (not first<args.cut<args.end or args.cut%rig.neural_ticks)):
@@ -190,7 +201,8 @@ def run(args):
     receptor=[]
     stream=[]
     total_spikes=photons=dark=0
-    report=dict(context=context,eye_execution=executor,start=first,monitor_ids=c.topology.ids[c.monitor].tolist(),
+    report=dict(context=context,eye_execution=executor,start=first,induction=induction,
+                local_start=c.local.summary() if c.local is not None else None,monitor_ids=c.topology.ids[c.monitor].tolist(),
                 motor_ids=list(rig.pilot.decoder.bodies),receptor_ids=c.topology.ids[eye.rows].tolist(),
                 full_receptor_trace=detailed,segments=stream,
                 body_fields=['tick','opening_rad','pitch','throttle','front','rear'],
@@ -217,7 +229,7 @@ def run(args):
         for _ in range((stop-t)//rig.neural_ticks):
             temp=WARM if arm=='warm' and c.tick>=thermal_tick else BASE
             previous=rig.cockpit.observe().controls.pitch
-            craft,last=rig.advance(induction=False,temperature_c=temp,observe_body_step=record)
+            craft,last=rig.advance(induction=induction,temperature_c=temp,observe_body_step=record)
             if craft.applied[1]!=previous or c.tick!=last.tick:
                 raise ArithmeticError('open-loop control or stale physics')
             vehicle.append((craft.tick,previous,rig.plant.pitch_rad,rig.plant.velocity,temp))
@@ -246,6 +258,8 @@ def run(args):
                            dark_proposals=len(eye.proposals),spikes=len(c.journal),
                            classes=eye.class_count(),step_ns=elapsed,
                            retina_ns=eye.elapsed_ns-eye_begin))
+        if c.local is not None:
+            stream[-1]['local']=c.local.summary()
         if selection.pending:
             mode=selection.observed(stream[-1]['retina_ns'])
             if mode!=executor['execution']:

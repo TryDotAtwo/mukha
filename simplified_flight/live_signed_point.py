@@ -1,7 +1,7 @@
-"""Short induction-off full-anatomy experiments, physical inputs only.
+"""Full anatomy with optional local contact state, physical inputs only.
 
-All state here belongs to one episode. No event substitutions, learned
-weights, imposed interneuron drives, flight commands or access to telemetry.
+All state belongs to one episode. The optional gamma1 dynamics read
+only emitted spikes. The controller cannot access flight telemetry.
 """
 from copy import deepcopy
 from dataclasses import dataclass
@@ -17,12 +17,13 @@ from .active_visual_transfer import layouts
 from .active_vs_transfer import extended
 from .lamina_ort import LaminaOrt
 from .point_frontier import Routes
+from .live_gamma1 import contribution
 from .retinal_vertical import GRAPH_ID, PARAMETERS
 from .thermal_escape_replay import A,B,C,REST,RESET,REFRACTORY,THRESHOLD,DT_MS,DELAY
 
 
 @njit
-def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,stimulus,continuous,external=None):
+def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,stimulus,continuous,external=None,local=None):
     s=t%DELAY
     if count[s]:
         if outgoing:
@@ -30,7 +31,7 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
                 i=queued[s,k]
                 if unit[i]:
                     for e in range(ptr[i],ptr[i+1]):
-                        inbox[other[e]]+=w[e]*unit[i]
+                        inbox[other[e]]+=contribution(i,other[e],w[e],unit[i],s,local)
         else:
             # Incoming CSR needs no full transpose. Retain canonical order.
             for k in range(count[s]):
@@ -39,7 +40,7 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
                 for e in range(ptr[i],ptr[i+1]):
                     j=other[e]
                     if activity[j] and unit[j]:
-                        inbox[i]+=w[e]*unit[j]
+                        inbox[i]+=contribution(j,i,w[e],unit[j],s,local)
             for k in range(count[s]):
                 activity[queued[s,k]]=False
     count[s]=0
@@ -165,8 +166,13 @@ class RetinalPointState(PointState):
     retina: tuple
 
 
+@dataclass(frozen=True)
+class LocalRetinalPointState(RetinalPointState):
+    local: tuple
+
+
 class LivePoint:
-    def __init__(self,topology,unit,monitor,*,transmission=None,retina=None):
+    def __init__(self,topology,unit,monitor,*,transmission=None,retina=None,local=None):
         self.transmission=transmission
         self.topology=topology
         self.tick=0
@@ -222,6 +228,12 @@ class LivePoint:
                 raise ValueError('molecular forward test requires graded relay without spatial APL')
             self.external=retina.bind(topology)
             signature.update(retina.identity.encode())
+        self.local=local
+        if local is not None:
+            if (local.topology is not topology or retina is None or self.transmission is not None
+                    or self.external[np.r_[local.route.pre,local.dst,local.teacher]].any()):
+                raise ValueError('incompatible local contact owner')
+            signature.update(local.identity.encode())
         self.identity=signature.hexdigest()
         self.delivery=None
         if getattr(topology,'delivery_graph',None) is not None:
@@ -249,6 +261,8 @@ class LivePoint:
         point=(self.identity,self.tick,self.v.copy(),self.g.copy(),self.ready.copy(),
                           tuple(row[:n].copy() for row,n in zip(self.queued,self.count,strict=True)),
                           tuple(o.checkpoint() for o,_ in self.owners))
+        if self.local is not None:
+            return LocalRetinalPointState(*point,self.retina.checkpoint(self.tick),self.local.checkpoint())
         if self.retina is not None:
             return RetinalPointState(*point,self.retina.checkpoint(self.tick))
         if self.feedback is None:return PointState(*point)
@@ -257,6 +271,7 @@ class LivePoint:
     def restore(self,state):
         schema=SpatialPointState if self.feedback is not None else PointState
         if self.retina is not None:schema=RetinalPointState
+        if self.local is not None:schema=LocalRetinalPointState
         if (type(state) is not schema or self.transmission is not None or
             state.identity!=self.identity or type(state.tick) is not int or state.tick<0 or
             len(state.graded)!=len(self.owners) or len(state.pending)!=DELAY):
@@ -283,6 +298,8 @@ class LivePoint:
             if np.any(state.g[self.external]): raise ValueError('point trace in molecular cell')
         if np.any(state.ready[mask]) or any(mask[q].any() for q in state.pending):
             raise ValueError('nonspiking cells cannot be refractory or queued')
+        if self.local is not None:
+            self.local.validate(state.local,state.pending,state.tick)
         owners=[]
         for item,(owner,tonic) in zip(state.graded,self.owners,strict=True):
             clone=deepcopy(owner)
@@ -297,6 +314,8 @@ class LivePoint:
             self.feedback.restore(state.tick,state.apl)
         if self.retina is not None:
             self.retina.restore(state.tick,state.retina,state.v)
+        if self.local is not None:
+            self.local.restore(state.local)
         self.v[:]=state.v
         self.g[:]=state.g
         self.ready[:]=state.ready
@@ -319,7 +338,8 @@ class LivePoint:
         top=self.topology
         obs=np.asarray(observe_nodes)
         if (not self.valid or type(tick) is not int or self.tick!=tick or type(induction) is not int
-                or induction!=0 or drive.ndim!=2 or not len(drive) or drive.dtype!=np.float64
+                or (induction!=0 and (induction!=1 or self.local is None))
+                or drive.ndim!=2 or not len(drive) or drive.dtype!=np.float64
                 or drive.shape[1]!=len(self.v) or obs.ndim!=1 or obs.dtype.kind not in 'iu'
                 or np.any(obs<0) or np.any(obs>=len(self.v))):
             raise ValueError('wrong clock, mode, drive or observer')
@@ -352,7 +372,8 @@ class LivePoint:
             if timed:
                 before=perf_counter_ns()
             _prepare(t,outgoing,r.indptr,r.indices,r.data,self.units,self.queued,self.count,
-                     self.activity,self.v,self.g,self.ready,self.inbox,stim,top.continuous,self.external)
+                     self.activity,self.v,self.g,self.ready,self.inbox,stim,top.continuous,self.external,
+                     self.local.route if self.local is not None else None)
             if timed:
                 policy.update(t,perf_counter_ns()-before)
             if self.retina is not None:
@@ -373,8 +394,10 @@ class LivePoint:
                     self.v[dst]+=step
             s=t%DELAY
             fired=self.queued[s,:self.count[s]]
+            self.activity[fired]=True
+            if self.local is not None:
+                self.local.advance(t,induction,self.activity)
             if len(fired):
-                self.activity[fired]=True
                 events[k]=self.activity[obs]
                 self.activity[fired]=False
                 self.journal.extend((t,int(b)) for b in top.ids[fired])

@@ -1,4 +1,4 @@
-"""A resumable, induction-off, full-anatomy physical pitch session."""
+"""A resumable full-anatomy physical pitch session."""
 import argparse
 import json
 import math
@@ -166,6 +166,8 @@ def run(args):
             args.on_path='relay'
         from .molecular_session import run as run_molecular
         return run_molecular(args)
+    if getattr(args,'artificial_gamma1',None) is not None:
+        raise ValueError('the local gamma1 profile requires molecular vision')
     if args.knee_input or args.receptor_trace or args.retinal_execution!='auto':
         raise ValueError('the supplied observation options require molecular vision')
     if args.on_path is None:
@@ -207,6 +209,8 @@ if __name__=='__main__':
     p.add_argument('--restore',type=Path)
     p.add_argument('--apl-map',type=Path,help='Use verified APL projection for fast local inhibition only')
     p.add_argument('--vision',choices=('point','molecular'),default='point')
+    p.add_argument('--artificial-gamma1',choices=('inference','induction'),
+                   help='Experimental local release law. Both modes retain passive dynamics and queued releases.')
     p.add_argument('--knee-input',type=Path,help='Explicit diagnostic RightKneeInput, uncalibrated')
     p.add_argument('--retinal-execution',choices=('reference','batch','auto'),default='auto',
                    help='Numerical executor only. The snapshot is portable between executors.')

@@ -1,0 +1,42 @@
+name: Resume local gamma1 inside a live physical session
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/local-session.yml'
+      - 'simplified_flight/live_gamma1.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet numpy==2.1.3 pyarrow==19.0.1 mujoco==3.14.0 scipy==1.15.3 Pillow==11.3.0 numba==0.61.2 openpyxl==3.1.5 rdata
+      - name: Train to a live release, branch from the same absolute time
+        env:
+          OPENBLAS_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          read -r cut end < <(python -c 'from simplified_flight.gamma_session_check import bounds; print(*bounds())')
+          args=(--inputs resources --vision molecular --tilt 12 --condition sham-no_current --motor-transfer lower --end "$end")
+          python -u -m simplified_flight.pitch_session "${args[@]}" --artificial-gamma1 induction --cut "$cut" --output induce
+          args+=(--restore induce/checkpoint.npz --reuse)
+          python -u -m simplified_flight.pitch_session "${args[@]}" --artificial-gamma1 induction --output restore
+          python -u -m simplified_flight.pitch_session "${args[@]}" --artificial-gamma1 inference --output express
+          python -u -m simplified_flight.gamma_session_check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gamma1-session
+          path: |
+            induce/
+            restore/
+            express/
+            gamma-session.json
+          if-no-files-found: warn
