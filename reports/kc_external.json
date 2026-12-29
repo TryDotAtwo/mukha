@@ -1,0 +1,328 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "dt_ms": 0.1,
+  "withheld_positive": {
+    "contacts": 513775,
+    "pairs": 311707,
+    "mixed_pairs": 0
+  },
+  "fixed_external_events": true,
+  "full_network_intervention": false,
+  "point": {
+    "first_different_event": {
+      "tick": 1023,
+      "missing": [
+        63508
+      ],
+      "extra": []
+    },
+    "groups": {
+      "APL": {
+        "cells": 2,
+        "active": 2,
+        "spikes": 23,
+        "first_tick": 953,
+        "first_bodies": [
+          10540
+        ]
+      },
+      "KC": {
+        "cells": 2,
+        "active": 2,
+        "spikes": 4,
+        "first_tick": 1026,
+        "first_bodies": [
+          109321
+        ]
+      },
+      "KCa'b'": {
+        "cells": 695,
+        "active": 18,
+        "spikes": 19,
+        "first_tick": 1071,
+        "first_bodies": [
+          75122
+        ]
+      },
+      "KCab": {
+        "cells": 1810,
+        "active": 810,
+        "spikes": 1377,
+        "first_tick": 1000,
+        "first_bodies": [
+          53863
+        ]
+      },
+      "KCg": {
+        "cells": 1557,
+        "active": 352,
+        "spikes": 531,
+        "first_tick": 996,
+        "first_bodies": [
+          58013
+        ]
+      },
+      "PPL101": {
+        "cells": 2,
+        "active": 2,
+        "spikes": 12,
+        "first_tick": 1070,
+        "first_bodies": [
+          11900
+        ]
+      }
+    },
+    "PPL101_ticks": {
+      "11327": [
+        1071,
+        1126,
+        1179,
+        1235,
+        1281,
+        1331
+      ],
+      "11900": [
+        1070,
+        1125,
+        1175,
+        1233,
+        1279,
+        1331
+      ]
+    },
+    "first_threshold": {
+      "58013": {
+        "first_tick": 996,
+        "first_KC_tick": 996,
+        "threshold_mV": -45,
+        "pre_reset_mV": -44.99762274670527,
+        "linear_sum_mV": 7.002377253294777,
+        "residual_mV": -4.529709940470639e-14,
+        "signed_contributors": [
+          {
+            "body": 520916,
+            "kind": "VM6_adPN",
+            "contacts": 48,
+            "nonzero_arrival_ticks": 2,
+            "first_arrival": 934,
+            "mV": 3.234133749436857
+          },
+          {
+            "body": 520003,
+            "kind": "DL1_adPN",
+            "contacts": 30,
+            "nonzero_arrival_ticks": 2,
+            "first_arrival": 925,
+            "mV": 1.83205381686356
+          },
+          {
+            "body": 10540,
+            "kind": "APL",
+            "contacts": 60,
+            "nonzero_arrival_ticks": 1,
+            "first_arrival": 971,
+            "mV": -1.5178143357957963
+          },
+          {
+            "body": 11521,
+            "kind": "VP1m_l2PN",
+            "contacts": 38,
+            "nonzero_arrival_ticks": 1,
+            "first_arrival": 959,
+            "mV": 1.2330664496866386
+          },
+          {
+            "body": 17484,
+            "kind": "DC2_adPN",
+            "contacts": 36,
+            "nonzero_arrival_ticks": 1,
+            "first_arrival": 966,
+            "mV": 1.0292579230924066
+          },
+          {
+            "body": 10423,
+            "kind": "DP1l_adPN",
+            "contacts": 20,
+            "nonzero_arrival_ticks": 2,
+            "first_arrival": 957,
+            "mV": 0.7727701183966789
+          },
+          {
+            "body": 10262,
+            "kind": "V_ilPN",
+            "contacts": 13,
+            "nonzero_arrival_ticks": 1,
+            "first_arrival": 967,
+            "mV": 0.36360601246653035
+          },
+          {
+            "body": 10569,
+            "kind": "DC1_adPN",
+            "contacts": 1,
+            "nonzero_arrival_ticks": 2,
+            "first_arrival": 941,
+            "mV": 0.055303519147902075
+          }
+        ]
+      }
+    }
+  },
+  "spatial": {
+    "first_different_event": {
+      "tick": 1010,
+      "missing": [
+        138335
+      ],
+      "extra": []
+    },
+    "groups": {
+      "KC": {
+        "cells": 2,
+        "active": 2,
+        "spikes": 6,
+        "first_tick": 1019,
+        "first_bodies": [
+          109321
+        ]
+      },
+      "KCa'b'": {
+        "cells": 695,
+        "active": 695,
+        "spikes": 2575,
+        "first_tick": 1005,
+        "first_bodies": [
+          75122
+        ]
+      },
+      "KCab": {
+        "cells": 1810,
+        "active": 1771,
+        "spikes": 5407,
+        "first_tick": 989,
+        "first_bodies": [
+          53863
+        ]
+      },
+      "KCg": {
+        "cells": 1557,
+        "active": 1270,
+        "spikes": 3040,
+        "first_tick": 987,
+        "first_bodies": [
+          58013
+        ]
+      },
+      "PPL101": {
+        "cells": 2,
+        "active": 2,
+        "spikes": 20,
+        "first_tick": 1031,
+        "first_bodies": [
+          11900
+        ]
+      }
+    },
+    "PPL101_ticks": {
+      "11327": [
+        1032,
+        1067,
+        1105,
+        1137,
+        1169,
+        1203,
+        1236,
+        1270,
+        1303,
+        1337
+      ],
+      "11900": [
+        1031,
+        1066,
+        1102,
+        1135,
+        1167,
+        1200,
+        1233,
+        1266,
+        1298,
+        1332
+      ]
+    },
+    "first_threshold": {
+      "58013": {
+        "first_tick": 987,
+        "first_KC_tick": 987,
+        "threshold_mV": -45,
+        "pre_reset_mV": -44.94326810855812,
+        "linear_sum_mV": 7.056731891441897,
+        "residual_mV": -1.9539925233402755e-14,
+        "signed_contributors": [
+          {
+            "body": 520916,
+            "kind": "VM6_adPN",
+            "contacts": 48,
+            "nonzero_arrival_ticks": 2,
+            "first_arrival": 934,
+            "mV": 2.802821994922388
+          },
+          {
+            "body": 520003,
+            "kind": "DL1_adPN",
+            "contacts": 30,
+            "nonzero_arrival_ticks": 2,
+            "first_arrival": 925,
+            "mV": 1.5199480682962188
+          },
+          {
+            "body": 11521,
+            "kind": "VP1m_l2PN",
+            "contacts": 38,
+            "nonzero_arrival_ticks": 1,
+            "first_arrival": 959,
+            "mV": 1.038552947565805
+          },
+          {
+            "body": 17484,
+            "kind": "DC2_adPN",
+            "contacts": 36,
+            "nonzero_arrival_ticks": 1,
+            "first_arrival": 966,
+            "mV": 0.8028164191449917
+          },
+          {
+            "body": 10423,
+            "kind": "DP1l_adPN",
+            "contacts": 20,
+            "nonzero_arrival_ticks": 1,
+            "first_arrival": 957,
+            "mV": 0.5718099572735592
+          },
+          {
+            "body": 10262,
+            "kind": "V_ilPN",
+            "contacts": 13,
+            "nonzero_arrival_ticks": 1,
+            "first_arrival": 967,
+            "mV": 0.27946653496704926
+          },
+          {
+            "body": 10569,
+            "kind": "DC1_adPN",
+            "contacts": 1,
+            "nonzero_arrival_ticks": 2,
+            "first_arrival": 941,
+            "mV": 0.04276131341269283
+          },
+          {
+            "body": null,
+            "kind": "APL_cable",
+            "contacts": null,
+            "nonzero_arrival_ticks": 61,
+            "first_arrival": 926,
+            "mV": -0.0014453441408077184
+          }
+        ]
+      }
+    }
+  }
+}

@@ -79,3 +79,56 @@ and the published spatial APL mapping used by the joint episode, run
 ```sh
 python -m simplified_flight.kc_lateral stash graph.zip apl.npz point spatial
 ```
+
+## What initiates the first γ spike?
+
+[Calculation](../../simplified_flight/kc_external.py) ·
+[All contributing bodies](../../reports/kc_external.json)
+
+Removing fast positive KC→γ on 513,775 contacts in 311,707 pairs left
+352 γ cells firing 531 spikes (point) and 1,270 firing 3,040 (spatial).
+Both PPL101 cells still fired 6 or 10 times, respectively. Other KC
+classes account for little of the remaining count difference in this
+direct intervention. Their direct effects on PPL and other feedback
+paths are still present.
+
+The first γ spike also preceded any KC spike that could have caused it.
+For an arrival of strength w at a and threshold test at t, set d=t−a.
+Before any reset, its contribution is zero for d≤0, otherwise
+w C (A^d−B^d)/(A−B). The arrival enters g at a and V at a+1.
+The first analysis used d−1 and missed 0.115 and 0.174 mV.
+Only the attribution was corrected, using each original simulated
+pre-reset voltage and the unchanged prefix before divergence. The
+signed sums now recover both voltages within 4.6×10⁻¹⁴ mV.
+
+| APL | t (0.1 ms) | first γ | VM6_adPN | DL1_adPN | APL | total depolarization |
+|---|---:|---:|---:|---:|---:|---:|
+| point | 996 | 58013 | 3.2341 | 1.8321 | −1.5178 | 7.0024 |
+| spatial | 987 | 58013 | 2.8028 | 1.5199 | −0.00145 | 7.0567 |
+
+Contributions in mV. Totals include all other sources. A threshold
+crossing is not evidence that either PN encodes a cockpit feature.
+The point hypothesis has a uniform fast weight magnitude of 0.275 mV
+per contact in the signed trace, not the earlier 0.02 mV bound.
+
+[Repeat the full calculation](../../simplified_flight/kc_external.py)
+with `python -m simplified_flight.kc_external stash graph.zip apl.npz`.
+
+## Incoming history before the first KC
+
+Trace all ordinary point ancestors of that threshold in the point branch.
+Use the complete signed event history, including previous spikes and
+resets. Identify whether the ambient VP2 drive alone reproduces those
+events when other emitters are held silent, and whether a secondary
+driver is required on the same rows when VP2 drive is removed. Test
+whether any external nonzero event is actually needed in the observed
+prefix before interpreting a reduced calculation. Treat a path from
+the recorded afferents and a counterfactual on the entire graph as
+different claims. The spatial APL has continuous input and is outside
+this point ancestry argument.
+
+Additional context from [Barnstedt et al., S3E–F](https://pmc.ncbi.nlm.nih.gov/articles/PMC4819445/)
+includes a lack of a measurable KC calcium response to local lobe ACh.
+[Liu et al., Fig. 3](https://elifesciences.org/articles/13238#fig3)
+report dye coupling. Neither fixes a rapid chemical γ→γ conductance or
+an edge-specific electrical current. The fast path remains a hypothesis.
