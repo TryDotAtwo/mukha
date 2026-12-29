@@ -92,3 +92,63 @@ is descriptive, not a simultaneous confidence interval. Passing these
 necessary tests would not validate this model. A robust shape failure
 would preclude explaining those means with independent recovering
 pools under the stated readout. No tuning to the pitch histories.
+
+### Result on the printed curves
+
+[Source code](../../simplified_flight/ama_recovery.py) ·
+[Aggregate evidence and eye trajectories](https://huggingface.co/datasets/TryDotAtwo/mukha-public-results/tree/6deba3396df36fc37bfc517f2afac1fd14f9224d/flight/inner-optics-20261229)
+
+The original PDF is available from [PMC](https://pmc-oa-opendata.s3.amazonaws.com/PMC10651484.1/PMC10651484.1.pdf#page=7).
+The vector coordinates of the flash frequency axis are in Hz. Do
+not round the protocol to nominal frequencies for this calculation.
+The traces, response decline described in the text and orientation of
+the curves support reading 'Ratio' as peak 50 divided by peak 1.
+The figure lacks an explicit numerator, raw traces and trial-level
+definitions of the peak, so the comparison is conditional on this reading.
+
+| Frequency coordinate, Hz | WT ratio ± plotted SEM | HO ratio ± plotted SEM |
+|---:|---:|---:|
+| 5.000 | 0.339 ± 0.022 | 0.000, bar absent |
+| 1.992 | 0.788 ± 0.016 | 0.174 ± 0.016 |
+| 0.996 | 0.940 ± 0.020 | 0.503 ± 0.047 |
+| 0.487 | 0.960 ± 0.020 | 0.880 ± 0.022 |
+| 0.191 | 0.976 ± 0.018 | 0.971 ± 0.024 |
+| 0.085 | 1.011 ± 0.022 | 0.989 ± 0.013 |
+
+Marker centres come from connected lines checked against the filled
+squares. The outer reading interval includes half the square width or
+height, half an axis stroke and the middle tick residual, over the tick
+span reduced by the stroke width. This is approximately ±0.194 Hz and
+±0.0213 ratio. A missing SEM gives the full physical range in the
+SEM-expanded comparison. A zero-gap endpoint D(0) ≤ 1 is an additional
+mathematical check, reported separately from the measured triples.
+
+* WT has one central ratio slightly above 1. The inconsistency disappears
+  with plotting uncertainty. No robust shape violation.
+* For HO, five measured triples violate log-convexity at the central
+  coordinates. Fix the printed frequencies but allow both vertical
+  reading error and one plotted SEM. On the 5.000, 1.992, 0.487 Hz
+  triple the middle deficit is at least 0.7894. The highest log-convex
+  interpolation of the other two is 0.7446, even allowing the full
+  physical range at 5 Hz. These figures round the lower limit down
+  and the upper limit up. With uncertain horizontal coordinates the
+  measured-triple contradiction disappears. With plotting intervals
+  alone some zero-gap extensions still fail. **No contradiction survives
+  the joint horizontal, vertical and SEM boxes.** Pointwise necessary
+  inequalities do not establish the existence of a common fit.
+
+Obtain the actual flash schedule, per-cell baseline and peak definition,
+and matched first and fiftieth peak measurements. No recovered time
+constant, spectral gain, release scale, or phenotype was assigned to
+an individual cell. The historical uniform 470 nm isolated probe
+and the ordinary molecular camera have different inputs and transfer
+rules. Neither qualifies as a calibrated R8→aMe12 route.
+
+Reproduction on a remote worker with the original graph directory,
+FlyMimic body, the [sustained archive](https://github.com/TryDotAtwo/mukha/releases/tag/visual-sustained-20261229)
+as `optic/visual-sustained.zip` and the original article as `optic/ama.pdf`.
+
+```sh
+python -m simplified_flight.inner_axes resources optic
+python -m simplified_flight.ama_recovery optic
+```
