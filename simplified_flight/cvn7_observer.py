@@ -42,12 +42,16 @@ def panel(ds,key):
     means,=curves(ds[black])
     trials=curves(ds[grey])
     if len(trials)!=n:raise ValueError('caption and path counts')
-    y_ticks=sorted(u.y for s,u,v in ds[vaxis]['items'] if v.x>u.x and u.y==v.y)
+    # In panel i both axes share a drawing. Match ticks to the
+    # vertical spine, excluding the horizontal time baseline.
+    spine,=[u.x for s,u,v in ds[vaxis]['items'] if v.x==u.x and v.y<u.y and u.y-v.y==
+            max(a.y-b.y for _,a,b in ds[vaxis]['items'] if a.x==b.x)]
+    y_ticks=sorted(u.y for s,u,v in ds[vaxis]['items'] if u.x==spine and v.x>u.x and u.y==v.y)
     # Tick labels on shared ordinate are 200,100,0,-100 degrees/second.
     if len(y_ticks)!=4:raise ValueError('ordinate')
     y0=y_ticks[2]
     px=(y_ticks[3]-y_ticks[0])/300.
-    axis=[u.x for s,u,v in ds[haxis]['items'] if u.x==v.x and v.y<u.y]
+    axis=[u.x for s,u,v in ds[haxis]['items'] if u.x==v.x and u.x>spine and v.y<u.y]
     if len(axis)!=3:raise ValueError('abscissa')
     left,on,off=sorted(axis)
     def convert(path):
