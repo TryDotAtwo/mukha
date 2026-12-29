@@ -24,6 +24,13 @@ one second of effective overlap. Hige et al. observed a 90% loss after
 a one-second odor pairing. The effective overlap and applicability
 of the linear readout are unknown. No behavioral choice model drives flight.
 
+The [γ1 paired-pulse check](remote_work/flight_vertical_20261226/GAMMA_DOUBLE_PULSE.md)
+rules out rescuing the current 40 ms resource by merely extending
+a passive mark, under a matched linear release observer. The minimum
+discrepancies at minutes 3 and 4 remain 0.124 and 0.209 units of
+normalized first amplitude after allowing for plot resolution and
+unknown covariance. No currently verified retention rule is active.
+
 [Left foreleg measurements](remote_work/flight_vertical_20261226/BRK_POSTURE.md)
 show opposite posture dependence in the extensor and one accessory
 flexor. The current drive lacks a left knee input and the two
