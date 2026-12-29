@@ -1,0 +1,1841 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "parent": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/visual-sustained-20261229/visual-sustained.zip",
+    "09fd62369710c9803bcbfe845bcc5a0477c716e25616c8a3152a68bbebe0590b"
+  ],
+  "threshold_mv": -45,
+  "dt_ms": 0.1,
+  "delay": 18,
+  "spacing": 23,
+  "commit": "73fdd806d101a673f2558e2ddb68530716bbb886",
+  "run": 52432999689,
+  "histories": {
+    "plus": {
+      "ticks": 3500,
+      "recorded": {
+        "810098": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": true
+        },
+        "817509": {
+          "fixed": {
+            "max_mv": -51.956690596555,
+            "tick": 912,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "821635": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": true
+        },
+        "827188": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": true
+        },
+        "833140": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "837745": {
+          "fixed": {
+            "max_mv": -51.92040621651213,
+            "tick": 2169,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "909713": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050005026": {
+          "fixed": {
+            "max_mv": -51.88976643663708,
+            "tick": 1775,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050031705": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": true
+        },
+        "1050091581": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050126678": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050156705": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050189039": {
+          "fixed": {
+            "max_mv": -51.97901325078933,
+            "tick": 2352,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050268065": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        }
+      },
+      "interventions": {
+        "single": {
+          "sources": [
+            913052
+          ],
+          "baseline_events": {
+            "913052": 0
+          },
+          "relay_first_possible": {
+            "519660": 0,
+            "802072": 0,
+            "902619": 0,
+            "903573": 0
+          },
+          "relay_silent": [
+            800411,
+            800515,
+            800549,
+            801233,
+            801355,
+            802932,
+            802990,
+            803006,
+            804082,
+            805755,
+            807492,
+            809744,
+            810098,
+            818614,
+            904589,
+            904594,
+            911627,
+            913724,
+            935351
+          ],
+          "motors": {
+            "810098": {
+              "direct_weights": {
+                "913052": 0.55
+              },
+              "direct": {
+                "max_mv": -50.813086879010136,
+                "tick": 995,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -49.62617375802028,
+                "tick": 995,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                519660
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                807492,
+                904594,
+                911627,
+                913724
+              ]
+            },
+            "817509": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.956690596555,
+                "tick": 912,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.956690596555,
+                "tick": 912,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                903573
+              ],
+              "excluded_relays": [
+                800411,
+                802932,
+                802990,
+                803006,
+                804082,
+                805755,
+                809744,
+                818614,
+                904589,
+                913724,
+                935351
+              ]
+            },
+            "821635": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                802072,
+                903573
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                810098,
+                911627,
+                913724
+              ]
+            },
+            "827188": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549,
+                801355,
+                913724
+              ]
+            },
+            "833140": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -50.813086879010136,
+                "tick": 995,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                902619
+              ],
+              "excluded_relays": [
+                801233,
+                904594,
+                911627
+              ]
+            },
+            "837745": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.92040621651213,
+                "tick": 2169,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.92040621651213,
+                "tick": 2169,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                801233,
+                911627
+              ]
+            },
+            "909713": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800411,
+                800549,
+                904589
+              ]
+            },
+            "1050005026": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.88976643663708,
+                "tick": 1775,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.88976643663708,
+                "tick": 1775,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800411,
+                800515,
+                904594,
+                911627
+              ]
+            },
+            "1050031705": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549
+              ]
+            },
+            "1050091581": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549,
+                801355,
+                911627,
+                913724
+              ]
+            },
+            "1050126678": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549,
+                801355
+              ]
+            },
+            "1050156705": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549
+              ]
+            },
+            "1050189039": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.97901325078933,
+                "tick": 2352,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.97901325078933,
+                "tick": 2352,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549,
+                913724
+              ]
+            },
+            "1050268065": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549,
+                801355,
+                913724
+              ]
+            }
+          }
+        },
+        "proln_named": {
+          "sources": [
+            816782,
+            817154,
+            817245,
+            833439,
+            905407,
+            905668,
+            913052,
+            933556
+          ],
+          "baseline_events": {
+            "816782": 0,
+            "817154": 0,
+            "817245": 0,
+            "833439": 0,
+            "905407": 0,
+            "905668": 0,
+            "913052": 0,
+            "933556": 0
+          },
+          "relay_first_possible": {
+            "19428": 816,
+            "519660": 0,
+            "800004": 0,
+            "800407": 274,
+            "800501": 159,
+            "802072": 0,
+            "807183": 0,
+            "808684": 64,
+            "810906": 425,
+            "902262": 0,
+            "902619": 0,
+            "903573": 0,
+            "904286": 74
+          },
+          "relay_silent": [
+            228714,
+            800202,
+            800411,
+            800515,
+            800549,
+            801233,
+            801355,
+            802932,
+            802990,
+            803006,
+            803799,
+            803957,
+            804028,
+            804082,
+            804717,
+            805277,
+            805755,
+            806849,
+            807492,
+            809744,
+            810098,
+            814000,
+            818148,
+            818614,
+            903324,
+            904589,
+            904594,
+            905080,
+            905631,
+            905776,
+            905968,
+            908087,
+            909125,
+            911627,
+            912045,
+            912063,
+            913724,
+            935351,
+            1050268065
+          ],
+          "motors": {
+            "810098": {
+              "direct_weights": {
+                "913052": 0.55
+              },
+              "direct": {
+                "max_mv": -50.813086879010136,
+                "tick": 995,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -43.7149583695629,
+                "tick": 1001,
+                "first_not_excluded": 484
+              },
+              "allowed_relays": [
+                519660,
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                803799,
+                803957,
+                804028,
+                807492,
+                904594,
+                905080,
+                905631,
+                905776,
+                905968,
+                908087,
+                909125,
+                911627,
+                912045,
+                913724
+              ]
+            },
+            "817509": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.956690596555,
+                "tick": 912,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.41191137413811,
+                "tick": 1007,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                800501,
+                807183,
+                810906,
+                903573
+              ],
+              "excluded_relays": [
+                800411,
+                802932,
+                802990,
+                803006,
+                804082,
+                805755,
+                806849,
+                809744,
+                818614,
+                904589,
+                909125,
+                913724,
+                935351
+              ]
+            },
+            "821635": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                802072,
+                903573
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                803957,
+                810098,
+                905080,
+                905631,
+                908087,
+                911627,
+                912045,
+                913724
+              ]
+            },
+            "827188": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -50.25559075276156,
+                "tick": 1001,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                800407,
+                808684,
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                803799,
+                803957,
+                804028,
+                905631,
+                913724,
+                1050268065
+              ]
+            },
+            "833140": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -50.813086879010136,
+                "tick": 995,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                902619
+              ],
+              "excluded_relays": [
+                801233,
+                904594,
+                911627
+              ]
+            },
+            "837745": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.92040621651213,
+                "tick": 2169,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.910413490253646,
+                "tick": 2169,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                800004
+              ],
+              "excluded_relays": [
+                228714,
+                801233,
+                905968,
+                911627
+              ]
+            },
+            "909713": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                807183
+              ],
+              "excluded_relays": [
+                800411,
+                800549,
+                818148,
+                904589,
+                908087,
+                912063
+              ]
+            },
+            "1050005026": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.88976643663708,
+                "tick": 1775,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.88976643663708,
+                "tick": 1775,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800411,
+                800515,
+                904594,
+                911627
+              ]
+            },
+            "1050031705": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.40887846115426,
+                "tick": 1001,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                905631,
+                908087,
+                912045
+              ]
+            },
+            "1050091581": {
+              "direct_weights": {
+                "816782": 1.375,
+                "817245": 0.8250000000000001,
+                "905668": 0.8250000000000001
+              },
+              "direct": {
+                "max_mv": -45.471977834555766,
+                "tick": 995,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -30.452305256292107,
+                "tick": 1012,
+                "first_not_excluded": 200
+              },
+              "allowed_relays": [
+                19428,
+                800407,
+                807183,
+                808684,
+                904286
+              ],
+              "excluded_relays": [
+                800202,
+                800549,
+                801355,
+                803799,
+                803957,
+                804028,
+                903324,
+                905080,
+                905631,
+                905776,
+                908087,
+                911627,
+                912045,
+                913724
+              ]
+            },
+            "1050126678": {
+              "direct_weights": {
+                "816782": 0.275,
+                "817245": 0.55
+              },
+              "direct": {
+                "max_mv": -50.21465352087829,
+                "tick": 1064,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -42.12971729931282,
+                "tick": 1080,
+                "first_not_excluded": 411
+              },
+              "allowed_relays": [
+                19428,
+                800004,
+                800407,
+                807183,
+                808684,
+                902262,
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                803799,
+                804028,
+                805277,
+                905631,
+                905776,
+                908087,
+                912045
+              ]
+            },
+            "1050156705": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.40887846115426,
+                "tick": 1001,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                803799,
+                804028,
+                814000
+              ]
+            },
+            "1050189039": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.97901325078933,
+                "tick": 2352,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.37988130578274,
+                "tick": 2352,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                807183,
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                803799,
+                804028,
+                804717,
+                905631,
+                905776,
+                908087,
+                912045,
+                913724
+              ]
+            },
+            "1050268065": {
+              "direct_weights": {
+                "816782": 0.275
+              },
+              "direct": {
+                "max_mv": -51.40654343950507,
+                "tick": 995,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -50.81542190065933,
+                "tick": 1001,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                808684,
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                803799,
+                803957,
+                804028,
+                905968,
+                912045,
+                913724
+              ]
+            }
+          }
+        }
+      }
+    },
+    "minus": {
+      "ticks": 3500,
+      "recorded": {
+        "810098": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": true
+        },
+        "817509": {
+          "fixed": {
+            "max_mv": -51.92882145132789,
+            "tick": 967,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "821635": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": true
+        },
+        "827188": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": true
+        },
+        "833140": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "837745": {
+          "fixed": {
+            "max_mv": -51.945915872449646,
+            "tick": 1359,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "909713": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050005026": {
+          "fixed": {
+            "max_mv": -51.93133455897878,
+            "tick": 3367,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050031705": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": true
+        },
+        "1050091581": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050126678": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050156705": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050189039": {
+          "fixed": {
+            "max_mv": -51.98213687246445,
+            "tick": 2568,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        },
+        "1050268065": {
+          "fixed": {
+            "max_mv": -52,
+            "tick": 0,
+            "first_not_excluded": null
+          },
+          "exact_voltage_replay": false
+        }
+      },
+      "interventions": {
+        "single": {
+          "sources": [
+            913052
+          ],
+          "baseline_events": {
+            "913052": 0
+          },
+          "relay_first_possible": {
+            "519660": 0,
+            "802072": 0,
+            "902619": 0,
+            "903573": 0
+          },
+          "relay_silent": [
+            800411,
+            800515,
+            800549,
+            801233,
+            801355,
+            802932,
+            802990,
+            803006,
+            804082,
+            805755,
+            807492,
+            809744,
+            810098,
+            818614,
+            904589,
+            904594,
+            911627,
+            913724,
+            935351
+          ],
+          "motors": {
+            "810098": {
+              "direct_weights": {
+                "913052": 0.55
+              },
+              "direct": {
+                "max_mv": -50.81602140567383,
+                "tick": 950,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -49.63204281134766,
+                "tick": 950,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                519660
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                807492,
+                904594,
+                911627,
+                913724
+              ]
+            },
+            "817509": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.92882145132789,
+                "tick": 967,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.92882145132789,
+                "tick": 967,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                903573
+              ],
+              "excluded_relays": [
+                800411,
+                802932,
+                802990,
+                803006,
+                804082,
+                805755,
+                809744,
+                818614,
+                904589,
+                913724,
+                935351
+              ]
+            },
+            "821635": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                802072,
+                903573
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                810098,
+                911627,
+                913724
+              ]
+            },
+            "827188": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549,
+                801355,
+                913724
+              ]
+            },
+            "833140": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -50.81602140567383,
+                "tick": 950,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                902619
+              ],
+              "excluded_relays": [
+                801233,
+                904594,
+                911627
+              ]
+            },
+            "837745": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.945915872449646,
+                "tick": 1359,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.945915872449646,
+                "tick": 1359,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                801233,
+                911627
+              ]
+            },
+            "909713": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800411,
+                800549,
+                904589
+              ]
+            },
+            "1050005026": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.93133455897878,
+                "tick": 3367,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.93133455897878,
+                "tick": 3367,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800411,
+                800515,
+                904594,
+                911627
+              ]
+            },
+            "1050031705": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549
+              ]
+            },
+            "1050091581": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549,
+                801355,
+                911627,
+                913724
+              ]
+            },
+            "1050126678": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549,
+                801355
+              ]
+            },
+            "1050156705": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549
+              ]
+            },
+            "1050189039": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.98213687246445,
+                "tick": 2568,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.98213687246445,
+                "tick": 2568,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549,
+                913724
+              ]
+            },
+            "1050268065": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800549,
+                801355,
+                913724
+              ]
+            }
+          }
+        },
+        "proln_named": {
+          "sources": [
+            816782,
+            817154,
+            817245,
+            833439,
+            905407,
+            905668,
+            913052,
+            933556
+          ],
+          "baseline_events": {
+            "816782": 0,
+            "817154": 0,
+            "817245": 0,
+            "833439": 0,
+            "905407": 0,
+            "905668": 0,
+            "913052": 0,
+            "933556": 0
+          },
+          "relay_first_possible": {
+            "19428": 815,
+            "519660": 0,
+            "800004": 3471,
+            "800407": 274,
+            "800501": 159,
+            "802072": 0,
+            "807183": 1005,
+            "808684": 64,
+            "810906": 425,
+            "902262": 0,
+            "902619": 0,
+            "903573": 0,
+            "904286": 74
+          },
+          "relay_silent": [
+            228714,
+            800202,
+            800411,
+            800515,
+            800549,
+            801233,
+            801355,
+            802932,
+            802990,
+            803006,
+            803799,
+            803957,
+            804028,
+            804082,
+            804717,
+            805277,
+            805755,
+            806849,
+            807492,
+            809744,
+            810098,
+            814000,
+            818148,
+            818614,
+            903324,
+            904589,
+            904594,
+            905080,
+            905631,
+            905776,
+            905968,
+            908087,
+            909125,
+            911627,
+            912045,
+            912063,
+            913724,
+            935351,
+            1050268065
+          ],
+          "motors": {
+            "810098": {
+              "direct_weights": {
+                "913052": 0.55
+              },
+              "direct": {
+                "max_mv": -50.81602140567383,
+                "tick": 950,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -43.73937759433377,
+                "tick": 976,
+                "first_not_excluded": 484
+              },
+              "allowed_relays": [
+                519660,
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                803799,
+                803957,
+                804028,
+                807492,
+                904594,
+                905080,
+                905631,
+                905776,
+                905968,
+                908087,
+                909125,
+                911627,
+                912045,
+                913724
+              ]
+            },
+            "817509": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.92882145132789,
+                "tick": 967,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.38571607103517,
+                "tick": 967,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                800501,
+                807183,
+                810906,
+                903573
+              ],
+              "excluded_relays": [
+                800411,
+                802932,
+                802990,
+                803006,
+                804082,
+                805755,
+                806849,
+                809744,
+                818614,
+                904589,
+                909125,
+                913724,
+                935351
+              ]
+            },
+            "821635": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                802072,
+                903573
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                803957,
+                810098,
+                905080,
+                905631,
+                908087,
+                911627,
+                912045,
+                913724
+              ]
+            },
+            "827188": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -50.264667786281116,
+                "tick": 967,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                800407,
+                808684,
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                803799,
+                803957,
+                804028,
+                905631,
+                913724,
+                1050268065
+              ]
+            },
+            "833140": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -50.81602140567383,
+                "tick": 950,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                902619
+              ],
+              "excluded_relays": [
+                801233,
+                904594,
+                911627
+              ]
+            },
+            "837745": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.945915872449646,
+                "tick": 1359,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.945915872449646,
+                "tick": 1359,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                800004
+              ],
+              "excluded_relays": [
+                228714,
+                801233,
+                905968,
+                911627
+              ]
+            },
+            "909713": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                807183
+              ],
+              "excluded_relays": [
+                800411,
+                800549,
+                818148,
+                904589,
+                908087,
+                912063
+              ]
+            },
+            "1050005026": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.93133455897878,
+                "tick": 3367,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.93133455897878,
+                "tick": 3367,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [],
+              "excluded_relays": [
+                800411,
+                800515,
+                904594,
+                911627
+              ]
+            },
+            "1050031705": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.40887846115426,
+                "tick": 1001,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                905631,
+                908087,
+                912045
+              ]
+            },
+            "1050091581": {
+              "direct_weights": {
+                "816782": 1.375,
+                "817245": 0.8250000000000001,
+                "905668": 0.8250000000000001
+              },
+              "direct": {
+                "max_mv": -45.48811773120607,
+                "tick": 950,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -30.60218529245447,
+                "tick": 967,
+                "first_not_excluded": 200
+              },
+              "allowed_relays": [
+                19428,
+                800407,
+                807183,
+                808684,
+                904286
+              ],
+              "excluded_relays": [
+                800202,
+                800549,
+                801355,
+                803799,
+                803957,
+                804028,
+                903324,
+                905080,
+                905631,
+                905776,
+                908087,
+                911627,
+                912045,
+                913724
+              ]
+            },
+            "1050126678": {
+              "direct_weights": {
+                "816782": 0.275,
+                "817245": 0.55
+              },
+              "direct": {
+                "max_mv": -50.21465352087829,
+                "tick": 1064,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -42.133928537020104,
+                "tick": 1075,
+                "first_not_excluded": 411
+              },
+              "allowed_relays": [
+                19428,
+                800004,
+                800407,
+                807183,
+                808684,
+                902262,
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                803799,
+                804028,
+                805277,
+                905631,
+                905776,
+                908087,
+                912045
+              ]
+            },
+            "1050156705": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -52,
+                "tick": 0,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.41094413552662,
+                "tick": 955,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                803799,
+                804028,
+                814000
+              ]
+            },
+            "1050189039": {
+              "direct_weights": {},
+              "direct": {
+                "max_mv": -51.98213687246445,
+                "tick": 2568,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -51.38299796900254,
+                "tick": 2568,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                807183,
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                803799,
+                804028,
+                804717,
+                905631,
+                905776,
+                908087,
+                912045,
+                913724
+              ]
+            },
+            "1050268065": {
+              "direct_weights": {
+                "816782": 0.275
+              },
+              "direct": {
+                "max_mv": -51.40801070283692,
+                "tick": 950,
+                "first_not_excluded": null
+              },
+              "with_one_relay": {
+                "max_mv": -50.81895483836354,
+                "tick": 955,
+                "first_not_excluded": null
+              },
+              "allowed_relays": [
+                808684,
+                904286
+              ],
+              "excluded_relays": [
+                800549,
+                801355,
+                803799,
+                803957,
+                804028,
+                905968,
+                912045,
+                913724
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

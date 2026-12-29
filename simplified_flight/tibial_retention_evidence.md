@@ -31,3 +31,35 @@ The reusable behavioral readout is test-ball distance in mm per fly, reported al
 Узел схождения в закреплённой анатомии — IN21A004 `800549`. Путь `DNp06 10228 → DNg108 10274 → IN21A004` содержит 102 и 35 контактов. Аннотация GABA даёт кандидатный тормозный знак выхода `10274`. Действующий точечный профиль использует положительный вес на нём. Связь от SNpp51 `913052` даёт ещё 7 контактов на IN21A004. Подавление DNp06 in vivo снижало ранние повороты при температурных градиентах 25→35/40 °C. Это независимый контроль острой реакции на нагрев. Роль в изменении конкретного движения и в пластичности остаётся открытой. [Jouandet et al., рис. 7d](https://www.nature.com/articles/s41467-023-42864-5#Fig7) · [Геометрия и передача угла ноги](../docs/FLIGHT_RIGHT_KNEE_GEOMETRY_20261130.md)
 
 В сохранённой 15-мс пробе при 25→30 °C изменились спайки VP2. У двух PPL101 и шести правых мотонейронов не появилось спайков. Кандидатный путь `10736 → 10228 → 10274 → 800549` тогда не наблюдался. Первый различающий тест его передачи использует то же начальное состояние, нагрев и sham, одинаковый пробный вход в `913052` и выключенную индукцию. При наличии ответа на нагрев в DNp06 проверяется изменение ответа `800549` на пробу. Отключение `10274→800549` проверяет необходимость этого пути с сохранением ответа DNp06. Кандидатные пары отсутствуют в текущей маске пластичности. [Тепловой прогон](../remote_work/kaggle_flight_thermal_20261130_cpu_v1_output/thermal_result.json) · [Квитанция](../remote_work/flight_ct1_thermal_20261130_archive_receipt.json)
+
+
+## Which intervals are actually reinforcement-free?
+
+Several author files narrow the requirements in the earlier summary.
+
+* The [training script](https://github.com/tony-azevedo/FlySound/blob/d9f18ffa3b2a13c7c8434450191e08be436d6d08/ProtocolScripts/Cntrl_Script_250130_BlueOrGreen_BehaviorOnly_SinglePiezoStim.m#L68-L113)
+  includes light-off trials with mechanical cues. The [probe script](https://github.com/tony-azevedo/FlySound/blob/d9f18ffa3b2a13c7c8434450191e08be436d6d08/ProtocolScripts/Cntrl_Script_250130_TestingProbe_trials.m#L91-L115)
+  is a protocol candidate. Neither alone links an animal to a continuous
+  pre-training, training and delayed evaluation record.
+* [250304 F3 C1](https://github.com/tony-azevedo/FlyLearning/blob/8e884ee1cdce974b5839162557f4a51506a47705/export_data/probe_position_250304_F3_C1_SS61350_pJFRC7_T20_38.pkl)
+  includes 2013 in-target samples spanning 10.055 s under a contingency.
+  Leaving the contingency in force makes a zero-stimulus stretch selected
+  by the animal's position. That observation cannot demonstrate performance
+  under preassigned omission of reinforcement.
+* [The no-light control](https://github.com/tony-azevedo/FlyLearning/blob/144bb56fbba3a40521b332646930a808ff3d44c8/sinq_dataset_2_controls.ipynb#L2708-L2718)
+  in 260603 F2 C1 has its own preparation and antennal manipulation.
+  [250320 F1 C1](https://github.com/tony-azevedo/FlyLearning/blob/144bb56fbba3a40521b332646930a808ff3d44c8/op_cond_Figure5_iav_mutants.ipynb#L565-L631)
+  shows a target crossing with roughly 84 µm drift over 45 s without
+  stimulation. Preserve the independent-preparation denominator.
+* The [punishment replay code](https://github.com/tony-azevedo/FlySound/blob/d9f18ffa3b2a13c7c8434450191e08be436d6d08/ProtocolScripts/Cntrl_Script_251022_Punishment_replay.m#L36-L88)
+  caps pulses at five seconds. Compare actual output timestamps and
+  exposure before calling a recipient matched to its donor.
+
+The [extensor reassessment](../remote_work/flight_vertical_20261226/FORELEG_CENSUS.md)
+requires independent right T1 unit identification. [Middle-leg extensor
+recordings](https://pmc.ncbi.nlm.nih.gov/articles/PMC6793530/) and
+[slow-extensor measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC4535187/)
+cannot determine the transfer for body 815678. [Foreleg muscle anatomy](https://elifesciences.org/articles/111371#fig3)
+can distinguish targets for recording. The [MANC analysis](https://elifesciences.org/articles/96084#fig13)
+constrains anatomy without supplying a spike-triggered force trace for
+the right remotor/abductor.
