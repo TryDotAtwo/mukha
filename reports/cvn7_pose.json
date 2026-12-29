@@ -1,0 +1,100 @@
+{
+  "code": "cac0857438f20388893d9342ee6554957eb82c3a",
+  "pymupdf_version_bind": "2.3",
+  "source": "https://faculty.washington.edu/tuthill/docs/gorko%202024.pdf",
+  "sha256": "20bd67cf19d82e56e2c7eca1a465ac553d7f6c94ecfb4fa4f11d22dc69b2ad7a",
+  "figure": "1h,i",
+  "positive": "pitch down",
+  "stimulus": "bilateral CvN7 optogenetic",
+  "panels": {
+    "initial_up": {
+      "trials": 21,
+      "points": 51,
+      "minimum_visible_trials": 21,
+      "grid_start_ms": -100.00394785819293,
+      "grid_end_ms": 300,
+      "axis_y_tick_residual_deg_s": 0.0036215256851903632,
+      "full_visibility_end_ms": 300,
+      "full_visibility_error_deg_s": 0.0029501414250755866,
+      "visible_mean_disagreement_deg_s": 0.0029501414250755866,
+      "pre_mean_deg_s": 0.3422713614755722,
+      "response": {
+        "80": {
+          "deg": 6.79429609522335,
+          "coverage_ms": 80,
+          "constant_prevelocity_subtracted_deg": 6.766914386305304,
+          "fully_drawn_trials": 21,
+          "fully_drawn_mean_deg": 6.794292786372957
+        },
+        "300": {
+          "deg": 16.663085202826544,
+          "coverage_ms": 300,
+          "constant_prevelocity_subtracted_deg": 16.560403794383873,
+          "fully_drawn_trials": 21,
+          "fully_drawn_mean_deg": 16.66317939023635
+        }
+      },
+      "peak_deg_s": 101.75364778865772,
+      "trough_deg_s": 18.507019124973045
+    },
+    "initial_down": {
+      "trials": 11,
+      "points": 51,
+      "minimum_visible_trials": 10,
+      "grid_start_ms": -100,
+      "grid_end_ms": 300,
+      "axis_y_tick_residual_deg_s": 0.0036161533293181947,
+      "full_visibility_end_ms": 236.00091601563233,
+      "full_visibility_error_deg_s": 0.003041483577413181,
+      "visible_mean_disagreement_deg_s": 19.589983420903195,
+      "pre_mean_deg_s": 37.02458502521558,
+      "response": {
+        "80": {
+          "deg": 1.0183297973839798,
+          "coverage_ms": 80,
+          "constant_prevelocity_subtracted_deg": -1.9436370046332665,
+          "fully_drawn_trials": 11,
+          "fully_drawn_mean_deg": 1.0182951964450835
+        },
+        "300": {
+          "deg": -3.6304886069742675,
+          "coverage_ms": 300,
+          "constant_prevelocity_subtracted_deg": -14.73786411453894,
+          "fully_drawn_trials": 10,
+          "fully_drawn_mean_deg": -2.7937284942530813
+        }
+      },
+      "peak_deg_s": 34.12080822959206,
+      "trough_deg_s": -28.24326167092784
+    }
+  },
+  "contrast": {
+    "80": {
+      "deg": {
+        "up_minus_down": 5.77596629783937,
+        "minimax_shared_response_error_deg": 2.887983148919685,
+        "opposite": false
+      },
+      "constant_prevelocity_subtracted_deg": {
+        "up_minus_down": 8.710551390938571,
+        "minimax_shared_response_error_deg": 4.3552756954692855,
+        "opposite": true
+      }
+    },
+    "300": {
+      "deg": {
+        "up_minus_down": 20.29357380980081,
+        "minimax_shared_response_error_deg": 10.146786904900406,
+        "opposite": true
+      },
+      "constant_prevelocity_subtracted_deg": {
+        "up_minus_down": 31.298267908922814,
+        "minimax_shared_response_error_deg": 15.649133954461407,
+        "opposite": true
+      }
+    }
+  },
+  "unit": "printed mean trajectory across trials",
+  "raw_fly_ids": false,
+  "interpretation": "integral of angular velocity component, not a fitted torque or an Euler displacement"
+}

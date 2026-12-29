@@ -1,0 +1,166 @@
+{
+  "source_commit": "b393e8f65d8b959f0fde1aae4b2662738071c23b",
+  "run": 52450839978,
+  "definition_before": {
+    "source_commit": "6f1dec82d5a544199b511f592599816f2107568a",
+    "run": 52450597336,
+    "before": [
+      "https://github.com/TryDotAtwo/mukha/releases/download/joint-prefix-20261229/joint-prefix.zip",
+      "406bbe527979b99fc1429fe64198f64b0bd0cc99bd43f8d6610bf5b281ba720e"
+    ],
+    "projected": [
+      "https://github.com/TryDotAtwo/mukha/releases/download/retinal-slope-20261229/retinal-slope.zip",
+      "4b870091be54c3a18489ac2c2d83f51e236c979f596cbdd495c14bed804d8712"
+    ],
+    "begin": 1150,
+    "end": 1250,
+    "native_integration_bytes": true,
+    "same_plant": true,
+    "disagreement_ticks": [
+      1177,
+      1183,
+      1188,
+      1205,
+      1222
+    ],
+    "same_observer_inputs": true,
+    "comparisons": {
+      "before": {
+        "n": 87,
+        "observers": {
+          "numpy": {
+            "mismatches": 0,
+            "first_tick": null,
+            "max_rad": 0
+          },
+          "separate": {
+            "mismatches": 5,
+            "first_tick": 1177,
+            "max_rad": 4.440892098500626e-16
+          },
+          "fma": {
+            "mismatches": 0,
+            "first_tick": null,
+            "max_rad": 0
+          },
+          "fsum": {
+            "mismatches": 4,
+            "first_tick": 1177,
+            "max_rad": 4.440892098500626e-16
+          }
+        },
+        "other_fields_exact": true
+      },
+      "projected": {
+        "n": 100,
+        "observers": {
+          "numpy": {
+            "mismatches": 5,
+            "first_tick": 1177,
+            "max_rad": 4.440892098500626e-16
+          },
+          "separate": {
+            "mismatches": 0,
+            "first_tick": null,
+            "max_rad": 0
+          },
+          "fma": {
+            "mismatches": 5,
+            "first_tick": 1177,
+            "max_rad": 4.440892098500626e-16
+          },
+          "fsum": {
+            "mismatches": 1,
+            "first_tick": 1188,
+            "max_rad": 4.440892098500626e-16
+          }
+        },
+        "other_fields_exact": true
+      }
+    }
+  },
+  "before": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/joint-prefix-20261229/joint-prefix.zip",
+    "406bbe527979b99fc1429fe64198f64b0bd0cc99bd43f8d6610bf5b281ba720e"
+  ],
+  "projected": [
+    "https://github.com/TryDotAtwo/mukha/releases/download/retinal-slope-20261229/retinal-slope.zip",
+    "4b870091be54c3a18489ac2c2d83f51e236c979f596cbdd495c14bed804d8712"
+  ],
+  "begin": 1150,
+  "end": 1250,
+  "native_integration_bytes": true,
+  "same_plant": true,
+  "disagreement_ticks": [
+    1177,
+    1183,
+    1188,
+    1205,
+    1222
+  ],
+  "same_observer_inputs": true,
+  "comparisons": {
+    "before": {
+      "n": 87,
+      "observers": {
+        "actual": {
+          "mismatches": 5,
+          "first_tick": 1177,
+          "max_rad": 4.440892098500626e-16
+        },
+        "numpy": {
+          "mismatches": 0,
+          "first_tick": null,
+          "max_rad": 0
+        },
+        "separate": {
+          "mismatches": 5,
+          "first_tick": 1177,
+          "max_rad": 4.440892098500626e-16
+        },
+        "fma": {
+          "mismatches": 0,
+          "first_tick": null,
+          "max_rad": 0
+        },
+        "fsum": {
+          "mismatches": 4,
+          "first_tick": 1177,
+          "max_rad": 4.440892098500626e-16
+        }
+      },
+      "other_fields_exact": true
+    },
+    "projected": {
+      "n": 100,
+      "observers": {
+        "actual": {
+          "mismatches": 0,
+          "first_tick": null,
+          "max_rad": 0
+        },
+        "numpy": {
+          "mismatches": 5,
+          "first_tick": 1177,
+          "max_rad": 4.440892098500626e-16
+        },
+        "separate": {
+          "mismatches": 0,
+          "first_tick": null,
+          "max_rad": 0
+        },
+        "fma": {
+          "mismatches": 5,
+          "first_tick": 1177,
+          "max_rad": 4.440892098500626e-16
+        },
+        "fsum": {
+          "mismatches": 1,
+          "first_tick": 1188,
+          "max_rad": 4.440892098500626e-16
+        }
+      },
+      "other_fields_exact": true
+    }
+  }
+}

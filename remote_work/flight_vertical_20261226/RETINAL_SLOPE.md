@@ -70,3 +70,25 @@ samples matched exactly. The knee afferent is disabled and the difference
 precedes the incoming current. Keep this mismatch visible. Do not claim
 identity between runs on different hosts, calibrated physical input or
 learned control from this observation.
+
+## Localization of the earlier difference
+
+A [100-tick mechanical replay](https://github.com/TryDotAtwo/mukha/actions/runs/52450597336)
+from the stored body and plant state required no neural computation.
+Every spike-to-excitation gain was at its declared lower endpoint of zero.
+On identical landmark coordinates, contracting the multiply-adds in
+the two length-three dot products reconstructed all 87 earlier samples.
+Separate operations reconstructed all 100 later samples. Their five
+disagreements occur exactly at 1177, 1183, 1188, 1205 and 1222.
+This shows that observation arithmetic suffices to reproduce the discrepancy.
+The historical CPU instruction sequence was not captured.
+
+The [ordinary knee observation](../../simplified_flight/cockpit.py)
+now specifies separately rounded products and sums in XYZ order. A
+session with this afferent enabled binds that convention on restore.
+The [physical regression](https://github.com/TryDotAtwo/mukha/actions/runs/52450839978)
+matched all 100 later samples, the native integration state, plant and
+all other readouts. [Arithmetic comparison](../../reports/knee_observer.json).
+The numerical tolerance did not change. The earlier observation remains
+recorded as different. Measured terminal equivalence applies to the
+two continuations, separately from this observation.
