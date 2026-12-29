@@ -208,8 +208,24 @@ def resume(rig,context,path):
         raise ValueError('inconsistent saved exposure or absolute tick')
     rig.restore(state)
 
+def apply_mark_probe(circuit,policy):
+    """Intervene on m at a restored boundary. Never change release in flight."""
+    if policy not in ('keep','erase') or circuit.local is None or not circuit.valid:
+        raise ValueError('expected a restored local contact state')
+    owner=circuit.local
+    before=owner.summary()
+    if policy=='erase':
+        owner.state[:,2].fill(0.)
+    return dict(operation=policy,at_tick=circuit.tick,before=before,
+                changed_marks=before['positive_marks'] if policy=='erase' else 0)
+
+
 def run(args):
     start=perf_counter_ns()
+    probe=getattr(args,'probe_gamma1_mark',None)
+    if probe is not None and (args.restore is None or args.artificial_gamma1!='inference'
+            or args.condition.split('-',1)[0]!='sham' or getattr(args,'induction_until',None) is not None):
+        raise ValueError('use an inference restore with no new induction or heating for the mark control')
     rig,context,arm=setup(args)
     if args.restore is not None:
         resume(rig,context,args.restore)
@@ -227,6 +243,9 @@ def run(args):
     for name in ('end.npz','checkpoint.npz','session.json'):
         if (args.output/name).exists():
             raise FileExistsError('supply a fresh output directory')
+    # Run the intervention only after all biological state, clocks,
+    # delayed messages and random streams have passed normal restore.
+    mark_control=apply_mark_probe(c,probe) if probe is not None else None
     detailed=args.receptor_trace
     window=min(args.end-first,rig.eye_ticks)
     # The dense receptor recording, if requested, coexists with its
@@ -256,6 +275,8 @@ def run(args):
                 body_fields=['tick','opening_rad','pitch','throttle','front','rear'],
                 vehicle_fields=['step','applied_pitch','pitch_rad','velocity','temperature_c'],
                 setup_ns=perf_counter_ns()-start)
+    if mark_control is not None:
+        report['mark_control']=mark_control
     if until is not None:
         report['induction_until']=until
         report['induction']=induction and first<until

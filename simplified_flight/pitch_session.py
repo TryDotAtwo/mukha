@@ -161,6 +161,8 @@ def segment(sim,arm,stop,monitor,path):
 
 
 def run(args):
+    if getattr(args,'probe_gamma1_mark',None) is not None and args.vision!='molecular':
+        raise ValueError('a local mark probe requires molecular vision')
     if getattr(args,'induction_until',None) is not None and getattr(args,'artificial_gamma1',None)!='induction':
         raise ValueError('supply --artificial-gamma1 induction for an induction window')
     if args.vision=='molecular':
@@ -215,6 +217,8 @@ if __name__=='__main__':
     p.add_argument('--vision',choices=('point','molecular'),default='point')
     p.add_argument('--artificial-gamma1',choices=('inference','induction'),
                    help='Experimental local release law. Both modes retain passive dynamics and queued releases.')
+    p.add_argument('--probe-gamma1-mark',choices=('keep','erase'),
+                   help='One readout intervention after restore. Keep all pending releases, resource and other state.')
     p.add_argument('--induction-until',type=int,
                    help='Exclusive absolute tick at a vehicle boundary. The induction switch is independent of saving.')
     p.add_argument('--knee-input',type=Path,help='Explicit diagnostic RightKneeInput, uncalibrated')

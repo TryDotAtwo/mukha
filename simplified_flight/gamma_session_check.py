@@ -28,7 +28,7 @@ def load(p):
     return json.loads((p/'session.json').read_text())
 
 
-def evaluate(a,roles,unit,config,inputs,cut,final):
+def evaluate(a,roles,unit,config,inputs,cut,final,*,erase=False):
     h,groups,coeff=config
     times=defaultdict(set)
     voltage=[]
@@ -42,6 +42,8 @@ def evaluate(a,roles,unit,config,inputs,cut,final):
                 voltage.append(z['volts'])
     metadata=inputs[-1][1]
     on=metadata['induction']
+    if erase and (on or metadata['start']!=cut):
+        raise ValueError('erasure is only defined at the passive switch')
     end=metadata['end']
     monitor=np.concatenate(voltage)
     if len(monitor)!=end or final.tick!=end:
@@ -65,6 +67,9 @@ def evaluate(a,roles,unit,config,inputs,cut,final):
             state=(0.,0.,0.,1.,0.)
             ring=np.zeros(DELAY)
             for t in range(end):
+                if erase and t==cut:
+                    # Initial releases already in net retain their emission values.
+                    state=state[:2]+(0.,)+state[3:]
                 cue=int(t in times[x])
                 state,out=parent._step(state,t,cue,int(t in times[b]),t<cut or on,groups[k],coeff[k],h)
                 ring[t%DELAY]=out
