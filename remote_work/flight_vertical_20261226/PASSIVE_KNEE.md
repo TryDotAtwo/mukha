@@ -56,3 +56,70 @@ as a typical passive knee under these assumptions. Overlap alone would
 not establish agreement with individual flies or identify a twitch.
 Use both angle conventions and the two activation conditions without
 choosing whichever gives a more favorable result.
+
+## Static result
+
+[Reader and body command](../../simplified_flight/t1_passive.py) ·
+[Results](../../reports/t1_passive.json)
+
+The T1 group is labelled n = 9. The vector median stiffness is
+1.744 × 10⁻⁸ mN m per degree. Its line-width range of 1.556 to
+1.931 × 10⁻⁸ covers the table value. The blue lines span 0.950 to
+2.538 × 10⁻⁸. Including stroke and calibration widths extends the
+outside endpoints to 0.762 and 2.725 × 10⁻⁸. These are readings from
+the plot, with the interpretation of the blue lines supplied by its
+caption. No raw paired angle and stiffness measurements were used.
+
+For a 0.19 mg load and the 452.4 + 571.4 µm nominal distal segments,
+the maximum lever estimate is 1.91 × 10⁻⁹ N m. At ten degrees the
+Fig. 3 scale gives 1.7 × 10⁻¹⁰ N m, consistent with the paper's
+order of magnitude for that example. The other printed scale gives
+1.7 × 10⁻⁷ N m, about 89 times the nominal load estimate. The latter
+is a dimensional sensitivity, not a fit. Under the g and mm convention
+the model femur is 12.483 µg and its tibia is 4.515 µg.
+
+Define F and Ti as the forward unit segments in equations 2 and 3.
+Use both unit vectors in equation 10 so that the angle is length
+independent. With hinge axis h and angle ψ between the segments,
+dψ/dq = h · (F × Ti) / |F × Ti|. The restoring moment conjugate to ψ
+is the generalized moment divided by this derivative. Equation 16 uses
+the opposite normal for loading. Positive stiffness here means decreasing
+internal moment with increasing angle.
+
+The equilibrium strokes read 33.29°, 47.70° and 62.09°. The modeled
+secant across the outer two at zero activation is 2.23 × 10⁻¹⁰ mN m
+per degree, **1.31%** of the printed median. The existing excitation
+floor gives 1.50%. The sign reverses at 61.96° and 61.17°, respectively,
+for the centreline endpoints. At the four extreme combinations of stroke
+positions the largest measured secant is 5.44 × 10⁻¹⁰. These endpoint
+tests are not a continuous bound. For the alternative opening convention
+the joint cannot reach even the most permissive lower stroke. No secant
+was assigned there.
+
+This is a conditional discrepancy with the assumed population spring,
+not a paired regression for one fly. A crossing in the range of rest
+angles cannot establish the right resistance to motion. The native
+knee lacks a separate joint spring and relies on the passive muscle
+forces. We have not changed the existing simulation.
+
+```sh
+python -m simplified_flight.t1_passive figure spring-v2.pdf > fig.json
+python -m simplified_flight.t1_passive body fig.json resources
+```
+
+## Does the discrepancy matter where the stick is loaded?
+
+Use all previously recorded coupled silent and extensor trajectories,
+both initial tilts, from the [mirrored replay](MIRRORED_FORELEG.md).
+At each face with strictly positive normal force take the first loaded
+sample, the peak force and the two extrema of observed opening. Report
+also the number of loaded samples. At these fixed angles compare the
+passive component alone with a hypothetical restoring spring drawn from
+the **outer** graphical ranges above, including reading uncertainty.
+Report both angle conventions. Restrict each candidate to the paper's
+described ±40° linear region about its own rest angle. If some candidates
+are outside their stated domain, do not treat a conditional sign as
+universal. A spring based on the two marginal medians is an illustrative
+case, not an observed animal. A discrepancy between passive moments at
+the same pose says nothing by itself about net muscle torque, normal
+force, or the outcome of a trajectory after changing the physics.

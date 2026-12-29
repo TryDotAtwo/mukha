@@ -1,0 +1,328 @@
+{
+  "measurement": {
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12324252.2/PMC12324252.2.pdf",
+    "sha256": "82a6e72adb90e7f1c433d96da9685c1d382a581b26eb0ba065aaa57e8a1a54e8",
+    "page": 42,
+    "renderer": "2.3",
+    "n": 9,
+    "angle_deg": {
+      "lower": {
+        "value": 33.29155191782699,
+        "range": [
+          28.91869150122493,
+          37.66441233442905
+        ],
+        "stroke": 479,
+        "y_pt": 488.2520751953125
+      },
+      "median": {
+        "value": 47.69683698345516,
+        "range": [
+          43.3239765668531,
+          52.06969740005722
+        ],
+        "stroke": 478,
+        "y_pt": 486.0547790527344
+      },
+      "upper": {
+        "value": 62.08911745846284,
+        "range": [
+          57.71625704186078,
+          66.4619778750649
+        ],
+        "stroke": 477,
+        "y_pt": 483.8594665527344
+      },
+      "ticks": [
+        493.3301696777344,
+        462.8233642578125
+      ],
+      "full": 200.0
+    },
+    "stiffness_mNm_per_deg": {
+      "lower": {
+        "value": 9.496204274866089e-09,
+        "range": [
+          7.621224950526753e-09,
+          1.1371183599205426e-08
+        ],
+        "stroke": 407,
+        "y_pt": 432.5087585449219
+      },
+      "median": {
+        "value": 1.7437888394128607e-08,
+        "range": [
+          1.556290906978927e-08,
+          1.9312867718467944e-08
+        ],
+        "stroke": 406,
+        "y_pt": 429.6835632324219
+      },
+      "upper": {
+        "value": 2.5376484233185746e-08,
+        "range": [
+          2.3501504908846406e-08,
+          2.725146355752508e-08
+        ],
+        "stroke": 405,
+        "y_pt": 426.8594665527344
+      },
+      "ticks": [
+        435.886962890625,
+        382.52557373046875
+      ],
+      "full": 1.5e-07
+    },
+    "table_mNm_per_deg": 1.7e-08,
+    "nominal_mass_max_moment_Nm": 1.9076091712999995e-09,
+    "moment_10deg_Nm_if_mNm": 1.7e-10,
+    "moment_10deg_Nm_if_Nm": 1.7000000000000001e-07
+  },
+  "body": "44d1dde2e41cacc5cb3913101d839c8cd00e3ab72484e01df33aee475a722234",
+  "mujoco": "3.14.0",
+  "torque_unit_Nm": 1e-09,
+  "hinge_range": [
+    0.4789,
+    2.502
+  ],
+  "forward_angles_deg": [
+    25.87016103416162,
+    138.55222388782764
+  ],
+  "hinge_stiffness": 0.0,
+  "body_mass_g": {
+    "RFFemur": 1.2483e-05,
+    "RFTibia": 4.51507e-06,
+    "RFTarsus1": 1.19008e-06
+  },
+  "observations": [
+    {
+      "activation": 0.0,
+      "angle": "forward",
+      "samples": [
+        {
+          "angle_deg": 33.29155191782699,
+          "supported": true,
+          "q_rad": 0.6203723869803451,
+          "jacobian": 0.9340602277755397,
+          "passive_hinge": 0.0,
+          "muscle_hinge": 0.005843364248417922,
+          "internal_nNm": 0.006255875236582836,
+          "muscle_force_uN": {
+            "RFTibia_extensor_93932": 0.0,
+            "RFTibia_flex_93434": -0.6093315226294511
+          }
+        },
+        {
+          "angle_deg": 47.69683698345516,
+          "supported": true,
+          "q_rad": 0.8842804417647446,
+          "jacobian": 0.9656003048436421,
+          "passive_hinge": 0.0,
+          "muscle_hinge": 0.003987026784931548,
+          "internal_nNm": 0.00412906537511622,
+          "muscle_force_uN": {
+            "RFTibia_extensor_93932": 0.0,
+            "RFTibia_flex_93434": -0.35100901588927824
+          }
+        },
+        {
+          "angle_deg": 62.08911745846284,
+          "supported": true,
+          "q_rad": 1.142649865344951,
+          "jacobian": 0.977217436573838,
+          "passive_hinge": 0.0,
+          "muscle_hinge": -0.00015991901609093448,
+          "internal_nNm": -0.00016364732157422073,
+          "muscle_force_uN": {
+            "RFTibia_extensor_93932": -0.06379387937357725,
+            "RFTibia_flex_93434": -0.1439895291253247
+          }
+        }
+      ],
+      "opposed": true,
+      "equilibrium_deg": 61.95983297179296,
+      "secant_mNm_per_deg": 2.2291893212634788e-10,
+      "ratio_to_table": 0.013112878360373404,
+      "status": "outside_box",
+      "stroke_corners": [
+        {
+          "lower": 28.91869150122493,
+          "upper": 57.71625704186078,
+          "secant": 1.4877462753948524e-10,
+          "opposed": false
+        },
+        {
+          "lower": 28.91869150122493,
+          "upper": 66.4619778750649,
+          "secant": 4.2861618163546026e-10,
+          "opposed": true
+        },
+        {
+          "lower": 37.66441233442905,
+          "upper": 57.71625704186078,
+          "secant": 1.5485417395255634e-10,
+          "opposed": false
+        },
+        {
+          "lower": 37.66441233442905,
+          "upper": 66.4619778750649,
+          "secant": 5.178363008359664e-10,
+          "opposed": true
+        }
+      ]
+    },
+    {
+      "activation": 0.0001,
+      "angle": "forward",
+      "samples": [
+        {
+          "angle_deg": 33.29155191782699,
+          "supported": true,
+          "q_rad": 0.6203723869803451,
+          "jacobian": 0.9340602277755397,
+          "passive_hinge": 0.0,
+          "muscle_hinge": 0.005889332276025154,
+          "internal_nNm": 0.006305088366786126,
+          "muscle_force_uN": {
+            "RFTibia_extensor_93932": -0.029851038572604217,
+            "RFTibia_flex_93434": -0.616124797274918
+          }
+        },
+        {
+          "angle_deg": 47.69683698345516,
+          "supported": true,
+          "q_rad": 0.8842804417647446,
+          "jacobian": 0.9656003048436421,
+          "passive_hinge": 0.0,
+          "muscle_hinge": 0.003412754474630405,
+          "internal_nNm": 0.0035343345041538962,
+          "muscle_force_uN": {
+            "RFTibia_extensor_93932": -0.030185505792057185,
+            "RFTibia_flex_93434": -0.35781028415113875
+          }
+        },
+        {
+          "angle_deg": 62.08911745846284,
+          "supported": true,
+          "q_rad": 1.142649865344951,
+          "jacobian": 0.977217436573838,
+          "passive_hinge": 0.0,
+          "muscle_hinge": -0.0010298505992334707,
+          "internal_nNm": -0.0010538602369234904,
+          "muscle_force_uN": {
+            "RFTibia_extensor_93932": -0.09414678056090142,
+            "RFTibia_flex_93434": -0.15079720346609832
+          }
+        }
+      ],
+      "opposed": true,
+      "equilibrium_deg": 61.16869454466335,
+      "secant_mNm_per_deg": 2.555406495498901e-10,
+      "ratio_to_table": 0.015031802914699419,
+      "status": "outside_box",
+      "stroke_corners": [
+        {
+          "lower": 28.91869150122493,
+          "upper": 57.71625704186078,
+          "secant": 1.8786156453689955e-10,
+          "opposed": false
+        },
+        {
+          "lower": 28.91869150122493,
+          "upper": 66.4619778750649,
+          "secant": 4.6109107433714594e-10,
+          "opposed": true
+        },
+        {
+          "lower": 37.66441233442905,
+          "upper": 57.71625704186078,
+          "secant": 1.8739456339044945e-10,
+          "opposed": false
+        },
+        {
+          "lower": 37.66441233442905,
+          "upper": 66.4619778750649,
+          "secant": 5.437447548463771e-10,
+          "opposed": true
+        }
+      ]
+    },
+    {
+      "activation": 0.0,
+      "angle": "opening",
+      "samples": [
+        {
+          "angle_deg": 33.29155191782699,
+          "supported": false
+        },
+        {
+          "angle_deg": 47.69683698345516,
+          "supported": true,
+          "q_rad": 2.3900738705791373,
+          "jacobian": -0.9767897214339755,
+          "passive_hinge": 0.0,
+          "muscle_hinge": -0.7190802486217511,
+          "internal_nNm": 0.7361668871434335,
+          "muscle_force_uN": {
+            "RFTibia_extensor_93932": -26.95421962049037,
+            "RFTibia_flex_93434": 0.0
+          }
+        },
+        {
+          "angle_deg": 62.08911745846284,
+          "supported": true,
+          "q_rad": 2.1338007904496705,
+          "jacobian": -0.9826201338714663,
+          "passive_hinge": 0.0,
+          "muscle_hinge": -0.560282765181762,
+          "internal_nNm": 0.5701926368781806,
+          "muscle_force_uN": {
+            "RFTibia_extensor_93932": -18.488762313219993,
+            "RFTibia_flex_93434": 0.0
+          }
+        }
+      ],
+      "status": "missing_angle"
+    },
+    {
+      "activation": 0.0001,
+      "angle": "opening",
+      "samples": [
+        {
+          "angle_deg": 33.29155191782699,
+          "supported": false
+        },
+        {
+          "angle_deg": 47.69683698345516,
+          "supported": true,
+          "q_rad": 2.3900738705791373,
+          "jacobian": -0.9767897214339755,
+          "passive_hinge": 0.0,
+          "muscle_hinge": -0.7194309618067349,
+          "internal_nNm": 0.7365259339037422,
+          "muscle_force_uN": {
+            "RFTibia_extensor_93932": -26.96990410995345,
+            "RFTibia_flex_93434": -0.006791218910720325
+          }
+        },
+        {
+          "angle_deg": 62.08911745846284,
+          "supported": true,
+          "q_rad": 2.1338007904496705,
+          "jacobian": -0.9826201338714663,
+          "passive_hinge": 0.0,
+          "muscle_hinge": -0.5607994156439979,
+          "internal_nNm": 0.5707184254758559,
+          "muscle_force_uN": {
+            "RFTibia_extensor_93932": -18.50906461031515,
+            "RFTibia_flex_93434": -0.006801019477015473
+          }
+        }
+      ],
+      "status": "missing_angle"
+    }
+  ],
+  "active_force_inferred": false,
+  "physiology_validated": false
+}
