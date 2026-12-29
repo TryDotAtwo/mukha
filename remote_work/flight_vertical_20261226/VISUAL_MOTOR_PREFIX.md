@@ -95,3 +95,25 @@ of the six readers. If the outer set still reaches a reader, the bound
 is inconclusive. Otherwise no such release rule could change the first
 motor event with these initial conditions. This proof would concern
 the original molecular-eye and point-APL runtime only.
+
+## Tightening the recurrent bound
+
+The coarse relaxation reached 52 unresolved motor slots, all in
+810098. It treats independent times as separately optional. A shift
+of one MBON spike by one tick thus also permits both or neither
+event, a loss of information that can grow through recurrent paths.
+The 52 slots are not predicted firing, and early termination prevents
+any inference about the other readers from that attempt.
+
+Instead split the history at possible MBON spike times. Each block
+is exactly one delay long, or the final remainder. No event in that
+block can influence the next spike in the same block, and at most
+one spike per cell fits in it. Bound each output from its last
+reset using its own possible release intervals. On a no-spike
+branch cap voltage at the threshold. Keep the original correlations
+of all output events in the recurrent point circuit, and use only
+cells that can still reach a reader by the deadline. Check the
+unaltered histories of affected point rows and the survival of the
+complete unaltered branch. Stop a branch before an unsupported
+change to a graded or external channel. A retained branch can still
+be an overapproximation of the continuous state of the writer.
