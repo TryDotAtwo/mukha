@@ -30,8 +30,10 @@ SPRING_REFERENCES_RAD = {
 
 
 def _cockpit(body, asset_manifest, spring_reference_rad, *, stick_gap_mm=0.01, pitch_fork_offset_mm=0., throttle_damping='stock', throttle_axis='longitudinal',
-             right_knee_model='torque', stick_contact=True, muscle_step='native', t1_passive='source'):
+             right_knee_model='torque', stick_contact=True, muscle_step='native', t1_passive='source',
+             throttle_balance='single', throttle_contact=True):
     return Cockpit(body, asset_manifest=asset_manifest, right_knee_actuation=True,
+                   throttle_balance=throttle_balance, throttle_contact=throttle_contact,
                    right_knee_passive_centering=right_knee_model == 'torque',
                    right_knee_model=right_knee_model, muscle_step=muscle_step, t1_passive=t1_passive, stick_contact=stick_contact,
                    neck_reference_support=True, right_knee_sensing=True,
@@ -43,7 +45,7 @@ def _cockpit(body, asset_manifest, spring_reference_rad, *, stick_gap_mm=0.01, p
 def prepare_passive_pitch_start(body, asset_manifest, tilt_deg, *, spring_reference_rad=None, stick_gap_mm=0.01,
                                 pitch_fork_offset_mm=0., throttle_damping='stock', throttle_axis='longitudinal',
                                 right_knee_model='torque', stick_contact=True, muscle_step='native', t1_passive='source',
-                                on_settle=None):
+                                on_settle=None, throttle_balance='single', throttle_contact=True):
     """Return tick-zero body settled under the gravity of a bench at tilt_deg."""
     if spring_reference_rad is None:
         # The legacy diagnostic preload is specific to the torque model.
@@ -53,6 +55,7 @@ def prepare_passive_pitch_start(body, asset_manifest, tilt_deg, *, spring_refere
     gravity = rotation(bench.state().quaternion).T @ (0.0, 0.0, -1000 * GRAVITY)
     cockpit = _cockpit(body, asset_manifest, spring_reference_rad, stick_gap_mm=stick_gap_mm,
                        pitch_fork_offset_mm=pitch_fork_offset_mm, throttle_damping=throttle_damping,
+                       throttle_balance=throttle_balance, throttle_contact=throttle_contact,
                        throttle_axis=throttle_axis, right_knee_model=right_knee_model, muscle_step=muscle_step, t1_passive=t1_passive, stick_contact=stick_contact)
     motors = MotorActivation()
     if on_settle is not None:

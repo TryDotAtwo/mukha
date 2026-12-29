@@ -94,6 +94,7 @@ def run(args):
     out.mkdir(exist_ok=True,parents=True)
     sim,context,_=setup(args.inputs,args.condition,0.,reuse=args.reuse,occluded=args.occluded,
                         ground=True,disconnect_left=args.disconnect_left,
+                        throttle_balance=getattr(args,'throttle_balance','single'),
                         throttle_damping=args.throttle_damping,display_start=args.display_start,
                         throttle_axis=args.throttle_axis,apl_map=args.apl_map,on_path=args.on_path)
     if args.no_antenna_drive:
@@ -151,6 +152,8 @@ if __name__=='__main__':
         p.add_argument('--occluded',action='store_true')
         p.add_argument('--disconnect-left',action='store_true')
         p.add_argument('--no-antenna-drive',action='store_true')
+        p.add_argument('--throttle-balance',choices=('single','opposed'),default='single',
+                       help='Original translating mass or ideal opposing racks with unchanged total inertia')
         p.add_argument('--throttle-damping',choices=('stock','critical'),default='stock')
         p.add_argument('--throttle-axis',choices=('longitudinal','tangent','acceleration','level','grip'),default='longitudinal')
         p.add_argument('--display-start',type=float,help='Light up indexed altimeter at this time in s')

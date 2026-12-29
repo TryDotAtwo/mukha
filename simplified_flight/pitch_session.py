@@ -36,7 +36,7 @@ def resolve_transfer(drive,observations):
 
 def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=False,
           throttle_damping='stock',display_start=None,throttle_axis='longitudinal',apl_map=None,on_path='point',
-          motor_transfer='archived_torque',observations=()):
+          motor_transfer='archived_torque',observations=(),throttle_balance='single'):
     decoder=resolve_transfer(motor_transfer,observations)
     if ground and decoder is not None:
         raise ValueError('ground diagnostics require the archived bilateral wiring')
@@ -59,11 +59,10 @@ def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=Fals
     display={} if display_start is None else dict(front_altimeter=True,wide_altimeter=True,
                 indexed_altimeter=True,altimeter_start_s=display_start)
     def cabin(angle):
-        if decoder is None:
-            return body(xml,angle,throttle_damping=throttle_damping,throttle_axis=throttle_axis)
+        muscles = {} if decoder is None else dict(right_knee_model='mirrored_muscles',muscle_step='held')
         return prepare_passive_pitch_start(xml,MANIFEST,angle,spring_reference_rad=0.,
-              right_knee_model='mirrored_muscles',muscle_step='held',
-              throttle_damping=throttle_damping,throttle_axis=throttle_axis)
+              throttle_balance=throttle_balance,throttle_damping=throttle_damping,
+              throttle_axis=throttle_axis,**muscles)
     reference=EmbodiedFlight(PitchBench(0.),cabin(0),_SilentPilot(),(5.,3.),**display).eyes
     mapper=Project(vision,reference,occluded=occluded)
     top=Topology(a,paths,vision,original,apl_map=apl_map,on_path=on_path)
@@ -98,6 +97,7 @@ def setup(root,condition,tilt,*,reuse,occluded,ground=False,disconnect_left=Fals
     if ground:
         context.update(actuators=[list(g) for g in pilot.groups],disconnect_left=disconnect_left,
                        twitch='per emitted motor spike',initial='ground',plant_model=plant.snapshot()['model'])
+    if throttle_balance!='single':context['throttle_balance']=throttle_balance
     if throttle_damping!='stock':context['throttle_damping']=throttle_damping
     if throttle_axis!='longitudinal':context['throttle_axis']=throttle_axis
     if on_path!='point':context['on_path']=on_path
@@ -186,7 +186,7 @@ def run(args):
     out=args.output
     out.mkdir(exist_ok=True,parents=True)
     sim,context,monitor=setup(args.inputs,args.condition,args.tilt,reuse=args.reuse,occluded=args.occluded,apl_map=args.apl_map,on_path=args.on_path,
-           motor_transfer=args.motor_transfer,
+           throttle_balance=getattr(args,'throttle_balance','single'),motor_transfer=args.motor_transfer,
            observations=json.loads(args.excitation.read_text()) if args.excitation else ())
     if args.restore:
         restore(sim,context,args.restore)
@@ -221,6 +221,8 @@ if __name__=='__main__':
     p.add_argument('--occluded',action='store_true')
     p.add_argument('--restore',type=Path)
     p.add_argument('--apl-map',type=Path,help='Use verified APL projection for fast local inhibition only')
+    p.add_argument('--throttle-balance',choices=('single','opposed'),default='single',
+                   help='Original translating mass or ideal opposing racks with unchanged total inertia')
     p.add_argument('--vision',choices=('point','molecular'),default='point')
     p.add_argument('--artificial-gamma1',choices=('inference','induction'),
                    help='Experimental local release law. Both modes retain passive dynamics and queued releases.')

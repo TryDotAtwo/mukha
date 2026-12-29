@@ -422,6 +422,7 @@ class Cockpit:
         throttle_return_stiffness: float = 0.5,
         throttle_damping: str = "stock",
         throttle_axis: str = "longitudinal",
+        throttle_balance: str = "single",
         right_knee_model: str = "torque",
         muscle_step: str = "native",
         t1_passive: str = "source",
@@ -459,6 +460,8 @@ class Cockpit:
             raise ValueError("finite fork offset requires the two-face right-knee profile")
         if not np.isfinite(left_knee_return_offset_rad) or left_knee_return_offset_rad < 0.:
             raise ValueError("left knee return offset must be finite and nonnegative")
+        if throttle_balance not in ("single", "opposed"):
+            raise ValueError("unknown throttle transmission")
         if throttle_damping not in ("stock", "critical"):
             raise ValueError("unknown passive throttle damping")
         if not np.isfinite(throttle_return_stiffness) or throttle_return_stiffness <= 0.:
@@ -537,6 +540,12 @@ class Cockpit:
                                       pitch_fork_offset_mm, throttle_return_stiffness, throttle_damping,
                                       _throttle_frame(author, relaxed, throttle_axis, throttle_gap_mm),
                                       mirrored=self.mirrored)
+        if throttle_balance == "opposed":
+            # One ideal differential coordinate. Two equal racks m/2 at
+            # +q and -q have generalized mass m and zero generalized
+            # load from any uniform acceleration. Only +q touches the toe.
+            # Cancel only the lumped mass term, before model compilation.
+            root.find("./worldbody/body[@name='throttle_slider']").set("gravcomp", "1")
         xml = ET.tostring(root, encoding="unicode")
         digest = hashlib.sha256(b"flymimic-passive-cockpit-v1\0")
         if muscle_step == "held":

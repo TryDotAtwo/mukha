@@ -45,9 +45,10 @@ class ActuatorPulse:
             raise ValueError("invalid deterministic probe checkpoint")
 
 
-def check_wiring(source, asset_manifest):
+def check_wiring(source, asset_manifest, *, throttle_balance='single'):
     traces = {}
-    config = dict(asset_manifest=asset_manifest, rest_gravity_mm_s2=-1000 * GRAVITY)
+    config = dict(asset_manifest=asset_manifest, rest_gravity_mm_s2=-1000 * GRAVITY,
+                  throttle_balance=throttle_balance)
     for contact in (True, False):
         body = Cockpit(source, throttle_contact=contact, **config)
         flight = EmbodiedFlight(RocketPlant(), body, ActuatorPulse(), TARGETS["left"])

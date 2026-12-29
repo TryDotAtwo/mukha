@@ -120,6 +120,14 @@ class TimedEye(LiveEye):
             self.group=None
 
 
+def prepare_cabin(xml,args,*,throttle_contact=True,on_settle=None):
+    return prepare_passive_pitch_start(xml,MANIFEST,args.tilt,spring_reference_rad=0.,
+                   right_knee_model='mirrored_muscles',muscle_step='held',
+                   t1_passive=getattr(args,'t1_passive','source'),on_settle=on_settle,
+                   throttle_balance=getattr(args,'throttle_balance','single'),
+                   throttle_contact=throttle_contact)
+
+
 def setup(args):
     if args.occluded or args.on_path!='relay':
         raise ValueError('continuous molecular optics requires its bilateral relay profile')
@@ -171,9 +179,7 @@ def setup(args):
     # does not enter the checkpoint or the physical control loop.
     from .internal_heat import coverage
     pilot.thermal_scope=coverage(a,circuit.units,thermal,topology=top)
-    body=prepare_passive_pitch_start(xml,MANIFEST,args.tilt,spring_reference_rad=0.,
-                   right_knee_model='mirrored_muscles',muscle_step='held',
-                   t1_passive=getattr(args,'t1_passive','source'))
+    body=prepare_cabin(xml,args)
     rig=EmbodiedFlight(PitchBench(math.radians(args.tilt)),body,pilot,(5.,3.),
                        eye_origin='eye_mass',facet_sensor=camera)
     context=dict(graph=GRAPH_ID,pairs=int(len(a.weights)),size=len(a.ids),graded=top.owned,
@@ -184,6 +190,8 @@ def setup(args):
         muscle=json.loads(json.dumps(decoder.binding)),held=True,unassigned=[b for b in decoder.bodies
               if b not in decoder.channels],knee_hypothesis=asdict(knee) if knee else None,
         load_receptors=False,physiology_validated=False)
+    if getattr(args,'throttle_balance','single')!='single':
+        context['throttle_balance']=args.throttle_balance
     if body.t1_spring is not None:
         context['t1_spring']=list(body.t1_spring.binding)
         if args.t1_passive=='published-continuous':
