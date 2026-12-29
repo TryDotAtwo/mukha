@@ -54,25 +54,32 @@ def chemistry(a,root):
 class Routes:
     """Own the anatomical layout once across current-sign hypotheses."""
 
-    def __init__(self,a):
+    def __init__(self,a,*,defer=False):
         n=len(a.ids)
         self.n=n
         self.csr=csr_matrix((a.weights,a.src,a.ptr),shape=(n,n),copy=False)
         if not self.csr.has_canonical_format:
             raise ValueError('expected canonical published input')
         self.columns=None
-        available=free_bytes()
-        # An extra orientation plus SciPy work arrays. Falling back
-        # to active incoming columns does not change their order.
-        arrays=self.csr.data.nbytes+self.csr.indices.nbytes+self.csr.indptr.nbytes
-        if available is not None and available>=arrays*2:
+        if not defer:
+            from .delivery_choice import fits
+            if fits(self.csr,free_bytes(),0):
+                self.materialize()
+
+    @property
+    def layout(self):
+        return 'outgoing' if self.columns is not None else 'incoming'
+
+    def materialize(self):
+        if self.columns is None:
             try:
                 self.columns=self.csr.tocsc()
             except MemoryError:
+                # The original canonical CSR remains live.
                 pass
-        self.layout='outgoing' if self.columns is not None else 'incoming'
 
     def deliver(self,frontier,gain,arrival):
+        frontier = frontier[gain[frontier]!=0]
         if not len(frontier):
             return np.empty(0,np.intp)
         if self.columns is None:

@@ -92,6 +92,10 @@ def run(name):
     keep=np.flatnonzero(np.isin(kind,(*DN,*VISUAL,'VS','DNp22','Pm4','TRN_VP2','DNp31','IN12A001'))|
                         np.isin(a.ids,(*MOTOR_BODIES,*PPL)))
     circuit=LivePoint(top,units,keep,retina=eye)
+    # R voltages and photon counts plus their contiguous export copies.
+    columns=len(eye.rows)
+    reserve=n*columns*(np.dtype(np.float64).itemsize+prior_photons.dtype.itemsize)*2
+    circuit.plan_delivery(n,reserve=reserve,folder=root)
     if (top.owned!=pulse['graded_pairs'] or top.owned!=parent['graded_pairs']
             or lock['sha256']!=parent['chemistry']['sha256'] or vision.identity!=parent['vision']
             or circuit.identity!=parent['model']):
@@ -141,6 +145,7 @@ def run(name):
     sample(rig.cockpit.observe())
     def save():
         report['end_tick']=circuit.tick
+        report['delivery']=circuit.delivery.report()
         report['elapsed_s']=perf_counter()-start
         report['max_rss_kib']=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
         (out/'live.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')

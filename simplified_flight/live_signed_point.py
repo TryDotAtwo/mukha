@@ -7,6 +7,8 @@ from copy import deepcopy
 from dataclasses import dataclass
 from hashlib import sha256
 from types import SimpleNamespace
+from time import perf_counter_ns
+from .delivery_choice import Delivery
 
 import numpy as np
 from numba import njit
@@ -36,7 +38,7 @@ def _prepare(t,outgoing,ptr,other,w,unit,queued,count,activity,v,g,ready,inbox,s
             for i in range(len(v)):
                 for e in range(ptr[i],ptr[i+1]):
                     j=other[e]
-                    if activity[j]:
+                    if activity[j] and unit[j]:
                         inbox[i]+=w[e]*unit[j]
             for k in range(count[s]):
                 activity[queued[s,k]]=False
@@ -134,11 +136,12 @@ class Topology:
         self.owned=owned
         self.rows=rows
         self.vs,self.lpi,self.dn,self.vpn=vs,lpi,dn,vpn
-        graph=Routes(SimpleNamespace(weights=point,ids=a.ids,src=a.src,ptr=a.ptr))
-        self.outgoing=graph.columns is not None
-        self.routes=graph.columns if self.outgoing else graph.csr
+        graph=Routes(SimpleNamespace(weights=point,ids=a.ids,src=a.src,ptr=a.ptr),defer=True)
+        self.delivery_graph=graph
+        self.outgoing=False
+        self.routes=graph.csr
         self.ids=a.ids
-        print('FULL_TOPOLOGY',len(a.ids),len(point),owned,graph.layout,flush=True)
+        print('FULL_TOPOLOGY',len(a.ids),len(point),owned,'deferred',flush=True)
 
 
 @dataclass(frozen=True)
@@ -220,6 +223,20 @@ class LivePoint:
             self.external=retina.bind(topology)
             signature.update(retina.identity.encode())
         self.identity=signature.hexdigest()
+        self.delivery=None
+        if getattr(topology,'delivery_graph',None) is not None:
+            g=topology.delivery_graph
+            context=(self.identity,g.csr.shape,g.csr.nnz,g.csr.data.dtype.str,
+                     g.csr.indices.dtype.str,g.csr.indptr.dtype.str,self.external is not None)
+            self.delivery=Delivery(g,context)
+
+    def plan_delivery(self,end,*,reserve=0,folder=None,measurements=None):
+        if self.delivery is not None:
+            if folder is not None:
+                self.delivery.profiles(folder)
+            # Future monitor rows and the contiguous export both coexist.
+            reserved=reserve+(end-self.tick)*len(self.monitor)*self.v.itemsize*2
+            self.delivery.plan(self.tick,end,reserve=reserved,measurements=measurements)
 
     def checkpoint(self):
         if self.transmission is not None or not self.valid:
@@ -289,6 +306,10 @@ class LivePoint:
         self.journal.clear()
         self.volts.clear()
         self.tick=state.tick
+        if self.delivery is not None:
+            self.delivery.chosen=None
+            self.delivery.observation=None
+            self.delivery.end=None
         self.valid=True
 
     def advance(self,tick,drive,*,induction,observe_nodes,light=None):
@@ -307,16 +328,30 @@ class LivePoint:
             self.retina.check(tick,drive,light)
         elif light is not None:
             raise ValueError('no molecular owner')
+        policy=self.delivery
+        if policy is not None and policy.end is not None and tick+len(drive)>policy.end:
+            raise ValueError('requested delivery beyond declared simulation window')
         self.valid=False
-        r=top.routes
         events=np.zeros((len(drive),len(obs)),np.uint8)
         for k,stim in enumerate(drive):
             t=self.tick
             if self.feedback is not None:
                 s=t%DELAY
                 self.feedback.advance(t,self.queued[s,:self.count[s]],self.inbox)
-            _prepare(t,top.outgoing,r.indptr,r.indices,r.data,self.units,self.queued,self.count,
+            timed=False
+            if policy is None:
+                outgoing,r=top.outgoing,top.routes
+            else:
+                if policy.chosen is None and self.count[t%DELAY]:
+                    timed=policy.select(t,self.count)
+                outgoing=policy.chosen=='outgoing'
+                r=policy.graph.columns if outgoing else policy.graph.csr
+            if timed:
+                before=perf_counter_ns()
+            _prepare(t,outgoing,r.indptr,r.indices,r.data,self.units,self.queued,self.count,
                      self.activity,self.v,self.g,self.ready,self.inbox,stim,top.continuous,self.external)
+            if timed:
+                policy.update(t,perf_counter_ns()-before)
             if self.retina is not None:
                 self.retina.advance(t,light[k],self.v)
             # All emitters see the same voltage before deliveries. A point

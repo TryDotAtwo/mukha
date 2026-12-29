@@ -140,6 +140,7 @@ def run(args):
     arm=args.condition.split('-',1)[0]
     c=sim.pilot.circuit
     info=dict(context=context,start_tick=c.tick)
+    c.plan_delivery(args.end,folder=args.inputs)
     if args.cut is not None:
         if not c.tick<args.cut<args.end: raise ValueError('cut outside session')
         info['prefix']=segment(sim,arm,args.cut,monitor,out/'prefix.npz')
@@ -152,6 +153,7 @@ def run(args):
         print('SPLIT',info['cut'],flush=True)
     info['segment']=segment(sim,arm,args.end,monitor,out/'trace.npz')
     save(out/'end.npz',context,sim.checkpoint(),mapper=sim.pilot.projector.mapper)
+    info['delivery']=c.delivery.report()
     (out/'session.json').write_text(json.dumps(info,indent=2,allow_nan=False)+'\n')
 
 
