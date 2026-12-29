@@ -7,6 +7,58 @@ Molab training, KSP evaluation, synchronized recordings. Biological fidelity
 takes priority over a successful landing. No hidden autopilot, animated puppet,
 telemetry-to-policy shortcut, or full-core task backpropagation in the main path.
 
+## Current goal for the simplified simulator
+
+Demonstrate acquired control by the full published MaleCNS reconstruction.
+Correct pitch in both directions, repeat after ten simulated seconds without
+reinforcement, then take off and land autonomously. Show the same successful
+episode from outside, through the eyes, from behind the fly slightly to one
+side with head and levers visible, and as synchronized neural and physical
+actions. KSP evaluation follows this milestone. The gates below still apply.
+
+1. **Faithful inference and local learning.** Use one pinned graph in both
+   modes. Preserve contact ownership, signs and multiplicity, chemical and
+   electrical pathways, graded and spiking transmission, phase order,
+   delays, refractoriness and stochastic dynamics. Establish which receptor,
+   molecular and spatial processes are needed from discriminating observations.
+   Test the sensory, motor and plasticity assumptions on independent animals
+   or protocols, keeping calibration and evaluation separate. Track missing
+   measurements, model substitutions and failed predictions. A numerical
+   match, anatomical coverage and a behavioral success support distinct claims.
+2. **Physical loop.** The fly receives light from the window and instruments
+   plus modeled body senses. Motor activity acts through muscles and contact
+   with passive controls. Only the environment, reinforcement apparatus and
+   scorer may read flight telemetry. No scripted neural commands, angle or
+   target labels at the policy input, hidden assistance or favorable resets.
+   Audit sensor startup, current cutoffs, mechanics and the actual applied
+   command. Justify them independently of whether the rocket flies.
+3. **Acquisition and recall.** From a common state, use the
+   [one-axis lesson](simplified_flight/learning_gate.py) with contingent
+   feedback, exposure-matched yoked feedback, induction off and matched
+   movement alone. Freeze windows, test conditions and a meaningful margin
+   before testing. Require lower mean absolute angle error after training
+   and improvement over every control for both signs. Check withheld poses
+   and isolate the learned state by keeping or erasing it. During the delay
+   and probe disable reinforcement and new induction while passive dynamics
+   continue. Restore the full state, including clocks, pending arrivals,
+   contact variables and random streams. Exclude residual heat, drift and
+   mechanical carryover. Evaluate the subsequent complete flight using the
+   [mission scorer](simplified_flight/mission.py) on measured transitions.
+4. **Efficient equivalent execution.** Adapt execution to measured activity,
+   graph structure, available memory and device topology. Trace dependencies
+   from register operations through event delivery to the completed episode.
+   Preserve weighted coincident arrivals, threshold decisions and restart
+   behavior. Keep a reference path. Base choices on expected information or
+   time saved over remaining work, including selection, compilation, exchange,
+   recording and rental. Update from actual results. With weak evidence use
+   ranges and state what would change the choice. Reuse existing runs and
+   test only decisions that matter. Derive limits from the task, evidence or
+   resources. No tuning physiology or mechanics to the desired behavior.
+
+Work remotely within the existing cumulative allocation. Use the
+[latest results](README.md#physiological-inference) for status. Dated entries
+below record the scope and limitations of each experiment.
+
 ## Gates (evidence required; implementation alone does not pass)
 
 - [ ] A: immutable source provenance; Traced OR nonempty superclass population;

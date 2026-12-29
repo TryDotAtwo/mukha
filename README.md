@@ -7,8 +7,7 @@ Large scientific inputs and outputs are distributed separately through
 Original project code is MIT licensed; [third-party terms](THIRD_PARTY.md) remain
 with their respective sources.
 
-Research implementation in progress. The accepted scope and gates are in
-[WORK_PLAN.md](WORK_PLAN.md). A successful landing cannot substitute for passing
+Research implementation in progress. The [current goal and acceptance criteria](WORK_PLAN.md#current-goal-for-the-simplified-simulator) cover visual pitch learning, ten-second recall and autonomous flight. A successful landing cannot substitute for passing
 the biological and causal checks.
 
 ## Physiological inference
