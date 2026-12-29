@@ -28,7 +28,7 @@ def payload(context,state):
         if isinstance(x,dict): return ['object',{k:encode(v) for k,v in x.items()}]
         if isinstance(x,list): return ['list',[encode(y) for y in x]]
         if (isinstance(x,tuple) and x and isinstance(x[0],dict) and
-                x[0].get('version')=='absorbed-photons-gq-v1'):
+                x[0].get('version')=='absorbed-photons-gq-v1' and 'reactions_rng' in x[0]):
             # All MT words and positions go into a single numeric array.
             # Preserve insertion order of the molecular histogram. Random
             # ranks in the next event depend on this order.
@@ -40,7 +40,7 @@ def payload(context,state):
                 mt.append(words)
                 rows.extend((*state,count) for state,count in cell['population'])
                 offsets.append(len(rows))
-                records.append(({k:v for k,v in cell.items() if k not in ('reactions_rng','population')},gauss))
+                records.append([{k:v for k,v in cell.items() if k not in ('reactions_rng','population')},gauss])
             return ['molecules',encode((records,np.asarray(mt,np.uint32),
                     np.asarray(offsets,np.int64),np.asarray(rows,np.int64)))]
         if isinstance(x,tuple): return ['tuple',[encode(y) for y in x]]

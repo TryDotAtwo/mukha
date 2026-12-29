@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/molecular-session.yml'
       - 'simplified_flight/molecular_session.py'
+      - 'simplified_flight/pitch_snapshot.py'
 permissions:
   contents: read
 jobs:
