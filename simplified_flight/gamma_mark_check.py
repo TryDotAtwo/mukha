@@ -17,7 +17,9 @@ def observations(folder, meta):
     blocks=[]
     t=meta['start']
     for row in meta['segments']:
-        if row['start']!=t or row['induction']:
+        # The original keep recording predates per-segment mode switching.
+        writing=row['induction'] if 'induction_until' in meta else row.get('induction',meta['induction'])
+        if row['start']!=t or writing is not False:
             raise ValueError('discontinuous or writing readout')
         t=row['end']
         with np.load(folder/row['path'],allow_pickle=False) as z:
