@@ -1,0 +1,253 @@
+{
+  "source_commit": "0812f0a07f0d05095e78fbde61438967354c41f1",
+  "run": 52446367811,
+  "source": "https://cdn.elifesciences.org/articles/79107/elife-79107-fig3-data1-v2.xlsx",
+  "sha256": "2651df56e1042b435cf6b403dd94ac01ed27237ea0b1e782cc96f0ffa5abc31a",
+  "history": "no preconditioning, MCH, post at 5 min",
+  "order": [
+    "backwards",
+    "forward"
+  ],
+  "units": "worksheet values as stored",
+  "fly_ids": false,
+  "groups": {
+    "Control_MCH_CS+_(No Pre)": {
+      "odor": {
+        "MCH": {
+          "n": [
+            10,
+            10
+          ],
+          "mean": [
+            1.0517381652514333,
+            0.47394568062458314
+          ],
+          "difference": 0.5777924846268501,
+          "sem_difference_if_independent": 0.19070167302489988,
+          "sample_superiority": 0.82,
+          "ranges": [
+            [
+              0.518712321094292,
+              1.87440595726634
+            ],
+            [
+              -0.0433669433137228,
+              1.09095213045765
+            ]
+          ]
+        },
+        "OCT": {
+          "n": [
+            10,
+            10
+          ],
+          "mean": [
+            1.24595478,
+            1.42350986
+          ],
+          "difference": -0.1775550800000001,
+          "sem_difference_if_independent": 0.2280935844108573,
+          "sample_superiority": 0.4,
+          "ranges": [
+            [
+              0.4055295,
+              1.897621
+            ],
+            [
+              0.5812057,
+              2.162754
+            ]
+          ]
+        },
+        "PA": {
+          "n": [
+            10,
+            10
+          ],
+          "mean": [
+            1.31124985,
+            1.3747970600000001
+          ],
+          "difference": -0.06354721000000008,
+          "sem_difference_if_independent": 0.22353908980221507,
+          "sample_superiority": 0.43,
+          "ranges": [
+            [
+              0.670557,
+              2.216964
+            ],
+            [
+              0.7040081,
+              1.953907
+            ]
+          ]
+        },
+        "EL": {
+          "n": [
+            10,
+            10
+          ],
+          "mean": [
+            1.28907851,
+            1.49531192
+          ],
+          "difference": -0.20623341000000006,
+          "sem_difference_if_independent": 0.1787396128203391,
+          "sample_superiority": 0.34,
+          "ranges": [
+            [
+              0.7759137,
+              1.754948
+            ],
+            [
+              0.5563542,
+              2.09314
+            ]
+          ]
+        }
+      },
+      "selectivity": {
+        "OCT": {
+          "difference": 0.7553475646268502,
+          "se_range_if_same_flies": [
+            0.0902361231707212,
+            0.4128155030969659
+          ]
+        },
+        "PA": {
+          "difference": 0.6413396946268501,
+          "se_range_if_same_flies": [
+            0.08195857922565469,
+            0.40391579088449614
+          ]
+        },
+        "EL": {
+          "difference": 0.7840258946268501,
+          "se_range_if_same_flies": [
+            0.07939003113755273,
+            0.36233933881078356
+          ]
+        }
+      }
+    },
+    "Rac1N17_MCH_CS+_(No Pre)": {
+      "odor": {
+        "MCH": {
+          "n": [
+            11,
+            10
+          ],
+          "mean": [
+            0.8125506818181818,
+            0.134481278
+          ],
+          "difference": 0.6780694038181818,
+          "sem_difference_if_independent": 0.1945153884406521,
+          "sample_superiority": 0.990909090909091,
+          "ranges": [
+            [
+              0.2342998,
+              2.409107
+            ],
+            [
+              0.01127679,
+              0.2761971
+            ]
+          ]
+        },
+        "OCT": {
+          "n": [
+            11,
+            10
+          ],
+          "mean": [
+            0.9941924363636364,
+            0.838668727
+          ],
+          "difference": 0.15552370936363646,
+          "sem_difference_if_independent": 0.20594769719225253,
+          "sample_superiority": 0.6090909090909091,
+          "ranges": [
+            [
+              0.1042652,
+              1.6491
+            ],
+            [
+              0.02953687,
+              1.622973
+            ]
+          ]
+        },
+        "PA": {
+          "n": [
+            11,
+            10
+          ],
+          "mean": [
+            1.1596422363636363,
+            0.86094227
+          ],
+          "difference": 0.29869996636363627,
+          "sem_difference_if_independent": 0.23968132396330538,
+          "sample_superiority": 0.7,
+          "ranges": [
+            [
+              0.2079567,
+              2.132457
+            ],
+            [
+              0.1618563,
+              2.152329
+            ]
+          ]
+        },
+        "EL": {
+          "n": [
+            11,
+            10
+          ],
+          "mean": [
+            1.0929661272727274,
+            0.71037399
+          ],
+          "difference": 0.38259213727272734,
+          "sem_difference_if_independent": 0.19784973869142788,
+          "sample_superiority": 0.7363636363636363,
+          "ranges": [
+            [
+              0.5422801,
+              2.172775
+            ],
+            [
+              0.2210073,
+              1.523076
+            ]
+          ]
+        }
+      },
+      "selectivity": {
+        "OCT": {
+          "difference": 0.5225456944545454,
+          "se_range_if_same_flies": [
+            0.1724770315732612,
+            0.36886389717224016
+          ]
+        },
+        "PA": {
+          "difference": 0.37936943745454554,
+          "se_range_if_same_flies": [
+            0.16932631440805765,
+            0.3983730748955054
+          ]
+        },
+        "EL": {
+          "difference": 0.2954772665454545,
+          "se_range_if_same_flies": [
+            0.12219602256937794,
+            0.35695442778766406
+          ]
+        }
+      }
+    }
+  }
+}

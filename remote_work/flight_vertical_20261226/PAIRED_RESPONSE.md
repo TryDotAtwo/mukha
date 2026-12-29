@@ -98,3 +98,30 @@ difference in odor contrasts if columns within each training condition
 represent the same flies in arbitrary order and the arms are independent.
 The rearrangement inequality gives the bounds by pairing same and reversed
 ranks, respectively. These are conditional sampling summaries.
+
+## Reported calcium responses after five minutes
+
+[Source workbook](https://cdn.elifesciences.org/articles/79107/elife-79107-fig3-data1-v2.xlsx) ·
+[Run 52446367811](https://github.com/TryDotAtwo/mukha/actions/runs/52446367811) ·
+[observations](../../reports/odor_response.json)
+
+Control has 10 values per arm and Rac1N17 has 11 backward and 10
+forward values. The table uses the workbook scale. Multiply by 100
+for the figure's percent scale according to the sheet note.
+The last column is the fraction of all cross-arm pairs in the control
+where backward exceeds forward, with half credit for ties.
+
+| Odor | Control backward | Control forward | Difference | Rac1N17 difference | Control fraction |
+|---|---:|---:|---:|---:|---:|
+| MCH | 1.052 | 0.474 | 0.578 | 0.678 | 0.82 |
+| OCT | 1.246 | 1.424 | −0.178 | 0.156 | 0.40 |
+| PA | 1.311 | 1.375 | −0.064 | 0.299 | 0.43 |
+| EL | 1.289 | 1.495 | −0.206 | 0.383 | 0.34 |
+
+The MCH difference exceeds each comparison by 0.641 to 0.784
+in controls. A uniform additive order effect cannot produce those
+sample means exactly. Individual covariance cannot be reconstructed.
+For instance, conditional on the same flies across odors, the MCH/OCT
+difference of 0.755 has possible standard errors from 0.090 to 0.413.
+Do not interpret the table as an individual contrast, a release
+probability, an endogenous teaching signal or evidence of flight memory.

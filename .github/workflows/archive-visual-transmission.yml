@@ -4,7 +4,7 @@ on:
     inputs:
       dataset:
         type: choice
-        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column, cable, rectify, sustained, crossed, bilateral, foreleg, held-exposure]
+        options: [transmission, vertical, ct1, sensory, inner, access, heat, clock, active, controls, loop, response, motor, signs, state, exchange, launch, pad, physiology, eyes, dark, molecular, returns, intrinsic, relay, gain, column, cable, rectify, sustained, crossed, bilateral, foreleg, held-exposure, local-session]
         default: transmission
   push:
     branches: [main]
@@ -43,6 +43,7 @@ on:
       - 'remote_work/flight_vertical_20261226/bilateral_manifest.json'
       - 'remote_work/flight_vertical_20261226/foreleg_manifest.json'
       - 'remote_work/flight_vertical_20261226/held_manifest.json'
+      - 'remote_work/flight_vertical_20261226/local_session_manifest.json'
 permissions:
   contents: write
   actions: read
@@ -162,7 +163,17 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/held_manifest.json'; then
             DATASET=held-exposure
           fi
-          if [[ "$DATASET" == held-exposure ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only HEAD^ HEAD | grep -qx 'remote_work/flight_vertical_20261226/local_session_manifest.json'; then
+            DATASET=local-session
+          fi
+          if [[ "$DATASET" == local-session ]]; then
+            echo 'ZIP_NAME=local-session.zip' >> "$GITHUB_ENV"
+            echo 'TAG=local-session-20261229' >> "$GITHUB_ENV"
+            echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"
+            echo 'MANIFEST=local_session_manifest.json' >> "$GITHUB_ENV"
+            echo 'TITLE=MaleCNS · Active molecular session with delayed gamma1 release' >> "$GITHUB_ENV"
+            echo 'NOTES=[Protocol and scope](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/GAMMA_SESSION.md) · [Promotor paths](https://github.com/TryDotAtwo/mukha/blob/main/remote_work/flight_vertical_20261226/PROMOTOR.md). Full engineering branches and conditional foreleg responses. No learned motion or physiological acceptance.' >> "$GITHUB_ENV"
+          elif [[ "$DATASET" == held-exposure ]]; then
             echo 'ZIP_NAME=molecular-pitch.zip' >> "$GITHUB_ENV"
             echo 'TAG=molecular-pitch-20261229' >> "$GITHUB_ENV"
             echo 'COLLECTOR=remote_work/flight_vertical_20261226/collect_sensory.py' >> "$GITHUB_ENV"

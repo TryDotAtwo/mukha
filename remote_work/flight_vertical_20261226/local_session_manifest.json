@@ -1,0 +1,47 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "purpose": "One induced prefix. Clean restart with induction on or off, no heat. Retain one copy of byte-matched state arrays. Independent DProN direction assay on archived events.",
+  "members": {
+    "gamma1-session": [
+      "gamma-session.json",
+      "induce/session.json",
+      "induce/checkpoint.npz",
+      "induce/end.npz",
+      "induce/ticks-0-200.npz",
+      "induce/ticks-200-400.npz",
+      "induce/ticks-400-600.npz",
+      "induce/ticks-600-800.npz",
+      "induce/ticks-800-1000.npz",
+      "induce/ticks-1000-1150.npz",
+      "induce/ticks-1150-1200.npz",
+      "induce/ticks-1200-1350.npz",
+      "restore/session.json",
+      "express/session.json",
+      "express/end.npz",
+      "express/ticks-1150-1200.npz",
+      "express/ticks-1200-1350.npz"
+    ],
+    "promotor": [
+      "promotor_detail.json",
+      "promotor.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "gamma1-session",
+      "id": 18113033352,
+      "job": 162238914115,
+      "commit": "06b33b6aac49ce154e4f55e262108f338549525b",
+      "run": 52445587386,
+      "digest": "sha256:66f7b7367ee752e69b7969280a9069aee9deac25824ba3ec59a07e71d89c1ca6"
+    },
+    {
+      "name": "promotor",
+      "id": 18111948309,
+      "job": 162234999850,
+      "commit": "538a1358f3a7b4fea45ef315056b5fed1fa6f06c",
+      "run": 52444383970,
+      "digest": "sha256:53d263b7e84247ed59dfd3b5bd9b3001e245f0ece19b8c01a7e3ba418a0f69d9"
+    }
+  ]
+}
