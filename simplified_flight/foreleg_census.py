@@ -31,7 +31,7 @@ class Journal(Recorded):
         self.events = events
 
     def bind(self, columns):
-        self.columns = columns.copy()
+        self.columns = np.asarray(columns,dtype=np.intp)
         ids = {int(b):i for i,b in enumerate(self.anatomy.ids[self.columns])}
         self.raster = np.zeros((self.end,len(ids)),np.uint8)
         for t,b in self.events:
