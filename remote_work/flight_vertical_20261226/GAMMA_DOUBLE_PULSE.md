@@ -278,3 +278,17 @@ examples without an independent estimate of trial error. An optical
 response can involve recruitment jitter, more than one spike, electrode
 filtering and dendritic filtering. Its shape is an effective signal,
 not an isolated receptor constant.
+
+A direct bound requires no subtraction of the single-pulse trace.
+At time t in the first response, compare the current with the raw
+current at t+400 ms. If each pulse evokes a common nonnegative shape
+per contact up to scaling, with the same timing, then the second
+recording includes the scaled response plus a nonnegative residual.
+It has to be at least the minimum release ratio times the first.
+Use the first peak for t, allowing the full horizontal uncertainty of
+the bar and curve, and independent baseline offsets within the initial
+one-interval baseline range. This tests even a slow positive linear
+measurement filter. It cannot exclude a change in recruited spikes,
+an outward component, drift exceeding the recorded range or nonlinear
+clamp effects. Representative curves and direction of peaks have
+already been inspected. These are internal consistency checks.
