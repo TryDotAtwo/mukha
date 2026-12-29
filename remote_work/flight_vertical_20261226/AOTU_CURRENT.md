@@ -68,3 +68,40 @@ check the implied raster by forward reconstruction before using it.
   report variation across animals, and retain missing/unmatched cases.
   Scope is a transfer check in males, not acquisition or control of the
   pitch apparatus. Use [Collie et al., Neuron](https://doi.org/10.1016/j.neuron.2026.01.001).
+
+## Distinguishing access voltage and spike detection
+
+The first AOTU025 negative step result motivates the following checks.
+They are exploratory for AOTU025. Specify them before reading AOTU019.
+A large series resistance could mimic a fast depolarization or
+hyperpolarization by adding an instantaneous term proportional to
+the command. That would invalidate the pure normalized step test
+without changing the passive time constant.
+
+Keep the original matched sham and dose conditions. For the on-step
+difference average three consecutive blocks of floor(20 ms / 1.5 ms)
+stored samples, beginning with sample one after the first recorded
+high sample. This excludes the onset bin and supplies the fewest
+blocks that can test the time constant with unknown offset and gain.
+Denote their means by a, b, c. For any constant plus exponential,
+the two successive differences obey
+
+    c − b = exp(−19.5/20) (b − a).
+
+The relation holds for any onset phase or fixed series offset.
+A changing electrode transient, post-spike resets, movement or
+additional inputs can break it. Evaluate within each animal and
+state. Retain all pulses for the primary readout. As a sensitivity
+check isolate the segments with zero decoded detections in both
+stimulus and control blocks, including the onset bin. This selection
+can change which animals contribute and cannot identify a channel.
+
+Separately count the least number of detected peaks that would have
+to be omitted to allow the 46-sample point spacing. Use their full
+within-bin uncertainty. Starting at the earliest time in each bin,
+keep the earliest feasible event and continue. Choosing an earlier
+event in place of a later one never makes the suffix less feasible.
+The bound follows by induction for the chronologically ordered bins.
+Report it for each sweep, and separately in the command-free pre-step
+baseline, in each step interior and in the displaced control. Do not
+use one of these counts to re-tune the refractory time or the detector.
