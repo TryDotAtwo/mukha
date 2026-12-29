@@ -1,0 +1,160 @@
+{
+  "graph": "9713c7799f7dbf8432d0fe3db4272930ad479a44cc51c5a926832f5efcb0ebad",
+  "dt_ms": 0.1,
+  "scope": "one afferent spike with no exterior",
+  "full_graph_intervention": false,
+  "point": {
+    "70171": {
+      "only_input_tick": 789,
+      "recorded_non_VP2_spikes": 8,
+      "teacher_trains": {
+        "11327": [],
+        "11900": []
+      },
+      "active_groups": {
+        "ALLN": {
+          "cells": 420,
+          "active": 7,
+          "spikes": 7,
+          "first_tick": 900,
+          "first_bodies": [
+            530777
+          ]
+        },
+        "ALPN": {
+          "cells": 686,
+          "active": 1,
+          "spikes": 1,
+          "first_tick": 838,
+          "first_bodies": [
+            14419
+          ]
+        }
+      }
+    },
+    "514687": {
+      "only_input_tick": 789,
+      "recorded_non_VP2_spikes": 8,
+      "teacher_trains": {
+        "11327": [],
+        "11900": []
+      },
+      "active_groups": {
+        "ALLN": {
+          "cells": 420,
+          "active": 7,
+          "spikes": 7,
+          "first_tick": 910,
+          "first_bodies": [
+            530777
+          ]
+        },
+        "ALPN": {
+          "cells": 686,
+          "active": 1,
+          "spikes": 1,
+          "first_tick": 844,
+          "first_bodies": [
+            14419
+          ]
+        }
+      }
+    },
+    "514688": {
+      "only_input_tick": 789,
+      "recorded_non_VP2_spikes": 1,
+      "teacher_trains": {
+        "11327": [],
+        "11900": []
+      },
+      "active_groups": {
+        "ALPN": {
+          "cells": 686,
+          "active": 1,
+          "spikes": 1,
+          "first_tick": 843,
+          "first_bodies": [
+            14419
+          ]
+        }
+      }
+    }
+  },
+  "spatial": {
+    "70171": {
+      "only_input_tick": 789,
+      "recorded_non_VP2_spikes": 8,
+      "teacher_trains": {
+        "11327": [],
+        "11900": []
+      },
+      "active_groups": {
+        "ALLN": {
+          "cells": 420,
+          "active": 7,
+          "spikes": 7,
+          "first_tick": 900,
+          "first_bodies": [
+            530777
+          ]
+        },
+        "ALPN": {
+          "cells": 686,
+          "active": 1,
+          "spikes": 1,
+          "first_tick": 838,
+          "first_bodies": [
+            14419
+          ]
+        }
+      }
+    },
+    "514687": {
+      "only_input_tick": 789,
+      "recorded_non_VP2_spikes": 8,
+      "teacher_trains": {
+        "11327": [],
+        "11900": []
+      },
+      "active_groups": {
+        "ALLN": {
+          "cells": 420,
+          "active": 7,
+          "spikes": 7,
+          "first_tick": 910,
+          "first_bodies": [
+            530777
+          ]
+        },
+        "ALPN": {
+          "cells": 686,
+          "active": 1,
+          "spikes": 1,
+          "first_tick": 844,
+          "first_bodies": [
+            14419
+          ]
+        }
+      }
+    },
+    "514688": {
+      "only_input_tick": 789,
+      "recorded_non_VP2_spikes": 1,
+      "teacher_trains": {
+        "11327": [],
+        "11900": []
+      },
+      "active_groups": {
+        "ALPN": {
+          "cells": 686,
+          "active": 1,
+          "spikes": 1,
+          "first_tick": 843,
+          "first_bodies": [
+            14419
+          ]
+        }
+      }
+    }
+  }
+}

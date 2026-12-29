@@ -119,3 +119,47 @@ coincident triple is untenable for those conditions. If not, preserve
 the distinction between synchrony and the total number of inputs.
 Report the result under each APL hypothesis. No stimulus is selected
 for a subsequent flight based on its success in this intervention.
+
+### Singletons reached the first relay only
+
+[Computation](../../simplified_flight/antenna_single.py) ·
+[Single-spike outcomes](../../reports/antenna_single.json)
+
+Each of the three right sources excited 14419 once, at ticks 838,
+844 and 843 in source order 70171, 514687, 514688. The observed lags
+from arrival at 807 are exactly 31, 37 and 36 ticks. The first
+two cases recruited seven local AL cells each and the third none.
+No KC or PPL fired. Both APL modes agree. This rejects a single-spike
+explanation for **those singletons over this interval**. The three
+together could differ because of count, timing, or both.
+Reproduce with `python -m simplified_flight.antenna_single stash graph.zip apl.npz`.
+
+An important physiological distinction applies here.
+[14419 is VP2_l2PN_R](https://www.virtualflybrain.org/term/FBbt_00049730/).
+[Marin et al., Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC7443704/)
+list VP2 l2PN as unPN-4, VT046265. The candidate corresponding to the
+[Liu & Wilson warm-PN](https://pmc.ncbi.nlm.nih.gov/articles/PMC5488797/)
+recorded with R95C02 is VP5+VP2 l2PN. The reported effect of disinhibition
+in the latter preparation is not an offset to apply to 14419.
+
+### Prespecified same-event timing control
+
+Keep the three identities and one spike each with the exterior silent.
+Fix the last release at the original tick 789 and the final readout at
+the original end of tick 1349. Distribute the other two earlier, at
+the nearest ticks to one and two periods of the aggregate 37 Hz probe.
+This is a regular spacing control for the existing input hypothesis,
+not an observed phase law. Include every assignment of the three
+identities to these distinct times. They are six permutations, not six
+animals or a fit. All inputs have the same eventual impulse areas,
+but different ages at readout. Preserve the actual delay and synaptic
+filters. Compare spike counts in ALPN, KCγ and PPL101, the first
+projection relay and the first teacher event to the existing synchronous
+result. With no active external input to either APL arbor, both APL
+implementations have the same zero solution and the second run is
+unnecessary. Otherwise compute the spatial condition as well.
+
+If staggered inputs also recruit both teachers, exact synchrony is
+not required in the tested case. If none recruit them, timing at the
+same count changes recruitment. If cell order matters, keep that
+dependence and do not select a favorable ordering.
